@@ -1,0 +1,15 @@
+{
+  "schema_version": "model-input-v1",
+  "target": {"name": "charge_load_next_15min_kw", "unit": "kW", "horizon": 1, "source": "ods/power/power_15min.csv:charge_load"},
+  "primary_key": ["grid_id", "data_date", "slot"],
+  "feature_count": 82,
+  "groups": {
+    "power": ["power__charge_load", "power__pv_gen", "power__station_load"],
+    "pile": ["pile__v2g_30_t", "pile__v2g_30_o", "pile__v2g_30_f", "pile__v2g_30_p", "pile__v2g_60_t", "pile__v2g_60_o", "pile__v2g_60_f", "pile__v2g_60_p", "pile__v2g_120_t", "pile__v2g_120_o", "pile__v2g_120_f", "pile__v2g_120_p", "pile__v2g_inf_t", "pile__v2g_inf_o", "pile__v2g_inf_f", "pile__v2g_inf_p", "pile__ac_t", "pile__ac_o", "pile__ac_f", "pile__ac_p", "pile__dc_30_t", "pile__dc_30_o", "pile__dc_30_f", "pile__dc_30_p", "pile__dc_60_t", "pile__dc_60_o", "pile__dc_60_f", "pile__dc_60_p", "pile__dc_120_t", "pile__dc_120_o", "pile__dc_120_f", "pile__dc_120_p", "pile__dc_250_t", "pile__dc_250_o", "pile__dc_250_f", "pile__dc_250_p", "pile__dc_480_t", "pile__dc_480_o", "pile__dc_480_f", "pile__dc_480_p", "pile__dc_1k_t", "pile__dc_1k_o", "pile__dc_1k_f", "pile__dc_1k_p", "pile__dc_inf_t", "pile__dc_inf_o", "pile__dc_inf_f", "pile__dc_inf_p", "pile__swap_orders"],
+    "vehicle": ["vehicle__出租车__num_vehicle", "vehicle__出租车__num_vehicle_d", "vehicle__出租车__num_vehicle_p", "vehicle__出租车__num_vehicle_c", "vehicle__出租车__avg_soc", "vehicle__网约车__num_vehicle", "vehicle__网约车__num_vehicle_d", "vehicle__网约车__num_vehicle_p", "vehicle__网约车__num_vehicle_c", "vehicle__网约车__avg_soc", "vehicle__私家车__num_vehicle", "vehicle__私家车__num_vehicle_d", "vehicle__私家车__num_vehicle_p", "vehicle__私家车__num_vehicle_c", "vehicle__私家车__avg_soc", "vehicle__重型卡车__num_vehicle", "vehicle__重型卡车__num_vehicle_d", "vehicle__重型卡车__num_vehicle_p", "vehicle__重型卡车__num_vehicle_c", "vehicle__重型卡车__avg_soc", "vehicle__轻重型卡车__num_vehicle", "vehicle__轻重型卡车__num_vehicle_d", "vehicle__轻重型卡车__num_vehicle_p", "vehicle__轻重型卡车__num_vehicle_c", "vehicle__轻重型卡车__avg_soc", "vehicle__公交车__num_vehicle", "vehicle__公交车__num_vehicle_d", "vehicle__公交车__num_vehicle_p", "vehicle__公交车__num_vehicle_c", "vehicle__公交车__avg_soc"]
+  },
+  "split": {"train": ["20260902", "20260903", "20260904"], "validation": ["20260905", "20260906"], "test": ["20260907"], "warmup": ["20260901"]},
+  "missing_policy": {"raw_preserved": true, "model_fill": 0.0, "label_missing": "drop", "soc_range": [0, 100]},
+  "metrics": ["WAPE", "MAE", "RMSE"],
+  "baseline": "grid_slot_mean"
+}
