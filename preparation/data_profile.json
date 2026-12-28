@@ -1,0 +1,141 @@
+{
+  "data_dir": "E:\\能源电力课设\\电力&能源\\电力系统数据分析综合实践\\01-数据",
+  "dt": "20260907",
+  "dimensions": {
+    "grid_count": 28110,
+    "district_count": 16,
+    "street_count": 226,
+    "pile_count": 56708,
+    "pile_grid_count": 5000,
+    "station_count": 11401,
+    "normal_pile_count": 54987,
+    "capacity_kw": 7176144.0,
+    "normal_capacity_kw": 6972965.0
+  },
+  "partition_files": {
+    "power": {
+      "path": "E:\\能源电力课设\\电力&能源\\电力系统数据分析综合实践\\01-数据\\ods\\power\\dt=20260907\\power_15min.csv",
+      "rows": 2606433,
+      "columns": [
+        "grid_id",
+        "data_date",
+        "p96",
+        "slot",
+        "time_idx",
+        "horizon",
+        "charge_load",
+        "pv_gen",
+        "station_load"
+      ]
+    },
+    "pile": {
+      "path": "E:\\能源电力课设\\电力&能源\\电力系统数据分析综合实践\\01-数据\\ods\\pile\\dt=20260907\\charge_15min.csv",
+      "rows": 458400,
+      "columns": [
+        "grid_id",
+        "d",
+        "p96",
+        "slot",
+        "time_idx",
+        "horizon",
+        "v2g_30_t",
+        "v2g_30_o",
+        "v2g_30_f",
+        "v2g_30_p",
+        "v2g_60_t",
+        "v2g_60_o",
+        "v2g_60_f",
+        "v2g_60_p",
+        "v2g_120_t",
+        "v2g_120_o",
+        "v2g_120_f",
+        "v2g_120_p",
+        "v2g_inf_t",
+        "v2g_inf_o",
+        "v2g_inf_f",
+        "v2g_inf_p",
+        "ac_t",
+        "ac_o",
+        "ac_f",
+        "ac_p",
+        "dc_30_t",
+        "dc_30_o",
+        "dc_30_f",
+        "dc_30_p",
+        "dc_60_t",
+        "dc_60_o",
+        "dc_60_f",
+        "dc_60_p",
+        "dc_120_t",
+        "dc_120_o",
+        "dc_120_f",
+        "dc_120_p",
+        "dc_250_t",
+        "dc_250_o",
+        "dc_250_f",
+        "dc_250_p",
+        "dc_480_t",
+        "dc_480_o",
+        "dc_480_f",
+        "dc_480_p",
+        "dc_1k_t",
+        "dc_1k_o",
+        "dc_1k_f",
+        "dc_1k_p",
+        "dc_inf_t",
+        "dc_inf_o",
+        "dc_inf_f",
+        "dc_inf_p",
+        "swap_orders"
+      ]
+    },
+    "vehicle": {
+      "path": "E:\\能源电力课设\\电力&能源\\电力系统数据分析综合实践\\01-数据\\ods\\vehicle\\dt=20260907\\dt=20260907\\vehicle_15min.csv",
+      "rows": 5207190
+    }
+  },
+  "power": {
+    "slot_count": 96,
+    "energy_kwh": 2465487.45,
+    "avg_charge_load_kw": 102728.64375,
+    "charge_load_negative_rows": 23
+  },
+  "pile": {
+    "t_ne_o_plus_f_rows": 0,
+    "charge_load_reconciliation_max_abs_kw": 1.1368683772161603e-13
+  },
+  "outage_window": {
+    "slots": [
+      69,
+      80
+    ],
+    "missing_cells": 56878,
+    "expected_cells": 337320,
+    "missing_rate": 0.16861733665362266
+  },
+  "training_contract": {
+    "target": "charge_load_next_slot_kw",
+    "horizon": 1,
+    "grain": "grid_id × data_date × slot",
+    "eligible_grids": 5000,
+    "slot_count": 96,
+    "time_split": {
+      "train": [
+        "20260902",
+        "20260904"
+      ],
+      "validation": [
+        "20260905",
+        "20260906"
+      ],
+      "test": [
+        "20260907"
+      ]
+    },
+    "notes": [
+      "不把无桩网格当缺测",
+      "保留 missing_15min 与 dirty 标记",
+      "故障窗口 slot 69-80 单独评估"
+    ]
+  }
+}

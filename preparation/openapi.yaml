@@ -1,0 +1,534 @@
+openapi: 3.1.0
+info:
+  title: 车桩网充电服务运行监测 API
+  version: 0.1.0
+  description: |
+    P1 监测总览、P2 智能问数、P3 实时流、P4 预测预警，以及扩展要求中的实时/历史/预测三块大屏共用的接口契约。
+    所有数字必须来自真实数据源或明确标记的 placeholder 结果。响应统一带 provenance、freshness 和 trace_id。
+servers:
+  - url: http://localhost:8020
+    description: local development
+tags:
+  - name: system
+  - name: dashboard
+  - name: realtime
+  - name: forecast
+  - name: chat
+  - name: rules
+paths:
+  /api/v1/health:
+    get:
+      tags: [system]
+      summary: 服务健康检查
+      responses:
+        '200':
+          description: 服务状态
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthResponse' }
+
+  /api/v1/meta/overview:
+    get:
+      tags: [dashboard]
+      summary: 全局元数据与口径摘要
+      parameters:
+        - $ref: '#/components/parameters/AsOfDate'
+      responses:
+        '200':
+          description: 28,110 网格、5,000 有桩网格、56,708 桩等总览信息
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiEnvelope' }
+
+  /api/v1/kpi:
+    get:
+      tags: [dashboard]
+      summary: P1/P3/P4 KPI 条
+      parameters:
+        - $ref: '#/components/parameters/AsOfDate'
+        - $ref: '#/components/parameters/Slot'
+        - name: mode
+          in: query
+          schema: { type: string, enum: [history, realtime, forecast], default: history }
+      responses:
+        '200':
+          description: KPI 卡片和口径说明
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiEnvelope' }
+
+  /api/v1/heatmap:
+    get:
+      tags: [dashboard]
+      summary: 地图热力点或行政区聚合
+      parameters:
+        - $ref: '#/components/parameters/AsOfDate'
+        - $ref: '#/components/parameters/Slot'
+        - name: metric
+          in: query
+          required: true
+          schema: { type: string, enum: [charge_load, load_ratio, veh, chg_veh, pile_cnt, gap_score] }
+        - name: mode
+          in: query
+          schema: { type: string, enum: [grid, district], default: grid }
+        - name: source
+          in: query
+          schema: { type: string, enum: [history, realtime, forecast], default: history }
+        - name: bbox
+          in: query
+          description: minLon,minLat,maxLon,maxLat，用于视窗裁剪
+          schema: { type: string }
+      responses:
+        '200':
+          description: 网格中心点或区划聚合值。网格模式不得返回多边形几何。
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HeatmapResponse' }
+
+  /api/v1/grids/{grid_id}:
+    get:
+      tags: [dashboard]
+      summary: 网格详情浮层
+      parameters:
+        - name: grid_id
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/AsOfDate'
+        - $ref: '#/components/parameters/Slot'
+      responses:
+        '200':
+          description: 至少八个可追溯指标字段
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiEnvelope' }
+        '404': { description: 网格不存在 }
+
+  /api/v1/rankings/districts:
+    get:
+      tags: [dashboard]
+      summary: 16 区排名
+      parameters:
+        - $ref: '#/components/parameters/AsOfDate'
+        - name: metric
+          in: query
+          required: true
+          schema: { type: string, enum: [energy_kwh, charge_load, pile_cnt, veh, load_ratio] }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 16, default: 16 }
+      responses:
+        '200':
+          description: 区排名条形图数据
+          content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } }
+
+  /api/v1/rankings/streets:
+    get:
+      tags: [dashboard]
+      summary: 街道 TopN
+      parameters:
+        - $ref: '#/components/parameters/AsOfDate'
+        - name: district
+          in: query
+          schema: { type: string }
+        - name: metric
+          in: query
+          schema: { type: string, enum: [energy_kwh, charge_load, pile_cnt, veh], default: energy_kwh }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 20, default: 10 }
+      responses:
+        '200':
+          description: 街道排名
+          content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } }
+
+  /api/v1/supply-demand/gaps:
+    get:
+      tags: [dashboard]
+      summary: 供需缺口 TopN
+      parameters:
+        - $ref: '#/components/parameters/AsOfDate'
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 50 }
+      responses:
+        '200':
+          description: 修正缺口公式的 Top50 与无桩退化说明
+          content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } }
+
+  /api/v1/timeseries:
+    get:
+      tags: [dashboard]
+      summary: 日内 96 点曲线
+      parameters:
+        - $ref: '#/components/parameters/AsOfDate'
+        - name: scope
+          in: query
+          required: true
+          schema: { type: string, enum: [city, district, street, grid] }
+        - name: id
+          in: query
+          description: scope 对应的区、街道或网格标识
+          schema: { type: string }
+        - name: metrics
+          in: query
+          schema: { type: string, example: charge_load,veh }
+      responses:
+        '200':
+          description: 负荷与车辆双轴曲线，slot 69-80 需标注故障窗口
+          content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } }
+
+  /api/v1/realtime/current:
+    get:
+      tags: [realtime]
+      summary: 当前 15 分钟实时窗口
+      parameters:
+        - name: grid_id
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: 实时指标、离线同口径对比、窗口起止与最后更新时间
+          content: { application/json: { schema: { $ref: '#/components/schemas/RealtimeResponse' } } }
+
+  /api/v1/realtime/stream:
+    get:
+      tags: [realtime]
+      summary: 实时窗口与告警 SSE
+      parameters:
+        - name: grid_id
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: text/event-stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+
+  /api/v1/alerts:
+    get:
+      tags: [realtime, forecast]
+      summary: 实时和预测告警列表
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [open, acknowledged, all], default: open }
+        - name: source
+          in: query
+          schema: { type: string, enum: [realtime, forecast, all], default: all }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        '200':
+          description: 告警列表
+          content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } }
+
+  /api/v1/alerts/{alert_id}/ack:
+    patch:
+      tags: [realtime, forecast]
+      summary: 确认告警
+      parameters:
+        - name: alert_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: { acknowledged_by: { type: string } }
+      responses:
+        '200': { description: 已确认, content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } } }
+
+  /api/v1/forecast/series:
+    get:
+      tags: [forecast]
+      summary: 预测与实际双线及误差带
+      parameters:
+        - $ref: '#/components/parameters/AsOfDate'
+        - name: scope
+          in: query
+          schema: { type: string, enum: [city, district, street, grid], default: city }
+        - name: id
+          in: query
+          schema: { type: string }
+        - name: horizon
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 4, default: 1 }
+      responses:
+        '200':
+          description: 预测、实际、上下界、WAPE/MAE/RMSE、基线对比
+          content: { application/json: { schema: { $ref: '#/components/schemas/ForecastResponse' } } }
+
+  /api/v1/forecast/grids/{grid_id}:
+    get:
+      tags: [forecast]
+      summary: 网格未来四个时段预测与预警
+      parameters:
+        - name: grid_id
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/AsOfDate'
+      responses:
+        '200':
+          description: 预测值、置信区间、规则判定和 placeholder 标记
+          content: { application/json: { schema: { $ref: '#/components/schemas/ForecastResponse' } } }
+
+  /api/v1/chat/sessions:
+    post:
+      tags: [chat]
+      summary: 创建问数会话
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                context: { $ref: '#/components/schemas/FocusContext' }
+      responses:
+        '201':
+          description: 会话信息
+          content: { application/json: { schema: { $ref: '#/components/schemas/ChatSession' } } }
+
+  /api/v1/chat/sessions/{session_id}/ask:
+    post:
+      tags: [chat]
+      summary: 主 Agent 规划并执行一次问数
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string, minLength: 1, maxLength: 500 }
+                context: { $ref: '#/components/schemas/FocusContext' }
+      responses:
+        '200':
+          description: 图表、结论、SQL、定位链接和 trace
+          content: { application/json: { schema: { $ref: '#/components/schemas/ChatAnswer' } } }
+
+  /api/v1/chat/turn:
+    post:
+      tags: [chat]
+      summary: 单次问数兼容入口
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string, minLength: 1, maxLength: 8000 }
+                context: { $ref: '#/components/schemas/FocusContext' }
+      responses:
+        '200':
+          description: 与会话问数返回相同
+          content: { application/json: { schema: { $ref: '#/components/schemas/ChatAnswer' } } }
+
+  /api/v1/chat/runs/{run_id}/events:
+    get:
+      tags: [chat]
+      summary: 规划与子 Agent 执行事件 SSE
+      parameters:
+        - name: run_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: text/event-stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+
+  /api/v1/chat/sessions/{session_id}/messages:
+    get:
+      tags: [chat]
+      summary: 读取多轮会话历史
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        '200':
+          description: 至少保留最近 10 轮
+          content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } }
+
+  /api/v1/rules:
+    get:
+      tags: [rules]
+      summary: 读取实时与预测规则
+      responses:
+        '200': { description: 规则配置, content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } } }
+
+  /api/v1/rules/{rule_id}:
+    patch:
+      tags: [rules]
+      summary: 调整可调阈值并触发重算
+      parameters:
+        - name: rule_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [threshold]
+              properties:
+                threshold: { type: number }
+      responses:
+        '200': { description: 更新后的规则, content: { application/json: { schema: { $ref: '#/components/schemas/ApiEnvelope' } } } }
+
+components:
+  parameters:
+    AsOfDate:
+      name: dt
+      in: query
+      schema: { type: string, format: date, default: '2026-09-07' }
+    Slot:
+      name: slot
+      in: query
+      schema: { type: integer, minimum: 0, maximum: 96, default: 0 }
+  schemas:
+    ApiEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: {}
+        meta: { $ref: '#/components/schemas/ResponseMeta' }
+    ResponseMeta:
+      type: object
+      required: [trace_id, source, generated_at, placeholder]
+      properties:
+        trace_id: { type: string }
+        source: { type: string, enum: [hive, hbase, mysql, flink, model, local_csv, mixed] }
+        generated_at: { type: string, format: date-time }
+        freshness_seconds: { type: number, nullable: true }
+        status: { type: string, enum: [running, stale, waiting, unavailable, ok] }
+        placeholder: { type: boolean }
+        row_count: { type: integer, minimum: 0 }
+        provenance:
+          type: array
+          items:
+            type: object
+            required: [table, grain]
+            properties:
+              table: { type: string }
+              partition: { type: string }
+              grain: { type: string }
+              formula: { type: string }
+    HealthResponse:
+      type: object
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        version: { type: string }
+        dependencies: { type: object, additionalProperties: { type: string } }
+    HeatmapResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiEnvelope'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                mode: { type: string, enum: [grid, district] }
+                metric: { type: string }
+                points:
+                  type: array
+                  items:
+                    type: object
+                    required: [id, lon, lat, value]
+                    properties:
+                      id: { type: string }
+                      lon: { type: number }
+                      lat: { type: number }
+                      value: { type: number }
+                      normalized_value: { type: number }
+                      missing: { type: boolean }
+                      xzq_name: { type: string }
+                      jd_name: { type: string }
+    RealtimeResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiEnvelope'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                window_start: { type: string, format: date-time }
+                window_end: { type: string, format: date-time }
+                last_update: { type: string, format: date-time }
+                realtime: { type: object }
+                offline: { type: object }
+                delta: { type: object }
+                alerts: { type: array, items: { type: object } }
+    ForecastResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiEnvelope'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                horizon: { type: integer }
+                points: { type: array, items: { type: object } }
+                metrics: { type: object }
+                baseline: { type: object }
+                alerts: { type: array, items: { type: object } }
+    FocusContext:
+      type: object
+      properties:
+        dt: { type: string, format: date }
+        slot: { type: integer, minimum: 0, maximum: 96 }
+        district: { type: string }
+        street: { type: string }
+        grid: { type: string }
+        metric: { type: string }
+    ChatSession:
+      type: object
+      required: [session_id, created_at]
+      properties:
+        session_id: { type: string }
+        created_at: { type: string, format: date-time }
+        context: { $ref: '#/components/schemas/FocusContext' }
+    ChatAnswer:
+      type: object
+      required: [answer_id, question, chart_type, conclusion, meta]
+      properties:
+        answer_id: { type: string }
+        question: { type: string }
+        chart_type: { type: string, enum: [single_value, bar, line, table] }
+        rows: { type: array, items: { type: object } }
+        conclusion: { type: string }
+        sql: { type: string }
+        path: { type: string, enum: [template, llm, fallback] }
+        link: { type: string }
+        trace:
+          type: object
+          properties:
+            intent: { type: string }
+            subagents: { type: array, items: { type: string } }
+            validation: { type: array, items: { type: string } }
+            duration_ms: { type: number }
+        meta: { $ref: '#/components/schemas/ResponseMeta' }

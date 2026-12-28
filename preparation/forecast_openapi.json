@@ -1,0 +1,34 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Forecast contract", "version": "model-input-v1"},
+  "paths": {
+    "/api/forecast/predict": {
+      "post": {
+        "summary": "Predict next 15-minute charge load",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ForecastRequest"}}}},
+        "responses": {"200": {"description": "Predictions", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ForecastResponse"}}}}}
+      }
+    },
+    "/api/forecast/series": {
+      "get": {
+        "parameters": [
+          {"name":"date","in":"query","required":true,"schema":{"type":"string","format":"date"}},
+          {"name":"grid_id","in":"query","required":true,"schema":{"type":"string"}},
+          {"name":"start_slot","in":"query","required":true,"schema":{"type":"integer","minimum":1,"maximum":96}},
+          {"name":"end_slot","in":"query","required":true,"schema":{"type":"integer","minimum":1,"maximum":96}},
+          {"name":"horizon","in":"query","required":false,"schema":{"type":"integer","enum":[1],"default":1}}
+        ],
+        "responses": {"200": {"description": "Forecast series and metrics"}}
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ForecastRequest": {"type":"object","required":["data_date","slot","horizon","grid_ids","features"],"properties": {
+        "data_date":{"type":"string","format":"date"},"slot":{"type":"integer","minimum":1,"maximum":96},"horizon":{"type":"integer","enum":[1]},"grid_ids":{"type":"array","items":{"type":"string"},"maxItems":5000},"features":{"type":"array","items":{"type":"array","minItems":82,"maxItems":82}},"model_version":{"type":"string"}
+      }},
+      "Prediction": {"type":"object","required":["grid_id","charge_load_kw","lower_kw","upper_kw","risk_level"],"properties":{"grid_id":{"type":"string"},"charge_load_kw":{"type":"number","minimum":0},"lower_kw":{"type":"number","minimum":0},"upper_kw":{"type":"number","minimum":0},"risk_level":{"type":"string","enum":["normal","watch","warning","critical"]}}},
+      "ForecastResponse": {"type":"object","required":["data_date","slot","horizon","model_version","placeholder","predictions","trace"],"properties":{"data_date":{"type":"string"},"slot":{"type":"integer"},"horizon":{"type":"integer"},"model_version":{"type":"string"},"placeholder":{"type":"boolean"},"predictions":{"type":"array","items":{"$ref":"#/components/schemas/Prediction"}},"trace":{"type":"object"}}}
+    }
+  }
+}
