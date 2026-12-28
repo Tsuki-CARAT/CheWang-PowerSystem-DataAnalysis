@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>车网互动 · 能源信息驾驶舱</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">V2G ENERGY OPERATIONS</p>
+          <h1>车网互动 · 能源信息驾驶舱</h1>
+        </div>
+        <div class="topbar-tools">
+          <label class="control-label" for="rangeSelect">统计周期</label>
+          <select id="rangeSelect" class="control-select">
+            <option value="today">今日</option>
+            <option value="7d">近 7 天</option>
+            <option value="30d">近 30 天</option>
+          </select>
+          <label class="control-label" for="siteSelect">区域</label>
+          <select id="siteSelect" class="control-select">
+            <option value="all">全域</option>
+            <option value="east">东区</option>
+            <option value="west">西区</option>
+            <option value="north">北区</option>
+          </select>
+          <button id="refreshBtn" class="button button-primary">刷新数据</button>
+          <span id="lastUpdated" class="last-updated">--</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="kpi-grid" aria-label="核心指标">
+          <article class="kpi-card accent-cyan">
+            <div class="kpi-label">在线车辆</div>
+            <div id="onlineVehicles" class="kpi-value">--</div>
+            <div class="kpi-sub"><span id="onlineRate">--</span> 接入率</div>
+          </article>
+          <article class="kpi-card accent-lime">
+            <div class="kpi-label">可调度容量</div>
+            <div id="dispatchablePower" class="kpi-value">--</div>
+            <div class="kpi-sub">可用 SOC <span id="availableSoc">--</span></div>
+          </article>
+          <article class="kpi-card accent-blue">
+            <div class="kpi-label">今日双向电量</div>
+            <div id="bidirectionalEnergy" class="kpi-value">--</div>
+            <div class="kpi-sub">较昨日 <span id="energyDelta">--</span></div>
+          </article>
+          <article class="kpi-card accent-amber">
+            <div class="kpi-label">综合收益</div>
+            <div id="revenue" class="kpi-value">--</div>
+            <div class="kpi-sub">碳减排 <span id="carbonReduction">--</span></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel panel-wide">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">REAL-TIME POWER FLOW</p>
+                <h2>充放电功率趋势</h2>
+              </div>
+              <div class="legend"><span class="legend-item"><i class="dot dot-cyan"></i>放电</span><span class="legend-item"><i class="dot dot-lime"></i>充电</span><span class="legend-item"><i class="dot dot-blue"></i>基线</span></div>
+            </div>
+            <div id="powerChart" class="chart chart-power" role="img" aria-label="充放电功率趋势图"></div>
+          </article>
+
+          <article class="panel panel-side">
+            <div class="panel-heading"><div><p class="panel-kicker">FLEET STATUS</p><h2>车队状态</h2></div><button class="icon-button" id="fleetDetailBtn" aria-label="打开车队详情">↗</button></div>
+            <div id="fleetDonut" class="donut-wrap"></div>
+            <div id="fleetLegend" class="fleet-legend"></div>
+          </article>
+
+          <article class="panel panel-wide">
+            <div class="panel-heading"><div><p class="panel-kicker">SITE PERFORMANCE</p><h2>站点运行概览</h2></div><span class="status-chip"><i></i>数据流正常</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>站点</th><th>在线车辆</th><th>当前功率</th><th>可调度容量</th><th>SOC</th><th>状态</th></tr></thead>
+                <tbody id="siteTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel panel-side">
+            <div class="panel-heading"><div><p class="panel-kicker">ALERT CENTER</p><h2>告警与事件</h2></div><span id="alertCount" class="count-badge">0</span></div>
+            <div id="alertList" class="alert-list"></div>
+            <button id="ackAllBtn" class="button button-ghost button-block">全部标记已读</button>
+          </article>
+
+          <article class="panel panel-wide panel-bottom">
+            <div class="panel-heading"><div><p class="panel-kicker">ECONOMICS &amp; CARBON</p><h2>收益与碳减排</h2></div><div class="segmented" id="economicsToggle"><button data-mode="revenue" class="active">收益</button><button data-mode="carbon">碳减排</button></div></div>
+            <div id="economicsChart" class="chart chart-economics" role="img" aria-label="收益与碳减排趋势图"></div>
+          </article>
+        </section>
+      </main>
+      <footer class="footer"><span>数据刷新频率 30 秒</span><span>接口版本 v1</span><span id="connectionState" class="connection-state"><i></i>已连接</span></footer>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

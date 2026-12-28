@@ -1,0 +1,136 @@
+openapi: 3.0.3
+info:
+  title: V2G 能源信息驾驶舱 API
+  version: 1.0.0
+  description: 为大屏提供车辆遥测、站点聚合、调度趋势和告警事件数据。
+servers:
+  - url: /api/v1
+paths:
+  /dashboard/summary:
+    get:
+      summary: 获取驾驶舱汇总数据
+      parameters:
+        - $ref: '#/components/parameters/Range'
+        - $ref: '#/components/parameters/Site'
+      responses:
+        '200':
+          description: 汇总数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardSummary'
+  /power/series:
+    get:
+      summary: 获取充放电功率趋势
+      parameters:
+        - $ref: '#/components/parameters/Range'
+        - $ref: '#/components/parameters/Site'
+        - in: query
+          name: resolution
+          schema: { type: string, enum: [15m, 1h, 1d], default: 1h }
+      responses:
+        '200':
+          description: 时间序列
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PowerSeries'
+  /sites:
+    get:
+      summary: 获取站点运行概览
+      parameters:
+        - $ref: '#/components/parameters/Site'
+      responses:
+        '200':
+          description: 站点列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteStatus' }
+  /alerts:
+    get:
+      summary: 获取告警事件
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [open, acknowledged, all], default: open }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: 告警列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Alert' }
+  /alerts/{alertId}/ack:
+    post:
+      summary: 确认一条告警
+      parameters:
+        - in: path
+          name: alertId
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: 已确认 }
+components:
+  parameters:
+    Range:
+      in: query
+      name: range
+      schema: { type: string, enum: [today, 7d, 30d], default: today }
+    Site:
+      in: query
+      name: site
+      schema: { type: string, default: all }
+  schemas:
+    DashboardSummary:
+      type: object
+      required: [onlineVehicles, totalVehicles, dispatchablePowerMw, availableSocPct, bidirectionalEnergyMwh, revenueCny, carbonReductionTco2e, updatedAt]
+      properties:
+        onlineVehicles: { type: integer, example: 1286 }
+        totalVehicles: { type: integer, example: 1538 }
+        dispatchablePowerMw: { type: number, format: float, example: 18.6 }
+        availableSocPct: { type: number, format: float, example: 67 }
+        bidirectionalEnergyMwh: { type: number, format: float, example: 42.8 }
+        revenueCny: { type: number, format: float, example: 18640 }
+        carbonReductionTco2e: { type: number, format: float, example: 13.7 }
+        updatedAt: { type: string, format: date-time }
+    PowerSeries:
+      type: object
+      properties:
+        labels: { type: array, items: { type: string } }
+        dischargeMw: { type: array, items: { type: number } }
+        chargeMw: { type: array, items: { type: number } }
+        baselineMw: { type: array, items: { type: number } }
+    SiteStatus:
+      type: object
+      required: [siteId, siteName, onlineVehicles, currentPowerMw, dispatchablePowerMw, avgSocPct, status]
+      properties:
+        siteId: { type: string }
+        siteName: { type: string }
+        region: { type: string }
+        onlineVehicles: { type: integer }
+        currentPowerMw: { type: number }
+        dispatchablePowerMw: { type: number }
+        avgSocPct: { type: number }
+        status: { type: string, enum: [running, warning, offline] }
+    Alert:
+      type: object
+      required: [alertId, severity, title, source, occurredAt, status]
+      properties:
+        alertId: { type: string }
+        severity: { type: string, enum: [critical, warning, info] }
+        title: { type: string }
+        source: { type: string }
+        occurredAt: { type: string, format: date-time }
+        status: { type: string, enum: [open, acknowledged] }
