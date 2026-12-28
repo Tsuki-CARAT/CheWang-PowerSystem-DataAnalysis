@@ -85,3 +85,7 @@
 - P3 的课程实时输入按任务书由 `realtime/gen_10s_stream.py` 从 ODS 15 分钟原始数据派生为节拍流，再经 Kafka + Flink 聚合。这是“真实源数据驱动的课程回放链路”，不是生产现场实时采集，也不能声称接入真实在线充电设施。页面必须按后端 `source_mode` 显示“ODS 派生回放”或“生产实时”，不得自行推断；断流/等待状态仍按真实 Kafka/Flink 更新判断。
 - P4 当前课程包没有真实训练权重，既有 `ads_forecast` 可能是 `placeholder=true` 的加噪占位预测。页面必须显示“占位预测”并排除正式模型质量结论；Issue #1 产出真实 checkpoint 和预测 API 前显示不可用或明确标注占位，不能把占位结果说成真实模型预测，也不能沿用旧值。
 - 评审截图/验收记录需写明使用的数据模式、来源表/接口、日期/窗口和模型 `placeholder` 状态。正式结论中不得混淆真实离线历史数据、ODS 派生回放、开发 fixture 和生产实时数据。
+
+
+## 与模型并行开发约定
+仪表盘与模型训练允许并行开展。模型尚未产出时，前端可按 `preparation/model/forecast_openapi.json` 和 dashboard API contract 使用确定性 fixture/模拟响应完成 P4 布局、图表、状态和交互联调。模拟响应必须符合真实 schema，带 `meta.placeholder=true` 或明确的 `source_mode=fixture`，界面持续标注“模拟/占位数据”，不得写入正式模型质量结论。前端通过 API adapter 切换数据源，模型服务上线后只替换配置/adapter 目标，不应重写页面组件。须验收 placeholder、真实 API、unavailable 三种状态。

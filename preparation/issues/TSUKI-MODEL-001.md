@@ -45,3 +45,7 @@
 
 ## 数据链路依赖
 离线数据加工和 P3 Kafka/Flink 实时聚合由同一负责人另行跟踪在 Issue #4。本 Issue 负责模型训练样本、82 通道契约、P4 预测、预测 ADS 与预测告警规则；输入特征依赖 #4 提供的可复算 ODS/DWD/DWS 数据。
+
+
+## 与仪表盘并行开发约定
+仪表盘开发可与模型训练并行。请优先保持 `preparation/model/forecast_openapi.json` 的请求/响应字段稳定，并尽早同步 schema 变更。模型训练未完成期间，允许 dashboard 使用标记为 `placeholder=true`/`source_mode=fixture` 的契约一致模拟响应做布局联调。训练完成后提供同 schema 的真实推理 API，dashboard 应能通过 adapter 配置切换，不要求模型任务等待前端，也不允许把 placeholder 指标宣称为真实模型指标。
