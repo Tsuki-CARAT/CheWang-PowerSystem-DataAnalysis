@@ -51,3 +51,8 @@
 
 ## 依赖与边界
 依赖 Tsuki-CARAT 的模型/数据 Issue #1 提供稳定数据契约，依赖 huajuanoo741016 的 dashboard API 联调。三项同时覆盖任务书 P1-P4 与扩展要求，出现接口改动时用 PR 更新契约和兼容测试。本任务不改写模型训练或大屏视觉主体。
+
+
+
+## 数据链路依赖
+实时与离线查询工具依赖 Tsuki 的数据平台 Issue #4 提供的 Kafka/Flink 聚合、告警与 ADS/HBase 查询契约。需在 README 和集成测试中明确接口版本、无数据/断流语义以及查询 source trace。
