@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "purpose": "完整课程原始数据和当前前端预览数据库的校验清单",
+  "files": [
+    {
+      "path": "01-数据/00-数据部分.md",
+      "bytes": 23031,
+      "sha256": "a202e2622c01af70840d4eb5b257bea09ff57e88bb7857e9fa8826dba354adb1",
+      "text_normalization": "lf"
+    },
+    {
+      "path": "01-数据/dim/grid_pile_profile.csv",
+      "bytes": 458196,
+      "sha256": "9f93a4bd62a8699800be2ab3e16d31cc30508c28cbc811f0fb52f3151c4b7a94"
+    },
+    {
+      "path": "01-数据/dim/pile_info.csv",
+      "bytes": 3368943,
+      "sha256": "ce4cf3c23c772e7264577dbd8a15d0b4e67e9e7ed16712358c27a8db7126db7b"
+    },
+    {
+      "path": "01-数据/dim/sh_grid_500m.csv",
+      "bytes": 4664955,
+      "sha256": "a585fe94383cadeebbf2d8b9d9dab0b4d7388af55cc273168f9a6180830c03b8"
+    },
+    {
+      "path": "01-数据/dim/station_info.csv",
+      "bytes": 950644,
+      "sha256": "438ee69e2d079f79727aa8fcc0408fba2108641daa6f855ac369e018c413524d"
+    },
+    {
+      "path": "01-数据/ods/pile/dt=20260901/charge_15min.csv",
+      "bytes": 95726415,
+      "sha256": "126522a3e03ba124843312ee508ac9ee7901da9c4c9d5c91513aa4bf1fd8f63a"
+    },
+    {
+      "path": "01-数据/ods/pile/dt=20260902/charge_15min.csv",
+      "bytes": 96169410,
+      "sha256": "acada008bb2e4984e1b09f4a0f47a9ed9528e0528d6da48e99e0206e31345fb6"
+    },
+    {
+      "path": "01-数据/ods/pile/dt=20260903/charge_15min.csv",
+      "bytes": 96101928,
+      "sha256": "34f5e57e7850267adcdfc4e8bc0f25d3bbeb37ad747e95585df7c7461fca7b18"
+    },
+    {
+      "path": "01-数据/ods/pile/dt=20260904/charge_15min.csv",
+      "bytes": 96011286,
+      "sha256": "6f773aaf577dd904cda0dbed0365d7ed56f058a7397854c6dc9f9e0068977c7c"
+    },
+    {
+      "path": "01-数据/ods/pile/dt=20260905/charge_15min.csv",
+      "bytes": 95914219,
+      "sha256": "4b12cc8d009dbd9669feb9ea46eb1b06718d8fbe5ec4b2d4b2d5f85385e0446c"
+    },
+    {
+      "path": "01-数据/ods/pile/dt=20260906/charge_15min.csv",
+      "bytes": 95982222,
+      "sha256": "a17e10ba7de1cf4067b0af3b289ce92a1ca3e5c721a31512a2b7dc317be5b87e"
+    },
+    {
+      "path": "01-数据/ods/pile/dt=20260907/charge_15min.csv",
+      "bytes": 94154827,
+      "sha256": "b1e78d21bd9d359c3da4531ff29ce3408abf30b4772d796a88f2cd2b2c19d5c2"
+    },
+    {
+      "path": "01-数据/ods/power/dt=20260901/power_15min.csv",
+      "bytes": 128863683,
+      "sha256": "a1b7de4587e7e3e9e89758b9750cf93717860a61e6a0a6dfe474d0125132584d"
+    },
+    {
+      "path": "01-数据/ods/power/dt=20260902/power_15min.csv",
+      "bytes": 131574940,
+      "sha256": "f1f2d8bc97872dff1f1fd60e6c458eb5f57fe0e84e56905e32eeccddcd5d4fd9"
+    },
+    {
+      "path": "01-数据/ods/power/dt=20260903/power_15min.csv",
+      "bytes": 131779702,
+      "sha256": "44bd71f5d03459acf6d1ca1fc3e4b1c06d8e72d8aff9c222526211c82f88f859"
+    },
+    {
+      "path": "01-数据/ods/power/dt=20260904/power_15min.csv",
+      "bytes": 131789055,
+      "sha256": "b6d7460d9b3e729727c57055c796aa9ce4f4ce099b52e8a4c97d86483fe6aec6"
+    },
+    {
+      "path": "01-数据/ods/power/dt=20260905/power_15min.csv",
+      "bytes": 131760186,
+      "sha256": "6e8e2f722a2721fcabeddf8d71eb468cb257edbbe333caaf5d36b93cf6443486"
+    },
+    {
+      "path": "01-数据/ods/power/dt=20260906/power_15min.csv",
+      "bytes": 131637010,
+      "sha256": "61b75396cfbc1d123f9653d3fbed1296833c035373ad2289e7a14e37e5530eff"
+    },
+    {
+      "path": "01-数据/ods/power/dt=20260907/power_15min.csv",
+      "bytes": 129203921,
+      "sha256": "472c73b8cb0fe891affe83e3db7ee899fb67b082ce04860457b69a342637ade9"
+    },
+    {
+      "path": "01-数据/ods/vehicle/dt=20260901/vehicle_15min.csv",
+      "bytes": 306085119,
+      "sha256": "ac82ff222c8b9801118f03283da7e6cde5901330a40cb911ac4f357fe8ef5f9a"
+    },
+    {
+      "path": "01-数据/ods/vehicle/dt=20260902/vehicle_15min.csv",
+      "bytes": 305424185,
+      "sha256": "9b53ac1ee63593564b4a4abe5c7f944658ab00c69645efaec7e61277c0334061"
+    },
+    {
+      "path": "01-数据/ods/vehicle/dt=20260903/dt=20260903/vehicle_15min.csv",
+      "bytes": 304451686,
+      "sha256": "d0876cd3588eae14765b4c2822132cb51f4a5076c8764e2b241da8fac7615dd6"
+    },
+    {
+      "path": "01-数据/ods/vehicle/dt=20260904/dt=20260904/vehicle_15min.csv",
+      "bytes": 304678768,
+      "sha256": "172fc150d86da7bc03e7b8bf915912533e7208752bf3b1acf9057976b43bb3ef"
+    },
+    {
+      "path": "01-数据/ods/vehicle/dt=20260905/dt=20260905/vehicle_15min.csv",
+      "bytes": 296278455,
+      "sha256": "f1645b6924f54bd068af3feb0d14b8ccc45387e23bc10dd5d2ef64cb320d3cab"
+    },
+    {
+      "path": "01-数据/ods/vehicle/dt=20260906/dt=20260906/vehicle_15min.csv",
+      "bytes": 294492001,
+      "sha256": "7f4ed9cf56fc978f8dfa50ad642316935376b58505fc9177a365dead1c7c86d9"
+    },
+    {
+      "path": "01-数据/ods/vehicle/dt=20260907/dt=20260907/vehicle_15min.csv",
+      "bytes": 304994350,
+      "sha256": "4c5fa778e743380566cf346ea9671eb51da8365bb1eee5c4d8e4173d78f4424a"
+    },
+    {
+      "path": "01-数据/故障窗口slot.png",
+      "bytes": 66010,
+      "sha256": "70934691842c80ad43aa49d126a198a930492b2ea317b33c4bd453634b0fe4ac"
+    },
+    {
+      "path": "01-数据/数据字典.md",
+      "bytes": 3781,
+      "sha256": "3ddcec3d707c773a0fa3c365e3f7aa5227929f3ca6469576ecd2faab9aa620db",
+      "text_normalization": "lf"
+    },
+    {
+      "path": "01-数据/负载率分布.png",
+      "bytes": 92354,
+      "sha256": "9d7ce6f8adab5f315b6496bec909c2e30bde687a08abbdf4b009bc6f45cf222b"
+    },
+    {
+      "path": "preparation/dashboard/web/.cache/cpw.duckdb",
+      "bytes": 58208256,
+      "sha256": "c5b4eb7ea5310132d87a84d485f497b63a0d2500426e6ec8ed8a820fab20d8cd"
+    }
+  ]
+}
