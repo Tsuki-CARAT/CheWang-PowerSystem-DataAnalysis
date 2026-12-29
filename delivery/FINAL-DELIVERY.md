@@ -10,6 +10,8 @@
 4. 前端或 Agent 联调先调用 GET。PATCH 会写库，POST 推理会占用 GPU，分别按负责人职责验证。
 5. 01 文档与工具包包含源码、Compose、API 契约、只读工具和正式模型文件。02 模型包包括权重和发布/评估存档。03 数据包包含 29 个 DIM/ODS 原始文件，未压缩约 3.71 GB。每包旁有 SHA-256 清单。
 
+本 GitHub 分支直接保存可检出的源码、模型产物、数据和结果。文中 01/02/03 ZIP 名称对应本机 outputs/最终交付-数据与模型 下的可选压缩包，仓库不重复提交这些 ZIP。
+
 本包不是跨机器一键安装包。Docker 还依赖镜像、named volume、主机数据盘和安全凭据。本包排除密码、secret、虚拟环境、数据库物理文件和临时缓存。
 
 ## 2. 本机核验结果
@@ -171,4 +173,5 @@ API pytest、17.6/17.8/17.9/17.10 对账文件都在包内。只读接口检查�
 ## 10. 参考文件
 
 接口数据字典与调用示例.md；implementation/data-platform/README.md；implementation/data-platform/warehouse/17.10-离线数仓分层重跑与一致性验收.md；implementation/history-api/17.6、17.8、17.9；preparation/model/Swin-MoE-v5.md；preparation/model/Swin-MoE-82通道对齐与验收.md；preparation/model/feature_contract.json；任务书、扩展要求、P1-P4 PPT。
+
 
