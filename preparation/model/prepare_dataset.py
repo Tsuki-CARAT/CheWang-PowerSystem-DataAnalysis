@@ -2,6 +2,7 @@
 """Prepare 82-channel (grid, 15-min) data for horizon=1 charge-load forecasting."""
 from __future__ import annotations
 import argparse, json
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Iterable
 import numpy as np
@@ -113,9 +114,14 @@ def build_day(root, date, ids, cap, chunk_size):
     w["pv_gen"]=w["pv_gen"].clip(lower=0)
     xdf=pd.concat([w[POWER_CHANNELS].add_prefix("power__"),p[PILE_CHANNELS].add_prefix("pile__"),v.add_prefix("vehicle__")],axis=1).reindex(columns=FEATURE_NAMES)
     miss=xdf.isna().to_numpy(); X=xdf.fillna(0).to_numpy(dtype=np.float32)
-    y=w.charge_load.groupby(level=0,sort=False).shift(-1).to_numpy(dtype=np.float32)
+    # Labels are aligned across dates in main(). Keeping the observed current
+    # load here lets slot 96 use next-day slot 1 when both dates belong to the
+    # same split, while preventing a train target from crossing into validation.
+    y=np.full(len(idx),np.nan,dtype=np.float32)
+    y.reshape(len(ids),96)[:,:95]=w.charge_load.to_numpy(dtype=np.float32).reshape(len(ids),96)[:,1:]
+    current_load=w.charge_load.to_numpy(dtype=np.float32)
     meta={"date":date,"rows":len(idx),"label_available":int(np.isfinite(y).sum()),"feature_missing_rate":float(miss.mean()),"group_missing_rate":{"power":float(miss[:,:3].mean()),"pile":float(miss[:,3:52].mean()),"vehicle":float(miss[:,52:].mean())},"source":{"pile":pm,"power":wm,"vehicle":vm}}
-    return X,y,miss.any(axis=1),meta
+    return X,y,miss.any(axis=1),meta,current_load
 
 
 def save_split(out, split, parts, ids):
@@ -130,10 +136,21 @@ def save_split(out, split, parts, ids):
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--data-root",type=Path,required=True); ap.add_argument("--out-dir",type=Path,required=True); ap.add_argument("--dates",nargs="+",default=sorted(set().union(*SPLITS.values()))); ap.add_argument("--max-grids",type=int); ap.add_argument("--chunk-size",type=int,default=500000); a=ap.parse_args()
-    a.out_dir.mkdir(parents=True,exist_ok=True); ids,cap=grid_and_capacity(a.data_root,a.max_grids); parts={k:[] for k in SPLITS}; days=[]
+    a.out_dir.mkdir(parents=True,exist_ok=True); ids,cap=grid_and_capacity(a.data_root,a.max_grids); parts={k:[] for k in SPLITS}; days=[]; built={}
     for date in a.dates:
-        X,y,m,meta=build_day(a.data_root,date,ids,cap,a.chunk_size); days.append(meta); split=next((s for s,ds in SPLITS.items() if date in ds),None)
-        if split: parts[split].append((X,y,m,date))
+        X,y,m,meta,current=build_day(a.data_root,date,ids,cap,a.chunk_size); days.append(meta); split=next((s for s,ds in SPLITS.items() if date in ds),None)
+        if split: built[date]=(split,X,y,m,current)
+    # A row's label is its same-grid next 15-minute load. At midnight, carry
+    # next-day slot 1 only when both sample dates are within the same split.
+    ordered=sorted(built)
+    for pos,date in enumerate(ordered):
+        split,X,y,m,current=built[date]
+        if pos+1 < len(ordered):
+            next_date=ordered[pos+1]; next_split,_,_,_,next_current=built[next_date]
+            consecutive=(datetime.strptime(next_date,"%Y%m%d").date()-datetime.strptime(date,"%Y%m%d").date())==timedelta(days=1)
+            if split==next_split and consecutive:
+                y.reshape(len(ids),96)[:,95]=next_current.reshape(len(ids),96)[:,0]
+        parts[split].append((X,y,m,date))
     sm={s:save_split(a.out_dir,s,p,ids) for s,p in parts.items()}
     tr=a.out_dir/"train.npz"
     if tr.exists():

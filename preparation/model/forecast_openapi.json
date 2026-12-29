@@ -1,34 +1,552 @@
 {
-  "openapi": "3.0.3",
-  "info": {"title": "Forecast contract", "version": "model-input-v1"},
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CPW official DWS inference",
+    "version": "17.6"
+  },
   "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/release": {
+      "get": {
+        "summary": "Release Contract",
+        "operationId": "release_contract_api_v1_forecast_release_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/forecast/predict": {
       "post": {
-        "summary": "Predict next 15-minute charge load",
-        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ForecastRequest"}}}},
-        "responses": {"200": {"description": "Predictions", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ForecastResponse"}}}}}
+        "summary": "Predict",
+        "operationId": "predict_api_forecast_predict_post",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "queue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 1,
+              "exclusiveMinimum": 0,
+              "default": 0.8,
+              "title": "Queue"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/predict": {
+      "post": {
+        "summary": "Predict",
+        "operationId": "predict_api_v1_forecast_predict_post",
+        "parameters": [
+          {
+            "name": "queue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 1,
+              "exclusiveMinimum": 0,
+              "default": 0.8,
+              "title": "Queue"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/grids/{grid_id}": {
+      "get": {
+        "summary": "Read Formal",
+        "operationId": "read_formal_api_v1_forecast_grids__grid_id__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/alerts": {
+      "get": {
+        "summary": "Read Formal",
+        "operationId": "read_formal_api_v1_forecast_alerts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/series": {
+      "get": {
+        "summary": "Read Formal",
+        "operationId": "read_formal_api_v1_forecast_series_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/metrics": {
+      "get": {
+        "summary": "Read Formal",
+        "operationId": "read_formal_api_v1_forecast_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forecast/city": {
+      "get": {
+        "summary": "Legacy City",
+        "operationId": "legacy_city_api_forecast_city_get",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/forecast/series": {
       "get": {
+        "summary": "Legacy Series",
+        "operationId": "legacy_series_api_forecast_series_get",
+        "deprecated": true,
         "parameters": [
-          {"name":"date","in":"query","required":true,"schema":{"type":"string","format":"date"}},
-          {"name":"grid_id","in":"query","required":true,"schema":{"type":"string"}},
-          {"name":"start_slot","in":"query","required":true,"schema":{"type":"integer","minimum":1,"maximum":96}},
-          {"name":"end_slot","in":"query","required":true,"schema":{"type":"integer","minimum":1,"maximum":96}},
-          {"name":"horizon","in":"query","required":false,"schema":{"type":"integer","enum":[1],"default":1}}
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Date"
+            }
+          },
+          {
+            "name": "grid_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Grid Id"
+            }
+          },
+          {
+            "name": "model_version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "cpw-swin-v5",
+              "type": "string",
+              "default": "cpw-swin-v5",
+              "title": "Model Version"
+            }
+          },
+          {
+            "name": "start_slot",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 96,
+              "minimum": 1,
+              "default": 1,
+              "title": "Start Slot"
+            }
+          },
+          {
+            "name": "end_slot",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 96,
+              "minimum": 1,
+              "default": 96,
+              "title": "End Slot"
+            }
+          },
+          {
+            "name": "horizon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1,
+              "minimum": 1,
+              "default": 1,
+              "title": "Horizon"
+            }
+          }
         ],
-        "responses": {"200": {"description": "Forecast series and metrics"}}
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forecast/alerts": {
+      "get": {
+        "summary": "Legacy Alerts",
+        "operationId": "legacy_alerts_api_forecast_alerts_get",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Date"
+            }
+          },
+          {
+            "name": "slot",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 96,
+              "minimum": 1,
+              "title": "Slot"
+            }
+          },
+          {
+            "name": "queue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 1,
+              "exclusiveMinimum": 0,
+              "default": 0.8,
+              "title": "Queue"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
   "components": {
     "schemas": {
-      "ForecastRequest": {"type":"object","required":["data_date","slot","horizon","grid_ids","features"],"properties": {
-        "data_date":{"type":"string","format":"date"},"slot":{"type":"integer","minimum":1,"maximum":96},"horizon":{"type":"integer","enum":[1]},"grid_ids":{"type":"array","items":{"type":"string"},"maxItems":5000},"features":{"type":"array","items":{"type":"array","minItems":82,"maxItems":82}},"model_version":{"type":"string"}
-      }},
-      "Prediction": {"type":"object","required":["grid_id","charge_load_kw","lower_kw","upper_kw","risk_level"],"properties":{"grid_id":{"type":"string"},"charge_load_kw":{"type":"number","minimum":0},"lower_kw":{"type":"number","minimum":0},"upper_kw":{"type":"number","minimum":0},"risk_level":{"type":"string","enum":["normal","watch","warning","critical"]}}},
-      "ForecastResponse": {"type":"object","required":["data_date","slot","horizon","model_version","placeholder","predictions","trace"],"properties":{"data_date":{"type":"string"},"slot":{"type":"integer"},"horizon":{"type":"integer"},"model_version":{"type":"string"},"placeholder":{"type":"boolean"},"predictions":{"type":"array","items":{"$ref":"#/components/schemas/Prediction"}},"trace":{"type":"object"}}}
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PredictRequest": {
+        "properties": {
+          "data_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Data Date"
+          },
+          "slot": {
+            "type": "integer",
+            "maximum": 96.0,
+            "minimum": 1.0,
+            "title": "Slot"
+          },
+          "horizon": {
+            "type": "integer",
+            "const": 1,
+            "title": "Horizon",
+            "default": 1
+          },
+          "model_version": {
+            "type": "string",
+            "const": "cpw-swin-v5",
+            "title": "Model Version",
+            "default": "cpw-swin-v5"
+          },
+          "release_id": {
+            "type": "string",
+            "const": "cpw-dws-v5-20260907-63dc369943ed",
+            "title": "Release Id",
+            "default": "cpw-dws-v5-20260907-63dc369943ed"
+          },
+          "grid_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "minItems": 1,
+            "title": "Grid Ids"
+          },
+          "features": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "minItems": 1,
+            "title": "Features"
+          },
+          "dirty": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "boolean"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dirty"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data_date",
+          "slot",
+          "grid_ids",
+          "features"
+        ],
+        "title": "PredictRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
     }
   }
 }

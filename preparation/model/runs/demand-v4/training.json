@@ -1,0 +1,50 @@
+{
+  "compact-31": {
+    "width": 128,
+    "n": 1416881,
+    "seed": 31,
+    "epochs": 20,
+    "last": 4,
+    "extended": false
+  },
+  "compact-42": {
+    "width": 192,
+    "n": 1416881,
+    "seed": 42,
+    "epochs": 24,
+    "last": 4,
+    "extended": false
+  },
+  "compact-91": {
+    "width": 128,
+    "n": 1416881,
+    "seed": 91,
+    "epochs": 30,
+    "last": 4,
+    "extended": false
+  },
+  "extended-33": {
+    "width": 192,
+    "n": 1416881,
+    "seed": 33,
+    "epochs": 23,
+    "last": 4,
+    "extended": true
+  },
+  "extended-21": {
+    "width": 128,
+    "n": 1416881,
+    "seed": 21,
+    "epochs": 26,
+    "last": 4,
+    "extended": true
+  },
+  "extended-47": {
+    "width": 192,
+    "n": 1416881,
+    "seed": 47,
+    "epochs": 32,
+    "last": 4,
+    "extended": true
+  }
+}

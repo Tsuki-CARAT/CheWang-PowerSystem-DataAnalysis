@@ -1,0 +1,21 @@
+{
+  "checked": "2026-12-29T03:08:59.960251+00:00",
+  "evidence": "ads-179-20261229T030825639587Z.json",
+  "active": [
+    "cpw-dws-v5-20260907-63dc369943ed",
+    3
+  ],
+  "matched_keys": 480000,
+  "v5_discrepancies": 0,
+  "changed_including_null": 480000,
+  "changed_both_available": 451055,
+  "actual_differences": 0,
+  "size_MiB": {
+    "t179_active": 0.03,
+    "t179_detail": 100.86,
+    "t179_metrics": 0.02,
+    "t179_series": 0.02
+  },
+  "initial_and_repeat_match": true,
+  "official_digests_unchanged": true
+}

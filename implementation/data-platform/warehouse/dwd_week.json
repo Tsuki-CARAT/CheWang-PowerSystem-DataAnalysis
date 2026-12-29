@@ -1,0 +1,597 @@
+{
+  "verified": true,
+  "metrics": {
+    "20260901": {
+      "keyed": 5224065,
+      "vehicle_duplicate": 2088,
+      "bad_after_dedup": 2090,
+      "vehicle_clean": 5221975,
+      "invalid_vehicle": 0,
+      "vehicle_bad_time": 0,
+      "power_rows": 2658180,
+      "power_duplicates": 0,
+      "negative_power": 40,
+      "power_dirty": 40,
+      "pile_rows": 468521,
+      "pile_duplicates": 0,
+      "wide_dirty": 66,
+      "long_rows": 5622252,
+      "negative_fields": 95,
+      "imbalance": 0,
+      "over_fields": 672,
+      "missing_rate_kw": 0,
+      "aligned": 468521,
+      "matched": 461544,
+      "three_sides": 455260,
+      "mismatch": 0,
+      "negative_pile": 66,
+      "over_rating": 488,
+      "missing_power": 6977,
+      "missing_vehicle": 6371,
+      "missing_null_error": 0,
+      "dirty_aligned": 553,
+      "audit_rows": 18333,
+      "bad_id_keys": 2090,
+      "audit_dup": 2088,
+      "audit_neg_load": 40,
+      "audit_neg_pile": 95,
+      "audit_diff": 0,
+      "dwd_vehicle_15min_key_errors": 0,
+      "dwd_power_15min_key_errors": 0,
+      "dwd_pile_15min_key_errors": 0,
+      "tri_aligned_key_errors": 0,
+      "dwd_pile_long_key_errors": 0,
+      "vehicle_rows": 5226153
+    },
+    "20260902": {
+      "keyed": 5212705,
+      "vehicle_duplicate": 2083,
+      "bad_after_dedup": 2085,
+      "vehicle_clean": 5210620,
+      "invalid_vehicle": 0,
+      "vehicle_bad_time": 0,
+      "power_rows": 2658437,
+      "power_duplicates": 0,
+      "negative_power": 43,
+      "power_dirty": 43,
+      "pile_rows": 468258,
+      "pile_duplicates": 0,
+      "wide_dirty": 69,
+      "long_rows": 5619096,
+      "negative_fields": 90,
+      "imbalance": 0,
+      "over_fields": 643,
+      "missing_rate_kw": 0,
+      "aligned": 468258,
+      "matched": 461268,
+      "three_sides": 454581,
+      "mismatch": 0,
+      "negative_pile": 69,
+      "over_rating": 468,
+      "missing_power": 6990,
+      "missing_vehicle": 6768,
+      "missing_null_error": 0,
+      "dirty_aligned": 537,
+      "audit_rows": 18702,
+      "bad_id_keys": 2085,
+      "audit_dup": 2083,
+      "audit_neg_load": 43,
+      "audit_neg_pile": 90,
+      "audit_diff": 0,
+      "dwd_vehicle_15min_key_errors": 0,
+      "dwd_power_15min_key_errors": 0,
+      "dwd_pile_15min_key_errors": 0,
+      "tri_aligned_key_errors": 0,
+      "dwd_pile_long_key_errors": 0,
+      "vehicle_rows": 5214788
+    },
+    "20260903": {
+      "keyed": 5196083,
+      "vehicle_duplicate": 2078,
+      "bad_after_dedup": 2079,
+      "vehicle_clean": 5194004,
+      "invalid_vehicle": 0,
+      "vehicle_bad_time": 0,
+      "power_rows": 2658230,
+      "power_duplicates": 0,
+      "negative_power": 39,
+      "power_dirty": 39,
+      "pile_rows": 467841,
+      "pile_duplicates": 0,
+      "wide_dirty": 59,
+      "long_rows": 5614092,
+      "negative_fields": 81,
+      "imbalance": 0,
+      "over_fields": 592,
+      "missing_rate_kw": 0,
+      "aligned": 467841,
+      "matched": 460797,
+      "three_sides": 453800,
+      "mismatch": 0,
+      "negative_pile": 59,
+      "over_rating": 436,
+      "missing_power": 7044,
+      "missing_vehicle": 7115,
+      "missing_null_error": 0,
+      "dirty_aligned": 495,
+      "audit_rows": 19028,
+      "bad_id_keys": 2079,
+      "audit_dup": 2078,
+      "audit_neg_load": 39,
+      "audit_neg_pile": 81,
+      "audit_diff": 0,
+      "dwd_vehicle_15min_key_errors": 0,
+      "dwd_power_15min_key_errors": 0,
+      "dwd_pile_15min_key_errors": 0,
+      "tri_aligned_key_errors": 0,
+      "dwd_pile_long_key_errors": 0,
+      "vehicle_rows": 5198161
+    },
+    "20260904": {
+      "keyed": 5199469,
+      "vehicle_duplicate": 2078,
+      "bad_after_dedup": 2080,
+      "vehicle_clean": 5197389,
+      "invalid_vehicle": 0,
+      "vehicle_bad_time": 0,
+      "power_rows": 2658199,
+      "power_duplicates": 0,
+      "negative_power": 33,
+      "power_dirty": 33,
+      "pile_rows": 467394,
+      "pile_duplicates": 0,
+      "wide_dirty": 49,
+      "long_rows": 5608728,
+      "negative_fields": 72,
+      "imbalance": 0,
+      "over_fields": 616,
+      "missing_rate_kw": 0,
+      "aligned": 467394,
+      "matched": 460350,
+      "three_sides": 453444,
+      "mismatch": 0,
+      "negative_pile": 49,
+      "over_rating": 435,
+      "missing_power": 7044,
+      "missing_vehicle": 7030,
+      "missing_null_error": 0,
+      "dirty_aligned": 484,
+      "audit_rows": 18953,
+      "bad_id_keys": 2080,
+      "audit_dup": 2078,
+      "audit_neg_load": 33,
+      "audit_neg_pile": 72,
+      "audit_diff": 0,
+      "dwd_vehicle_15min_key_errors": 0,
+      "dwd_power_15min_key_errors": 0,
+      "dwd_pile_15min_key_errors": 0,
+      "tri_aligned_key_errors": 0,
+      "dwd_pile_long_key_errors": 0,
+      "vehicle_rows": 5201547
+    },
+    "20260905": {
+      "keyed": 5065706,
+      "vehicle_duplicate": 2026,
+      "bad_after_dedup": 2027,
+      "vehicle_clean": 5063679,
+      "invalid_vehicle": 0,
+      "vehicle_bad_time": 0,
+      "power_rows": 2657979,
+      "power_duplicates": 0,
+      "negative_power": 29,
+      "power_dirty": 29,
+      "pile_rows": 467138,
+      "pile_duplicates": 0,
+      "wide_dirty": 45,
+      "long_rows": 5605656,
+      "negative_fields": 69,
+      "imbalance": 0,
+      "over_fields": 487,
+      "missing_rate_kw": 0,
+      "aligned": 467138,
+      "matched": 460155,
+      "three_sides": 451914,
+      "mismatch": 0,
+      "negative_pile": 45,
+      "over_rating": 366,
+      "missing_power": 6983,
+      "missing_vehicle": 8365,
+      "missing_null_error": 0,
+      "dirty_aligned": 411,
+      "audit_rows": 19986,
+      "bad_id_keys": 2027,
+      "audit_dup": 2026,
+      "audit_neg_load": 29,
+      "audit_neg_pile": 69,
+      "audit_diff": 0,
+      "dwd_vehicle_15min_key_errors": 0,
+      "dwd_power_15min_key_errors": 0,
+      "dwd_pile_15min_key_errors": 0,
+      "tri_aligned_key_errors": 0,
+      "dwd_pile_long_key_errors": 0,
+      "vehicle_rows": 5067732
+    },
+    "20260906": {
+      "keyed": 5034110,
+      "vehicle_duplicate": 2013,
+      "bad_after_dedup": 2014,
+      "vehicle_clean": 5032096,
+      "invalid_vehicle": 0,
+      "vehicle_bad_time": 0,
+      "power_rows": 2658031,
+      "power_duplicates": 0,
+      "negative_power": 30,
+      "power_dirty": 30,
+      "pile_rows": 467473,
+      "pile_duplicates": 0,
+      "wide_dirty": 55,
+      "long_rows": 5609676,
+      "negative_fields": 80,
+      "imbalance": 0,
+      "over_fields": 564,
+      "missing_rate_kw": 0,
+      "aligned": 467473,
+      "matched": 460503,
+      "three_sides": 450757,
+      "mismatch": 0,
+      "negative_pile": 55,
+      "over_rating": 415,
+      "missing_power": 6970,
+      "missing_vehicle": 9898,
+      "missing_null_error": 0,
+      "dirty_aligned": 470,
+      "audit_rows": 21569,
+      "bad_id_keys": 2014,
+      "audit_dup": 2013,
+      "audit_neg_load": 30,
+      "audit_neg_pile": 80,
+      "audit_diff": 0,
+      "dwd_vehicle_15min_key_errors": 0,
+      "dwd_power_15min_key_errors": 0,
+      "dwd_pile_15min_key_errors": 0,
+      "tri_aligned_key_errors": 0,
+      "dwd_pile_long_key_errors": 0,
+      "vehicle_rows": 5036123
+    },
+    "20260907": {
+      "keyed": 5205111,
+      "vehicle_duplicate": 2079,
+      "bad_after_dedup": 2082,
+      "vehicle_clean": 5203029,
+      "invalid_vehicle": 0,
+      "vehicle_bad_time": 0,
+      "power_rows": 2606433,
+      "power_duplicates": 0,
+      "negative_power": 23,
+      "power_dirty": 23,
+      "pile_rows": 458400,
+      "pile_duplicates": 0,
+      "wide_dirty": 43,
+      "long_rows": 5500800,
+      "negative_fields": 59,
+      "imbalance": 0,
+      "over_fields": 634,
+      "missing_rate_kw": 0,
+      "aligned": 458400,
+      "matched": 451542,
+      "three_sides": 444725,
+      "mismatch": 0,
+      "negative_pile": 43,
+      "over_rating": 436,
+      "missing_power": 6858,
+      "missing_vehicle": 6909,
+      "missing_null_error": 0,
+      "dirty_aligned": 479,
+      "audit_rows": 18644,
+      "bad_id_keys": 2082,
+      "audit_dup": 2079,
+      "audit_neg_load": 23,
+      "audit_neg_pile": 59,
+      "audit_diff": 0,
+      "dwd_vehicle_15min_key_errors": 0,
+      "dwd_power_15min_key_errors": 0,
+      "dwd_pile_15min_key_errors": 0,
+      "tri_aligned_key_errors": 0,
+      "dwd_pile_long_key_errors": 0,
+      "vehicle_rows": 5207190
+    }
+  },
+  "signatures": {
+    "20260901": {
+      "vehicle_keyed": [
+        "-3156830633889",
+        "-2147483601",
+        "2147482165"
+      ],
+      "dwd_vehicle_15min": [
+        "2511542946497",
+        "-2147482985",
+        "2147481878"
+      ],
+      "dwd_power_15min": [
+        "-1164349314402",
+        "-2147480760",
+        "2147479981"
+      ],
+      "dwd_pile_15min": [
+        "10650628870",
+        "-2147473113",
+        "2147475851"
+      ],
+      "dwd_pile_long": [
+        "223906690681",
+        "-2147483610",
+        "2147483501"
+      ],
+      "tri_aligned": [
+        "1317075741439",
+        "-2147469195",
+        "2147480646"
+      ],
+      "dwd_quality_audit": [
+        "52940737712",
+        "-2147293177",
+        "2147366541"
+      ],
+      "dwd_vehicle_15min_keys": [],
+      "dwd_power_15min_keys": [],
+      "dwd_pile_15min_keys": [],
+      "tri_aligned_keys": [],
+      "dwd_pile_long_keys": []
+    },
+    "20260902": {
+      "vehicle_keyed": [
+        "-1653544054192",
+        "-2147482007",
+        "2147483456"
+      ],
+      "dwd_vehicle_15min": [
+        "-4354889218606",
+        "-2147483152",
+        "2147480013"
+      ],
+      "dwd_power_15min": [
+        "3018602466932",
+        "-2147483005",
+        "2147480554"
+      ],
+      "dwd_pile_15min": [
+        "382548811055",
+        "-2147458903",
+        "2147468156"
+      ],
+      "dwd_pile_long": [
+        "2730758337413",
+        "-2147482620",
+        "2147482385"
+      ],
+      "tri_aligned": [
+        "445774315874",
+        "-2147483601",
+        "2147477856"
+      ],
+      "dwd_quality_audit": [
+        "143038477818",
+        "-2147058989",
+        "2147425474"
+      ],
+      "dwd_vehicle_15min_keys": [],
+      "dwd_power_15min_keys": [],
+      "dwd_pile_15min_keys": [],
+      "tri_aligned_keys": [],
+      "dwd_pile_long_keys": []
+    },
+    "20260903": {
+      "vehicle_keyed": [
+        "-1220816928821",
+        "-2147483061",
+        "2147483023"
+      ],
+      "dwd_vehicle_15min": [
+        "5119109510066",
+        "-2147482840",
+        "2147483402"
+      ],
+      "dwd_power_15min": [
+        "1089944534257",
+        "-2147481664",
+        "2147483346"
+      ],
+      "dwd_pile_15min": [
+        "15305605899",
+        "-2147464510",
+        "2147476896"
+      ],
+      "dwd_pile_long": [
+        "-2062427996560",
+        "-2147483120",
+        "2147482731"
+      ],
+      "tri_aligned": [
+        "-286913050914",
+        "-2147474404",
+        "2147459559"
+      ],
+      "dwd_quality_audit": [
+        "314248850477",
+        "-2147463986",
+        "2147333907"
+      ],
+      "dwd_vehicle_15min_keys": [],
+      "dwd_power_15min_keys": [],
+      "dwd_pile_15min_keys": [],
+      "tri_aligned_keys": [],
+      "dwd_pile_long_keys": []
+    },
+    "20260904": {
+      "vehicle_keyed": [
+        "-3059714233671",
+        "-2147483303",
+        "2147482591"
+      ],
+      "dwd_vehicle_15min": [
+        "2358685339966",
+        "-2147480072",
+        "2147483352"
+      ],
+      "dwd_power_15min": [
+        "151964382016",
+        "-2147482999",
+        "2147480101"
+      ],
+      "dwd_pile_15min": [
+        "523329989620",
+        "-2147469689",
+        "2147472829"
+      ],
+      "dwd_pile_long": [
+        "-1041872124024",
+        "-2147483257",
+        "2147483522"
+      ],
+      "tri_aligned": [
+        "-616691868796",
+        "-2147439664",
+        "2147468968"
+      ],
+      "dwd_quality_audit": [
+        "152016859202",
+        "-2147443740",
+        "2147214490"
+      ],
+      "dwd_vehicle_15min_keys": [],
+      "dwd_power_15min_keys": [],
+      "dwd_pile_15min_keys": [],
+      "tri_aligned_keys": [],
+      "dwd_pile_long_keys": []
+    },
+    "20260905": {
+      "vehicle_keyed": [
+        "-2082840810016",
+        "-2147483362",
+        "2147483456"
+      ],
+      "dwd_vehicle_15min": [
+        "-1117982008007",
+        "-2147483603",
+        "2147483405"
+      ],
+      "dwd_power_15min": [
+        "-2397743673845",
+        "-2147481000",
+        "2147482878"
+      ],
+      "dwd_pile_15min": [
+        "-761825916582",
+        "-2147480518",
+        "2147457498"
+      ],
+      "dwd_pile_long": [
+        "973496583608",
+        "-2147483439",
+        "2147483519"
+      ],
+      "tri_aligned": [
+        "914184291647",
+        "-2147477942",
+        "2147467095"
+      ],
+      "dwd_quality_audit": [
+        "540024915740",
+        "-2147412444",
+        "2147038273"
+      ],
+      "dwd_vehicle_15min_keys": [],
+      "dwd_power_15min_keys": [],
+      "dwd_pile_15min_keys": [],
+      "tri_aligned_keys": [],
+      "dwd_pile_long_keys": []
+    },
+    "20260906": {
+      "vehicle_keyed": [
+        "1433373944313",
+        "-2147483548",
+        "2147483017"
+      ],
+      "dwd_vehicle_15min": [
+        "3374671196610",
+        "-2147483335",
+        "2147483487"
+      ],
+      "dwd_power_15min": [
+        "2054224764030",
+        "-2147483447",
+        "2147480165"
+      ],
+      "dwd_pile_15min": [
+        "-71468888589",
+        "-2147465535",
+        "2147468321"
+      ],
+      "dwd_pile_long": [
+        "-974485072684",
+        "-2147483236",
+        "2147483039"
+      ],
+      "tri_aligned": [
+        "-897454828862",
+        "-2147482831",
+        "2147483233"
+      ],
+      "dwd_quality_audit": [
+        "222905997778",
+        "-2147454687",
+        "2147431989"
+      ],
+      "dwd_vehicle_15min_keys": [],
+      "dwd_power_15min_keys": [],
+      "dwd_pile_15min_keys": [],
+      "tri_aligned_keys": [],
+      "dwd_pile_long_keys": []
+    },
+    "20260907": {
+      "vehicle_keyed": [
+        "-3298669823533",
+        "-2147481285",
+        "2147483551"
+      ],
+      "dwd_vehicle_15min": [
+        "1130142563051",
+        "-2147483529",
+        "2147481398"
+      ],
+      "dwd_power_15min": [
+        "126888668907",
+        "-2147483215",
+        "2147480336"
+      ],
+      "dwd_pile_15min": [
+        "298037485160",
+        "-2147474192",
+        "2147479864"
+      ],
+      "dwd_pile_long": [
+        "-1433964755527",
+        "-2147482938",
+        "2147483598"
+      ],
+      "tri_aligned": [
+        "-496110640723",
+        "-2147463397",
+        "2147475623"
+      ],
+      "dwd_quality_audit": [
+        "338768291608",
+        "-2147237579",
+        "2147145826"
+      ],
+      "dwd_vehicle_15min_keys": [],
+      "dwd_power_15min_keys": [],
+      "dwd_pile_15min_keys": [],
+      "tri_aligned_keys": [],
+      "dwd_pile_long_keys": []
+    }
+  },
+  "discrepancies": {},
+  "evaluated_at": "2026-12-28T09:45:40.984961+00:00"
+}

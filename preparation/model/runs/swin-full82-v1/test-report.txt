@@ -1,0 +1,15 @@
+test_course_input_alignment (__main__.Full82Tests) ... ok
+test_inputs_do_not_see_future (__main__.Full82Tests) ... ok
+test_invalid_target_has_no_gradient (__main__.Full82Tests) ... ok
+test_mask_and_zero (__main__.Full82Tests) ... ok
+test_network_output (__main__.Full82Tests) ... ok
+test_pile_projection (__main__.Full82Tests) ... ok
+test_schema (__main__.Full82Tests) ... ok
+test_split (__main__.Full82Tests) ... ok
+test_train_only_statistics (__main__.Full82Tests) ... ok
+test_wape_missing_and_zero (__main__.Full82Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 7.965s
+
+OK

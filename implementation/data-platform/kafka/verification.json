@@ -1,0 +1,129 @@
+{
+  "checked": 5211360,
+  "counts": {
+    "cpw-vehicle": 447120,
+    "cpw-power": 369720,
+    "cpw-pile": 4394520,
+    "cpw-window-agg": 0,
+    "cpw-alert": 0
+  },
+  "offsets": {
+    "start": {
+      "cpw-vehicle": [
+        0,
+        0,
+        0
+      ],
+      "cpw-power": [
+        0,
+        0,
+        0
+      ],
+      "cpw-pile": [
+        0,
+        0,
+        0
+      ],
+      "cpw-window-agg": [
+        0,
+        0,
+        0
+      ],
+      "cpw-alert": [
+        0,
+        0,
+        0
+      ]
+    },
+    "end": {
+      "cpw-vehicle": [
+        153810,
+        148320,
+        144990
+      ],
+      "cpw-power": [
+        127890,
+        123480,
+        118350
+      ],
+      "cpw-pile": [
+        1531440,
+        1460160,
+        1402920
+      ],
+      "cpw-window-agg": [
+        0,
+        0,
+        0
+      ],
+      "cpw-alert": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "checked_grids": 5000,
+  "all_sides": 3966,
+  "event_ts_start": 1788771600000,
+  "event_ts_last": 1788772490000,
+  "source_mode": "ods_replay",
+  "missing_power": 892.0,
+  "missing_pile": 931.0,
+  "missing_vehicle": 32.0,
+  "power_kw": 174246.0,
+  "aligned_kw": 168402.8,
+  "examples": {
+    "cpw-pile": {
+      "key": "100_121",
+      "partition": 0,
+      "value": {
+        "event_ts": 1788771600000,
+        "source_mode": "ods_replay",
+        "grid_id": "100_121",
+        "pile_type": "v2g_30",
+        "pile_total": 0,
+        "pile_occupied": 0,
+        "pile_free": 0,
+        "pile_power": 0,
+        "swap_orders": 0
+      }
+    },
+    "cpw-power": {
+      "key": "100_52",
+      "partition": 0,
+      "value": {
+        "event_ts": 1788771600000,
+        "source_mode": "ods_replay",
+        "grid_id": "100_52",
+        "charge_load": 0,
+        "station_load": 40.15,
+        "pv_gen": 119.95
+      }
+    },
+    "cpw-vehicle": {
+      "key": "82_104",
+      "partition": 0,
+      "value": {
+        "event_ts": 1788771600000,
+        "source_mode": "ods_replay",
+        "grid_id": "82_104",
+        "vehicle_type": "全部车型",
+        "num_vehicle": 0.577777777778,
+        "num_vehicle_c": 0.022222222222,
+        "avg_soc": 58.958076923077
+      }
+    }
+  },
+  "digests": {
+    "cpw-vehicle_0": "9956028f24ec4f4161db148d980bd02524b9925fd990cb422a1fdaf466582ce9",
+    "cpw-vehicle_1": "98d40c5e35f9025c477b480ff79d0192f27f65962c79df8af54c195b25b940fc",
+    "cpw-vehicle_2": "3b0b14ef7ccf2d9af460c87991452b00fc92e14528c97518945cd8b4ae219a83",
+    "cpw-power_0": "803bfdba251d344b8d4f230734e4deff3ead1c02188b05877a41fe339a5b7ffc",
+    "cpw-power_1": "9662ca82609cc44d436047cce99f89fa984b76ce0da049de68603c13ded323e9",
+    "cpw-power_2": "60f809369432ab468296ca8fb6edf5fec3e7b7139bd81bb61ca6bdb9e57d822f",
+    "cpw-pile_0": "7d395fd40ea1ffebfd8b97e7bc1fe93f66b088bdde95303167d78fdf3c9ddd7d",
+    "cpw-pile_1": "72921f622a143e8a780924466093e14e5ea271017ca95a11412cbf77c17fb403",
+    "cpw-pile_2": "983f805cae44309b8a41ff1c6bddb63bdc0fcb6fba562ede868b13a4bfcb4c8d"
+  }
+}

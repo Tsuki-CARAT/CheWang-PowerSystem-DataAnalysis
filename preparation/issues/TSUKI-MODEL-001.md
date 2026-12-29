@@ -5,7 +5,7 @@
 
 ## 现有资产
 - preparation/model/prepare_dataset.py 和 preparation/model/feature_contract.json
-- preparation/model/artifacts/train.npz 1,403,495 条、preparation/model/artifacts/val.npz 935,749 条、preparation/model/artifacts/test.npz 458,273 条，均 82 通道
+- preparation/model/artifacts/train.npz 1,413,342 条、preparation/model/artifacts/val.npz 940,658 条、preparation/model/artifacts/test.npz 458,273 条，均 82 通道（2026-12-28 按 split 内跨日 horizon-1 标签重新对齐）
 - preparation/model/artifacts/manifest.json 和 preparation/model/artifacts/normalization.json
 - preparation/model/evaluate.py、preparation/model/forecast_openapi.json、preparation/model/README.md、preparation/model/model_card.md
 

@@ -1,0 +1,498 @@
+{
+  "checked_at": "2026-12-29T02:28:08.062783+00:00",
+  "scope": "17.6 local acceptance, no commit/push/messages or database rewrite",
+  "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+  "api_tests": 44,
+  "frontend_tests": 11,
+  "build_passed": true,
+  "production_browser": {
+    "passed": true,
+    "before": 934,
+    "after": 571,
+    "restored": 934,
+    "p0Disabled": true,
+    "trialLabel": true,
+    "unavailableCleared": true,
+    "pageErrors": []
+  },
+  "worker_outage": {
+    "before": {
+      "data_date": "2026-09-07",
+      "slot": 72,
+      "input_time_idx": 647,
+      "horizon": 1,
+      "first_target_time_idx": 648,
+      "steps_available": 4,
+      "predictions": [
+        {
+          "grid_id": "100_119",
+          "charge_load_kw": 24.427417755126953,
+          "lower_kw": 4.23484039306641,
+          "upper_kw": 44.4957460403442,
+          "interval_horizon": 1,
+          "risk_level": "normal",
+          "missing_rate": 0.06097560975609756,
+          "dirty": false,
+          "alerts": [
+            {
+              "horizon": 1,
+              "target_time_idx": 648,
+              "target_date": "2026-09-07",
+              "slot": 73,
+              "charge_load_kw": 24.427417755126953,
+              "pred_charging_vehicle": 1.77227783203125,
+              "overload": false,
+              "queue": false,
+              "level": "normal",
+              "risk_level": "normal"
+            },
+            {
+              "horizon": 2,
+              "target_time_idx": 649,
+              "target_date": "2026-09-07",
+              "slot": 74,
+              "charge_load_kw": 18.68963623046875,
+              "pred_charging_vehicle": 1.2790194749832153,
+              "overload": false,
+              "queue": false,
+              "level": "normal",
+              "risk_level": "normal"
+            },
+            {
+              "horizon": 3,
+              "target_time_idx": 650,
+              "target_date": "2026-09-07",
+              "slot": 75,
+              "charge_load_kw": 18.049766540527344,
+              "pred_charging_vehicle": 1.187529444694519,
+              "overload": false,
+              "queue": false,
+              "level": "normal",
+              "risk_level": "normal"
+            },
+            {
+              "horizon": 4,
+              "target_time_idx": 651,
+              "target_date": "2026-09-07",
+              "slot": 76,
+              "charge_load_kw": 23.554712295532227,
+              "pred_charging_vehicle": 1.6105287075042725,
+              "overload": false,
+              "queue": false,
+              "level": "normal",
+              "risk_level": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    "phases": [
+      "before",
+      "down",
+      "up"
+    ],
+    "down_http": 503,
+    "replay_get_http": 200,
+    "stale_prediction_returned": false,
+    "recovered_http": 200,
+    "recovered_same_data": true,
+    "passed": true
+  },
+  "prediction_trace": {
+    "passed": true,
+    "seed": 176,
+    "traces": [
+      {
+        "grid_id": "108_151",
+        "data_date": "2026-09-07",
+        "slot": 4,
+        "time_idx": 579,
+        "horizon": 1,
+        "charge_load_kw": 10.222321510314941,
+        "actual_kw": 16.700000762939453,
+        "scored": 1,
+        "model_version": "cpw-swin-v5",
+        "source": "cpw_dws.dws_model_82/20260901-20260907",
+        "placeholder": 0,
+        "updated_at": "2026-12-28T14:02:16.540445+00:00",
+        "input_time_idx": 578,
+        "input_dt": "20260907",
+        "input_slot": 3,
+        "schema": "cpw-dws-inference-v1",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "dataset_id": "cpw-dws-82-e89ecdfc746a",
+        "source_view": "cpw_dws.dws_model_82/20260901-20260907",
+        "api_trace_id": "d217064b68ae4f398c854fa10a3d727c",
+        "provenance": [
+          {
+            "table": "cpw_app.ads_forecast",
+            "partition": "20260907"
+          },
+          {
+            "table": "cpw_app.ads_forecast_metrics",
+            "partition": "20260907"
+          }
+        ]
+      },
+      {
+        "grid_id": "115_130",
+        "data_date": "2026-09-07",
+        "slot": 72,
+        "time_idx": 647,
+        "horizon": 1,
+        "charge_load_kw": 262.88421630859375,
+        "actual_kw": 117.0999984741211,
+        "scored": 1,
+        "model_version": "cpw-swin-v5",
+        "source": "cpw_dws.dws_model_82/20260901-20260907",
+        "placeholder": 0,
+        "updated_at": "2026-12-28T14:02:16.540445+00:00",
+        "input_time_idx": 646,
+        "input_dt": "20260907",
+        "input_slot": 71,
+        "schema": "cpw-dws-inference-v1",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "dataset_id": "cpw-dws-82-e89ecdfc746a",
+        "source_view": "cpw_dws.dws_model_82/20260901-20260907",
+        "api_trace_id": "0f03e4e049064a10bcc38507fad86040",
+        "provenance": [
+          {
+            "table": "cpw_app.ads_forecast",
+            "partition": "20260907"
+          },
+          {
+            "table": "cpw_app.ads_forecast_metrics",
+            "partition": "20260907"
+          }
+        ]
+      },
+      {
+        "grid_id": "141_158",
+        "data_date": "2026-09-07",
+        "slot": 93,
+        "time_idx": 668,
+        "horizon": 1,
+        "charge_load_kw": 4.744812488555908,
+        "actual_kw": 7.800000190734863,
+        "scored": 1,
+        "model_version": "cpw-swin-v5",
+        "source": "cpw_dws.dws_model_82/20260901-20260907",
+        "placeholder": 0,
+        "updated_at": "2026-12-28T14:02:16.540445+00:00",
+        "input_time_idx": 667,
+        "input_dt": "20260907",
+        "input_slot": 92,
+        "schema": "cpw-dws-inference-v1",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "dataset_id": "cpw-dws-82-e89ecdfc746a",
+        "source_view": "cpw_dws.dws_model_82/20260901-20260907",
+        "api_trace_id": "d45d53e7f5f04261a5a31e54a107fffd",
+        "provenance": [
+          {
+            "table": "cpw_app.ads_forecast",
+            "partition": "20260907"
+          },
+          {
+            "table": "cpw_app.ads_forecast_metrics",
+            "partition": "20260907"
+          }
+        ]
+      }
+    ]
+  },
+  "inference": {
+    "release": {
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+      "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+      "model_version": "cpw-swin-v5",
+      "input_schema": "cpw-dws-inference-v1",
+      "placeholder": false,
+      "trained_at": "2026-12-28T07:06:46.640438+00:00",
+      "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+    },
+    "checks": [
+      "reject_81_channels",
+      "reject_83_channels",
+      "reject_release_id",
+      "reject_model_version",
+      "reject_slot",
+      "reject_data_date",
+      "reject_grid_ids",
+      "reject_negative",
+      "reject_SOC",
+      "reject_float32_overflow",
+      "reject_NaN",
+      "reject_Infinity",
+      "reject_duplicate_grid",
+      "null_and_dirty_preserve_missing",
+      "observed_zero_differs_from_missing",
+      "artifact_unavailable_503_and_recovery",
+      "corrupt_release_rejected_and_restored",
+      "queue_trial_is_explicit"
+    ],
+    "parity": [
+      {
+        "input_slot": 0,
+        "seconds": 1.3819868564605713,
+        "leads": [
+          {
+            "lead": 1,
+            "target_slot": 1,
+            "max_abs_kw": 0.0,
+            "mean_abs_kw": 0.0,
+            "p99_abs_kw": 0.0,
+            "max_abs_cars": 0.0,
+            "mean_abs_cars": 0.0,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 2,
+            "target_slot": 2,
+            "max_abs_kw": 0.15319061279296875,
+            "mean_abs_kw": 0.0002899635059759021,
+            "p99_abs_kw": 0.007724959850311288,
+            "max_abs_cars": 0.07268905639648438,
+            "mean_abs_cars": 0.00025234137177467344,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 3,
+            "target_slot": 3,
+            "max_abs_kw": 0.36881065368652344,
+            "mean_abs_kw": 0.0003986342675052583,
+            "p99_abs_kw": 0.00848381519317629,
+            "max_abs_cars": 0.09480571746826172,
+            "mean_abs_cars": 0.0002718868725001812,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 4,
+            "target_slot": 4,
+            "max_abs_kw": 0.4162464141845703,
+            "mean_abs_kw": 0.00046727241091430185,
+            "p99_abs_kw": 0.0036043334007263323,
+            "max_abs_cars": 0.07325935363769531,
+            "mean_abs_cars": 0.00018055825755000114,
+            "overload_changed": 0,
+            "queue_changed": 0
+          }
+        ]
+      },
+      {
+        "input_slot": 17,
+        "seconds": 0.9715087413787842,
+        "leads": [
+          {
+            "lead": 1,
+            "target_slot": 18,
+            "max_abs_kw": 0.43887901306152344,
+            "mean_abs_kw": 0.0005663131813518703,
+            "p99_abs_kw": 0.008007154464721682,
+            "max_abs_cars": 0.08301448822021484,
+            "mean_abs_cars": 0.00023896800577640533,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 2,
+            "target_slot": 19,
+            "max_abs_kw": 0.5671005249023438,
+            "mean_abs_kw": 0.0005488396728411317,
+            "p99_abs_kw": 0.008503627777099624,
+            "max_abs_cars": 0.07677555084228516,
+            "mean_abs_cars": 0.00019447075724601746,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 3,
+            "target_slot": 20,
+            "max_abs_kw": 0.12788963317871094,
+            "mean_abs_kw": 0.0003667945506051183,
+            "p99_abs_kw": 0.008629384040832543,
+            "max_abs_cars": 0.08301448822021484,
+            "mean_abs_cars": 0.00028415311574935914,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 4,
+            "target_slot": 21,
+            "max_abs_kw": 0.4951648712158203,
+            "mean_abs_kw": 0.0006362516395747662,
+            "p99_abs_kw": 0.003945322036743837,
+            "max_abs_cars": 0.0843210220336914,
+            "mean_abs_cars": 0.0002516651958227158,
+            "overload_changed": 0,
+            "queue_changed": 0
+          }
+        ]
+      },
+      {
+        "input_slot": 72,
+        "seconds": 0.9536688327789307,
+        "leads": [
+          {
+            "lead": 1,
+            "target_slot": 73,
+            "max_abs_kw": 9.556732177734375,
+            "mean_abs_kw": 0.015069305027462543,
+            "p99_abs_kw": 0.061459074020386334,
+            "max_abs_cars": 0.3528594970703125,
+            "mean_abs_cars": 0.0006124470502138138,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 2,
+            "target_slot": 74,
+            "max_abs_kw": 6.7294158935546875,
+            "mean_abs_kw": 0.004698741746600717,
+            "p99_abs_kw": 0.0125732421875,
+            "max_abs_cars": 0.34200286865234375,
+            "mean_abs_cars": 0.0006647232063114643,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 3,
+            "target_slot": 75,
+            "max_abs_kw": 6.508453369140625,
+            "mean_abs_kw": 0.005954250027425587,
+            "p99_abs_kw": 0.00421142578125,
+            "max_abs_cars": 0.3584175109863281,
+            "mean_abs_cars": 0.0005460279747843742,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 4,
+            "target_slot": 76,
+            "max_abs_kw": 8.4058837890625,
+            "mean_abs_kw": 0.009789076106436551,
+            "p99_abs_kw": 0.027740478515625,
+            "max_abs_cars": 0.10171127319335938,
+            "mean_abs_cars": 0.0005029031677171588,
+            "overload_changed": 0,
+            "queue_changed": 0
+          }
+        ]
+      },
+      {
+        "input_slot": 93,
+        "seconds": 0.7676713466644287,
+        "leads": [
+          {
+            "lead": 1,
+            "target_slot": 94,
+            "max_abs_kw": 0.1189727783203125,
+            "mean_abs_kw": 0.00038071235287934544,
+            "p99_abs_kw": 0.008186483383178714,
+            "max_abs_cars": 0.07441234588623047,
+            "mean_abs_cars": 0.00032967457026243207,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 2,
+            "target_slot": 95,
+            "max_abs_kw": 0.12581443786621094,
+            "mean_abs_kw": 0.0002629236266948283,
+            "p99_abs_kw": 0.004336092472076499,
+            "max_abs_cars": 0.0798330307006836,
+            "mean_abs_cars": 0.0003592376232147217,
+            "overload_changed": 0,
+            "queue_changed": 0
+          },
+          {
+            "lead": 3,
+            "target_slot": 96,
+            "max_abs_kw": 0.1476726531982422,
+            "mean_abs_kw": 0.00040170588316395877,
+            "p99_abs_kw": 0.008231797218322758,
+            "max_abs_cars": 0.0798330307006836,
+            "mean_abs_cars": 0.00021886532604694367,
+            "overload_changed": 0,
+            "queue_changed": 0
+          }
+        ]
+      },
+      {
+        "input_slot": 95,
+        "seconds": 0.4583280086517334,
+        "leads": [
+          {
+            "lead": 1,
+            "target_slot": 96,
+            "max_abs_kw": 0.127166748046875,
+            "mean_abs_kw": 0.00039003346022218466,
+            "p99_abs_kw": 0.008504719734191903,
+            "max_abs_cars": 0.0646514892578125,
+            "mean_abs_cars": 0.00017046845853328706,
+            "overload_changed": 0,
+            "queue_changed": 0
+          }
+        ]
+      }
+    ],
+    "startup_seconds": 7.821691513061523,
+    "frozen_sources_match": true,
+    "passed": true
+  },
+  "forecast_archive": {
+    "date": "2026-09-07",
+    "version": "cpw-swin-v5",
+    "matched_predictions": 480000,
+    "matched_alerts": 22974,
+    "by_horizon": {
+      "1": 5770,
+      "2": 5774,
+      "3": 5740,
+      "4": 5690
+    },
+    "slot72_queue_80_95_80": [
+      934,
+      571,
+      934
+    ],
+    "map_p95_ms": 82,
+    "map_max_ms": 95,
+    "passed": true
+  },
+  "handoff_sent": false,
+  "remaining": [
+    "course full82 output and missing-policy discrepancy",
+    "cross-version forecast publishing and update acceptance",
+    "per-layer partition rerun coverage",
+    "complete four-lead archive GET if needed by Agent",
+    "real four-source Agent joint acceptance and frontend final merge/deployment",
+    "recovery package and authorized GitHub delivery"
+  ],
+  "evidence_sha256": {
+    "api-tests-17.6.log": "045876b0e346eb78b85b3f9820f84d1847cb0401dff5f5c83996aa9e90f549fe",
+    "dws-gateway-openapi.json": "03c62601ac1f3b0e1b340eac7e637ff0ccdd19195ed87e4ff20241e6af03861a",
+    "dws-inference-verified.json": "628e4f0468a2a2a1ed379172012e9783a487ad9b33c787d1dba583adafe29f96",
+    "dws-release.json": "b312fd53e71d3fc18b7cccecd6b49939fff44deb162eb6b55c4380af865da74b",
+    "dws-request-example.json": "b97134197ae71682ccc0e23bd53c0f81479e22d547e6c3f37af1cd9b3025ddee",
+    "dws-response-example.json": "2f9a29e94357770ad353d0999c274cd2902b428b5f98ef54d207d1632699c229",
+    "dws-traces.json": "a50aba6e1a1fac8d6926132e52515a14793b29d83377eed0df40b0cf0f99ae2b",
+    "dws-ui-verified.json": "887d33bd0f8fafa9b8ea42cc2d9f7a9eb4febb0504b775819af1f88e00693258",
+    "dws-worker-openapi.json": "232dbade48d04224b2a15005ab24ad46a9d0d6961629c7397b249aed33bab262",
+    "dws-worker-outage.json": "8dc63722381830b5123f3b9939747245322e7bafbb0910fb023fdd33bfa9fac4",
+    "frontend-17.6.patch": "209b3eda1838ef309b0217a99647ecb16892163b85bc3e7a974e5561764ddc5f",
+    "frontend-build-17.6.log": "4b5796b3659b4949f048eac989d215e0eabc29f2527bd54c403159ce30b5b39a",
+    "frontend-tests-17.6.log": "c26691410dab5068e7f519c52d39b1bbeade537f99bd9b1313acc7f0c00bbfcd",
+    "p3-71.json": "44b3e40f367660ce1c0e53cf9ea3ea10e2f068c1d2045b513c2084ccd02e0f1a",
+    "p3-72.json": "39fb1c7d24b2d74fab75f814fc4b4bfd39831233ad7a809373ef72c8fc39d5c7",
+    "p3-interact.json": "3274f7fb8c9fa7333ba6032a0613c5682da9f6b0c45b4519b784e08f2c8daa5c",
+    "prod-dws-ui-verified.json": "887d33bd0f8fafa9b8ea42cc2d9f7a9eb4febb0504b775819af1f88e00693258",
+    "replay-71.json": "504bf4000112881e686455a7634e2d800eacd0a940185272c6dd70538f8fe13c",
+    "replay-72.json": "a93872972cab7c0a2e5ddb7f85371810c9c436211ff5d358a05c5f1a97ca78c4"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "rule": "minimum validation WAPE + .012 RMSE + .2 city_WAPE, on 914987 common targets",
+  "validation_only": true,
+  "winner": "cpw-swin-full82-v1",
+  "candidates": [
+    {
+      "blend": 1.0,
+      "power": 1.15,
+      "metrics": {
+        "n": 914987,
+        "WAPE": 0.4236910906092141,
+        "MAE": 7.450033314795754,
+        "RMSE": 17.411676894398823,
+        "city_WAPE": 0.03156988411315279
+      },
+      "objective": 0.6389451901646306,
+      "epoch": 1,
+      "version": "cpw-swin-full82-v1",
+      "sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+      "validation_count": 887159,
+      "public_metrics": {
+        "n": 887159,
+        "WAPE": 0.423478320165375,
+        "MAE": 7.442310355667486,
+        "RMSE": 17.39812318882591,
+        "city_WAPE": 0.03182707104963181
+      },
+      "grid": [
+        -20.037129621000016,
+        20.451593211694775
+      ],
+      "public_grid": [
+        -19.99071261706365,
+        20.435217766956903
+      ],
+      "validation_days": [
+        5,
+        6
+      ],
+      "test_day_opened": false
+    },
+    {
+      "blend": 1.0,
+      "power": 0.65,
+      "metrics": {
+        "n": 914987,
+        "WAPE": 0.45195939266817453,
+        "MAE": 7.947093075455701,
+        "RMSE": 17.361741644210984,
+        "city_WAPE": 0.03151265953101307
+      },
+      "objective": 0.666602824304909,
+      "version": "cpw-course82-v1",
+      "epoch": 21,
+      "sha256": "eb491411fa837b4f9ccedc22102dffabdc745f6f303d7e24df67f15ddd4b11df",
+      "grid": [
+        -19.67364929298762,
+        22.016191404855473
+      ],
+      "public_grid": [
+        -19.697053461402138,
+        21.972086647405963
+      ],
+      "public_metrics": {
+        "n": 887159,
+        "WAPE": 0.4518662997970962,
+        "MAE": 7.941207571248987,
+        "RMSE": 17.348945924152066,
+        "city_WAPE": 0.03156108660904891
+      },
+      "test_day_opened": false
+    }
+  ]
+}

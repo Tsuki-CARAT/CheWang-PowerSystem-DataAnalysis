@@ -1,0 +1,308 @@
+name: cpw-data-platform
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: cpw-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/cpw_root_password
+      MYSQL_ROOT_HOST: localhost
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - type: bind
+        source: E:/CPW-Docker-Data/mysql
+        target: /var/lib/mysql
+        bind:
+          create_host_path: false
+      - ./mysql/10-init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    secrets:
+      - cpw_root_password
+      - cpw_app_password
+      - cpw_hive_password
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$(cat /run/secrets/cpw_app_password) mysql --protocol=tcp -h127.0.0.1 -ucpw_app_user -Dcpw_app -Nse 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+    stop_grace_period: 45s
+  namenode:
+    image: apache/hadoop:3.4.1
+    container_name: cpw-namenode
+    hostname: namenode
+    entrypoint: ["/bin/bash", "/cpw/start.sh"]
+    command: ["namenode"]
+    environment:
+      TZ: Asia/Shanghai
+      HADOOP_HEAPSIZE_MAX: "768"
+      HADOOP_LOG_DIR: /tmp
+      HADOOP_CONF_DIR: /opt/hadoop/etc/hadoop
+    mem_limit: 1536m
+    stop_grace_period: 45s
+    volumes:
+      - ./hadoop/start.sh:/cpw/start.sh:ro
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - type: bind
+        source: E:/CPW-Docker-Data/hadoop/namenode
+        target: /data/name
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8020"]
+      start_period: 30s
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    ports:
+      - "127.0.0.1:19870:9870"
+  datanode:
+    image: apache/hadoop:3.4.1
+    container_name: cpw-datanode
+    hostname: datanode
+    entrypoint: ["/bin/bash", "/cpw/start.sh"]
+    command: ["datanode"]
+    environment:
+      TZ: Asia/Shanghai
+      HADOOP_HEAPSIZE_MAX: "512"
+      HADOOP_LOG_DIR: /tmp
+      HADOOP_CONF_DIR: /opt/hadoop/etc/hadoop
+    mem_limit: 1152m
+    stop_grace_period: 45s
+    volumes:
+      - ./hadoop/start.sh:/cpw/start.sh:ro
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - type: bind
+        source: E:/CPW-Docker-Data/hadoop/datanode
+        target: /data/data
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9866"]
+      start_period: 30s
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    depends_on:
+      namenode:
+        condition: service_healthy
+  resourcemanager:
+    image: "cpw-hive:4.1.0-yarn"
+    container_name: "cpw-resourcemanager"
+    hostname: "resourcemanager"
+    entrypoint: ["/bin/bash", "/cpw/entry.sh"]
+    command: ["resourcemanager"]
+    mem_limit: "1100m"
+    environment: {"TZ": "Asia/Shanghai", "HADOOP_HEAPSIZE_MAX": "512", "HADOOP_HEAPSIZE": "512", "HADOOP_CONF_DIR": "/opt/hadoop/etc/hadoop", "HIVE_CONF_DIR": "/tmp/cpw-conf", "JAVA_TOOL_OPTIONS": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED"}
+    volumes: ["./hive:/cpw:ro", "./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro", "./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro", "./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro", "./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro"]
+    healthcheck: {"test": ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8088"], "interval": "10s", "timeout": "5s", "retries": 12, "start_period": "40s"}
+    ports: ["127.0.0.1:18088:8088"]
+    depends_on: {"namenode": {"condition": "service_healthy"}}
+  nodemanager:
+    image: "cpw-hive:4.1.0-yarn"
+    container_name: "cpw-nodemanager"
+    hostname: "nodemanager"
+    entrypoint: ["/bin/bash", "/cpw/entry.sh"]
+    command: ["nodemanager"]
+    mem_limit: "5376m"
+    environment: {"TZ": "Asia/Shanghai", "HADOOP_HEAPSIZE_MAX": "512", "HADOOP_HEAPSIZE": "512", "HADOOP_CONF_DIR": "/opt/hadoop/etc/hadoop", "HIVE_CONF_DIR": "/tmp/cpw-conf", "JAVA_TOOL_OPTIONS": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED"}
+    volumes: ["./hive:/cpw:ro", "./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro", "./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro", "./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro", "./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro"]
+    healthcheck: {"test": ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8042"], "interval": "10s", "timeout": "5s", "retries": 12, "start_period": "40s"}
+    depends_on: {"resourcemanager": {"condition": "service_healthy"}}
+  metastore:
+    image: "cpw-hive:4.1.0-yarn"
+    container_name: "cpw-metastore"
+    hostname: "metastore"
+    entrypoint: ["/bin/bash", "/cpw/entry.sh"]
+    command: ["metastore"]
+    mem_limit: "1792m"
+    environment: {"TZ": "Asia/Shanghai", "HADOOP_HEAPSIZE_MAX": "1024", "HADOOP_HEAPSIZE": "1024", "HADOOP_CONF_DIR": "/opt/hadoop/etc/hadoop", "HIVE_CONF_DIR": "/tmp/cpw-conf", "JAVA_TOOL_OPTIONS": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED"}
+    volumes: ["./hive:/cpw:ro", "./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro", "./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro", "./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro", "./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro", "E:/CPW-Docker-Data/hive/mysql-connector-j-8.4.0.jar:/opt/hive/lib/mysql-connector-j-8.4.0.jar:ro"]
+    healthcheck: {"test": ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9083"], "interval": "10s", "timeout": "5s", "retries": 12, "start_period": "40s"}
+    secrets: ["cpw_hive_password"]
+    depends_on: {"mysql": {"condition": "service_healthy"}, "namenode": {"condition": "service_healthy"}}
+  hiveserver2:
+    image: "cpw-hive:4.1.0-yarn"
+    container_name: "cpw-hiveserver2"
+    hostname: "hiveserver2"
+    entrypoint: ["/bin/bash", "/cpw/entry.sh"]
+    command: ["hiveserver2"]
+    mem_limit: "2450m"
+    environment: {"TZ": "Asia/Shanghai", "HADOOP_HEAPSIZE_MAX": "1420", "HADOOP_HEAPSIZE": "1420", "HADOOP_CONF_DIR": "/opt/hadoop/etc/hadoop", "HIVE_CONF_DIR": "/tmp/cpw-conf", "JAVA_TOOL_OPTIONS": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED"}
+    volumes: ["./hive:/cpw:ro", "./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro", "./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro", "./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro", "./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro"]
+    healthcheck: {"test": ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/10000"], "interval": "10s", "timeout": "5s", "retries": 12, "start_period": "40s"}
+    ports: ["127.0.0.1:11000:10000"]
+    depends_on: {"metastore": {"condition": "service_healthy"}, "nodemanager": {"condition": "service_healthy"}}
+  spark:
+    image: apache/spark:3.5.5-scala2.12-java17-python3-ubuntu
+    container_name: cpw-spark
+    hostname: spark
+    profiles: ["spark"]
+    mem_limit: 4096m
+    cpus: 4
+    environment:
+      TZ: Asia/Shanghai
+      SPARK_LOCAL_IP: 127.0.0.1
+      SPARK_LOCAL_DIRS: /tmp/spark
+      HOME: /tmp
+    entrypoint: ["/bin/bash", "-c"]
+    command: ["exec sleep infinity"]
+    volumes:
+      - ./spark:/cpw:ro
+      - ./warehouse:/warehouse:ro
+      - E:/CPW-Docker-Data/hive/mysql-connector-j-8.4.0.jar:/jdbc/mysql.jar:ro
+    secrets: [cpw_app_password]
+    depends_on:
+      mysql: {condition: service_healthy}
+      hiveserver2: {condition: service_healthy}
+      datanode: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "bash", "-c", "test -x /opt/spark/bin/spark-submit && test -r /jdbc/mysql.jar && test -r /run/secrets/cpw_app_password && exec 3<>/dev/tcp/mysql/3306 && exec 4<>/dev/tcp/namenode/8020 && exec 5<>/dev/tcp/hiveserver2/10000"]
+      interval: 30s
+      timeout: 5s
+      retries: 4
+  zk:
+    <<: &cpw_hbase_common
+      image: cpw-hbase:2.6.7
+      profiles: ["hbase"]
+      volumes:
+        - ./hbase/hbase-site.xml:/opt/hbase/conf/hbase-site.xml:ro
+        - ./hbase:/cpw:ro
+      stop_grace_period: 60s
+    hostname: cpw-zk
+    container_name: cpw-zk
+    environment: {TZ: Asia/Shanghai, HBASE_HEAPSIZE: "384", JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2"}
+    command: ["zookeeper", "start"]
+    mem_limit: 680m
+    volumes:
+      - ./hbase/hbase-site.xml:/opt/hbase/conf/hbase-site.xml:ro
+      - cpw_zk_data:/data/zk
+    healthcheck: {test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/2181"], interval: 10s, timeout: 4s, retries: 12}
+  hmaster:
+    <<: *cpw_hbase_common
+    hostname: cpw-hmaster
+    container_name: cpw-hmaster
+    environment: {TZ: Asia/Shanghai, HBASE_HEAPSIZE: "960", JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=3"}
+    command: ["master", "start"]
+    mem_limit: 1580m
+    ports: ["127.0.0.1:16010:16010"]
+    depends_on: {zk: {condition: service_healthy}, datanode: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/16010"], interval: 10s, timeout: 4s, retries: 18}
+  region:
+    <<: *cpw_hbase_common
+    hostname: cpw-region
+    container_name: cpw-region
+    environment: {TZ: Asia/Shanghai, HBASE_HEAPSIZE: "1280", JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=4"}
+    command: ["regionserver", "start"]
+    mem_limit: 2100m
+    ports: ["127.0.0.1:16030:16030"]
+    depends_on: {zk: {condition: service_healthy}, hmaster: {condition: service_started}}
+    healthcheck: {test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/16030"], interval: 10s, timeout: 4s, retries: 18}
+  kafka:
+    image: apache/kafka:3.9.1
+    profiles: ["kafka"]
+    hostname: kafka
+    container_name: cpw-kafka
+    mem_limit: 1700m
+    cpus: 3
+    stop_grace_period: 45s
+    ports: ["127.0.0.1:19092:19092"]
+    volumes: ["cpw_kafka_data:/var/lib/kafka/data"]
+    environment:
+      CLUSTER_ID: "cG93ZXJjcHdrcmFmdDAwMQ"
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+      KAFKA_LISTENERS: "INTERNAL://:9092,CONTROLLER://:9093,HOST://:19092"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://kafka:9092,HOST://127.0.0.1:19092"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: "24"
+      KAFKA_LOG_RETENTION_BYTES: "536870912"
+      KAFKA_LOG_SEGMENT_BYTES: "67108864"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_NUM_PARTITIONS: "3"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_HEAP_OPTS: "-Xms384m -Xmx768m -XX:ActiveProcessorCount=3"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server kafka:9092 >/dev/null 2>&1"]
+      interval: 40s
+      timeout: 18s
+      start_period: 20s
+      retries: 4
+  flink-jm:
+    image: flink:1.20.2-scala_2.12-java17
+    profiles: ["flink"]
+    container_name: cpw-flink-jm
+    hostname: flink-jm
+    command: jobmanager
+    environment:
+      TZ: Asia/Shanghai
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2"
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jm
+        jobmanager.memory.process.size: 1280m
+        rest.bind-address: 0.0.0.0
+        parallelism.default: 1
+    mem_limit: 1650m
+    ports: ["127.0.0.1:18081:8081"]
+    volumes: &flink_mounts
+      - cpw_flink_checkpoints:/checkpoints
+      - ./flink/flink-sql-connector-kafka-3.3.0-1.20.jar:/opt/flink/lib/cpw-kafka.jar:ro
+      - E:/CPW-Docker-Data/hive/mysql-connector-j-8.4.0.jar:/opt/flink/lib/cpw-mysql.jar:ro
+      - ./flink:/cpw:ro
+    healthcheck:
+      test: ["CMD-SHELL","curl -fsS http://localhost:8081/overview >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  flink-tm:
+    image: flink:1.20.2-scala_2.12-java17
+    profiles: ["flink"]
+    container_name: cpw-flink-tm
+    hostname: flink-tm
+    command: taskmanager
+    depends_on: {flink-jm: {condition: service_healthy}}
+    secrets: [cpw_app_password]
+    environment:
+      TZ: Asia/Shanghai
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=4"
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jm
+        taskmanager.numberOfTaskSlots: 2
+        taskmanager.memory.process.size: 2800m
+        taskmanager.memory.managed.fraction: 0.12
+        parallelism.default: 1
+    mem_limit: 3400m
+    volumes: *flink_mounts
+    healthcheck:
+      test: ["CMD-SHELL","curl -fsS http://flink-jm:8081/taskmanagers | grep -q 'dataPort'"]
+      interval: 15s
+      retries: 10
+      timeout: 5s
+volumes:
+  cpw_flink_checkpoints: {}
+  cpw_kafka_data: {}
+  cpw_zk_data: {}
+secrets:
+  cpw_root_password:
+    file: ./secrets/root.txt
+  cpw_app_password:
+    file: ./secrets/app.txt
+  cpw_hive_password:
+    file: ./secrets/hive.txt
+networks:
+  default:
+    name: cpw-network
+    external: true

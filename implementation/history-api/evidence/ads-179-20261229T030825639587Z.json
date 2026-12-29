@@ -1,0 +1,435 @@
+{
+  "started": "2026-12-29T03:07:58.248629+00:00",
+  "scope": "cpw_app.t179_*",
+  "day": "2026-09-07",
+  "horizon": 1,
+  "versions": {
+    "cpw-dws-v5-20260907-63dc369943ed": {
+      "action": "existing",
+      "model_version": "cpw-swin-v5",
+      "detail": 480000,
+      "series": 96,
+      "metrics": 1,
+      "values_sha256": "bb932e1ec836a8def378832c93337464640df131227cca6ad1801d7d2d76e80b",
+      "predicted": 480000,
+      "missing_vehicles": 0,
+      "scored": 451070,
+      "wape": 0.39900566208631955,
+      "mae": 8.319816934560855,
+      "rmse": 19.760244233093058,
+      "manifest_sha": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+      "weight_sha": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d"
+    },
+    "full82-20260907-acbc10f102c153c4": {
+      "action": "existing",
+      "model_version": "cpw-swin-full82-v1",
+      "detail": 480000,
+      "series": 96,
+      "metrics": 1,
+      "values_sha256": "5d70a4fd1851d85ecc24db517c53586054a6a5fd4a1187d7b8b6044829c10a9c",
+      "predicted": 451055,
+      "missing_vehicles": 29024,
+      "scored": 436371,
+      "wape": 0.3988988571178428,
+      "mae": 8.30462836755072,
+      "rmse": 19.779428013934787,
+      "manifest_sha": "0a22b07433bf1d61660bdaa91d3adb9668215396d0591431ca3b7b215d3d6575",
+      "weight_sha": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d"
+    }
+  },
+  "official_before": {
+    "ads_forecast": {
+      "rows": 480000,
+      "sha256": "80a1e7d00628ab3ca4f5807c21c76019b936dd5053f6b21e13f104b9ffad1b23"
+    },
+    "ads_forecast_series": {
+      "rows": 96,
+      "sha256": "70be758e39c45a87e374d422f54fbf25388319006f4307176883ab16b552047c"
+    },
+    "ads_forecast_metrics": {
+      "rows": 1,
+      "sha256": "6facd74fc131878d279b728034b2503c47e9c368efae5c30be9e1866d8011af6"
+    }
+  },
+  "duplicate_rejected_errno": 1062,
+  "total_counts": {
+    "t179_detail": 960000,
+    "t179_series": 192,
+    "t179_metrics": 2
+  },
+  "repeat": "both existing, counts unchanged",
+  "initial": {
+    "rid": "cpw-dws-v5-20260907-63dc369943ed",
+    "revision": 1,
+    "model": "cpw-swin-v5",
+    "pred_kw": 24.424406051635742,
+    "pred_veh": 1.77227783203125,
+    "city_pred_kw": 193834.78982577007,
+    "slot_scored": 4022,
+    "wape": 0.39900566208631955,
+    "day_scored": 451070
+  },
+  "uncommitted_writer": {
+    "rid": "full82-20260907-acbc10f102c153c4",
+    "revision": 2,
+    "model": "cpw-swin-full82-v1",
+    "pred_kw": 22.642240524291992,
+    "pred_veh": 2.0520846843719482,
+    "city_pred_kw": 187966.50217543682,
+    "slot_scored": 3880,
+    "wape": 0.3988988571177208,
+    "day_scored": 436371
+  },
+  "rollback_after_injected_failure": {
+    "rid": "cpw-dws-v5-20260907-63dc369943ed",
+    "revision": 1,
+    "model": "cpw-swin-v5",
+    "pred_kw": 24.424406051635742,
+    "pred_veh": 1.77227783203125,
+    "city_pred_kw": 193834.78982577007,
+    "slot_scored": 4022,
+    "wape": 0.39900566208631955,
+    "day_scored": 451070
+  },
+  "old_snapshot_after_commit": {
+    "rid": "cpw-dws-v5-20260907-63dc369943ed",
+    "revision": 1,
+    "model": "cpw-swin-v5",
+    "pred_kw": 24.424406051635742,
+    "pred_veh": 1.77227783203125,
+    "city_pred_kw": 193834.78982577007,
+    "slot_scored": 4022,
+    "wape": 0.39900566208631955,
+    "day_scored": 451070
+  },
+  "published": {
+    "rid": "full82-20260907-acbc10f102c153c4",
+    "revision": 2,
+    "model": "cpw-swin-full82-v1",
+    "pred_kw": 22.642240524291992,
+    "pred_veh": 2.0520846843719482,
+    "city_pred_kw": 187966.50217543682,
+    "slot_scored": 3880,
+    "wape": 0.3988988571177208,
+    "day_scored": 436371
+  },
+  "stale_writer_rejected": true,
+  "api": [
+    {
+      "port": 8320,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_119",
+      "slot": 1,
+      "status": "ok",
+      "pred_kw": 4.574300765991211,
+      "reported_types": null
+    },
+    {
+      "port": 8320,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_119",
+      "slot": 73,
+      "status": "ok",
+      "pred_kw": 24.424406051635742,
+      "reported_types": null
+    },
+    {
+      "port": 8320,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_132",
+      "slot": 96,
+      "status": "ok",
+      "pred_kw": 5.746127128601074,
+      "reported_types": null
+    },
+    {
+      "port": 8320,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_121",
+      "slot": 86,
+      "status": "ok",
+      "pred_kw": 0.007703971117734909,
+      "reported_types": null
+    },
+    {
+      "port": 8320,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_119",
+      "slot": 56,
+      "status": "ok",
+      "pred_kw": 0.008110379800200462,
+      "reported_types": null
+    },
+    {
+      "port": 8320,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_162",
+      "slot": 23,
+      "status": "ok",
+      "pred_kw": 7.327199459075928,
+      "reported_types": null
+    },
+    {
+      "port": 8320,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_119",
+      "slot": 1,
+      "status": "ok",
+      "pred_kw": 4.574300765991211,
+      "reported_types": null
+    },
+    {
+      "port": 8320,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_119",
+      "slot": 1,
+      "status": "ok",
+      "pred_kw": 4.48704195022583,
+      "reported_types": 3
+    },
+    {
+      "port": 8320,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_119",
+      "slot": 73,
+      "status": "ok",
+      "pred_kw": 22.642240524291992,
+      "reported_types": 5
+    },
+    {
+      "port": 8320,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_132",
+      "slot": 96,
+      "status": "ok",
+      "pred_kw": 5.8189544677734375,
+      "reported_types": 4
+    },
+    {
+      "port": 8320,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_121",
+      "slot": 86,
+      "status": "missing",
+      "pred_kw": null,
+      "reported_types": 0
+    },
+    {
+      "port": 8320,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_119",
+      "slot": 56,
+      "status": "partial",
+      "pred_kw": null,
+      "reported_types": 3
+    },
+    {
+      "port": 8320,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_162",
+      "slot": 23,
+      "status": "partial",
+      "pred_kw": 7.0341033935546875,
+      "reported_types": 0
+    },
+    {
+      "port": 8320,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_119",
+      "slot": 1,
+      "status": "ok",
+      "pred_kw": 4.48704195022583,
+      "reported_types": 3
+    },
+    {
+      "port": 8320,
+      "path": "metrics",
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "rows": 1
+    },
+    {
+      "port": 8320,
+      "path": "series",
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "rows": 96
+    },
+    {
+      "port": 8320,
+      "path": "grids/100_119",
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "rows": 96
+    },
+    {
+      "port": 8197,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_119",
+      "slot": 1,
+      "status": "ok",
+      "pred_kw": 4.574300765991211,
+      "reported_types": null
+    },
+    {
+      "port": 8197,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_119",
+      "slot": 73,
+      "status": "ok",
+      "pred_kw": 24.424406051635742,
+      "reported_types": null
+    },
+    {
+      "port": 8197,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_132",
+      "slot": 96,
+      "status": "ok",
+      "pred_kw": 5.746127128601074,
+      "reported_types": null
+    },
+    {
+      "port": 8197,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_121",
+      "slot": 86,
+      "status": "ok",
+      "pred_kw": 0.007703971117734909,
+      "reported_types": null
+    },
+    {
+      "port": 8197,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_119",
+      "slot": 56,
+      "status": "ok",
+      "pred_kw": 0.008110379800200462,
+      "reported_types": null
+    },
+    {
+      "port": 8197,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_162",
+      "slot": 23,
+      "status": "ok",
+      "pred_kw": 7.327199459075928,
+      "reported_types": null
+    },
+    {
+      "port": 8197,
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "grid": "100_119",
+      "slot": 1,
+      "status": "ok",
+      "pred_kw": 4.574300765991211,
+      "reported_types": null
+    },
+    {
+      "port": 8197,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_119",
+      "slot": 1,
+      "status": "ok",
+      "pred_kw": 4.48704195022583,
+      "reported_types": 3
+    },
+    {
+      "port": 8197,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_119",
+      "slot": 73,
+      "status": "ok",
+      "pred_kw": 22.642240524291992,
+      "reported_types": 5
+    },
+    {
+      "port": 8197,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_132",
+      "slot": 96,
+      "status": "ok",
+      "pred_kw": 5.8189544677734375,
+      "reported_types": 4
+    },
+    {
+      "port": 8197,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_121",
+      "slot": 86,
+      "status": "missing",
+      "pred_kw": null,
+      "reported_types": 0
+    },
+    {
+      "port": 8197,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_119",
+      "slot": 56,
+      "status": "partial",
+      "pred_kw": null,
+      "reported_types": 3
+    },
+    {
+      "port": 8197,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_162",
+      "slot": 23,
+      "status": "partial",
+      "pred_kw": 7.0341033935546875,
+      "reported_types": 0
+    },
+    {
+      "port": 8197,
+      "release": "full82-20260907-acbc10f102c153c4",
+      "grid": "100_119",
+      "slot": 1,
+      "status": "ok",
+      "pred_kw": 4.48704195022583,
+      "reported_types": 3
+    },
+    {
+      "port": 8197,
+      "path": "metrics",
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "rows": 1
+    },
+    {
+      "port": 8197,
+      "path": "series",
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "rows": 96
+    },
+    {
+      "port": 8197,
+      "path": "grids/100_119",
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "rows": 96
+    }
+  ],
+  "restored": {
+    "rid": "cpw-dws-v5-20260907-63dc369943ed",
+    "revision": 3,
+    "model": "cpw-swin-v5",
+    "pred_kw": 24.424406051635742,
+    "pred_veh": 1.77227783203125,
+    "city_pred_kw": 193834.78982577007,
+    "slot_scored": 4022,
+    "wape": 0.39900566208631955,
+    "day_scored": 451070
+  },
+  "official_after": {
+    "ads_forecast": {
+      "rows": 480000,
+      "sha256": "80a1e7d00628ab3ca4f5807c21c76019b936dd5053f6b21e13f104b9ffad1b23"
+    },
+    "ads_forecast_series": {
+      "rows": 96,
+      "sha256": "70be758e39c45a87e374d422f54fbf25388319006f4307176883ab16b552047c"
+    },
+    "ads_forecast_metrics": {
+      "rows": 1,
+      "sha256": "6facd74fc131878d279b728034b2503c47e9c368efae5c30be9e1866d8011af6"
+    }
+  },
+  "ended": "2026-12-29T03:08:25.638063+00:00",
+  "passed": true,
+  "script_sha256": "985fa20140bd64c923011b89b9e20a8585c25f51e72fbf67fc06c389afc114b0"
+}

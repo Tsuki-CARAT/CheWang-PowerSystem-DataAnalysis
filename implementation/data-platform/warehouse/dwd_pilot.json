@@ -1,0 +1,93 @@
+{
+  "verified": true,
+  "metrics": {
+    "20260907": {
+      "keyed": 5205111,
+      "vehicle_duplicate": 2079,
+      "bad_after_dedup": 2082,
+      "vehicle_clean": 5203029,
+      "invalid_vehicle": 0,
+      "vehicle_bad_time": 0,
+      "power_rows": 2606433,
+      "power_duplicates": 0,
+      "negative_power": 23,
+      "power_dirty": 23,
+      "pile_rows": 458400,
+      "pile_duplicates": 0,
+      "wide_dirty": 43,
+      "long_rows": 5500800,
+      "negative_fields": 59,
+      "imbalance": 0,
+      "over_fields": 634,
+      "missing_rate_kw": 0,
+      "aligned": 458400,
+      "matched": 451542,
+      "three_sides": 444725,
+      "mismatch": 0,
+      "negative_pile": 43,
+      "over_rating": 436,
+      "missing_power": 6858,
+      "missing_vehicle": 6909,
+      "missing_null_error": 0,
+      "dirty_aligned": 479,
+      "audit_rows": 18644,
+      "bad_id_keys": 2082,
+      "audit_dup": 2079,
+      "audit_neg_load": 23,
+      "audit_neg_pile": 59,
+      "audit_diff": 0,
+      "dwd_vehicle_15min_key_errors": 0,
+      "dwd_power_15min_key_errors": 0,
+      "dwd_pile_15min_key_errors": 0,
+      "tri_aligned_key_errors": 0,
+      "dwd_pile_long_key_errors": 0,
+      "vehicle_rows": 5207190
+    }
+  },
+  "signatures": {
+    "20260907": {
+      "vehicle_keyed": [
+        "-3298669823533",
+        "-2147481285",
+        "2147483551"
+      ],
+      "dwd_vehicle_15min": [
+        "1130142563051",
+        "-2147483529",
+        "2147481398"
+      ],
+      "dwd_power_15min": [
+        "126888668907",
+        "-2147483215",
+        "2147480336"
+      ],
+      "dwd_pile_15min": [
+        "298037485160",
+        "-2147474192",
+        "2147479864"
+      ],
+      "dwd_pile_long": [
+        "-1433964755527",
+        "-2147482938",
+        "2147483598"
+      ],
+      "tri_aligned": [
+        "-496110640723",
+        "-2147463397",
+        "2147475623"
+      ],
+      "dwd_quality_audit": [
+        "338768291608",
+        "-2147237579",
+        "2147145826"
+      ],
+      "dwd_vehicle_15min_keys": [],
+      "dwd_power_15min_keys": [],
+      "dwd_pile_15min_keys": [],
+      "tri_aligned_keys": [],
+      "dwd_pile_long_keys": []
+    }
+  },
+  "discrepancies": {},
+  "evaluated_at": "2026-12-28T09:11:21.983590+00:00"
+}

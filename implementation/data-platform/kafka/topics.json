@@ -1,0 +1,57 @@
+{
+  "cpw-vehicle": {
+    "partitions": [
+      0,
+      1,
+      2
+    ],
+    "replication_factor": 1,
+    "message.timestamp.type": "LogAppendTime",
+    "retention.ms": "86400000",
+    "retention.bytes": "536870912"
+  },
+  "cpw-power": {
+    "partitions": [
+      0,
+      1,
+      2
+    ],
+    "replication_factor": 1,
+    "message.timestamp.type": "LogAppendTime",
+    "retention.ms": "86400000",
+    "retention.bytes": "536870912"
+  },
+  "cpw-pile": {
+    "partitions": [
+      0,
+      1,
+      2
+    ],
+    "replication_factor": 1,
+    "message.timestamp.type": "LogAppendTime",
+    "retention.ms": "86400000",
+    "retention.bytes": "536870912"
+  },
+  "cpw-window-agg": {
+    "partitions": [
+      0,
+      1,
+      2
+    ],
+    "replication_factor": 1,
+    "message.timestamp.type": "LogAppendTime",
+    "retention.ms": "86400000",
+    "retention.bytes": "536870912"
+  },
+  "cpw-alert": {
+    "partitions": [
+      0,
+      1,
+      2
+    ],
+    "replication_factor": 1,
+    "message.timestamp.type": "LogAppendTime",
+    "retention.ms": "86400000",
+    "retention.bytes": "536870912"
+  }
+}

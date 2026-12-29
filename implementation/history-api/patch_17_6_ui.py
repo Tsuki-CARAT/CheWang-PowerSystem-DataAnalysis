@@ -1,0 +1,18 @@
+from pathlib import Path
+p=Path("forecast.py")
+s=p.read_text(encoding="utf-8").replace('model_version=MODEL, model="Swin-MoE v5", placeholder=False, row_count=count,','model="Swin-MoE v5", row_count=count,').replace('generated_at=report["evaluated_at"], trained_at=report["trained_at"],','generated_at=report["evaluated_at"],')
+p.write_text(s,encoding="utf-8")
+p=Path("../../../CPW-Frontend-Integration/preparation/dashboard/web/src/Forecast.vue")
+s=p.read_text(encoding="utf-8")
+s=s.replace('horizon: 4,','horizon: 4,\n        mode: queue.value === 80 ? "official" : "trial",')
+s=s.replace('const alerts = computed', 'const trial = computed(() => queue.value !== 80);\nconst alerts = computed')
+s=s.replace('未来一小时 <em', '未来一小时 <em v-if="trial">阈值试算 · 不修改正式规则</em><em')
+s=s.replace('v-model.number.lazy="over"','v-model.number.lazy="over"\n            disabled\n            title="正式 P0 固定为 90%"')
+s=s.replace('max="200" v-model.number.lazy="queue"', 'max="100" min="1" v-model.number.lazy="queue"')
+s=s.replace('type="number" min="0" max="100" min="1"', 'type="number" min="1" max="100"')
+s=s.replace('          />%　预测充电车', '          />%（P0 固定）　预测充电车')
+s=s.replace('v-model.number.lazy="queue" />%', 'v-model.number.lazy="queue" />%\n          <small>默认 80%，调整仅用于本次试算</small>')
+s=s.replace('return { ...a, level, key: [p.dt, a.slot, a.grid_id, level].join("-") };','return { ...a, level, key: [p.fc?.meta?.release_id || p.fc?.model_version, p.dt, p.slot, a.horizon, a.slot, a.grid_id, level, over.value, queue.value].join("-") };')
+# Failed requests clear the alerts already, do not substitute a stale response.
+s=s.replace('        if (Array.isArray(p.fc.alerts)) list.value = p.fc.alerts;\n        else err.value = true;', '        err.value = true;')
+p.write_text(s,encoding="utf-8")

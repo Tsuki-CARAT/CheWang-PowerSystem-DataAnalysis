@@ -1,0 +1,162 @@
+{
+  "comparisons": [
+    {
+      "slot": 69,
+      "grids": 5000,
+      "err_ticks": "0",
+      "err_charge_load": "0",
+      "err_veh": "0",
+      "err_chg_veh": "0",
+      "err_avg_soc": "0",
+      "err_online_piles": "0",
+      "err_pile_power": "0",
+      "err_pile_occupied": "0",
+      "err_pile_free": "0",
+      "err_station_load": "0",
+      "err_pv_gen": "0",
+      "err_missing_power": "0",
+      "err_missing_vehicle": "0",
+      "err_missing_pile": "0"
+    },
+    {
+      "slot": 70,
+      "grids": 5000,
+      "err_ticks": "0",
+      "err_charge_load": "0",
+      "err_veh": "0",
+      "err_chg_veh": "0",
+      "err_avg_soc": "0",
+      "err_online_piles": "0",
+      "err_pile_power": "0",
+      "err_pile_occupied": "0",
+      "err_pile_free": "0",
+      "err_station_load": "0",
+      "err_pv_gen": "0",
+      "err_missing_power": "0",
+      "err_missing_vehicle": "0",
+      "err_missing_pile": "0"
+    },
+    {
+      "slot": 71,
+      "grids": 5000,
+      "err_ticks": "0",
+      "err_charge_load": "0",
+      "err_veh": "0",
+      "err_chg_veh": "0",
+      "err_avg_soc": "0",
+      "err_online_piles": "0",
+      "err_pile_power": "0",
+      "err_pile_occupied": "0",
+      "err_pile_free": "0",
+      "err_station_load": "0",
+      "err_pv_gen": "0",
+      "err_missing_power": "0",
+      "err_missing_vehicle": "0",
+      "err_missing_pile": "0"
+    },
+    {
+      "slot": 72,
+      "grids": 5000,
+      "err_ticks": "0",
+      "err_charge_load": "0",
+      "err_veh": "0",
+      "err_chg_veh": "0",
+      "err_avg_soc": "0",
+      "err_online_piles": "0",
+      "err_pile_power": "0",
+      "err_pile_occupied": "0",
+      "err_pile_free": "0",
+      "err_station_load": "0",
+      "err_pv_gen": "0",
+      "err_missing_power": "0",
+      "err_missing_vehicle": "0",
+      "err_missing_pile": "0"
+    }
+  ],
+  "alerts": [
+    {
+      "window_start": "2026-09-07 17:00:00",
+      "rule_id": "R-MISSING",
+      "n": 1
+    },
+    {
+      "window_start": "2026-09-07 17:00:00",
+      "rule_id": "R-OVERLOAD",
+      "n": 994
+    },
+    {
+      "window_start": "2026-09-07 17:15:00",
+      "rule_id": "R-MISSING",
+      "n": 1
+    },
+    {
+      "window_start": "2026-09-07 17:15:00",
+      "rule_id": "R-OVERLOAD",
+      "n": 1043
+    },
+    {
+      "window_start": "2026-09-07 17:30:00",
+      "rule_id": "R-MISSING",
+      "n": 1
+    },
+    {
+      "window_start": "2026-09-07 17:30:00",
+      "rule_id": "R-OVERLOAD",
+      "n": 1095
+    },
+    {
+      "window_start": "2026-09-07 17:45:00",
+      "rule_id": "R-MISSING",
+      "n": 1
+    },
+    {
+      "window_start": "2026-09-07 17:45:00",
+      "rule_id": "R-OVERLOAD",
+      "n": 1122
+    }
+  ],
+  "windows": [
+    {
+      "slot": 71,
+      "poll_max_ms": 4021,
+      "first_map_response_ms": 1872,
+      "realtime": {
+        "charge_load": 196728.4,
+        "veh": 395467.0,
+        "chg_veh": 16221.0,
+        "online_piles": 45782.0,
+        "missing_grids": 889,
+        "missing_ratio": 0.1778,
+        "alert_count": 1096
+      },
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    {
+      "slot": 72,
+      "poll_max_ms": 4025,
+      "first_map_response_ms": 2429,
+      "realtime": {
+        "charge_load": 204550.6,
+        "veh": 412834.0,
+        "chg_veh": 17030.0,
+        "online_piles": 45716.0,
+        "missing_grids": 880,
+        "missing_ratio": 0.176,
+        "alert_count": 1123
+      },
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    }
+  ],
+  "map_median_ms": 77.0,
+  "map_max_ms": 87,
+  "map_slot": 72,
+  "passed": true
+}

@@ -1,0 +1,15 @@
+{
+  "replayed_to_kafka": false,
+  "matches": true,
+  "ordered_partition_hashes": {
+    "cpw-vehicle_0": "9956028f24ec4f4161db148d980bd02524b9925fd990cb422a1fdaf466582ce9",
+    "cpw-vehicle_1": "98d40c5e35f9025c477b480ff79d0192f27f65962c79df8af54c195b25b940fc",
+    "cpw-vehicle_2": "3b0b14ef7ccf2d9af460c87991452b00fc92e14528c97518945cd8b4ae219a83",
+    "cpw-power_0": "803bfdba251d344b8d4f230734e4deff3ead1c02188b05877a41fe339a5b7ffc",
+    "cpw-power_1": "9662ca82609cc44d436047cce99f89fa984b76ce0da049de68603c13ded323e9",
+    "cpw-power_2": "60f809369432ab468296ca8fb6edf5fec3e7b7139bd81bb61ca6bdb9e57d822f",
+    "cpw-pile_0": "7d395fd40ea1ffebfd8b97e7bc1fe93f66b088bdde95303167d78fdf3c9ddd7d",
+    "cpw-pile_1": "72921f622a143e8a780924466093e14e5ea271017ca95a11412cbf77c17fb403",
+    "cpw-pile_2": "983f805cae44309b8a41ff1c6bddb63bdc0fcb6fba562ede868b13a4bfcb4c8d"
+  }
+}

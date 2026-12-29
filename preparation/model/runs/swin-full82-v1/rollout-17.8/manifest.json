@@ -1,0 +1,541 @@
+{
+  "model_version": "cpw-swin-full82-v1",
+  "scenario": true,
+  "trained_at": "2026-12-29T02:36:45.517935+00:00",
+  "generated_at": "2026-12-29T02:58:16.023750+00:00",
+  "input_schema": "cpw-dws-inference-v1",
+  "source": "cpw_dws.dws_model_82",
+  "dataset_id": "cpw-dws-82-e89ecdfc746a",
+  "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+  "weight_sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+  "h1_sha256": "b785a13578eaf42dfb0e54e118778469bc247685746144710183d3fa5c331c0f",
+  "archive_sha256": "acbc10f102c153c437e1d26ac5e264a94f57142fd7d4de7101c47ad1269f264e",
+  "generator_sha256": "879aacc4c00082e0f6b9a65b84e3c1d2e2bd633f981b1bc2a350b78f51a80dc2",
+  "reference_release": "cpw-dws-v5-20260907-63dc369943ed",
+  "release_id": "full82-20260907-acbc10f102c153c4",
+  "date": "2026-09-07",
+  "leads": [
+    {
+      "lead": 1,
+      "minutes": 15,
+      "in_day": 480000,
+      "out_of_day": 0,
+      "complete": 444227,
+      "missing_either": 35773,
+      "missing_load": 28945,
+      "missing_cars": 29024,
+      "normal": 439797,
+      "overload": 352,
+      "queue": 4198,
+      "both": 70,
+      "alerts": 4480,
+      "unknown_without_hit": 35723,
+      "load": {
+        "candidate": {
+          "n": 436371,
+          "WAPE": 0.3988988571177208,
+          "MAE": 8.304628367548181,
+          "RMSE": 19.77942801393397
+        },
+        "v5_common": {
+          "n": 436371,
+          "WAPE": 0.3990477287865485,
+          "MAE": 8.307727709303641,
+          "RMSE": 19.73844847731985
+        },
+        "event": {
+          "valid_actual": 451070,
+          "paired": 436371,
+          "missing_prediction": 14699,
+          "observed_all": 481,
+          "observed_paired": 469,
+          "predicted_paired": 339,
+          "hits": 224,
+          "false_positive": 115,
+          "false_negative_paired": 245,
+          "precision": 0.6607669616519174,
+          "recall": 0.47761194029850745,
+          "recall_including_missing": 0.4656964656964657
+        },
+        "v5_common_event": {
+          "valid_actual": 436371,
+          "paired": 436371,
+          "missing_prediction": 0,
+          "observed_all": 469,
+          "observed_paired": 469,
+          "predicted_paired": 355,
+          "hits": 223,
+          "false_positive": 132,
+          "false_negative_paired": 246,
+          "precision": 0.6281690140845071,
+          "recall": 0.47547974413646055,
+          "recall_including_missing": 0.47547974413646055
+        },
+        "v5_all_event": {
+          "valid_actual": 451070,
+          "paired": 451070,
+          "missing_prediction": 0,
+          "observed_all": 481,
+          "observed_paired": 481,
+          "predicted_paired": 366,
+          "hits": 231,
+          "false_positive": 135,
+          "false_negative_paired": 250,
+          "precision": 0.6311475409836066,
+          "recall": 0.4802494802494803,
+          "recall_including_missing": 0.4802494802494803
+        }
+      },
+      "vehicles": {
+        "candidate": {
+          "n": 436779,
+          "WAPE": 0.34023392908288,
+          "MAE": 0.6932264649770961,
+          "RMSE": 1.1672673909123081
+        },
+        "v5_common": {
+          "n": 436779,
+          "WAPE": 0.31686113188748594,
+          "MAE": 0.6456044020627217,
+          "RMSE": 1.008742535584526
+        },
+        "event": {
+          "valid_actual": 451012,
+          "paired": 436779,
+          "missing_prediction": 14233,
+          "observed_all": 7328,
+          "observed_paired": 7164,
+          "predicted_paired": 4108,
+          "hits": 2776,
+          "false_positive": 1332,
+          "false_negative_paired": 4388,
+          "precision": 0.6757546251217137,
+          "recall": 0.38749302065884983,
+          "recall_including_missing": 0.37882096069869
+        },
+        "v5_common_event": {
+          "valid_actual": 436779,
+          "paired": 436779,
+          "missing_prediction": 0,
+          "observed_all": 7164,
+          "observed_paired": 7164,
+          "predicted_paired": 4907,
+          "hits": 3475,
+          "false_positive": 1432,
+          "false_negative_paired": 3689,
+          "precision": 0.708171999184838,
+          "recall": 0.4850642099385818,
+          "recall_including_missing": 0.4850642099385818
+        },
+        "v5_all_event": {
+          "valid_actual": 451012,
+          "paired": 451012,
+          "missing_prediction": 0,
+          "observed_all": 7328,
+          "observed_paired": 7328,
+          "predicted_paired": 5002,
+          "hits": 3552,
+          "false_positive": 1450,
+          "false_negative_paired": 3776,
+          "precision": 0.7101159536185526,
+          "recall": 0.4847161572052402,
+          "recall_including_missing": 0.4847161572052402
+        }
+      }
+    },
+    {
+      "lead": 2,
+      "minutes": 30,
+      "in_day": 475000,
+      "out_of_day": 5000,
+      "complete": 439526,
+      "missing_either": 35474,
+      "missing_load": 28741,
+      "missing_cars": 28801,
+      "normal": 435087,
+      "overload": 356,
+      "queue": 4215,
+      "both": 77,
+      "alerts": 4494,
+      "unknown_without_hit": 35419,
+      "load": {
+        "candidate": {
+          "n": 430904,
+          "WAPE": 0.3989273767741725,
+          "MAE": 8.367688831078043,
+          "RMSE": 19.87430085395969
+        },
+        "v5_common": {
+          "n": 430904,
+          "WAPE": 0.39945954068628003,
+          "MAE": 8.378851218727778,
+          "RMSE": 19.859216540865027
+        },
+        "event": {
+          "valid_actual": 446268,
+          "paired": 430904,
+          "missing_prediction": 15364,
+          "observed_all": 480,
+          "observed_paired": 469,
+          "predicted_paired": 341,
+          "hits": 225,
+          "false_positive": 116,
+          "false_negative_paired": 244,
+          "precision": 0.6598240469208211,
+          "recall": 0.47974413646055436,
+          "recall_including_missing": 0.46875
+        },
+        "v5_common_event": {
+          "valid_actual": 430904,
+          "paired": 430904,
+          "missing_prediction": 0,
+          "observed_all": 469,
+          "observed_paired": 469,
+          "predicted_paired": 356,
+          "hits": 226,
+          "false_positive": 130,
+          "false_negative_paired": 243,
+          "precision": 0.6348314606741573,
+          "recall": 0.48187633262260127,
+          "recall_including_missing": 0.48187633262260127
+        },
+        "v5_all_event": {
+          "valid_actual": 446268,
+          "paired": 446268,
+          "missing_prediction": 0,
+          "observed_all": 480,
+          "observed_paired": 480,
+          "predicted_paired": 368,
+          "hits": 234,
+          "false_positive": 134,
+          "false_negative_paired": 246,
+          "precision": 0.6358695652173914,
+          "recall": 0.4875,
+          "recall_including_missing": 0.4875
+        }
+      },
+      "vehicles": {
+        "candidate": {
+          "n": 431371,
+          "WAPE": 0.3404768662246781,
+          "MAE": 0.6933582158976803,
+          "RMSE": 1.1688341154342903
+        },
+        "v5_common": {
+          "n": 431371,
+          "WAPE": 0.31686588316208,
+          "MAE": 0.6452760384698889,
+          "RMSE": 1.0089565330116201
+        },
+        "event": {
+          "valid_actual": 446231,
+          "paired": 431371,
+          "missing_prediction": 14860,
+          "observed_all": 7258,
+          "observed_paired": 7072,
+          "predicted_paired": 4091,
+          "hits": 2776,
+          "false_positive": 1315,
+          "false_negative_paired": 4296,
+          "precision": 0.6785626986066976,
+          "recall": 0.3925339366515837,
+          "recall_including_missing": 0.3824745108845412
+        },
+        "v5_common_event": {
+          "valid_actual": 431371,
+          "paired": 431371,
+          "missing_prediction": 0,
+          "observed_all": 7072,
+          "observed_paired": 7072,
+          "predicted_paired": 4852,
+          "hits": 3434,
+          "false_positive": 1418,
+          "false_negative_paired": 3638,
+          "precision": 0.7077493816982687,
+          "recall": 0.4855769230769231,
+          "recall_including_missing": 0.4855769230769231
+        },
+        "v5_all_event": {
+          "valid_actual": 446231,
+          "paired": 446231,
+          "missing_prediction": 0,
+          "observed_all": 7258,
+          "observed_paired": 7258,
+          "predicted_paired": 4979,
+          "hits": 3528,
+          "false_positive": 1451,
+          "false_negative_paired": 3730,
+          "precision": 0.7085760192809801,
+          "recall": 0.4860843207495178,
+          "recall_including_missing": 0.4860843207495178
+        }
+      }
+    },
+    {
+      "lead": 3,
+      "minutes": 45,
+      "in_day": 470000,
+      "out_of_day": 10000,
+      "complete": 434809,
+      "missing_either": 35191,
+      "missing_load": 28561,
+      "missing_cars": 28569,
+      "normal": 430333,
+      "overload": 362,
+      "queue": 4263,
+      "both": 91,
+      "alerts": 4534,
+      "unknown_without_hit": 35133,
+      "load": {
+        "candidate": {
+          "n": 425495,
+          "WAPE": 0.3984835216893088,
+          "MAE": 8.423371778263302,
+          "RMSE": 19.957696694754077
+        },
+        "v5_common": {
+          "n": 425495,
+          "WAPE": 0.39901485500221257,
+          "MAE": 8.434603404639699,
+          "RMSE": 19.94355535634894
+        },
+        "event": {
+          "valid_actual": 441473,
+          "paired": 425495,
+          "missing_prediction": 15978,
+          "observed_all": 480,
+          "observed_paired": 462,
+          "predicted_paired": 343,
+          "hits": 225,
+          "false_positive": 118,
+          "false_negative_paired": 237,
+          "precision": 0.6559766763848397,
+          "recall": 0.487012987012987,
+          "recall_including_missing": 0.46875
+        },
+        "v5_common_event": {
+          "valid_actual": 425495,
+          "paired": 425495,
+          "missing_prediction": 0,
+          "observed_all": 462,
+          "observed_paired": 462,
+          "predicted_paired": 353,
+          "hits": 224,
+          "false_positive": 129,
+          "false_negative_paired": 238,
+          "precision": 0.6345609065155807,
+          "recall": 0.48484848484848486,
+          "recall_including_missing": 0.48484848484848486
+        },
+        "v5_all_event": {
+          "valid_actual": 441473,
+          "paired": 441473,
+          "missing_prediction": 0,
+          "observed_all": 480,
+          "observed_paired": 480,
+          "predicted_paired": 368,
+          "hits": 234,
+          "false_positive": 134,
+          "false_negative_paired": 246,
+          "precision": 0.6358695652173914,
+          "recall": 0.4875,
+          "recall_including_missing": 0.4875
+        }
+      },
+      "vehicles": {
+        "candidate": {
+          "n": 426033,
+          "WAPE": 0.3380413084318558,
+          "MAE": 0.6883939846254312,
+          "RMSE": 1.151215067029478
+        },
+        "v5_common": {
+          "n": 426033,
+          "WAPE": 0.31687775114930283,
+          "MAE": 0.6452960993575954,
+          "RMSE": 1.0094705328817626
+        },
+        "event": {
+          "valid_actual": 441482,
+          "paired": 426033,
+          "missing_prediction": 15449,
+          "observed_all": 7186,
+          "observed_paired": 7000,
+          "predicted_paired": 4112,
+          "hits": 2785,
+          "false_positive": 1327,
+          "false_negative_paired": 4215,
+          "precision": 0.6772859922178989,
+          "recall": 0.39785714285714285,
+          "recall_including_missing": 0.38755914277762316
+        },
+        "v5_common_event": {
+          "valid_actual": 426033,
+          "paired": 426033,
+          "missing_prediction": 0,
+          "observed_all": 7000,
+          "observed_paired": 7000,
+          "predicted_paired": 4826,
+          "hits": 3413,
+          "false_positive": 1413,
+          "false_negative_paired": 3587,
+          "precision": 0.707210940737671,
+          "recall": 0.48757142857142854,
+          "recall_including_missing": 0.48757142857142854
+        },
+        "v5_all_event": {
+          "valid_actual": 441482,
+          "paired": 441482,
+          "missing_prediction": 0,
+          "observed_all": 7186,
+          "observed_paired": 7186,
+          "predicted_paired": 4944,
+          "hits": 3503,
+          "false_positive": 1441,
+          "false_negative_paired": 3683,
+          "precision": 0.7085355987055016,
+          "recall": 0.48747564709156693,
+          "recall_including_missing": 0.48747564709156693
+        }
+      }
+    },
+    {
+      "lead": 4,
+      "minutes": 60,
+      "in_day": 465000,
+      "out_of_day": 15000,
+      "complete": 430106,
+      "missing_either": 34894,
+      "missing_load": 28374,
+      "missing_cars": 28338,
+      "normal": 425550,
+      "overload": 362,
+      "queue": 4329,
+      "both": 86,
+      "alerts": 4605,
+      "unknown_without_hit": 34845,
+      "load": {
+        "candidate": {
+          "n": 420053,
+          "WAPE": 0.3986086750083109,
+          "MAE": 8.490037580992293,
+          "RMSE": 20.051248393160567
+        },
+        "v5_common": {
+          "n": 420053,
+          "WAPE": 0.3990513834350848,
+          "MAE": 8.49946690708675,
+          "RMSE": 20.0325875449443
+        },
+        "event": {
+          "valid_actual": 436691,
+          "paired": 420053,
+          "missing_prediction": 16638,
+          "observed_all": 480,
+          "observed_paired": 466,
+          "predicted_paired": 335,
+          "hits": 221,
+          "false_positive": 114,
+          "false_negative_paired": 245,
+          "precision": 0.6597014925373135,
+          "recall": 0.4742489270386266,
+          "recall_including_missing": 0.46041666666666664
+        },
+        "v5_common_event": {
+          "valid_actual": 420053,
+          "paired": 420053,
+          "missing_prediction": 0,
+          "observed_all": 466,
+          "observed_paired": 466,
+          "predicted_paired": 347,
+          "hits": 223,
+          "false_positive": 124,
+          "false_negative_paired": 243,
+          "precision": 0.6426512968299711,
+          "recall": 0.47854077253218885,
+          "recall_including_missing": 0.47854077253218885
+        },
+        "v5_all_event": {
+          "valid_actual": 436691,
+          "paired": 436691,
+          "missing_prediction": 0,
+          "observed_all": 480,
+          "observed_paired": 480,
+          "predicted_paired": 368,
+          "hits": 234,
+          "false_positive": 134,
+          "false_negative_paired": 246,
+          "precision": 0.6358695652173914,
+          "recall": 0.4875,
+          "recall_including_missing": 0.4875
+        }
+      },
+      "vehicles": {
+        "candidate": {
+          "n": 420667,
+          "WAPE": 0.33843162373813146,
+          "MAE": 0.6886461293311948,
+          "RMSE": 1.1504599952564105
+        },
+        "v5_common": {
+          "n": 420667,
+          "WAPE": 0.3168681725702967,
+          "MAE": 0.6447684709205205,
+          "RMSE": 1.0091569247054561
+        },
+        "event": {
+          "valid_actual": 436757,
+          "paired": 420667,
+          "missing_prediction": 16090,
+          "observed_all": 7109,
+          "observed_paired": 6914,
+          "predicted_paired": 4140,
+          "hits": 2816,
+          "false_positive": 1324,
+          "false_negative_paired": 4098,
+          "precision": 0.6801932367149759,
+          "recall": 0.4072895574197281,
+          "recall_including_missing": 0.3961175974117316
+        },
+        "v5_common_event": {
+          "valid_actual": 420667,
+          "paired": 420667,
+          "missing_prediction": 0,
+          "observed_all": 6914,
+          "observed_paired": 6914,
+          "predicted_paired": 4776,
+          "hits": 3380,
+          "false_positive": 1396,
+          "false_negative_paired": 3534,
+          "precision": 0.7077051926298158,
+          "recall": 0.4888631761643043,
+          "recall_including_missing": 0.4888631761643043
+        },
+        "v5_all_event": {
+          "valid_actual": 436757,
+          "paired": 436757,
+          "missing_prediction": 0,
+          "observed_all": 7109,
+          "observed_paired": 7109,
+          "predicted_paired": 4895,
+          "hits": 3470,
+          "false_positive": 1425,
+          "false_negative_paired": 3639,
+          "precision": 0.7088866189989785,
+          "recall": 0.48811365874243917,
+          "recall_including_missing": 0.48811365874243917
+        }
+      }
+    }
+  ],
+  "interval_h1": [
+    -19.99071261706365,
+    20.435217766956903
+  ],
+  "method": "H1 frozen masked full82; H2-H4 recursive 82 channels with original input mask and prior days only",
+  "rules": {
+    "overload": 0.9,
+    "queue": 0.8,
+    "operator": ">"
+  }
+}

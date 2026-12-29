@@ -1,0 +1,816 @@
+{
+  "metrics": {
+    "grid_15min": {
+      "20260907": {
+        "rows": 480000.0,
+        "unique_keys": 480000.0,
+        "missing_power": 16791.0,
+        "missing_pile": 21600.0,
+        "missing_vehicle": 7163.0,
+        "missing_15min": 35275.0,
+        "dirty": 481.0,
+        "wh": 2465487450.0,
+        "errors": 0.0
+      },
+      "20260902": {
+        "rows": 480000.0,
+        "unique_keys": 480000.0,
+        "missing_power": 7175.0,
+        "missing_pile": 11742.0,
+        "missing_vehicle": 6945.0,
+        "missing_15min": 25419.0,
+        "dirty": 537.0,
+        "wh": 2569595975.0,
+        "errors": 0.0
+      },
+      "20260903": {
+        "rows": 480000.0,
+        "unique_keys": 480000.0,
+        "missing_power": 7223.0,
+        "missing_pile": 12159.0,
+        "missing_vehicle": 7311.0,
+        "missing_15min": 26200.0,
+        "dirty": 498.0,
+        "wh": 2545088125.0,
+        "errors": 0.0
+      },
+      "20260901": {
+        "rows": 480000.0,
+        "unique_keys": 480000.0,
+        "missing_power": 7163.0,
+        "missing_pile": 11479.0,
+        "missing_vehicle": 6517.0,
+        "missing_15min": 24740.0,
+        "dirty": 553.0,
+        "wh": 2566769075.0,
+        "errors": 0.0
+      },
+      "20260905": {
+        "rows": 480000.0,
+        "unique_keys": 480000.0,
+        "missing_power": 7174.0,
+        "missing_pile": 12862.0,
+        "missing_vehicle": 8597.0,
+        "missing_15min": 28086.0,
+        "dirty": 412.0,
+        "wh": 2100236150.0,
+        "errors": 0.0
+      },
+      "20260906": {
+        "rows": 480000.0,
+        "unique_keys": 480000.0,
+        "missing_power": 7172.0,
+        "missing_pile": 12527.0,
+        "missing_vehicle": 10106.0,
+        "missing_15min": 29243.0,
+        "dirty": 470.0,
+        "wh": 2089761450.0,
+        "errors": 0.0
+      },
+      "20260904": {
+        "rows": 480000.0,
+        "unique_keys": 480000.0,
+        "missing_power": 7222.0,
+        "missing_pile": 12606.0,
+        "missing_vehicle": 7182.0,
+        "missing_15min": 26556.0,
+        "dirty": 486.0,
+        "wh": 2565085600.0,
+        "errors": 0.0
+      }
+    },
+    "grid_heatmap": {
+      "20260901": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "wh": 2566769075.0,
+        "vehicles": 43003267.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "missing_power": 7163.0,
+        "missing_pile": 11479.0,
+        "missing_vehicle": 6517.0,
+        "missing_15min": 24740.0,
+        "dirty": 553.0,
+        "no_pile": 23110.0,
+        "errors": 0.0
+      },
+      "20260902": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "wh": 2569595975.0,
+        "vehicles": 42934533.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "missing_power": 7175.0,
+        "missing_pile": 11742.0,
+        "missing_vehicle": 6945.0,
+        "missing_15min": 25419.0,
+        "dirty": 537.0,
+        "no_pile": 23110.0,
+        "errors": 0.0
+      },
+      "20260903": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "wh": 2545088125.0,
+        "vehicles": 42783564.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "missing_power": 7223.0,
+        "missing_pile": 12159.0,
+        "missing_vehicle": 7311.0,
+        "missing_15min": 26200.0,
+        "dirty": 498.0,
+        "no_pile": 23110.0,
+        "errors": 0.0
+      },
+      "20260904": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "wh": 2565085600.0,
+        "vehicles": 42874630.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "missing_power": 7222.0,
+        "missing_pile": 12606.0,
+        "missing_vehicle": 7182.0,
+        "missing_15min": 26556.0,
+        "dirty": 486.0,
+        "no_pile": 23110.0,
+        "errors": 0.0
+      },
+      "20260905": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "wh": 2100236150.0,
+        "vehicles": 36591992.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "missing_power": 7174.0,
+        "missing_pile": 12862.0,
+        "missing_vehicle": 8597.0,
+        "missing_15min": 28086.0,
+        "dirty": 412.0,
+        "no_pile": 23110.0,
+        "errors": 0.0
+      },
+      "20260906": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "wh": 2089761450.0,
+        "vehicles": 36403230.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "missing_power": 7172.0,
+        "missing_pile": 12527.0,
+        "missing_vehicle": 10106.0,
+        "missing_15min": 29243.0,
+        "dirty": 470.0,
+        "no_pile": 23110.0,
+        "errors": 0.0
+      },
+      "20260907": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "wh": 2465487450.0,
+        "vehicles": 42798841.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "missing_power": 16791.0,
+        "missing_pile": 21600.0,
+        "missing_vehicle": 7163.0,
+        "missing_15min": 35275.0,
+        "dirty": 481.0,
+        "no_pile": 23110.0,
+        "errors": 0.0
+      }
+    },
+    "street_daily": {
+      "20260901": {
+        "rows": 226.0,
+        "unique_keys": 226.0,
+        "wh": 2566769075.0,
+        "vehicles": 43003267.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 226.0
+      },
+      "20260902": {
+        "rows": 226.0,
+        "unique_keys": 226.0,
+        "wh": 2569595975.0,
+        "vehicles": 42934533.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 226.0
+      },
+      "20260903": {
+        "rows": 226.0,
+        "unique_keys": 226.0,
+        "wh": 2545088125.0,
+        "vehicles": 42783564.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 226.0
+      },
+      "20260904": {
+        "rows": 226.0,
+        "unique_keys": 226.0,
+        "wh": 2565085600.0,
+        "vehicles": 42874630.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 226.0
+      },
+      "20260905": {
+        "rows": 226.0,
+        "unique_keys": 226.0,
+        "wh": 2100236150.0,
+        "vehicles": 36591992.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 226.0
+      },
+      "20260906": {
+        "rows": 226.0,
+        "unique_keys": 226.0,
+        "wh": 2089761450.0,
+        "vehicles": 36403230.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 226.0
+      },
+      "20260907": {
+        "rows": 226.0,
+        "unique_keys": 226.0,
+        "wh": 2465487450.0,
+        "vehicles": 42798841.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 226.0
+      }
+    },
+    "district_supply": {
+      "20260901": {
+        "rows": 16.0,
+        "unique_keys": 16.0,
+        "wh": 2566769075.0,
+        "vehicles": 43003267.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 16.0
+      },
+      "20260902": {
+        "rows": 16.0,
+        "unique_keys": 16.0,
+        "wh": 2569595975.0,
+        "vehicles": 42934533.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 16.0
+      },
+      "20260903": {
+        "rows": 16.0,
+        "unique_keys": 16.0,
+        "wh": 2545088125.0,
+        "vehicles": 42783564.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 16.0
+      },
+      "20260904": {
+        "rows": 16.0,
+        "unique_keys": 16.0,
+        "wh": 2565085600.0,
+        "vehicles": 42874630.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 16.0
+      },
+      "20260905": {
+        "rows": 16.0,
+        "unique_keys": 16.0,
+        "wh": 2100236150.0,
+        "vehicles": 36591992.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 16.0
+      },
+      "20260906": {
+        "rows": 16.0,
+        "unique_keys": 16.0,
+        "wh": 2089761450.0,
+        "vehicles": 36403230.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 16.0
+      },
+      "20260907": {
+        "rows": 16.0,
+        "unique_keys": 16.0,
+        "wh": 2465487450.0,
+        "vehicles": 42798841.0,
+        "capacity": 7176144.0,
+        "piles": 56708.0,
+        "ranks": 16.0
+      }
+    },
+    "street_series": {
+      "20260901": {
+        "rows": 21696.0,
+        "unique_keys": 21696.0,
+        "missing_power": 7163.0,
+        "missing_pile": 11479.0,
+        "missing_vehicle": 6517.0,
+        "missing_15min": 24740.0,
+        "dirty": 553.0,
+        "wh": 2566769075.0,
+        "vehicles": 43003267.0,
+        "errors": 0.0
+      },
+      "20260902": {
+        "rows": 21696.0,
+        "unique_keys": 21696.0,
+        "missing_power": 7175.0,
+        "missing_pile": 11742.0,
+        "missing_vehicle": 6945.0,
+        "missing_15min": 25419.0,
+        "dirty": 537.0,
+        "wh": 2569595975.0,
+        "vehicles": 42934533.0,
+        "errors": 0.0
+      },
+      "20260903": {
+        "rows": 21696.0,
+        "unique_keys": 21696.0,
+        "missing_power": 7223.0,
+        "missing_pile": 12159.0,
+        "missing_vehicle": 7311.0,
+        "missing_15min": 26200.0,
+        "dirty": 498.0,
+        "wh": 2545088125.0,
+        "vehicles": 42783564.0,
+        "errors": 0.0
+      },
+      "20260904": {
+        "rows": 21696.0,
+        "unique_keys": 21696.0,
+        "missing_power": 7222.0,
+        "missing_pile": 12606.0,
+        "missing_vehicle": 7182.0,
+        "missing_15min": 26556.0,
+        "dirty": 486.0,
+        "wh": 2565085600.0,
+        "vehicles": 42874630.0,
+        "errors": 0.0
+      },
+      "20260905": {
+        "rows": 21696.0,
+        "unique_keys": 21696.0,
+        "missing_power": 7174.0,
+        "missing_pile": 12862.0,
+        "missing_vehicle": 8597.0,
+        "missing_15min": 28086.0,
+        "dirty": 412.0,
+        "wh": 2100236150.0,
+        "vehicles": 36591992.0,
+        "errors": 0.0
+      },
+      "20260906": {
+        "rows": 21696.0,
+        "unique_keys": 21696.0,
+        "missing_power": 7172.0,
+        "missing_pile": 12527.0,
+        "missing_vehicle": 10106.0,
+        "missing_15min": 29243.0,
+        "dirty": 470.0,
+        "wh": 2089761450.0,
+        "vehicles": 36403230.0,
+        "errors": 0.0
+      },
+      "20260907": {
+        "rows": 21696.0,
+        "unique_keys": 21696.0,
+        "missing_power": 16791.0,
+        "missing_pile": 21600.0,
+        "missing_vehicle": 7163.0,
+        "missing_15min": 35275.0,
+        "dirty": 481.0,
+        "wh": 2465487450.0,
+        "vehicles": 42798841.0,
+        "errors": 0.0
+      }
+    },
+    "region_series": {
+      "20260901": {
+        "rows": 1632.0,
+        "unique_keys": 1632.0,
+        "wh": 2566769075.0,
+        "district_wh": 2566769075.0,
+        "vehicles": 43003267.0,
+        "city_rows": 96.0,
+        "errors": 0.0
+      },
+      "20260902": {
+        "rows": 1632.0,
+        "unique_keys": 1632.0,
+        "wh": 2569595975.0,
+        "district_wh": 2569595975.0,
+        "vehicles": 42934533.0,
+        "city_rows": 96.0,
+        "errors": 0.0
+      },
+      "20260903": {
+        "rows": 1632.0,
+        "unique_keys": 1632.0,
+        "wh": 2545088125.0,
+        "district_wh": 2545088125.0,
+        "vehicles": 42783564.0,
+        "city_rows": 96.0,
+        "errors": 0.0
+      },
+      "20260904": {
+        "rows": 1632.0,
+        "unique_keys": 1632.0,
+        "wh": 2565085600.0,
+        "district_wh": 2565085600.0,
+        "vehicles": 42874630.0,
+        "city_rows": 96.0,
+        "errors": 0.0
+      },
+      "20260905": {
+        "rows": 1632.0,
+        "unique_keys": 1632.0,
+        "wh": 2100236150.0,
+        "district_wh": 2100236150.0,
+        "vehicles": 36591992.0,
+        "city_rows": 96.0,
+        "errors": 0.0
+      },
+      "20260906": {
+        "rows": 1632.0,
+        "unique_keys": 1632.0,
+        "wh": 2089761450.0,
+        "district_wh": 2089761450.0,
+        "vehicles": 36403230.0,
+        "city_rows": 96.0,
+        "errors": 0.0
+      },
+      "20260907": {
+        "rows": 1632.0,
+        "unique_keys": 1632.0,
+        "wh": 2465487450.0,
+        "district_wh": 2465487450.0,
+        "vehicles": 42798841.0,
+        "city_rows": 96.0,
+        "errors": 0.0
+      }
+    },
+    "grid_gap": {
+      "20260901": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "top50": 50.0,
+        "no_pile_top": 0.0,
+        "idle50": 50.0,
+        "under_1pct": 2599.0,
+        "distinct_no_pile": 1107.0,
+        "p50": 9.0,
+        "p99": 127.54583333333342,
+        "errors": 0.0
+      },
+      "20260902": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "top50": 50.0,
+        "no_pile_top": 0.0,
+        "idle50": 50.0,
+        "under_1pct": 2594.0,
+        "distinct_no_pile": 1105.0,
+        "p50": 9.0,
+        "p99": 127.84270833333335,
+        "errors": 0.0
+      },
+      "20260903": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "top50": 50.0,
+        "no_pile_top": 0.0,
+        "idle50": 50.0,
+        "under_1pct": 2608.0,
+        "distinct_no_pile": 1106.0,
+        "p50": 9.0,
+        "p99": 127.19166666666676,
+        "errors": 0.0
+      },
+      "20260904": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "top50": 50.0,
+        "no_pile_top": 0.0,
+        "idle50": 50.0,
+        "under_1pct": 2596.0,
+        "distinct_no_pile": 1102.0,
+        "p50": 9.0,
+        "p99": 126.8708333333334,
+        "errors": 0.0
+      },
+      "20260905": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "top50": 50.0,
+        "no_pile_top": 0.0,
+        "idle50": 50.0,
+        "under_1pct": 2866.0,
+        "distinct_no_pile": 983.0,
+        "p50": 9.0,
+        "p99": 108.57604166666677,
+        "errors": 0.0
+      },
+      "20260906": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "top50": 50.0,
+        "no_pile_top": 0.0,
+        "idle50": 50.0,
+        "under_1pct": 2866.0,
+        "distinct_no_pile": 986.0,
+        "p50": 9.0,
+        "p99": 108.40520833333335,
+        "errors": 0.0
+      },
+      "20260907": {
+        "rows": 28110.0,
+        "unique_keys": 28110.0,
+        "top50": 50.0,
+        "no_pile_top": 0.0,
+        "idle50": 50.0,
+        "under_1pct": 2655.0,
+        "distinct_no_pile": 1107.0,
+        "p50": 9.0,
+        "p99": 127.6541666666667,
+        "errors": 0.0
+      }
+    },
+    "pile_structure": {
+      "20260901": {
+        "rows": 4.0,
+        "unique_keys": 4.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "shares": 1.0,
+        "capshares": 1.0,
+        "ac": 23772.0,
+        "ac_kw": 166404.0
+      },
+      "20260902": {
+        "rows": 4.0,
+        "unique_keys": 4.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "shares": 1.0,
+        "capshares": 1.0,
+        "ac": 23772.0,
+        "ac_kw": 166404.0
+      },
+      "20260903": {
+        "rows": 4.0,
+        "unique_keys": 4.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "shares": 1.0,
+        "capshares": 1.0,
+        "ac": 23772.0,
+        "ac_kw": 166404.0
+      },
+      "20260904": {
+        "rows": 4.0,
+        "unique_keys": 4.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "shares": 1.0,
+        "capshares": 1.0,
+        "ac": 23772.0,
+        "ac_kw": 166404.0
+      },
+      "20260905": {
+        "rows": 4.0,
+        "unique_keys": 4.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "shares": 1.0,
+        "capshares": 1.0,
+        "ac": 23772.0,
+        "ac_kw": 166404.0
+      },
+      "20260906": {
+        "rows": 4.0,
+        "unique_keys": 4.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "shares": 1.0,
+        "capshares": 1.0,
+        "ac": 23772.0,
+        "ac_kw": 166404.0
+      },
+      "20260907": {
+        "rows": 4.0,
+        "unique_keys": 4.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "shares": 1.0,
+        "capshares": 1.0,
+        "ac": 23772.0,
+        "ac_kw": 166404.0
+      }
+    },
+    "quality": {
+      "20260901": {
+        "rows": 96.0,
+        "unique_keys": 96.0,
+        "missing_power": 7163.0,
+        "missing_pile": 11479.0,
+        "missing_vehicle": 6517.0,
+        "missing_15min": 24740.0,
+        "dirty": 553.0,
+        "fault": 0.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260902": {
+        "rows": 96.0,
+        "unique_keys": 96.0,
+        "missing_power": 7175.0,
+        "missing_pile": 11742.0,
+        "missing_vehicle": 6945.0,
+        "missing_15min": 25419.0,
+        "dirty": 537.0,
+        "fault": 0.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260903": {
+        "rows": 96.0,
+        "unique_keys": 96.0,
+        "missing_power": 7223.0,
+        "missing_pile": 12159.0,
+        "missing_vehicle": 7311.0,
+        "missing_15min": 26200.0,
+        "dirty": 498.0,
+        "fault": 0.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260904": {
+        "rows": 96.0,
+        "unique_keys": 96.0,
+        "missing_power": 7222.0,
+        "missing_pile": 12606.0,
+        "missing_vehicle": 7182.0,
+        "missing_15min": 26556.0,
+        "dirty": 486.0,
+        "fault": 0.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260905": {
+        "rows": 96.0,
+        "unique_keys": 96.0,
+        "missing_power": 7174.0,
+        "missing_pile": 12862.0,
+        "missing_vehicle": 8597.0,
+        "missing_15min": 28086.0,
+        "dirty": 412.0,
+        "fault": 0.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260906": {
+        "rows": 96.0,
+        "unique_keys": 96.0,
+        "missing_power": 7172.0,
+        "missing_pile": 12527.0,
+        "missing_vehicle": 10106.0,
+        "missing_15min": 29243.0,
+        "dirty": 470.0,
+        "fault": 0.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260907": {
+        "rows": 96.0,
+        "unique_keys": 96.0,
+        "missing_power": 16791.0,
+        "missing_pile": 21600.0,
+        "missing_vehicle": 7163.0,
+        "missing_15min": 35275.0,
+        "dirty": 481.0,
+        "fault": 12.0,
+        "fault_missing": 10519.0,
+        "errors": 0.0
+      }
+    },
+    "kpi": {
+      "20260901": {
+        "rows": 1.0,
+        "unique_keys": 1.0,
+        "missing_power": 7163.0,
+        "missing_pile": 11479.0,
+        "missing_vehicle": 6517.0,
+        "missing_15min": 24740.0,
+        "dirty": 553.0,
+        "wh": 2566769075.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260902": {
+        "rows": 1.0,
+        "unique_keys": 1.0,
+        "missing_power": 7175.0,
+        "missing_pile": 11742.0,
+        "missing_vehicle": 6945.0,
+        "missing_15min": 25419.0,
+        "dirty": 537.0,
+        "wh": 2569595975.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260903": {
+        "rows": 1.0,
+        "unique_keys": 1.0,
+        "missing_power": 7223.0,
+        "missing_pile": 12159.0,
+        "missing_vehicle": 7311.0,
+        "missing_15min": 26200.0,
+        "dirty": 498.0,
+        "wh": 2545088125.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260904": {
+        "rows": 1.0,
+        "unique_keys": 1.0,
+        "missing_power": 7222.0,
+        "missing_pile": 12606.0,
+        "missing_vehicle": 7182.0,
+        "missing_15min": 26556.0,
+        "dirty": 486.0,
+        "wh": 2565085600.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260905": {
+        "rows": 1.0,
+        "unique_keys": 1.0,
+        "missing_power": 7174.0,
+        "missing_pile": 12862.0,
+        "missing_vehicle": 8597.0,
+        "missing_15min": 28086.0,
+        "dirty": 412.0,
+        "wh": 2100236150.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260906": {
+        "rows": 1.0,
+        "unique_keys": 1.0,
+        "missing_power": 7172.0,
+        "missing_pile": 12527.0,
+        "missing_vehicle": 10106.0,
+        "missing_15min": 29243.0,
+        "dirty": 470.0,
+        "wh": 2089761450.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "fault_missing": 0.0,
+        "errors": 0.0
+      },
+      "20260907": {
+        "rows": 1.0,
+        "unique_keys": 1.0,
+        "missing_power": 16791.0,
+        "missing_pile": 21600.0,
+        "missing_vehicle": 7163.0,
+        "missing_15min": 35275.0,
+        "dirty": 481.0,
+        "wh": 2465487450.0,
+        "piles": 56708.0,
+        "capacity": 7176144.0,
+        "fault_missing": 10519.0,
+        "errors": 0.0
+      }
+    }
+  },
+  "errors": {}
+}

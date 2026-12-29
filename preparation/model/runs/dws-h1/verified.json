@@ -1,0 +1,36 @@
+{
+  "train": {
+    "frames": 287,
+    "valid": 1376133,
+    "midnight_pairs": 2,
+    "sha256": "142b0f600a2edeb42a553a8245f4f3e3dfd2a9deeebd34b5844364d8787ae76b"
+  },
+  "validation": {
+    "frames": 191,
+    "valid": 914987,
+    "midnight_pairs": 1,
+    "sha256": "bcdf77eac9170fde910d474f375ae21f3ba8fff565e78c8d7facc4e112265e03"
+  },
+  "test": {
+    "frames": 95,
+    "valid": 446268,
+    "midnight_pairs": 0,
+    "sha256": "08af03d302e3491ea737c25d173321d33647b9254ae1c65e8524cfc2ede2f4fb"
+  },
+  "future_perturbation": {
+    "target_slot": 73,
+    "unchanged_through_slot": 73,
+    "changed_at": 74,
+    "history_days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "input_channels": 230
+  },
+  "weights_unchanged": true,
+  "metrics_readback": true
+}

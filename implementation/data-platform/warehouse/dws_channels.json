@@ -1,0 +1,494 @@
+[
+  {
+    "index": 0,
+    "field": "charge_load",
+    "hive_alias": "power__charge_load",
+    "channel": "power__charge_load"
+  },
+  {
+    "index": 1,
+    "field": "pv_gen",
+    "hive_alias": "power__pv_gen",
+    "channel": "power__pv_gen"
+  },
+  {
+    "index": 2,
+    "field": "station_load",
+    "hive_alias": "power__station_load",
+    "channel": "power__station_load"
+  },
+  {
+    "index": 3,
+    "field": "v2g_30_t",
+    "hive_alias": "pile__v2g_30_t",
+    "channel": "pile__v2g_30_t"
+  },
+  {
+    "index": 4,
+    "field": "v2g_30_o",
+    "hive_alias": "pile__v2g_30_o",
+    "channel": "pile__v2g_30_o"
+  },
+  {
+    "index": 5,
+    "field": "v2g_30_f",
+    "hive_alias": "pile__v2g_30_f",
+    "channel": "pile__v2g_30_f"
+  },
+  {
+    "index": 6,
+    "field": "v2g_30_p",
+    "hive_alias": "pile__v2g_30_p",
+    "channel": "pile__v2g_30_p"
+  },
+  {
+    "index": 7,
+    "field": "v2g_60_t",
+    "hive_alias": "pile__v2g_60_t",
+    "channel": "pile__v2g_60_t"
+  },
+  {
+    "index": 8,
+    "field": "v2g_60_o",
+    "hive_alias": "pile__v2g_60_o",
+    "channel": "pile__v2g_60_o"
+  },
+  {
+    "index": 9,
+    "field": "v2g_60_f",
+    "hive_alias": "pile__v2g_60_f",
+    "channel": "pile__v2g_60_f"
+  },
+  {
+    "index": 10,
+    "field": "v2g_60_p",
+    "hive_alias": "pile__v2g_60_p",
+    "channel": "pile__v2g_60_p"
+  },
+  {
+    "index": 11,
+    "field": "v2g_120_t",
+    "hive_alias": "pile__v2g_120_t",
+    "channel": "pile__v2g_120_t"
+  },
+  {
+    "index": 12,
+    "field": "v2g_120_o",
+    "hive_alias": "pile__v2g_120_o",
+    "channel": "pile__v2g_120_o"
+  },
+  {
+    "index": 13,
+    "field": "v2g_120_f",
+    "hive_alias": "pile__v2g_120_f",
+    "channel": "pile__v2g_120_f"
+  },
+  {
+    "index": 14,
+    "field": "v2g_120_p",
+    "hive_alias": "pile__v2g_120_p",
+    "channel": "pile__v2g_120_p"
+  },
+  {
+    "index": 15,
+    "field": "v2g_inf_t",
+    "hive_alias": "pile__v2g_inf_t",
+    "channel": "pile__v2g_inf_t"
+  },
+  {
+    "index": 16,
+    "field": "v2g_inf_o",
+    "hive_alias": "pile__v2g_inf_o",
+    "channel": "pile__v2g_inf_o"
+  },
+  {
+    "index": 17,
+    "field": "v2g_inf_f",
+    "hive_alias": "pile__v2g_inf_f",
+    "channel": "pile__v2g_inf_f"
+  },
+  {
+    "index": 18,
+    "field": "v2g_inf_p",
+    "hive_alias": "pile__v2g_inf_p",
+    "channel": "pile__v2g_inf_p"
+  },
+  {
+    "index": 19,
+    "field": "ac_t",
+    "hive_alias": "pile__ac_t",
+    "channel": "pile__ac_t"
+  },
+  {
+    "index": 20,
+    "field": "ac_o",
+    "hive_alias": "pile__ac_o",
+    "channel": "pile__ac_o"
+  },
+  {
+    "index": 21,
+    "field": "ac_f",
+    "hive_alias": "pile__ac_f",
+    "channel": "pile__ac_f"
+  },
+  {
+    "index": 22,
+    "field": "ac_p",
+    "hive_alias": "pile__ac_p",
+    "channel": "pile__ac_p"
+  },
+  {
+    "index": 23,
+    "field": "dc_30_t",
+    "hive_alias": "pile__dc_30_t",
+    "channel": "pile__dc_30_t"
+  },
+  {
+    "index": 24,
+    "field": "dc_30_o",
+    "hive_alias": "pile__dc_30_o",
+    "channel": "pile__dc_30_o"
+  },
+  {
+    "index": 25,
+    "field": "dc_30_f",
+    "hive_alias": "pile__dc_30_f",
+    "channel": "pile__dc_30_f"
+  },
+  {
+    "index": 26,
+    "field": "dc_30_p",
+    "hive_alias": "pile__dc_30_p",
+    "channel": "pile__dc_30_p"
+  },
+  {
+    "index": 27,
+    "field": "dc_60_t",
+    "hive_alias": "pile__dc_60_t",
+    "channel": "pile__dc_60_t"
+  },
+  {
+    "index": 28,
+    "field": "dc_60_o",
+    "hive_alias": "pile__dc_60_o",
+    "channel": "pile__dc_60_o"
+  },
+  {
+    "index": 29,
+    "field": "dc_60_f",
+    "hive_alias": "pile__dc_60_f",
+    "channel": "pile__dc_60_f"
+  },
+  {
+    "index": 30,
+    "field": "dc_60_p",
+    "hive_alias": "pile__dc_60_p",
+    "channel": "pile__dc_60_p"
+  },
+  {
+    "index": 31,
+    "field": "dc_120_t",
+    "hive_alias": "pile__dc_120_t",
+    "channel": "pile__dc_120_t"
+  },
+  {
+    "index": 32,
+    "field": "dc_120_o",
+    "hive_alias": "pile__dc_120_o",
+    "channel": "pile__dc_120_o"
+  },
+  {
+    "index": 33,
+    "field": "dc_120_f",
+    "hive_alias": "pile__dc_120_f",
+    "channel": "pile__dc_120_f"
+  },
+  {
+    "index": 34,
+    "field": "dc_120_p",
+    "hive_alias": "pile__dc_120_p",
+    "channel": "pile__dc_120_p"
+  },
+  {
+    "index": 35,
+    "field": "dc_250_t",
+    "hive_alias": "pile__dc_250_t",
+    "channel": "pile__dc_250_t"
+  },
+  {
+    "index": 36,
+    "field": "dc_250_o",
+    "hive_alias": "pile__dc_250_o",
+    "channel": "pile__dc_250_o"
+  },
+  {
+    "index": 37,
+    "field": "dc_250_f",
+    "hive_alias": "pile__dc_250_f",
+    "channel": "pile__dc_250_f"
+  },
+  {
+    "index": 38,
+    "field": "dc_250_p",
+    "hive_alias": "pile__dc_250_p",
+    "channel": "pile__dc_250_p"
+  },
+  {
+    "index": 39,
+    "field": "dc_480_t",
+    "hive_alias": "pile__dc_480_t",
+    "channel": "pile__dc_480_t"
+  },
+  {
+    "index": 40,
+    "field": "dc_480_o",
+    "hive_alias": "pile__dc_480_o",
+    "channel": "pile__dc_480_o"
+  },
+  {
+    "index": 41,
+    "field": "dc_480_f",
+    "hive_alias": "pile__dc_480_f",
+    "channel": "pile__dc_480_f"
+  },
+  {
+    "index": 42,
+    "field": "dc_480_p",
+    "hive_alias": "pile__dc_480_p",
+    "channel": "pile__dc_480_p"
+  },
+  {
+    "index": 43,
+    "field": "dc_1k_t",
+    "hive_alias": "pile__dc_1k_t",
+    "channel": "pile__dc_1k_t"
+  },
+  {
+    "index": 44,
+    "field": "dc_1k_o",
+    "hive_alias": "pile__dc_1k_o",
+    "channel": "pile__dc_1k_o"
+  },
+  {
+    "index": 45,
+    "field": "dc_1k_f",
+    "hive_alias": "pile__dc_1k_f",
+    "channel": "pile__dc_1k_f"
+  },
+  {
+    "index": 46,
+    "field": "dc_1k_p",
+    "hive_alias": "pile__dc_1k_p",
+    "channel": "pile__dc_1k_p"
+  },
+  {
+    "index": 47,
+    "field": "dc_inf_t",
+    "hive_alias": "pile__dc_inf_t",
+    "channel": "pile__dc_inf_t"
+  },
+  {
+    "index": 48,
+    "field": "dc_inf_o",
+    "hive_alias": "pile__dc_inf_o",
+    "channel": "pile__dc_inf_o"
+  },
+  {
+    "index": 49,
+    "field": "dc_inf_f",
+    "hive_alias": "pile__dc_inf_f",
+    "channel": "pile__dc_inf_f"
+  },
+  {
+    "index": 50,
+    "field": "dc_inf_p",
+    "hive_alias": "pile__dc_inf_p",
+    "channel": "pile__dc_inf_p"
+  },
+  {
+    "index": 51,
+    "field": "swap_orders",
+    "hive_alias": "pile__swap_orders",
+    "channel": "pile__swap_orders"
+  },
+  {
+    "index": 52,
+    "field": "v01",
+    "hive_alias": "vehicle__taxi__num_vehicle",
+    "channel": "vehicle__出租车__num_vehicle"
+  },
+  {
+    "index": 53,
+    "field": "v02",
+    "hive_alias": "vehicle__taxi__num_vehicle_d",
+    "channel": "vehicle__出租车__num_vehicle_d"
+  },
+  {
+    "index": 54,
+    "field": "v03",
+    "hive_alias": "vehicle__taxi__num_vehicle_p",
+    "channel": "vehicle__出租车__num_vehicle_p"
+  },
+  {
+    "index": 55,
+    "field": "v04",
+    "hive_alias": "vehicle__taxi__num_vehicle_c",
+    "channel": "vehicle__出租车__num_vehicle_c"
+  },
+  {
+    "index": 56,
+    "field": "v05",
+    "hive_alias": "vehicle__taxi__avg_soc",
+    "channel": "vehicle__出租车__avg_soc"
+  },
+  {
+    "index": 57,
+    "field": "v06",
+    "hive_alias": "vehicle__ride_hailing__num_vehicle",
+    "channel": "vehicle__网约车__num_vehicle"
+  },
+  {
+    "index": 58,
+    "field": "v07",
+    "hive_alias": "vehicle__ride_hailing__num_vehicle_d",
+    "channel": "vehicle__网约车__num_vehicle_d"
+  },
+  {
+    "index": 59,
+    "field": "v08",
+    "hive_alias": "vehicle__ride_hailing__num_vehicle_p",
+    "channel": "vehicle__网约车__num_vehicle_p"
+  },
+  {
+    "index": 60,
+    "field": "v09",
+    "hive_alias": "vehicle__ride_hailing__num_vehicle_c",
+    "channel": "vehicle__网约车__num_vehicle_c"
+  },
+  {
+    "index": 61,
+    "field": "v10",
+    "hive_alias": "vehicle__ride_hailing__avg_soc",
+    "channel": "vehicle__网约车__avg_soc"
+  },
+  {
+    "index": 62,
+    "field": "v11",
+    "hive_alias": "vehicle__private_car__num_vehicle",
+    "channel": "vehicle__私家车__num_vehicle"
+  },
+  {
+    "index": 63,
+    "field": "v12",
+    "hive_alias": "vehicle__private_car__num_vehicle_d",
+    "channel": "vehicle__私家车__num_vehicle_d"
+  },
+  {
+    "index": 64,
+    "field": "v13",
+    "hive_alias": "vehicle__private_car__num_vehicle_p",
+    "channel": "vehicle__私家车__num_vehicle_p"
+  },
+  {
+    "index": 65,
+    "field": "v14",
+    "hive_alias": "vehicle__private_car__num_vehicle_c",
+    "channel": "vehicle__私家车__num_vehicle_c"
+  },
+  {
+    "index": 66,
+    "field": "v15",
+    "hive_alias": "vehicle__private_car__avg_soc",
+    "channel": "vehicle__私家车__avg_soc"
+  },
+  {
+    "index": 67,
+    "field": "v16",
+    "hive_alias": "vehicle__heavy_truck__num_vehicle",
+    "channel": "vehicle__重型卡车__num_vehicle"
+  },
+  {
+    "index": 68,
+    "field": "v17",
+    "hive_alias": "vehicle__heavy_truck__num_vehicle_d",
+    "channel": "vehicle__重型卡车__num_vehicle_d"
+  },
+  {
+    "index": 69,
+    "field": "v18",
+    "hive_alias": "vehicle__heavy_truck__num_vehicle_p",
+    "channel": "vehicle__重型卡车__num_vehicle_p"
+  },
+  {
+    "index": 70,
+    "field": "v19",
+    "hive_alias": "vehicle__heavy_truck__num_vehicle_c",
+    "channel": "vehicle__重型卡车__num_vehicle_c"
+  },
+  {
+    "index": 71,
+    "field": "v20",
+    "hive_alias": "vehicle__heavy_truck__avg_soc",
+    "channel": "vehicle__重型卡车__avg_soc"
+  },
+  {
+    "index": 72,
+    "field": "v21",
+    "hive_alias": "vehicle__light_medium_truck__num_vehicle",
+    "channel": "vehicle__轻重型卡车__num_vehicle"
+  },
+  {
+    "index": 73,
+    "field": "v22",
+    "hive_alias": "vehicle__light_medium_truck__num_vehicle_d",
+    "channel": "vehicle__轻重型卡车__num_vehicle_d"
+  },
+  {
+    "index": 74,
+    "field": "v23",
+    "hive_alias": "vehicle__light_medium_truck__num_vehicle_p",
+    "channel": "vehicle__轻重型卡车__num_vehicle_p"
+  },
+  {
+    "index": 75,
+    "field": "v24",
+    "hive_alias": "vehicle__light_medium_truck__num_vehicle_c",
+    "channel": "vehicle__轻重型卡车__num_vehicle_c"
+  },
+  {
+    "index": 76,
+    "field": "v25",
+    "hive_alias": "vehicle__light_medium_truck__avg_soc",
+    "channel": "vehicle__轻重型卡车__avg_soc"
+  },
+  {
+    "index": 77,
+    "field": "v26",
+    "hive_alias": "vehicle__bus__num_vehicle",
+    "channel": "vehicle__公交车__num_vehicle"
+  },
+  {
+    "index": 78,
+    "field": "v27",
+    "hive_alias": "vehicle__bus__num_vehicle_d",
+    "channel": "vehicle__公交车__num_vehicle_d"
+  },
+  {
+    "index": 79,
+    "field": "v28",
+    "hive_alias": "vehicle__bus__num_vehicle_p",
+    "channel": "vehicle__公交车__num_vehicle_p"
+  },
+  {
+    "index": 80,
+    "field": "v29",
+    "hive_alias": "vehicle__bus__num_vehicle_c",
+    "channel": "vehicle__公交车__num_vehicle_c"
+  },
+  {
+    "index": 81,
+    "field": "v30",
+    "hive_alias": "vehicle__bus__avg_soc",
+    "channel": "vehicle__公交车__avg_soc"
+  }
+]

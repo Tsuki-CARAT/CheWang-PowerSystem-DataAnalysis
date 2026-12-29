@@ -1,0 +1,103 @@
+{
+  "data": {
+    "data_date": "2026-09-07",
+    "slot": 72,
+    "input_time_idx": 647,
+    "horizon": 1,
+    "first_target_time_idx": 648,
+    "steps_available": 4,
+    "predictions": [
+      {
+        "grid_id": "100_119",
+        "charge_load_kw": 24.427417755126953,
+        "lower_kw": 4.23484039306641,
+        "upper_kw": 44.4957460403442,
+        "interval_horizon": 1,
+        "risk_level": "normal",
+        "missing_rate": 0.06097560975609756,
+        "dirty": false,
+        "alerts": [
+          {
+            "horizon": 1,
+            "target_time_idx": 648,
+            "target_date": "2026-09-07",
+            "slot": 73,
+            "charge_load_kw": 24.427417755126953,
+            "pred_charging_vehicle": 1.77227783203125,
+            "overload": false,
+            "queue": false,
+            "level": "normal",
+            "risk_level": "normal"
+          },
+          {
+            "horizon": 2,
+            "target_time_idx": 649,
+            "target_date": "2026-09-07",
+            "slot": 74,
+            "charge_load_kw": 18.68963623046875,
+            "pred_charging_vehicle": 1.2790194749832153,
+            "overload": false,
+            "queue": false,
+            "level": "normal",
+            "risk_level": "normal"
+          },
+          {
+            "horizon": 3,
+            "target_time_idx": 650,
+            "target_date": "2026-09-07",
+            "slot": 75,
+            "charge_load_kw": 18.049766540527344,
+            "pred_charging_vehicle": 1.187529444694519,
+            "overload": false,
+            "queue": false,
+            "level": "normal",
+            "risk_level": "normal"
+          },
+          {
+            "horizon": 4,
+            "target_time_idx": 651,
+            "target_date": "2026-09-07",
+            "slot": 76,
+            "charge_load_kw": 23.554712295532227,
+            "pred_charging_vehicle": 1.6105287075042725,
+            "overload": false,
+            "queue": false,
+            "level": "normal",
+            "risk_level": "normal"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+    "dataset_id": "cpw-dws-82-e89ecdfc746a",
+    "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+    "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+    "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+    "model_version": "cpw-swin-v5",
+    "input_schema": "cpw-dws-inference-v1",
+    "placeholder": false,
+    "trained_at": "2026-12-28T07:06:46.640438+00:00",
+    "evaluated_at": "2026-12-28T14:02:16.540445+00:00",
+    "status": "ok",
+    "source": "cpw_dws.dws_model_82 + request",
+    "source_mode": "historical_context_inference",
+    "scenario": true,
+    "trace_id": "2f50d7fd02e64b74a77ecb72e31351c0",
+    "request_sha256": "11bbfef6044f128890c4f636347f5cfab9786998667b252d3543f78af1c78b98",
+    "queue_threshold": 0.8,
+    "overload_threshold": 0.9,
+    "threshold_trial": false,
+    "context_grid_count": 5000,
+    "updated_grid_count": 1,
+    "interval_horizon": 1,
+    "interval_method": "DWS validation actual minus forecast P05/P95, H1; city sums on paired grids",
+    "context_policy": "unsubmitted grids use same-time frozen DWS input; prior-day statistics and Sep4 recursive covariates are frozen; only the course replay range is supported",
+    "inference_profile": "deterministic-single-origin-bf16-v1",
+    "reference_profile": "frozen-batched-bf16-v1",
+    "bitwise_archive_parity": false,
+    "generated_at": "2026-12-29T02:20:45.080046+00:00",
+    "method": "H1 observed lag; H2-H4 recursive predicted kW with Sep4 covariates"
+  }
+}

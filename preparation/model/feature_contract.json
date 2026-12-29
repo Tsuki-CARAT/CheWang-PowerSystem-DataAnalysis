@@ -1,6 +1,6 @@
 {
   "schema_version": "model-input-v1",
-  "target": {"name": "charge_load_next_15min_kw", "unit": "kW", "horizon": 1, "source": "ods/power/power_15min.csv:charge_load"},
+  "target": {"name": "charge_load_next_15min_kw", "unit": "kW", "horizon": 1, "source": "ods/power/power_15min.csv:charge_load", "alignment": "next time_idx; slot 96 may use next-day slot 1 only when both sample dates are in the same split"},
   "primary_key": ["grid_id", "data_date", "slot"],
   "feature_count": 82,
   "groups": {

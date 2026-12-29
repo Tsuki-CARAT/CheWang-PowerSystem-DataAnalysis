@@ -1,0 +1,22 @@
+{
+  "sha_checks": true,
+  "tables": {
+    "ads_forecast": 480000,
+    "ads_forecast_series": 96,
+    "ads_forecast_metrics": 1
+  },
+  "alerts": [
+    5770,
+    5774,
+    5740,
+    5690
+  ],
+  "passed": true,
+  "midnight_input": 575,
+  "exact_h1_reference": true,
+  "threshold_test": true,
+  "future_perturbation": "18:00 onward; forecasts issued at 17:45 unchanged for 4 steps",
+  "alerts_total": 22974,
+  "stage_sha": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+  "verifier_sha": "20ee7caa8661cd117b6ab54d12232bc7f8921225b2c98e6abba35952a970bc12"
+}

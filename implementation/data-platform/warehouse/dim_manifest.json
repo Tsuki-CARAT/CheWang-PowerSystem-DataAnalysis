@@ -1,0 +1,94 @@
+[
+  {
+    "table": "dim_grid",
+    "source": "01-数据/dim/sh_grid_500m.csv",
+    "key": [
+      "grid_id"
+    ],
+    "rows": 28110,
+    "columns": [
+      "jd_name",
+      "xzq_name",
+      "centroid_x",
+      "centroid_y",
+      "x_row",
+      "y_row",
+      "grid_id",
+      "ln2",
+      "la2",
+      "ln3",
+      "la3",
+      "ln4",
+      "la4",
+      "ln5",
+      "la5",
+      "ln1",
+      "la1",
+      "big_grid_id"
+    ],
+    "sha256": "a585fe94383cadeebbf2d8b9d9dab0b4d7388af55cc273168f9a6180830c03b8",
+    "size": 4664955,
+    "hdfs": "/cpw/dim/dim_grid/sh_grid_500m.csv"
+  },
+  {
+    "table": "dim_pile_info",
+    "source": "01-数据/dim/pile_info.csv",
+    "key": [
+      "pile_id"
+    ],
+    "rows": 56708,
+    "columns": [
+      "pile_id",
+      "station_id",
+      "grid_id",
+      "pile_type",
+      "rated_power_kw",
+      "operator",
+      "build_year",
+      "status"
+    ],
+    "sha256": "ce4cf3c23c772e7264577dbd8a15d0b4e67e9e7ed16712358c27a8db7126db7b",
+    "size": 3368943,
+    "hdfs": "/cpw/dim/dim_pile_info/pile_info.csv"
+  },
+  {
+    "table": "dim_station_info",
+    "source": "01-数据/dim/station_info.csv",
+    "key": [
+      "station_id"
+    ],
+    "rows": 11401,
+    "columns": [
+      "station_id",
+      "station_name",
+      "grid_id",
+      "xzq_name",
+      "operator",
+      "pile_cnt",
+      "total_power_kw",
+      "build_year",
+      "v2g_capable"
+    ],
+    "sha256": "438ee69e2d079f79727aa8fcc0408fba2108641daa6f855ac369e018c413524d",
+    "size": 950644,
+    "hdfs": "/cpw/dim/dim_station_info/station_info.csv"
+  },
+  {
+    "table": "dim_grid_pile_profile",
+    "source": "01-数据/dim/grid_pile_profile.csv",
+    "key": [
+      "grid_id",
+      "pile_type"
+    ],
+    "rows": 24416,
+    "columns": [
+      "grid_id",
+      "pile_type",
+      "pile_cnt",
+      "swap_station"
+    ],
+    "sha256": "9f93a4bd62a8699800be2ab3e16d31cc30508c28cbc811f0fb52f3151c4b7a94",
+    "size": 458196,
+    "hdfs": "/cpw/dim/dim_grid_pile_profile/grid_pile_profile.csv"
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "verified": false,
+  "checked_at": "2026-12-28T08:58:04.531471+00:00",
+  "totals": {
+    "grid_cnt": 28110,
+    "piled_grid_cnt": 5000,
+    "station_cnt": 11401,
+    "pile_cnt": 56708,
+    "normal_pile_cnt": 54987,
+    "capacity_kw": 7176144,
+    "normal_capacity_kw": 6972965,
+    "streets": 226,
+    "districts": 16,
+    "street_names": 226,
+    "pile_types": 12
+  },
+  "expected": {
+    "districts": 16,
+    "streets": 226,
+    "street_names": 226,
+    "pile_types": 12,
+    "grid_cnt": 28110,
+    "piled_grid_cnt": 5000,
+    "station_cnt": 11401,
+    "pile_cnt": 56708,
+    "normal_pile_cnt": 54987,
+    "capacity_kw": 7176144,
+    "normal_capacity_kw": 6972965
+  },
+  "integrity_errors": {
+    "orphan_station_grid": 0,
+    "orphan_pile_grid": 0,
+    "orphan_profile_grid": 0,
+    "orphan_pile_station": 0,
+    "pile_station_grid_diff": 0,
+    "station_district_diff": 0,
+    "station_pile_count_diff": 0,
+    "station_capacity_diff": 11113,
+    "profile_key_diff": 4970,
+    "profile_count_diff": 11278,
+    "grid_pile_count_diff": 0,
+    "invalid_capacity": 0,
+    "unknown_status": 0
+  },
+  "tables": [
+    {
+      "table": "dim_grid",
+      "key": "grid_id",
+      "expected": 28110,
+      "hive_rows": 28110,
+      "duplicate_keys": 0,
+      "different_rows": 0
+    },
+    {
+      "table": "dim_pile_info",
+      "key": "pile_id",
+      "expected": 56708,
+      "hive_rows": 56708,
+      "duplicate_keys": 0,
+      "different_rows": 0
+    },
+    {
+      "table": "dim_station_info",
+      "key": "station_id",
+      "expected": 11401,
+      "hive_rows": 11401,
+      "duplicate_keys": 0,
+      "different_rows": 0
+    },
+    {
+      "table": "dim_grid_pile_profile",
+      "key": "grid_id+pile_type",
+      "expected": 24416,
+      "hive_rows": 24416,
+      "duplicate_keys": 0,
+      "different_rows": 0
+    },
+    {
+      "table": "dim_grid_capacity",
+      "key": "grid_id",
+      "expected": 28110,
+      "hive_rows": 28110,
+      "duplicate_keys": 0,
+      "different_rows": 0
+    },
+    {
+      "table": "dim_street",
+      "key": "xzq_name+jd_name",
+      "expected": 226,
+      "hive_rows": 226,
+      "duplicate_keys": 0,
+      "different_rows": 0
+    }
+  ],
+  "hive_matches_reference": true,
+  "source_discrepancies": {
+    "station_capacity_diff": 11113,
+    "profile_key_diff": 4970,
+    "profile_count_diff": 11278
+  },
+  "profile_affected_grids": 4512,
+  "station_declared_kw": 7175535,
+  "status": "SOURCE_DIFFERENCES"
+}

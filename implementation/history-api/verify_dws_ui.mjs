@@ -1,0 +1,53 @@
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+import { writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const { chromium } = createRequire(resolve("../../../CPW-Frontend-Integration/preparation/dashboard/web/package.json"))("playwright-core");
+const browser=await chromium.launch({channel:"msedge",headless:true});
+const page=await browser.newPage({viewport:{width:1920,height:1080}});
+page.setDefaultTimeout(20000);
+const errors=[];
+page.on("pageerror",e=>errors.push(e.message));
+try {
+ await page.goto("http://127.0.0.1:8197/forecast?slot=72");
+ const p=page.locator(".forecast:not(.mini)");
+ await p.locator(".alertrow").first().waitFor();
+ await p.getByRole("button",{name:"规则",exact:true}).click();
+ assert.equal(await p.locator(".rule input:disabled").count(),1);
+ assert.equal(await p.locator(".rule input:disabled").inputValue(),"90");
+ const before=await p.locator(".alertrow").count();
+ const queue=p.locator(".rule input").nth(1);
+ const change=async value=>{
+   const response=page.waitForResponse(r=>r.url().includes("/forecast/alerts?")&&r.url().includes("queue="+value/100)&&r.status()===200);
+   await queue.fill(String(value));
+   await queue.press("Tab");
+   return (await (await response).json()).data;
+ };
+ const trial=await change(95);
+ assert.equal(trial.thresholds.mode,"trial");
+ await p.getByText("阈值试算 · 不修改正式规则",{exact:true}).waitFor();
+ await page.waitForFunction(n=>document.querySelectorAll(".forecast:not(.mini) .alertrow").length===n,trial.total);
+ const after=await p.locator(".alertrow").count();
+ assert.equal(before,934);
+ assert.equal(after,571);
+ await page.screenshot({path:"evidence/p4-dws-trial.png"});
+ const original=await change(80);
+ assert.equal(original.thresholds.mode,"official");
+ await page.waitForFunction(n=>document.querySelectorAll(".forecast:not(.mini) .alertrow").length===n,934);
+ assert.equal(await p.getByText("阈值试算 · 不修改正式规则",{exact:true}).count(),0);
+ await page.screenshot({path:"evidence/p4-dws-official.png"});
+ // A failed P4 query must clear cards and old metrics.
+ await page.route("**/api/v1/forecast/series?**",r=>r.fulfill({status:503,contentType:"application/json",body:'{"data":null,"meta":{"status":"unavailable","placeholder":false}}'}));
+ await page.reload();
+ await p.getByText("预测数据不可用",{exact:true}).waitFor();
+ assert.equal(await p.locator(".scores").count(),0);
+ assert.equal(await p.locator(".alertrow").count(),0);
+ await page.screenshot({path:"evidence/p4-dws-unavailable.png"});
+ await page.unroute("**/api/v1/forecast/series?**");
+ await page.reload();
+ await p.locator(".alertrow").first().waitFor();
+ assert.deepEqual(errors,[]);
+ const result={passed:true,before,after,restored:934,p0Disabled:true,trialLabel:true,unavailableCleared:true,pageErrors:errors};
+ writeFileSync("evidence/dws-ui-verified.json",JSON.stringify(result,null,2));
+ console.log(result);
+} finally {await browser.close();}

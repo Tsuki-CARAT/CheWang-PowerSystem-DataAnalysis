@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "model": "cpw-swin-full82-v1",
+  "v5_unchanged": true,
+  "shape": [
+    96,
+    5000,
+    82
+  ],
+  "scoring_rows": 451070,
+  "strict_rows": 446268,
+  "issued_kw": 451055,
+  "null_kw": 28945,
+  "all_channels_checked": 82,
+  "all_channels_nulls": 9280355,
+  "parquet_rows": 480000,
+  "unique_grid_target_keys": 480000,
+  "pile_max_abs_error": 0.0,
+  "soc_max": 92.35989379882812,
+  "artifact_sha256": "1934a537c93d82654c6db69cddadd26f7c930bc0baee0e36200d1724a446f7d2",
+  "checkpoint_hash": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+  "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+  "examples": [
+    {
+      "grid_id": "100_119",
+      "slot": 4,
+      "charge_load_kw": 4.4886884689331055,
+      "pv_gen_kw": 0.016846749931573868,
+      "station_load_kw": 1668.26611328125
+    },
+    {
+      "grid_id": "100_119",
+      "slot": 72,
+      "charge_load_kw": 27.233055114746094,
+      "pv_gen_kw": 0.0,
+      "station_load_kw": 2028.6307373046875
+    },
+    {
+      "grid_id": "100_119",
+      "slot": 93,
+      "charge_load_kw": 5.211366653442383,
+      "pv_gen_kw": 0.009050004184246063,
+      "station_load_kw": 1918.384033203125
+    }
+  ]
+}

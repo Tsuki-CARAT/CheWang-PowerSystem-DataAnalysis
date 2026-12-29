@@ -1,0 +1,83 @@
+{
+  "before": {
+    "data_date": "2026-09-07",
+    "slot": 72,
+    "input_time_idx": 647,
+    "horizon": 1,
+    "first_target_time_idx": 648,
+    "steps_available": 4,
+    "predictions": [
+      {
+        "grid_id": "100_119",
+        "charge_load_kw": 24.427417755126953,
+        "lower_kw": 4.23484039306641,
+        "upper_kw": 44.4957460403442,
+        "interval_horizon": 1,
+        "risk_level": "normal",
+        "missing_rate": 0.06097560975609756,
+        "dirty": false,
+        "alerts": [
+          {
+            "horizon": 1,
+            "target_time_idx": 648,
+            "target_date": "2026-09-07",
+            "slot": 73,
+            "charge_load_kw": 24.427417755126953,
+            "pred_charging_vehicle": 1.77227783203125,
+            "overload": false,
+            "queue": false,
+            "level": "normal",
+            "risk_level": "normal"
+          },
+          {
+            "horizon": 2,
+            "target_time_idx": 649,
+            "target_date": "2026-09-07",
+            "slot": 74,
+            "charge_load_kw": 18.68963623046875,
+            "pred_charging_vehicle": 1.2790194749832153,
+            "overload": false,
+            "queue": false,
+            "level": "normal",
+            "risk_level": "normal"
+          },
+          {
+            "horizon": 3,
+            "target_time_idx": 650,
+            "target_date": "2026-09-07",
+            "slot": 75,
+            "charge_load_kw": 18.049766540527344,
+            "pred_charging_vehicle": 1.187529444694519,
+            "overload": false,
+            "queue": false,
+            "level": "normal",
+            "risk_level": "normal"
+          },
+          {
+            "horizon": 4,
+            "target_time_idx": 651,
+            "target_date": "2026-09-07",
+            "slot": 76,
+            "charge_load_kw": 23.554712295532227,
+            "pred_charging_vehicle": 1.6105287075042725,
+            "overload": false,
+            "queue": false,
+            "level": "normal",
+            "risk_level": "normal"
+          }
+        ]
+      }
+    ]
+  },
+  "phases": [
+    "before",
+    "down",
+    "up"
+  ],
+  "down_http": 503,
+  "replay_get_http": 200,
+  "stale_prediction_returned": false,
+  "recovered_http": 200,
+  "recovered_same_data": true,
+  "passed": true
+}

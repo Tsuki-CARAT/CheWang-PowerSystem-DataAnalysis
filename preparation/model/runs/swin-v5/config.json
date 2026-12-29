@@ -1,0 +1,44 @@
+{
+  "model": "cpw-swin-v5",
+  "seed": 73129,
+  "train": [
+    2,
+    3,
+    4
+  ],
+  "val": [
+    5,
+    6
+  ],
+  "test": [
+    7
+  ],
+  "n_train": 1416881,
+  "features": 230,
+  "depth": 24,
+  "dim": 512,
+  "heads": 4,
+  "window": 8,
+  "moe": [
+    5,
+    11,
+    17,
+    23
+  ],
+  "experts": 4,
+  "top_k": 2,
+  "params": 80511795,
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "torch": "2.7.1+cu118",
+  "warm_epochs": 17,
+  "joint_epochs": 16,
+  "batch": 12,
+  "hashes": {
+    "swin5.py": "93a29872a76409021332fedabb138d9d6911aa52b888ff20625822b636972286",
+    "train_swin5.py": "671e4ef764915a3ef86d2ca6813ab269d80cdb603c20f4dcd4d00aaa8e64412e",
+    "spatial.py": "a197237ff1efa452d9d678e8ad237be4d9170c4f3419146df919d77e52e604de",
+    "network.py": "0dc3105eb66ceba95b4c2feb30b7663e417693de4cfed3741b51519040ab3f83",
+    "demand.py": "a839e137f1b741e57c921a1c11853bda932b8868e7522bb5d01b620f23ac7dfe",
+    "panel.py": "87d6e69bceb7d14851caf57acdf1d807067368fc1c65831b1cc83c3832c4d48e"
+  }
+}

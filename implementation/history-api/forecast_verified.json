@@ -1,0 +1,20 @@
+{
+  "date": "2026-09-07",
+  "version": "cpw-swin-v5",
+  "matched_predictions": 480000,
+  "matched_alerts": 22974,
+  "by_horizon": {
+    "1": 5770,
+    "2": 5774,
+    "3": 5740,
+    "4": 5690
+  },
+  "slot72_queue_80_95_80": [
+    934,
+    571,
+    934
+  ],
+  "map_p95_ms": 82,
+  "map_max_ms": 95,
+  "passed": true
+}

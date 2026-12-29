@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "seed": 176,
+  "traces": [
+    {
+      "grid_id": "108_151",
+      "data_date": "2026-09-07",
+      "slot": 4,
+      "time_idx": 579,
+      "horizon": 1,
+      "charge_load_kw": 10.222321510314941,
+      "actual_kw": 16.700000762939453,
+      "scored": 1,
+      "model_version": "cpw-swin-v5",
+      "source": "cpw_dws.dws_model_82/20260901-20260907",
+      "placeholder": 0,
+      "updated_at": "2026-12-28T14:02:16.540445+00:00",
+      "input_time_idx": 578,
+      "input_dt": "20260907",
+      "input_slot": 3,
+      "schema": "cpw-dws-inference-v1",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "source_view": "cpw_dws.dws_model_82/20260901-20260907",
+      "api_trace_id": "d217064b68ae4f398c854fa10a3d727c",
+      "provenance": [
+        {
+          "table": "cpw_app.ads_forecast",
+          "partition": "20260907"
+        },
+        {
+          "table": "cpw_app.ads_forecast_metrics",
+          "partition": "20260907"
+        }
+      ]
+    },
+    {
+      "grid_id": "115_130",
+      "data_date": "2026-09-07",
+      "slot": 72,
+      "time_idx": 647,
+      "horizon": 1,
+      "charge_load_kw": 262.88421630859375,
+      "actual_kw": 117.0999984741211,
+      "scored": 1,
+      "model_version": "cpw-swin-v5",
+      "source": "cpw_dws.dws_model_82/20260901-20260907",
+      "placeholder": 0,
+      "updated_at": "2026-12-28T14:02:16.540445+00:00",
+      "input_time_idx": 646,
+      "input_dt": "20260907",
+      "input_slot": 71,
+      "schema": "cpw-dws-inference-v1",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "source_view": "cpw_dws.dws_model_82/20260901-20260907",
+      "api_trace_id": "0f03e4e049064a10bcc38507fad86040",
+      "provenance": [
+        {
+          "table": "cpw_app.ads_forecast",
+          "partition": "20260907"
+        },
+        {
+          "table": "cpw_app.ads_forecast_metrics",
+          "partition": "20260907"
+        }
+      ]
+    },
+    {
+      "grid_id": "141_158",
+      "data_date": "2026-09-07",
+      "slot": 93,
+      "time_idx": 668,
+      "horizon": 1,
+      "charge_load_kw": 4.744812488555908,
+      "actual_kw": 7.800000190734863,
+      "scored": 1,
+      "model_version": "cpw-swin-v5",
+      "source": "cpw_dws.dws_model_82/20260901-20260907",
+      "placeholder": 0,
+      "updated_at": "2026-12-28T14:02:16.540445+00:00",
+      "input_time_idx": 667,
+      "input_dt": "20260907",
+      "input_slot": 92,
+      "schema": "cpw-dws-inference-v1",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "source_view": "cpw_dws.dws_model_82/20260901-20260907",
+      "api_trace_id": "d45d53e7f5f04261a5a31e54a107fffd",
+      "provenance": [
+        {
+          "table": "cpw_app.ads_forecast",
+          "partition": "20260907"
+        },
+        {
+          "table": "cpw_app.ads_forecast_metrics",
+          "partition": "20260907"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "hashes": {
+    "ads_forecast": "3124d10192794bf8bee971ce4fe7bb5bc08064bf77b6e5369731e45133ba9efa",
+    "ads_forecast_series": "131e0ca81ef9f8056e05977106a541b34e652348db9dee4b7e9646a4bd47b117",
+    "ads_forecast_metrics": "58855c6cdf15f84b6971b8e8ae22da02b0c5ad74eeda09282166f91267e00de9"
+  },
+  "source": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+  "spark": "701596cb1756819ed54b0c4b93f9a8343e7c844cde23693b96e5a05a615972a5"
+}

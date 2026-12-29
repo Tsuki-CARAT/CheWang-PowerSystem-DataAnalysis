@@ -1,0 +1,8 @@
+{
+  "overload": 0.9,
+  "queue": 0.8,
+  "queue_test": 0.95,
+  "priority": ["missing", "critical", "warning", "normal"],
+  "unit": "kW, vehicles",
+  "operator": ">"
+}

@@ -1,0 +1,14 @@
+# Local CUDA training environment and generated model runs
+/.venv-cpw-model/
+/preparation/model/__pycache__/
+/preparation/model/runs/
+
+/work/
+/outputs/最终交付*/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.pem
+*.key
+~$*

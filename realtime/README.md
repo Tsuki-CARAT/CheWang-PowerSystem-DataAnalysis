@@ -3,6 +3,8 @@
 本目录**不预存秒级数据文件**。`gen_10s_stream.py` 读取 `../01-数据/ods/` 的 15 分钟明细作为原始数据源，按时钟节拍实时展开为 **10 秒** 消息并写入 Kafka，覆盖车侧、网侧、桩侧三条流。
 默认 10 秒（每 15 分钟 90 个节拍）；`--interval` 可调整节拍长度（须整除 900，如 5 / 15 / 30 / 60 秒）。7 天 10 秒全量约 18 亿条，因此按需实时生成、不随包分发。
 
+本机第 10 步已完成 [Kafka 部署与实收核验](../implementation/data-platform/kafka/README.md)。主机连接 127.0.0.1:19092，容器内使用 kafka:9092。生成器使用 source_mode=ods_replay 标明课程数据回放，默认端口可由 CPW_KAFKA 或 --bootstrap 覆盖。事件时间取消息体 event_ts，Broker 时间为入库时间。现有 Flink SQL 属于参考文件，投用前应核对地址、水位线和连接器。10 秒节拍对应每时段 90 次。
+
 ## 文件清单
 
 | 文件 | 说明 |
@@ -40,7 +42,7 @@
 python gen_10s_stream.py --dry-run --slots 69 --only vehicle,power,pile
 
 # 2) 写 Kafka：slot 69 车侧 + 网侧（81.7 万条，按 2 万条/秒约 41 秒发完）
-python gen_10s_stream.py --slots 69 --only vehicle,power --rate 20000 --bootstrap localhost:9092
+python gen_10s_stream.py --slots 69 --only vehicle,power --rate 20000 --bootstrap 127.0.0.1:19092
 
 # 3) 含桩侧（slot 69 桩侧 176 万条）
 python gen_10s_stream.py --slots 69 --only vehicle,power,pile --rate 20000

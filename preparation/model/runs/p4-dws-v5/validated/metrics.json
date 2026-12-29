@@ -1,0 +1,281 @@
+{
+  "date": "2026-09-07",
+  "horizon": 1,
+  "model_version": "cpw-swin-v5",
+  "placeholder": false,
+  "source": "cpw_dws.dws_model_82/20260901-20260907",
+  "trained_at": "2026-12-28T07:06:46.640438+00:00",
+  "evaluated_at": "2026-12-28T14:02:16.540445+00:00",
+  "training": {
+    "seed": 73129,
+    "epoch": 6,
+    "weight_sha": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+    "train": [
+      "20260902",
+      "20260903",
+      "20260904"
+    ],
+    "validation": [
+      "20260905",
+      "20260906"
+    ],
+    "test": [
+      "20260907"
+    ],
+    "history": [
+      "20260901"
+    ],
+    "panel": "panel-v2"
+  },
+  "input_schema": "DWS 82",
+  "input_time_idx": [
+    575,
+    670
+  ],
+  "forecast_time_idx": [
+    576,
+    671
+  ],
+  "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "torch": "2.7.1+cu118",
+  "expected": 480000,
+  "scored": 451070,
+  "prediction_only": 28930,
+  "model": {
+    "n": 451070,
+    "WAPE": 0.39900566208631955,
+    "MAE": 8.319816934560855,
+    "RMSE": 19.760244233096007,
+    "city_WAPE": 0.018540052211059588
+  },
+  "grid_slot_mean": {
+    "n": 451070,
+    "WAPE": 0.460837978330371,
+    "MAE": 9.609105786003495,
+    "RMSE": 22.151232973029217,
+    "city_WAPE": 0.020980152826470096
+  },
+  "fault": {
+    "n": 48150,
+    "WAPE": 0.3546297948261345,
+    "MAE": 15.497878837191886,
+    "RMSE": 31.607249267237723,
+    "city_WAPE": 0.028771649814920464
+  },
+  "outside_fault": {
+    "n": 402920,
+    "WAPE": 0.41179493857025196,
+    "MAE": 7.462019653185684,
+    "RMSE": 17.825369902612383,
+    "city_WAPE": 0.015591270841652464
+  },
+  "midnight": {
+    "n": 4802,
+    "WAPE": 0.4317508999228331,
+    "MAE": 2.3374069413847667,
+    "RMSE": 4.714540120856276,
+    "city_WAPE": 0.0018809741676753076
+  },
+  "strict_95": {
+    "n": 446268,
+    "WAPE": 0.3989149020215061,
+    "MAE": 8.384189761622691,
+    "RMSE": 19.860252955393253,
+    "city_WAPE": 0.018586226223002895
+  },
+  "reference_mae": 0.0,
+  "reference_max": 0.0,
+  "reference_car_max": 0.0,
+  "validation": {
+    "n": 914987,
+    "WAPE": 0.4212621147598438,
+    "MAE": 7.4073230681096,
+    "RMSE": 17.49297726068497,
+    "city_WAPE": 0.031563824207160654
+  },
+  "error_band": {
+    "method": "DWS validation actual minus forecast P05/P95, H1; city sums on paired grids",
+    "grid": [
+      -20.192577362060543,
+      20.06832828521725
+    ],
+    "city": [
+      -6617.75212155492,
+      5860.5386665961705
+    ]
+  },
+  "coverage": 0.8874830957501053,
+  "city_coverage": 0.96875,
+  "rules": {
+    "overload": 0.9,
+    "queue": 0.8,
+    "queue_test": 0.95,
+    "priority": [
+      "missing",
+      "critical",
+      "warning",
+      "normal"
+    ],
+    "unit": "kW, vehicles",
+    "operator": ">"
+  },
+  "leads": [
+    {
+      "minutes": 15,
+      "slots": 96,
+      "rows": 480000,
+      "load": {
+        "n": 451070,
+        "WAPE": 0.39900566208631955,
+        "MAE": 8.319816934560855,
+        "RMSE": 19.760244233096007,
+        "city_WAPE": 0.018540052211059588
+      },
+      "vehicles": {
+        "n": 451012,
+        "WAPE": 0.3175982047494619,
+        "MAE": 0.6398905409917885,
+        "RMSE": 1.0033703231762816,
+        "city_WAPE": 0.03134623182733382
+      },
+      "overload": {
+        "valid": 451070,
+        "observed": 481,
+        "predicted": 366,
+        "hits": 231,
+        "precision": 0.6311475409836066,
+        "recall": 0.4802494802494803
+      },
+      "queue": {
+        "valid": 451012,
+        "observed": 7328,
+        "predicted": 5002,
+        "hits": 3552,
+        "precision": 0.7101159536185526,
+        "recall": 0.4847161572052402
+      }
+    },
+    {
+      "minutes": 30,
+      "slots": 95,
+      "rows": 475000,
+      "load": {
+        "n": 446268,
+        "WAPE": 0.3991432440752904,
+        "MAE": 8.388988938338791,
+        "RMSE": 19.865428378892872,
+        "city_WAPE": 0.018850178658511203
+      },
+      "vehicles": {
+        "n": 446231,
+        "WAPE": 0.31762117279341245,
+        "MAE": 0.6396397621838738,
+        "RMSE": 1.003475423454875,
+        "city_WAPE": 0.03152124991651828
+      },
+      "overload": {
+        "valid": 446268,
+        "observed": 480,
+        "predicted": 368,
+        "hits": 234,
+        "precision": 0.6358695652173914,
+        "recall": 0.4875
+      },
+      "queue": {
+        "valid": 446231,
+        "observed": 7258,
+        "predicted": 4979,
+        "hits": 3528,
+        "precision": 0.7085760192809801,
+        "recall": 0.4860843207495178
+      }
+    },
+    {
+      "minutes": 45,
+      "slots": 94,
+      "rows": 470000,
+      "load": {
+        "n": 441473,
+        "WAPE": 0.3990214278303439,
+        "MAE": 8.45390371240031,
+        "RMSE": 19.965521331011207,
+        "city_WAPE": 0.018880055294872505
+      },
+      "vehicles": {
+        "n": 441482,
+        "WAPE": 0.3176615826074029,
+        "MAE": 0.639361193495897,
+        "RMSE": 1.003536087246925,
+        "city_WAPE": 0.03159470892986191
+      },
+      "overload": {
+        "valid": 441473,
+        "observed": 480,
+        "predicted": 368,
+        "hits": 234,
+        "precision": 0.6358695652173914,
+        "recall": 0.4875
+      },
+      "queue": {
+        "valid": 441482,
+        "observed": 7186,
+        "predicted": 4944,
+        "hits": 3503,
+        "precision": 0.7085355987055016,
+        "recall": 0.48747564709156693
+      }
+    },
+    {
+      "minutes": 60,
+      "slots": 93,
+      "rows": 465000,
+      "load": {
+        "n": 436691,
+        "WAPE": 0.39891458063212487,
+        "MAE": 8.51978542386497,
+        "RMSE": 20.066118160628033,
+        "city_WAPE": 0.018887524380847634
+      },
+      "vehicles": {
+        "n": 436757,
+        "WAPE": 0.31774872865133547,
+        "MAE": 0.6390477468133565,
+        "RMSE": 1.0037153834224257,
+        "city_WAPE": 0.03170043475230271
+      },
+      "overload": {
+        "valid": 436691,
+        "observed": 480,
+        "predicted": 368,
+        "hits": 234,
+        "precision": 0.6358695652173914,
+        "recall": 0.4875
+      },
+      "queue": {
+        "valid": 436757,
+        "observed": 7109,
+        "predicted": 4895,
+        "hits": 3470,
+        "precision": 0.7088866189989785,
+        "recall": 0.48811365874243917
+      }
+    }
+  ],
+  "sources": {
+    "p4_dws.py": "dd7e6a88b9f3298776d08972dee0e2d1127e2800695fe3fb2a86b630ea89897c",
+    "p4_rules.json": "9194864e8b5616ee0589c48737d4bdf869f9a4cd506966403ae84888c1d1b58b",
+    "swin5.py": "93a29872a76409021332fedabb138d9d6911aa52b888ff20625822b636972286",
+    "demand.py": "a839e137f1b741e57c921a1c11853bda932b8868e7522bb5d01b620f23ac7dfe",
+    "serve_swin5.py": "c671a2ff3989b24bebda1cc469016550ae5fa23a902fb59f38bfccb381f4743c",
+    "dws_eval.py": "b57c7f14aaab67809afbda39080e1856ed021cc0182efd21a1a54ef78639459b",
+    "dws_dataset.py": "efd37377a71181ba72fb1c3c3d183943bc30f35cfebaeaa6bf59114569cbd611",
+    "spatial.py": "a197237ff1efa452d9d678e8ad237be4d9170c4f3419146df919d77e52e604de",
+    "network.py": "0dc3105eb66ceba95b4c2feb30b7663e417693de4cfed3741b51519040ab3f83"
+  },
+  "snapshot_sha": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+  "relative_gain": 0.13417365571316775,
+  "arrays": {
+    "forecast.npz": "43038664ea75c58287633d29d1445563500564d288669b41170f58aa911fff28",
+    "warnings.npz": "313e118ecc8e6806e3be55cbf396d72b4d1da98e0ad50a56321d98dfd9c06d38"
+  }
+}

@@ -1,0 +1,63 @@
+26/12/29 11:14:03 INFO SparkContext: Running Spark version 3.5.5
+26/12/29 11:14:03 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/12/29 11:14:03 INFO SparkContext: Java version 17.0.14
+26/12/29 11:14:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 11:14:03 INFO ResourceUtils: ==============================================================
+26/12/29 11:14:03 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/29 11:14:03 INFO ResourceUtils: ==============================================================
+26/12/29 11:14:03 INFO SparkContext: Submitted application: cpw-1710-qa1710_e901f17c21fc
+26/12/29 11:14:03 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/29 11:14:03 INFO ResourceProfile: Limiting resource is cpu
+26/12/29 11:14:03 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/29 11:14:03 INFO SecurityManager: Changing view acls to: spark
+26/12/29 11:14:03 INFO SecurityManager: Changing modify acls to: spark
+26/12/29 11:14:03 INFO SecurityManager: Changing view acls groups to: 
+26/12/29 11:14:03 INFO SecurityManager: Changing modify acls groups to: 
+26/12/29 11:14:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/29 11:14:03 INFO Utils: Successfully started service 'sparkDriver' on port 36513.
+26/12/29 11:14:03 INFO SparkEnv: Registering MapOutputTracker
+26/12/29 11:14:03 INFO SparkEnv: Registering BlockManagerMaster
+26/12/29 11:14:03 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/29 11:14:03 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/29 11:14:03 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/29 11:14:04 INFO DiskBlockManager: Created local directory at /tmp/spark/blockmgr-817940e8-6e19-4993-801d-2635d23c8ea4
+26/12/29 11:14:04 INFO MemoryStore: MemoryStore started with capacity 870.0 MiB
+26/12/29 11:14:04 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/29 11:14:04 INFO Executor: Starting executor ID driver on host localhost
+26/12/29 11:14:04 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/12/29 11:14:04 INFO Executor: Java version 17.0.14
+26/12/29 11:14:04 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/29 11:14:04 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@7cdccc26 for default.
+26/12/29 11:14:04 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38973.
+26/12/29 11:14:04 INFO NettyBlockTransferService: Server created on localhost:38973
+26/12/29 11:14:04 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/29 11:14:04 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 38973, None)
+26/12/29 11:14:04 INFO BlockManagerMasterEndpoint: Registering block manager localhost:38973 with 870.0 MiB RAM, BlockManagerId(driver, localhost, 38973, None)
+26/12/29 11:14:04 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 38973, None)
+26/12/29 11:14:04 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 38973, None)
+EVIDENCE {"at": 1798514049.6974866, "raw": "/cpw/dim/dim_grid/sh_grid_500m.csv", "sha256": "a585fe94383cadeebbf2d8b9d9dab0b4d7388af55cc273168f9a6180830c03b8", "rows": 28110, "keys_or_grid_nonnull": 28110, "action": "copied"}
+EVIDENCE {"at": 1798514050.8898954, "raw": "/cpw/dim/dim_pile_info/pile_info.csv", "sha256": "ce4cf3c23c772e7264577dbd8a15d0b4e67e9e7ed16712358c27a8db7126db7b", "rows": 56708, "keys_or_grid_nonnull": 56708, "action": "copied"}
+EVIDENCE {"at": 1798514051.5242891, "raw": "/cpw/dim/dim_station_info/station_info.csv", "sha256": "438ee69e2d079f79727aa8fcc0408fba2108641daa6f855ac369e018c413524d", "rows": 11401, "keys_or_grid_nonnull": 11401, "action": "copied"}
+EVIDENCE {"at": 1798514052.191441, "raw": "/cpw/dim/dim_grid_pile_profile/grid_pile_profile.csv", "sha256": "9f93a4bd62a8699800be2ab3e16d31cc30508c28cbc811f0fb52f3151c4b7a94", "rows": 24416, "keys_or_grid_nonnull": 24416, "action": "copied"}
+EVIDENCE {"at": 1798514092.2556121, "raw": "/cpw/ods/vehicle/dt=20260901/vehicle_15min.csv", "sha256": "ac82ff222c8b9801118f03283da7e6cde5901330a40cb911ac4f357fe8ef5f9a", "rows": 5226153, "keys_or_grid_nonnull": 5226153, "action": "copied"}
+EVIDENCE {"at": 1798514130.689845, "raw": "/cpw/ods/vehicle/dt=20260902/vehicle_15min.csv", "sha256": "9b53ac1ee63593564b4a4abe5c7f944658ab00c69645efaec7e61277c0334061", "rows": 5214788, "keys_or_grid_nonnull": 5214788, "action": "copied"}
+EVIDENCE {"at": 1798514163.4240873, "raw": "/cpw/ods/vehicle/dt=20260903/vehicle_15min.csv", "sha256": "d0876cd3588eae14765b4c2822132cb51f4a5076c8764e2b241da8fac7615dd6", "rows": 5198161, "keys_or_grid_nonnull": 5198161, "action": "copied"}
+EVIDENCE {"at": 1798514203.9440413, "raw": "/cpw/ods/vehicle/dt=20260904/vehicle_15min.csv", "sha256": "172fc150d86da7bc03e7b8bf915912533e7208752bf3b1acf9057976b43bb3ef", "rows": 5201547, "keys_or_grid_nonnull": 5201547, "action": "copied"}
+EVIDENCE {"at": 1798514246.2960134, "raw": "/cpw/ods/vehicle/dt=20260905/vehicle_15min.csv", "sha256": "f1645b6924f54bd068af3feb0d14b8ccc45387e23bc10dd5d2ef64cb320d3cab", "rows": 5067732, "keys_or_grid_nonnull": 5067732, "action": "copied"}
+EVIDENCE {"at": 1798514280.2818322, "raw": "/cpw/ods/vehicle/dt=20260906/vehicle_15min.csv", "sha256": "7f4ed9cf56fc978f8dfa50ad642316935376b58505fc9177a365dead1c7c86d9", "rows": 5036123, "keys_or_grid_nonnull": 5036123, "action": "copied"}
+EVIDENCE {"at": 1798514317.2339227, "raw": "/cpw/ods/vehicle/dt=20260907/vehicle_15min.csv", "sha256": "4c5fa778e743380566cf346ea9671eb51da8365bb1eee5c4d8e4173d78f4424a", "rows": 5207190, "keys_or_grid_nonnull": 5207190, "action": "copied"}
+EVIDENCE {"at": 1798514330.8769243, "raw": "/cpw/ods/pile/dt=20260901/charge_15min.csv", "sha256": "126522a3e03ba124843312ee508ac9ee7901da9c4c9d5c91513aa4bf1fd8f63a", "rows": 468521, "keys_or_grid_nonnull": 468521, "action": "copied"}
+EVIDENCE {"at": 1798514344.8931148, "raw": "/cpw/ods/pile/dt=20260902/charge_15min.csv", "sha256": "acada008bb2e4984e1b09f4a0f47a9ed9528e0528d6da48e99e0206e31345fb6", "rows": 468258, "keys_or_grid_nonnull": 468258, "action": "copied"}
+EVIDENCE {"at": 1798514357.7844424, "raw": "/cpw/ods/pile/dt=20260903/charge_15min.csv", "sha256": "34f5e57e7850267adcdfc4e8bc0f25d3bbeb37ad747e95585df7c7461fca7b18", "rows": 467841, "keys_or_grid_nonnull": 467841, "action": "copied"}
+EVIDENCE {"at": 1798514371.0408952, "raw": "/cpw/ods/pile/dt=20260904/charge_15min.csv", "sha256": "6f773aaf577dd904cda0dbed0365d7ed56f058a7397854c6dc9f9e0068977c7c", "rows": 467394, "keys_or_grid_nonnull": 467394, "action": "copied"}
+EVIDENCE {"at": 1798514384.0697954, "raw": "/cpw/ods/pile/dt=20260905/charge_15min.csv", "sha256": "4b12cc8d009dbd9669feb9ea46eb1b06718d8fbe5ec4b2d4b2d5f85385e0446c", "rows": 467138, "keys_or_grid_nonnull": 467138, "action": "copied"}
+EVIDENCE {"at": 1798514398.422909, "raw": "/cpw/ods/pile/dt=20260906/charge_15min.csv", "sha256": "a17e10ba7de1cf4067b0af3b289ce92a1ca3e5c721a31512a2b7dc317be5b87e", "rows": 467473, "keys_or_grid_nonnull": 467473, "action": "copied"}
+EVIDENCE {"at": 1798514409.7667844, "raw": "/cpw/ods/pile/dt=20260907/charge_15min.csv", "sha256": "b1e78d21bd9d359c3da4531ff29ce3408abf30b4772d796a88f2cd2b2c19d5c2", "rows": 458400, "keys_or_grid_nonnull": 458400, "action": "copied"}
+EVIDENCE {"at": 1798514426.6928716, "raw": "/cpw/ods/power/dt=20260901/power_15min.csv", "sha256": "a1b7de4587e7e3e9e89758b9750cf93717860a61e6a0a6dfe474d0125132584d", "rows": 2658180, "keys_or_grid_nonnull": 2658180, "action": "copied"}
+EVIDENCE {"at": 1798514444.7587147, "raw": "/cpw/ods/power/dt=20260902/power_15min.csv", "sha256": "f1f2d8bc97872dff1f1fd60e6c458eb5f57fe0e84e56905e32eeccddcd5d4fd9", "rows": 2658437, "keys_or_grid_nonnull": 2658437, "action": "copied"}
+EVIDENCE {"at": 1798514460.9996982, "raw": "/cpw/ods/power/dt=20260903/power_15min.csv", "sha256": "44bd71f5d03459acf6d1ca1fc3e4b1c06d8e72d8aff9c222526211c82f88f859", "rows": 2658230, "keys_or_grid_nonnull": 2658230, "action": "copied"}
+EVIDENCE {"at": 1798514479.3959653, "raw": "/cpw/ods/power/dt=20260904/power_15min.csv", "sha256": "b6d7460d9b3e729727c57055c796aa9ce4f4ce099b52e8a4c97d86483fe6aec6", "rows": 2658199, "keys_or_grid_nonnull": 2658199, "action": "copied"}
+EVIDENCE {"at": 1798514496.1882286, "raw": "/cpw/ods/power/dt=20260905/power_15min.csv", "sha256": "6e8e2f722a2721fcabeddf8d71eb468cb257edbbe333caaf5d36b93cf6443486", "rows": 2657979, "keys_or_grid_nonnull": 2657979, "action": "copied"}
+EVIDENCE {"at": 1798514512.297385, "raw": "/cpw/ods/power/dt=20260906/power_15min.csv", "sha256": "61b75396cfbc1d123f9653d3fbed1296833c035373ad2289e7a14e37e5530eff", "rows": 2658031, "keys_or_grid_nonnull": 2658031, "action": "copied"}
+EVIDENCE {"at": 1798514528.5176144, "raw": "/cpw/ods/power/dt=20260907/power_15min.csv", "sha256": "472c73b8cb0fe891affe83e3db7ee899fb67b082ce04860457b69a342637ade9", "rows": 2606433, "keys_or_grid_nonnull": 2606433, "action": "copied"}
+EVIDENCE {"at": 1798514528.5176628, "raw_done": true}

@@ -1,0 +1,6 @@
+*.jar
+*.class
+__pycache__/
+*.log
+lib/
+build/

@@ -1,0 +1,180 @@
+{
+  "start": "2026-12-28T14:30:31.627025+00:00",
+  "run": "3afe4a3b24",
+  "spark": "3.5.5",
+  "dt": "20260907",
+  "history_checked": "2026-12-28T14:22:40.573944+00:00",
+  "tables": {
+    "ads_forecast": {
+      "source": {
+        "20260907": [
+          480000,
+          -2987744392740627093718,
+          -9223318148740374299,
+          9223368263068540854
+        ]
+      },
+      "fields": [
+        "grid_id",
+        "data_date",
+        "slot",
+        "horizon",
+        "p96",
+        "time_idx",
+        "charge_load_kw",
+        "actual_kw",
+        "lower_kw",
+        "upper_kw",
+        "pred_charging_vehicle",
+        "missing_rate",
+        "scored",
+        "dirty",
+        "model_version",
+        "trained_at",
+        "placeholder",
+        "source",
+        "updated_at",
+        "dt"
+      ],
+      "orc_sha": "3124d10192794bf8bee971ce4fe7bb5bc08064bf77b6e5369731e45133ba9efa",
+      "mysql": {
+        "20260907": [
+          480000,
+          -2987744392740627093718,
+          -9223318148740374299,
+          9223368263068540854
+        ]
+      },
+      "indexes": {
+        "ix_dt": "dt slot grid_id",
+        "ix_time": "data_date slot grid_id",
+        "PRIMARY": "grid_id data_date slot horizon",
+        "uq_grid_slot": "grid_id data_date slot"
+      },
+      "full_comparison": true
+    },
+    "ads_forecast_series": {
+      "source": {
+        "20260907": [
+          96,
+          -47590458125952309153,
+          -9190275854810515877,
+          9203767772826724032
+        ]
+      },
+      "fields": [
+        "data_date",
+        "slot",
+        "horizon",
+        "pred_sum",
+        "actual_sum",
+        "lower_kw",
+        "upper_kw",
+        "n_scored",
+        "n_predicted",
+        "model_version",
+        "updated_at",
+        "dt"
+      ],
+      "orc_sha": "131e0ca81ef9f8056e05977106a541b34e652348db9dee4b7e9646a4bd47b117",
+      "mysql": {
+        "20260907": [
+          96,
+          -47590458125952309153,
+          -9190275854810515877,
+          9203767772826724032
+        ]
+      },
+      "indexes": {
+        "ix_dt": "dt slot",
+        "PRIMARY": "data_date slot horizon"
+      },
+      "full_comparison": true
+    },
+    "ads_forecast_metrics": {
+      "source": {
+        "20260907": [
+          1,
+          -6620133808792770535,
+          -6620133808792770535,
+          -6620133808792770535
+        ]
+      },
+      "fields": [
+        "data_date",
+        "horizon",
+        "model_version",
+        "wape",
+        "mae",
+        "rmse",
+        "baseline_wape",
+        "n_scored",
+        "report",
+        "updated_at",
+        "dt"
+      ],
+      "orc_sha": "58855c6cdf15f84b6971b8e8ae22da02b0c5ad74eeda09282166f91267e00de9",
+      "mysql": {
+        "20260907": [
+          1,
+          -6620133808792770535,
+          -6620133808792770535,
+          -6620133808792770535
+        ]
+      },
+      "indexes": {
+        "ix_dt": "dt horizon",
+        "PRIMARY": "data_date horizon model_version"
+      },
+      "full_comparison": true
+    }
+  },
+  "script_sha": "ed31b1ccff253474b2819da0a4f8809965ed1fe1d310bb91a782b0ffee218119",
+  "before": {
+    "rows": 480000,
+    "slots": 96,
+    "valid": 451070,
+    "placeholder": 0,
+    "wape": 0.39900566208631955,
+    "mae": 8.319816934560855,
+    "rmse": 19.760244233093058,
+    "baseline_wape": 0.460837978330371,
+    "weight_sha": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+    "invalid_slots": 0
+  },
+  "action": "published",
+  "after": {
+    "rows": 480000,
+    "slots": 96,
+    "valid": 451070,
+    "placeholder": 0,
+    "wape": 0.39900566208631955,
+    "mae": 8.319816934560855,
+    "rmse": 19.760244233093058,
+    "baseline_wape": 0.460837978330371,
+    "weight_sha": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+    "invalid_slots": 0
+  },
+  "kpi": [
+    [
+      "20260907",
+      "2465487.4500000007",
+      "204550.60000000006",
+      "72"
+    ]
+  ],
+  "district": [
+    [
+      "杨浦区",
+      "392410.67500000016"
+    ]
+  ],
+  "gap": [
+    [
+      "92_131",
+      "60.59613690890669"
+    ]
+  ],
+  "end": "2026-12-28T14:32:01.428421+00:00",
+  "passed": true
+}

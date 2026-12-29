@@ -1,0 +1,56 @@
+diff --git a/preparation/dashboard/web/src/Forecast.vue b/preparation/dashboard/web/src/Forecast.vue
+index 30baac6..1fb6faf 100644
+--- a/preparation/dashboard/web/src/Forecast.vue
++++ b/preparation/dashboard/web/src/Forecast.vue
+@@ -33,24 +33,25 @@ watch(
+         dt: p.dt,
+         slot: p.slot,
+         horizon: 4,
++        mode: queue.value === 80 ? "official" : "trial",
+         overload: over.value / 100,
+         queue: queue.value / 100,
+       });
+       if (v === version) list.value = res.items || res.alerts || [];
+     } catch {
+       if (v === version) {
+-        if (Array.isArray(p.fc.alerts)) list.value = p.fc.alerts;
+-        else err.value = true;
++        err.value = true;
+       }
+     }
+   },
+   { immediate: true },
+ );
++const trial = computed(() => queue.value !== 80);
+ const alerts = computed(() =>
+   list.value
+     .map((a) => {
+       const level = forecastLevel(a, over.value / 100, queue.value / 100);
+-      return { ...a, level, key: [p.dt, a.slot, a.grid_id, level].join("-") };
++      return { ...a, level, key: [p.fc?.meta?.release_id || p.fc?.model_version, p.dt, p.slot, a.horizon, a.slot, a.grid_id, level, over.value, queue.value].join("-") };
+     })
+     .filter(
+       (a) =>
+@@ -157,7 +158,7 @@ const score = (k, v) =>
+           {{ fc.placeholder ? " · 仅供联调" : "" }}
+         </p>
+         <h3>
+-          未来一小时 <em v-if="ackError">确认失败</em>
++          未来一小时 <em v-if="trial">阈值试算 · 不修改正式规则</em><em v-if="ackError">确认失败</em>
+           <b>{{ alerts.length }} 条预警</b><span class="spacer"></span
+           ><label><input type="checkbox" v-model="unread" /> 仅未读</label
+           ><button class="tool" @click="rules = !rules">
+@@ -171,8 +172,11 @@ const score = (k, v) =>
+             min="0"
+             max="200"
+             v-model.number.lazy="over"
+-          />%　预测充电车 ＞ 桩数 ×
+-          <input type="number" min="0" max="200" v-model.number.lazy="queue" />%
++            disabled
++            title="正式 P0 固定为 90%"
++          />%（P0 固定）　预测充电车 ＞ 桩数 ×
++          <input type="number" min="1" max="100" v-model.number.lazy="queue" />%
++          <small>默认 80%，调整仅用于本次试算</small>
+         </div>
+         <div class="windows">
+           <button

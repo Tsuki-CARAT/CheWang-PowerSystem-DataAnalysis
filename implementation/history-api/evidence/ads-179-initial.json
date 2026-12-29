@@ -1,0 +1,54 @@
+{
+  "started": "2026-12-29T03:06:42.469993+00:00",
+  "scope": "cpw_app.t179_*",
+  "day": "2026-09-07",
+  "horizon": 1,
+  "versions": {
+    "cpw-dws-v5-20260907-63dc369943ed": {
+      "action": "inserted",
+      "model_version": "cpw-swin-v5",
+      "detail": 480000,
+      "series": 96,
+      "metrics": 1,
+      "values_sha256": "bb932e1ec836a8def378832c93337464640df131227cca6ad1801d7d2d76e80b",
+      "predicted": 480000,
+      "missing_vehicles": 0,
+      "scored": 451070,
+      "wape": 0.39900566208631955,
+      "mae": 8.319816934560855,
+      "rmse": 19.760244233093058,
+      "manifest_sha": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+      "weight_sha": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d"
+    },
+    "full82-20260907-acbc10f102c153c4": {
+      "action": "inserted",
+      "model_version": "cpw-swin-full82-v1",
+      "detail": 480000,
+      "series": 96,
+      "metrics": 1,
+      "values_sha256": "5d70a4fd1851d85ecc24db517c53586054a6a5fd4a1187d7b8b6044829c10a9c",
+      "predicted": 451055,
+      "missing_vehicles": 29024,
+      "scored": 436371,
+      "wape": 0.3988988571178428,
+      "mae": 8.30462836755072,
+      "rmse": 19.779428013934787,
+      "manifest_sha": "0a22b07433bf1d61660bdaa91d3adb9668215396d0591431ca3b7b215d3d6575",
+      "weight_sha": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d"
+    }
+  },
+  "official_before": {
+    "ads_forecast": {
+      "rows": 480000,
+      "sha256": "80a1e7d00628ab3ca4f5807c21c76019b936dd5053f6b21e13f104b9ffad1b23"
+    },
+    "ads_forecast_series": {
+      "rows": 96,
+      "sha256": "70be758e39c45a87e374d422f54fbf25388319006f4307176883ab16b552047c"
+    },
+    "ads_forecast_metrics": {
+      "rows": 1,
+      "sha256": "6facd74fc131878d279b728034b2503c47e9c368efae5c30be9e1866d8011af6"
+    }
+  }
+}

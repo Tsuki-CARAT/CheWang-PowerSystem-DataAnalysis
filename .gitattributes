@@ -1,2 +1,13 @@
 *.csv filter=lfs diff=lfs merge=lfs -text
 preparation/dashboard/web/.cache/cpw.duckdb filter=lfs diff=lfs merge=lfs -text
+
+# Preserve frozen model and warehouse file hashes on all platforms.
+preparation/model/runs/**/*.npy filter=lfs diff=lfs merge=lfs -text
+preparation/model/runs/**/*.npz filter=lfs diff=lfs merge=lfs -text
+preparation/model/runs/**/*.pt filter=lfs diff=lfs merge=lfs -text
+preparation/model/runs/**/*.sqlite filter=lfs diff=lfs merge=lfs -text
+preparation/model/runs/**/*.parquet filter=lfs diff=lfs merge=lfs -text
+preparation/model/runs/**/*.orc filter=lfs diff=lfs merge=lfs -text
+delivery/results/** filter=lfs diff=lfs merge=lfs -text
+
+

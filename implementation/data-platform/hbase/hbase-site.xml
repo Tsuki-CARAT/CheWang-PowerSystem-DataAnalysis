@@ -1,0 +1,19 @@
+<configuration>
+  <property><name>hbase.rootdir</name><value>hdfs://namenode:8020/cpw/hbase</value></property>
+  <property><name>hbase.cluster.distributed</name><value>true</value></property>
+  <property><name>hbase.zookeeper.quorum</name><value>cpw-zk</value></property>
+  <property><name>hbase.zookeeper.property.clientPort</name><value>2181</value></property>
+  <property><name>hbase.zookeeper.property.dataDir</name><value>/data/zk</value></property>
+  <property><name>hbase.zookeeper.property.maxClientCnxns</name><value>80</value></property>
+  <property><name>hbase.master.hostname</name><value>cpw-hmaster</value></property>
+  <property><name>hbase.regionserver.hostname</name><value>cpw-region</value></property>
+  <property><name>hbase.master.info.bindAddress</name><value>0.0.0.0</value></property>
+  <property><name>hbase.regionserver.info.bindAddress</name><value>0.0.0.0</value></property>
+  <property><name>dfs.replication</name><value>1</value></property>
+  <property><name>dfs.client.use.datanode.hostname</name><value>true</value></property>
+  <property><name>hbase.tmp.dir</name><value>/tmp/hbase-tmp</value></property>
+  <property><name>hbase.regionserver.handler.count</name><value>12</value></property>
+  <property><name>hbase.master.handler.count</name><value>8</value></property>
+  <property><name>hbase.client.retries.number</name><value>5</value></property>
+  <property><name>hbase.client.operation.timeout</name><value>60000</value></property>
+</configuration>

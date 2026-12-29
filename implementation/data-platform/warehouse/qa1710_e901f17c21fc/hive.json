@@ -1,0 +1,34 @@
+{
+  "tag": "qa1710_e901f17c21fc",
+  "path": "hdfs://namenode:8020/tmp/qa1710_e901f17c21fc",
+  "targets": [
+    "dim_grid_capacity",
+    "dim_street",
+    "ads_grid_15min",
+    "ads_grid_heatmap",
+    "ads_street_daily",
+    "ads_district_supply",
+    "ads_street_series",
+    "ads_region_series",
+    "ads_quality",
+    "ads_kpi",
+    "ads_grid_gap",
+    "ads_pile_structure"
+  ],
+  "sha256": {
+    "dim.sql": "f48223fc950d5c2dfabda402d13a5cc772050e487fcffbb58b6dc6a7a7217869",
+    "ads_ddl.sql": "e008cc15becae37a8b1393a4f165bc1d7eccbb0d288fd8f33fd69ea223d25f7b",
+    "ads_week_grid_15min.sql": "ccded3537c9af19387311c366aac8c0fa78663ff6d2d743fead689885a9857bf",
+    "ads_week_grid_heatmap.sql": "92870c3d425143e391a7896397f8cb3a3513c4ed40cfc95bc73bfc21c958a23c",
+    "ads_week_street_daily.sql": "abf2a649aa03730d864e380b415bc1fec92ec6b03da5e7f755e6dd98e1038684",
+    "ads_week_district_supply.sql": "4490fa0b4a4279dd32bb35fdeb72755d99700491c48d1bad954c266552915064",
+    "ads_week_street_series.sql": "fb2a71cd822715998b0d01a6489a8653eaa7bdf2497a776a70cf013a46c38cf1",
+    "ads_week_region_series.sql": "a64dba192ddcb6ca8a04fde639d1ab33cef28975116d57d81d6de47e9e89efb2",
+    "ads_week_quality.sql": "e36c6cf90cab7b5cc91f55926c919bb5a4c6ff453472db74722baa95be65121b",
+    "ads_week_kpi.sql": "4fe270ee740d87adcc1048cb650ca66038403268d3a29064442540484c4f3f6e",
+    "ads_week_grid_gap.sql": "52d5fc8412eb13bb696cf1299428e2c061313e84add08849522a70c1225751ae",
+    "ads_week_pile_structure.sql": "0dd6ea0b70f1670882e7cb014420af8c14c72cb8240894678c3056e07b669f0b"
+  },
+  "time": "2026-12-29T03:23:21.577601+00:00",
+  "status": "written"
+}

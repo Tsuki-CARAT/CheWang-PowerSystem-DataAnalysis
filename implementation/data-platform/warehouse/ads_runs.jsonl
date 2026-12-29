@@ -1,0 +1,30 @@
+{"event": "ddl", "at": "2026-12-28T10:51:06.296239+00:00", "tables": 13}
+{"event": "start", "at": "2026-12-28T10:51:06.296881+00:00", "name": "grid_15min", "scope": "week", "sha256": "3fee29fad2489f9c51e208e0830d75acf78e052321597eeb90279483e3949aee"}
+{"event": "written", "at": "2026-12-28T10:53:06.727011+00:00", "name": "grid_15min", "scope": "week", "seconds": 120.4}
+{"event": "start", "at": "2026-12-28T10:53:06.727599+00:00", "name": "grid_heatmap", "scope": "week", "sha256": "fd1c7682c94be5adbe4110efb896f1e87e7efea9121b1c4f7ac8a4915f142382"}
+{"event": "written", "at": "2026-12-28T10:54:33.615049+00:00", "name": "grid_heatmap", "scope": "week", "seconds": 86.9}
+{"event": "start", "at": "2026-12-28T10:54:33.617634+00:00", "name": "street_daily", "scope": "week", "sha256": "1f5633b4ffb1bce16b91119a64c9c0f16bd87b5e0395a2a47d5410d3bbdfbaed"}
+{"event": "written", "at": "2026-12-28T10:55:11.580434+00:00", "name": "street_daily", "scope": "week", "seconds": 38.0}
+{"event": "start", "at": "2026-12-28T10:55:11.581090+00:00", "name": "district_supply", "scope": "week", "sha256": "b8d7e3fb4451d607edf9457b6daeb77f13b120d13f2360d7d513d0263aff74df"}
+{"event": "written", "at": "2026-12-28T10:55:43.079984+00:00", "name": "district_supply", "scope": "week", "seconds": 31.5}
+{"event": "start", "at": "2026-12-28T10:55:43.080542+00:00", "name": "street_series", "scope": "week", "sha256": "48ddbfa209b4f0e1c12aa0864cea252fd3ac8ac2f884e895728aef0f841f861b"}
+{"event": "written", "at": "2026-12-28T10:57:05.238483+00:00", "name": "street_series", "scope": "week", "seconds": 82.2}
+{"event": "start", "at": "2026-12-28T10:57:05.239110+00:00", "name": "region_series", "scope": "week", "sha256": "9d265081e3f4727aba8defe0c0434ccb28044b3246782628e4148d52d97df09f"}
+{"event": "written", "at": "2026-12-28T10:57:43.550712+00:00", "name": "region_series", "scope": "week", "seconds": 38.3}
+{"event": "start", "at": "2026-12-28T10:57:43.551287+00:00", "name": "quality", "scope": "week", "sha256": "99f74211841c4af19c5966b8aa1bcd75edb0ce0091cdb8d956abaf46d9e0fcbe"}
+{"event": "written", "at": "2026-12-28T10:58:07.461423+00:00", "name": "quality", "scope": "week", "seconds": 23.9}
+{"event": "start", "at": "2026-12-28T10:58:07.462036+00:00", "name": "kpi", "scope": "week", "sha256": "434b364a9d94a9110b4ae977037865d2349bb0eadb9bfe2c2b7f6d64f490255c"}
+{"event": "written", "at": "2026-12-28T10:58:31.833940+00:00", "name": "kpi", "scope": "week", "seconds": 24.4}
+{"event": "start", "at": "2026-12-28T10:58:31.834504+00:00", "name": "grid_gap", "scope": "week", "sha256": "f3e34353dc877e11e1f9e41cc70516553a22f7ab7ed1f114e1962982a9fc588a"}
+{"event": "written", "at": "2026-12-28T10:59:09.954743+00:00", "name": "grid_gap", "scope": "week", "seconds": 38.1}
+{"event": "start", "at": "2026-12-28T10:59:09.955302+00:00", "name": "pile_structure", "scope": "week", "sha256": "41fdbe0d391bd9aae5e524b88d6ff6e7afb89a92824fa822b4d6d742113cde0d"}
+{"event": "written", "at": "2026-12-28T10:59:24.291526+00:00", "name": "pile_structure", "scope": "week", "seconds": 14.3}
+{"event": "checking", "at": "2026-12-28T11:00:04.283520+00:00", "names": ["grid_15min", "grid_heatmap", "street_daily"]}
+{"event": "checking", "at": "2026-12-28T11:01:15.998251+00:00", "names": ["district_supply", "street_series", "region_series"]}
+{"event": "checking", "at": "2026-12-28T11:02:11.441636+00:00", "names": ["grid_gap", "pile_structure", "quality"]}
+{"event": "checking", "at": "2026-12-28T11:02:41.236701+00:00", "names": ["kpi"]}
+{"event": "verified", "at": "2026-12-28T11:03:33.651077+00:00", "partitions": 70}
+{"event": "ddl", "at": "2026-12-28T11:06:34.062320+00:00", "tables": 13}
+{"event": "start", "at": "2026-12-28T11:06:34.062968+00:00", "name": "kpi", "scope": "20260907", "sha256": "e272e4c7cdd057b949f48a936f95dfdc45a82f14342a8586b36e7f32fda22fdb"}
+{"event": "written", "at": "2026-12-28T11:06:51.309133+00:00", "name": "kpi", "scope": "20260907", "seconds": 17.2}
+{"event": "gap_and_kpi_repeat_verified", "at": "2026-12-28T11:07:07.212691+00:00"}

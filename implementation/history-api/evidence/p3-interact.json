@@ -1,0 +1,43 @@
+{
+  "slot": 72,
+  "original": {
+    "R-OVERLOAD": 0.05,
+    "R-CITY-PEAK": 230000,
+    "R-MISSING": 0.05
+  },
+  "changes": [
+    {
+      "id": "R-MISSING",
+      "value": 1,
+      "alerts": 1122
+    },
+    {
+      "id": "R-MISSING",
+      "value": 0.05,
+      "alerts": 1123
+    },
+    {
+      "id": "R-CITY-PEAK",
+      "value": 180000,
+      "alerts": 1124
+    },
+    {
+      "id": "R-CITY-PEAK",
+      "value": 230000,
+      "alerts": 1123
+    }
+  ],
+  "ack": {
+    "alert_id": "R-OVERLOAD|202609071745|122_164",
+    "rule_id": "R-OVERLOAD",
+    "level": "p0",
+    "grid_id": "122_164",
+    "metric_value": 6.1000000000000005,
+    "threshold": 0.05,
+    "ack_by": "dashboard",
+    "ack_at": "2026-12-29T00:57:33.424+08:00",
+    "slot": 72,
+    "status": "acknowledged"
+  },
+  "location": "http://127.0.0.1:8197/?dt=2026-09-07&focus=%E6%B5%A6%E4%B8%9C%E6%96%B0%E5%8C%BA&grid=122_164&metric=energy_kwh&mode=grid&slot=72"
+}

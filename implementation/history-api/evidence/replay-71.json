@@ -1,0 +1,140 @@
+[
+  {
+    "phase": "before",
+    "checked": "2026-12-29T00:54:18.271606+08:00",
+    "state": "stale",
+    "slot": 70,
+    "last_update": "2026-12-28T21:27:43.494+08:00",
+    "realtime": {
+      "charge_load": 194712.4,
+      "veh": 386919.0,
+      "chg_veh": 15792.0,
+      "online_piles": 45564.0,
+      "missing_grids": 871,
+      "missing_ratio": 0.1742,
+      "alert_count": 1044
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "window_start": "2026-09-07T17:15:00.000+08:00",
+    "late_events": 2
+  },
+  {
+    "phase": "closed",
+    "checked": "2026-12-29T00:54:50.859340+08:00",
+    "state": "running",
+    "slot": 71,
+    "last_update": "2026-12-29T00:54:50.114+08:00",
+    "realtime": {
+      "charge_load": 196728.4,
+      "veh": 395467.0,
+      "chg_veh": 16221.0,
+      "online_piles": 45782.0,
+      "missing_grids": 889,
+      "missing_ratio": 0.1778,
+      "alert_count": 1096
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "window_start": "2026-09-07T17:30:00.000+08:00",
+    "late_events": 2
+  },
+  {
+    "phase": "broker_stopped",
+    "checked": "2026-12-29T00:54:53.080427+08:00",
+    "state": "running",
+    "slot": 71,
+    "last_update": "2026-12-29T00:54:50.114+08:00",
+    "realtime": {
+      "charge_load": 196728.4,
+      "veh": 395467.0,
+      "chg_veh": 16221.0,
+      "online_piles": 45782.0,
+      "missing_grids": 889,
+      "missing_ratio": 0.1778,
+      "alert_count": 1096
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "window_start": "2026-09-07T17:30:00.000+08:00",
+    "late_events": 2
+  },
+  {
+    "phase": "stopped_10s",
+    "checked": "2026-12-29T00:55:03.145325+08:00",
+    "state": "stale",
+    "slot": 71,
+    "last_update": "2026-12-29T00:54:50.114+08:00",
+    "realtime": {
+      "charge_load": 196728.4,
+      "veh": 395467.0,
+      "chg_veh": 16221.0,
+      "online_piles": 45782.0,
+      "missing_grids": 889,
+      "missing_ratio": 0.1778,
+      "alert_count": 1096
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "window_start": "2026-09-07T17:30:00.000+08:00",
+    "late_events": 2
+  },
+  {
+    "phase": "broker_healthy",
+    "checked": "2026-12-29T00:55:11.730742+08:00",
+    "state": "stale",
+    "slot": 71,
+    "last_update": "2026-12-29T00:54:50.114+08:00",
+    "realtime": {
+      "charge_load": 196728.4,
+      "veh": 395467.0,
+      "chg_veh": 16221.0,
+      "online_piles": 45782.0,
+      "missing_grids": 889,
+      "missing_ratio": 0.1778,
+      "alert_count": 1096
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "window_start": "2026-09-07T17:30:00.000+08:00",
+    "late_events": 2
+  },
+  {
+    "phase": "done",
+    "checked": "2026-12-29T00:55:12.216814+08:00",
+    "state": "stale",
+    "slot": 71,
+    "last_update": "2026-12-29T00:54:50.114+08:00",
+    "realtime": {
+      "charge_load": 196728.4,
+      "veh": 395467.0,
+      "chg_veh": 16221.0,
+      "online_piles": 45782.0,
+      "missing_grids": 889,
+      "missing_ratio": 0.1778,
+      "alert_count": 1096
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "window_start": "2026-09-07T17:30:00.000+08:00",
+    "late_events": 2
+  }
+]

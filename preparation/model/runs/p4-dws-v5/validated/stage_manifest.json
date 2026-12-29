@@ -1,0 +1,64 @@
+{
+  "file_format": "parquet",
+  "target": "cpw_ads ORC",
+  "dt": "20260907",
+  "script_sha": "432186f2ffe6a4e2357dfc9ce0f89fc17da8450e9664e7f3647c19a6d44e612d",
+  "ddl_sha": "e008cc15becae37a8b1393a4f165bc1d7eccbb0d288fd8f33fd69ea223d25f7b",
+  "threshold_check": {
+    "from_ratio": 0.8,
+    "to_ratio": 0.95,
+    "applied": false
+  },
+  "alerts": [
+    {
+      "horizon": 1,
+      "rows": 480000,
+      "overload": 420,
+      "queue": 5456,
+      "both": 106,
+      "distinct": 5770,
+      "normal": 474230,
+      "queue_test": 2843
+    },
+    {
+      "horizon": 2,
+      "rows": 475000,
+      "overload": 427,
+      "queue": 5459,
+      "both": 112,
+      "distinct": 5774,
+      "normal": 469226,
+      "queue_test": 2840
+    },
+    {
+      "horizon": 3,
+      "rows": 470000,
+      "overload": 427,
+      "queue": 5425,
+      "both": 112,
+      "distinct": 5740,
+      "normal": 464260,
+      "queue_test": 2824
+    },
+    {
+      "horizon": 4,
+      "rows": 465000,
+      "overload": 427,
+      "queue": 5375,
+      "both": 112,
+      "distinct": 5690,
+      "normal": 459310,
+      "queue_test": 2799
+    }
+  ],
+  "files": {
+    "stage/ads_forecast/dt=20260907/data.parquet": "d7556412d06c30ec53d8f0d854ae24c9da2013d288189c9fc25f307988eb0ef2",
+    "stage/ads_forecast_series/dt=20260907/data.parquet": "45a5977edfb0347db1a93a3975c3db84e0f48a62458353540843b013ec95df12",
+    "stage/ads_forecast_metrics/dt=20260907/data.parquet": "30879517d6265a91d3546668116f63fb091718321c371046ae435ece74c9544c",
+    "series.csv": "67e831011f1622dc764b68a9855f8823b9f3580ec39d6e337569e599fdd4ca76",
+    "alerts.parquet": "596f395258189766cb22e70054b41e9b80b247ecd35a1b874511a498d6590b88",
+    "alerts.csv": "4545712b302035688ca15a1eea5a2f0e64f9ddf2e61b2591c02bf490920ebcb6",
+    "alert_summary.csv": "a36c6219e43467ac3d634c29e6cb158648b510e92cb26f4118618176bb47fea8",
+    "metrics.json": "59850cd821e9b3c5f5a08bab6339adbfa54d50d0d9635993a3d0bbbf05dce0cb"
+  }
+}

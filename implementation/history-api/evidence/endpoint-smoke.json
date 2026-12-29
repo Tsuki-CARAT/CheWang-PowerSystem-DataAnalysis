@@ -1,0 +1,182 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/health",
+    "status": 200,
+    "bytes": 113,
+    "source": null,
+    "status_field": null,
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/meta/overview?dt=2026-09-07",
+    "status": 200,
+    "bytes": 2031,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/kpi?dt=2026-09-07",
+    "status": 200,
+    "bytes": 2031,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/quality?dt=2026-09-07",
+    "status": 200,
+    "bytes": 21130,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/heatmap?dt=2026-09-07",
+    "status": 200,
+    "bytes": 3521729,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/grids/100_119?dt=2026-09-07",
+    "status": 200,
+    "bytes": 905,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/timeseries?dt=2026-09-07",
+    "status": 200,
+    "bytes": 18519,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/rankings/districts?dt=2026-09-07",
+    "status": 200,
+    "bytes": 1178,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/rankings/streets?dt=2026-09-07",
+    "status": 200,
+    "bytes": 1110,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/supply-demand/gaps?dt=2026-09-07",
+    "status": 200,
+    "bytes": 41053,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/realtime/current",
+    "status": 200,
+    "bytes": 236740,
+    "source": "mysql",
+    "status_field": "stale",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/rules",
+    "status": 200,
+    "bytes": 485,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/alerts",
+    "status": 200,
+    "bytes": 236120,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/forecast/metrics?dt=2026-09-07",
+    "status": 200,
+    "bytes": 1582,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": "cpw-swin-v5"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/forecast/series?dt=2026-09-07",
+    "status": 200,
+    "bytes": 18703,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": "cpw-swin-v5"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/forecast/grids/100_119?dt=2026-09-07",
+    "status": 200,
+    "bytes": 22905,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": "cpw-swin-v5"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/forecast/alerts?dt=2026-09-07",
+    "status": 200,
+    "bytes": 47897,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": "cpw-swin-v5"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/forecast/release",
+    "status": 200,
+    "bytes": 4477,
+    "source": "mysql",
+    "status_field": "ok",
+    "model": "cpw-swin-v5"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/forecast/grids/100_119/outlook?slot=72",
+    "status": 200,
+    "bytes": 2950,
+    "source": "forecast_archive",
+    "status_field": "ok",
+    "model": "cpw-swin-v5"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/forecast/grids/100_119/outlook?slot=72&model=full82",
+    "status": 200,
+    "bytes": 2846,
+    "source": "forecast_archive",
+    "status_field": "ok",
+    "model": "cpw-swin-full82-v1"
+  }
+]

@@ -1,0 +1,23 @@
+{"phase": "start", "when": "2026-12-28T10:17:18.265611+00:00", "dt": "20260907", "sha256": "d154b9b87733070e70f205fc9f6838e34cf722a9ea626a698a78945ea31971e7"}
+{"phase": "written", "when": "2026-12-28T10:18:18.689328+00:00", "dt": "20260907", "seconds": 60.4}
+{"phase": "checking", "when": "2026-12-28T10:20:17.188961+00:00", "label": "pilot"}
+{"phase": "verified", "when": "2026-12-28T10:22:27.543123+00:00", "label": "pilot"}
+{"phase": "start", "when": "2026-12-28T10:22:27.543848+00:00", "dt": "20260901", "sha256": "eb81d2e9bcd8543438ec5563654345b6d2cb1e06256eff69edc844260fe8448a"}
+{"phase": "written", "when": "2026-12-28T10:23:38.369623+00:00", "dt": "20260901", "seconds": 70.8}
+{"phase": "start", "when": "2026-12-28T10:23:38.370344+00:00", "dt": "20260902", "sha256": "6f249d7923eafba4eb492a0c48b055b1f7931ee4f6e80c0799b6680f6152e7df"}
+{"phase": "written", "when": "2026-12-28T10:24:52.583687+00:00", "dt": "20260902", "seconds": 74.2}
+{"phase": "start", "when": "2026-12-28T10:24:52.586608+00:00", "dt": "20260903", "sha256": "1567ecc2123bc19595f7f0ea73e43d49444f8ab085023d9999057ea3135eacb5"}
+{"phase": "written", "when": "2026-12-28T10:26:07.627356+00:00", "dt": "20260903", "seconds": 75.0}
+{"phase": "start", "when": "2026-12-28T10:26:07.628011+00:00", "dt": "20260904", "sha256": "418f6b83db72cb413c710b992da00d96d1e4bdc3616fe57e28ce29834fed91c9"}
+{"phase": "written", "when": "2026-12-28T10:27:20.710593+00:00", "dt": "20260904", "seconds": 73.1}
+{"phase": "start", "when": "2026-12-28T10:27:20.714893+00:00", "dt": "20260905", "sha256": "9182d74ad3cefb9a3ee7a26c87336b70310b36f3a0923664ef33b2c45cdd6470"}
+{"phase": "written", "when": "2026-12-28T10:29:19.033108+00:00", "dt": "20260905", "seconds": 118.3}
+{"phase": "start", "when": "2026-12-28T10:29:19.033763+00:00", "dt": "20260906", "sha256": "802eb1ef9e37137b9ef8943e56a158b6d713d2f9be0924d1b179617f8fc8e8fe"}
+{"phase": "written", "when": "2026-12-28T10:30:28.460991+00:00", "dt": "20260906", "seconds": 69.4}
+{"phase": "start", "when": "2026-12-28T10:30:28.461650+00:00", "dt": "20260907", "sha256": "d154b9b87733070e70f205fc9f6838e34cf722a9ea626a698a78945ea31971e7"}
+{"phase": "written", "when": "2026-12-28T10:31:40.174414+00:00", "dt": "20260907", "seconds": 71.7}
+{"phase": "checking", "when": "2026-12-28T10:31:40.175064+00:00", "label": "week"}
+{"phase": "verified", "when": "2026-12-28T10:37:51.253870+00:00", "label": "week"}
+{"phase": "repeat_passed", "when": "2026-12-28T10:37:51.254445+00:00", "dt": "20260907"}
+{"phase": "trace_passed", "when": "2026-12-28T10:39:10.164205+00:00", "peak": {"slot": 72, "p96": "17:45", "dwd_power_rows": 23376, "dwd_power_kw": 204550.6, "source_power_rows": 4120, "source_kw": 204550.6, "aligned_rows": 4007, "aligned_kw": 198795.4, "missing_all_grid": 4734, "missing_power": 880, "missing_pile": 927, "missing_vehicle": 31, "missing_15min": 1014, "fault_rows": 5000}, "energy_kwh": 2465487.45, "missing_all": 56878, "rows": 3360000, "missing_any": 195519, "dirty": 3437, "midnight": 15000}
+{"phase": "trace_passed", "when": "2026-12-28T10:41:15.475956+00:00", "peak": {"slot": 72, "p96": "17:45", "dwd_power_rows": 23376, "dwd_power_kw": 204550.6, "source_power_rows": 4120, "source_kw": 204550.6, "aligned_rows": 4007, "aligned_kw": 198795.4, "unreported_all_grid": 4734, "missing_power": 880, "missing_pile": 927, "missing_vehicle": 31, "missing_15min": 1014, "fault_rows": 5000}, "energy_kwh": 2465487.45, "business_missing": 10519, "raw_unreported": 56878, "rows": 3360000, "missing_any": 195519, "dirty": 3437, "midnight": 15000}

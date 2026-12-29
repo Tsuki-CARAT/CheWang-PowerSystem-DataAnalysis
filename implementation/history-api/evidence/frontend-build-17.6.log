@@ -1,0 +1,15 @@
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2128 modules transformed.
+
+(!) outDir E:\能源电力课设\电力&能源\电力系统数据分析综合实践\implementation\history-api\.runtime\p4-build-17.6 is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../../../电力系统数据分析综合实践/implementation/history-api/.runtime/p4-build-17.6/index.html                     1.91 kB │ gzip:   1.05 kB
+../../../../电力系统数据分析综合实践/implementation/history-api/.runtime/p4-build-17.6/assets/index-gQXV6Nds.css     42.29 kB │ gzip:  11.12 kB
+../../../../电力系统数据分析综合实践/implementation/history-api/.runtime/p4-build-17.6/assets/index-JF_l_xr9.js     175.92 kB │ gzip:  67.75 kB
+../../../../电力系统数据分析综合实践/implementation/history-api/.runtime/p4-build-17.6/assets/renderer-COl2g23F.js  190.97 kB │ gzip:  63.97 kB
+../../../../电力系统数据分析综合实践/implementation/history-api/.runtime/p4-build-17.6/assets/charts-CBgZJn4v.js    337.50 kB │ gzip: 113.80 kB
+✓ built in 2.91s

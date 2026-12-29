@@ -1,0 +1,1838 @@
+[
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.639577044332353,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.42454147943985104,
+      "MAE": 7.425404710739216,
+      "RMSE": 17.394134894740105,
+      "city_WAPE": 0.031529730778103185
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.6407234837149798,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.424827229384694,
+      "MAE": 7.430402594548664,
+      "RMSE": 17.465821190237705,
+      "city_WAPE": 0.03153200023716682
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.6408438880277267,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.42506995995193175,
+      "MAE": 7.434648051788289,
+      "RMSE": 17.45573024722936,
+      "city_WAPE": 0.031525825545213514
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.6409464052908467,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4258937908386512,
+      "MAE": 7.449057192104016,
+      "RMSE": 17.395594125576423,
+      "city_WAPE": 0.03152742472639206
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.6415582582979777,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4260332570033846,
+      "MAE": 7.451496512563281,
+      "RMSE": 17.435310007885278,
+      "city_WAPE": 0.031506405999848976
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.6419092262324929,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4275897516743135,
+      "MAE": 7.478720243156117,
+      "RMSE": 17.33440888555369,
+      "city_WAPE": 0.03153283965767593
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.6421393016767193,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4260249929184232,
+      "MAE": 7.451351970325658,
+      "RMSE": 17.48392851612261,
+      "city_WAPE": 0.03153583282412374
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.6423945628487923,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.42761117480105815,
+      "MAE": 7.479094942435105,
+      "RMSE": 17.373104811982998,
+      "city_WAPE": 0.03153065151969072
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.6424966004836806,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4276122506578112,
+      "MAE": 7.479113759611261,
+      "RMSE": 17.381456725638262,
+      "city_WAPE": 0.03153434559105094
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.6426459865933368,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4269626771919118,
+      "MAE": 7.4677524531023565,
+      "RMSE": 17.448054139595083,
+      "city_WAPE": 0.0315332986314205
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.6428971495939647,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4276257083470921,
+      "MAE": 7.479349140119931,
+      "RMSE": 17.41358547856185,
+      "city_WAPE": 0.03154207752065229
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.643182523847447,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4287566220067878,
+      "MAE": 7.499129284164328,
+      "RMSE": 17.34330334229963,
+      "city_WAPE": 0.03153130866531808
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.6434766932289859,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.42868845914606785,
+      "MAE": 7.497937087755738,
+      "RMSE": 17.37381003555722,
+      "city_WAPE": 0.03151256828115752
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.64382176782429,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4287044631331698,
+      "MAE": 7.498217004058326,
+      "RMSE": 17.400752081299082,
+      "city_WAPE": 0.03154139857765635
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6444620967785436,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.42971119848246486,
+      "MAE": 7.51582521849001,
+      "RMSE": 17.370266754558173,
+      "city_WAPE": 0.031538486206903325
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.6446214634729995,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.42964906992659757,
+      "MAE": 7.514738564549815,
+      "RMSE": 17.388770116498733,
+      "city_WAPE": 0.031535760742085556
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.0,
+    "objective": 0.6447845631218018,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.42698608795245063,
+      "MAE": 7.468161916912146,
+      "RMSE": 17.624299044806317,
+      "city_WAPE": 0.03153443315837644
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.6448513464024339,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43023257046736496,
+      "MAE": 7.52494422848129,
+      "RMSE": 17.359145268575634,
+      "city_WAPE": 0.03154516356080673
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6449307673203496,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4296495840688034,
+      "MAE": 7.514747557108007,
+      "RMSE": 17.414566908073986,
+      "city_WAPE": 0.03153190177329194
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6450508756302982,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4309849623228777,
+      "MAE": 7.538103870822051,
+      "RMSE": 17.313234798816264,
+      "city_WAPE": 0.03153547860812685
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6450717710818177,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4312552245949924,
+      "MAE": 7.542830868879211,
+      "RMSE": 17.292446376621744,
+      "city_WAPE": 0.03153594983682147
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6453302604917456,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4311828849334773,
+      "MAE": 7.541565618510512,
+      "RMSE": 17.320003099584483,
+      "city_WAPE": 0.031536691816272375
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6454586583545521,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4306395086386422,
+      "MAE": 7.532061744107717,
+      "RMSE": 17.37595733700427,
+      "city_WAPE": 0.0315383083592937
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.2,
+    "objective": 0.645506669044089,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.42923697297509533,
+      "MAE": 7.507530819740041,
+      "RMSE": 17.496959094096745,
+      "city_WAPE": 0.03153093469916362
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6456723788807528,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4301264301928065,
+      "MAE": 7.523087791518412,
+      "RMSE": 17.436525484978873,
+      "city_WAPE": 0.0315382143409992
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6459678244225349,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43104744412394297,
+      "MAE": 7.539196703165734,
+      "RMSE": 17.3841739099083,
+      "city_WAPE": 0.031551466898461875
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6461594052766851,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43161636169931944,
+      "MAE": 7.549147305047546,
+      "RMSE": 17.35299509039031,
+      "city_WAPE": 0.031535512463409944
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6462138529504975,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43222028894844056,
+      "MAE": 7.559710240491411,
+      "RMSE": 17.307210438370156,
+      "city_WAPE": 0.031535193708075566
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6462177408510691,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43198646168479987,
+      "MAE": 7.5556205056857,
+      "RMSE": 17.3269425270979,
+      "city_WAPE": 0.03153984420547217
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6464025782114525,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4321210875047466,
+      "MAE": 7.557975166528107,
+      "RMSE": 17.331478696078253,
+      "city_WAPE": 0.03151873176883405
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6465897758408085,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43219441335472125,
+      "MAE": 7.559257665737708,
+      "RMSE": 17.340497447141548,
+      "city_WAPE": 0.03154696560194289
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6467865540759716,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43125965266362626,
+      "MAE": 7.542908317616933,
+      "RMSE": 17.43482789177479,
+      "city_WAPE": 0.031544833555239196
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6468164827520371,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43087570101136746,
+      "MAE": 7.536192845641982,
+      "RMSE": 17.469353335222845,
+      "city_WAPE": 0.031542708589977445
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6468956859708943,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4321500415711547,
+      "MAE": 7.558481585032578,
+      "RMSE": 17.369815085696498,
+      "city_WAPE": 0.03153931685690797
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6472123806994282,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4328282562402563,
+      "MAE": 7.5703438379400785,
+      "RMSE": 17.339676778235088,
+      "city_WAPE": 0.0315400156017543
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6474888023668142,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4330142911508405,
+      "MAE": 7.5735976648764645,
+      "RMSE": 17.34723886565712,
+      "city_WAPE": 0.031538224140441246
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6475532552907004,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4333930085773167,
+      "MAE": 7.580221588094298,
+      "RMSE": 17.320883051930227,
+      "city_WAPE": 0.031548250451104515
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.4,
+    "objective": 0.6475838820374974,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43244489081363885,
+      "MAE": 7.5636386192921945,
+      "RMSE": 17.40279197752383,
+      "city_WAPE": 0.03152743746786338
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6476861366508506,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43321588439286446,
+      "MAE": 7.577123613414996,
+      "RMSE": 17.34664310506964,
+      "city_WAPE": 0.031552674985752774
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6477455078478994,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43242704413065325,
+      "MAE": 7.5633264734823475,
+      "RMSE": 17.4179071292938,
+      "city_WAPE": 0.03151789082860294
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6479222485666073,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4328328804046128,
+      "MAE": 7.570424716472466,
+      "RMSE": 17.398332358669478,
+      "city_WAPE": 0.031546899289804
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.6482117666058723,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4342096876935677,
+      "MAE": 7.594505641009393,
+      "RMSE": 17.307854505087725,
+      "city_WAPE": 0.03153912425625954
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6483445470463559,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43335496772807575,
+      "MAE": 7.579556238028798,
+      "RMSE": 17.390048464708077,
+      "city_WAPE": 0.031544988708916435
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.6485754461201035,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4347198014823169,
+      "MAE": 7.603427740529546,
+      "RMSE": 17.295616999496662,
+      "city_WAPE": 0.031541203219133146
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6486850400081807,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43506069694870714,
+      "MAE": 7.609390142143022,
+      "RMSE": 17.276356784974425,
+      "city_WAPE": 0.03154030819890269
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.648910767647654,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4347603426582732,
+      "MAE": 7.604136822335447,
+      "RMSE": 17.3201950803045,
+      "city_WAPE": 0.03154042012863408
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6489597397639407,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43543140480830134,
+      "MAE": 7.615873974748899,
+      "RMSE": 17.268376873027,
+      "city_WAPE": 0.03153906239657664
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6489796812150862,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4341835673676607,
+      "MAE": 7.594048785789278,
+      "RMSE": 17.374313550488097,
+      "city_WAPE": 0.03152175620784102
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6490611167545565,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43537285209007337,
+      "MAE": 7.614849863676575,
+      "RMSE": 17.28170471127407,
+      "city_WAPE": 0.03153904064597104
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.649523098285754,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43545162318178,
+      "MAE": 7.61622760239883,
+      "RMSE": 17.313594190732843,
+      "city_WAPE": 0.03154172407589958
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.6498955407396072,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4354373004729063,
+      "MAE": 7.6159770923424706,
+      "RMSE": 17.345668503897677,
+      "city_WAPE": 0.031551091099644414
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.6499460623414434,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4357974274244189,
+      "MAE": 7.622275860523508,
+      "RMSE": 17.319821507011977,
+      "city_WAPE": 0.03155388416440385
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6499500330384469,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43619321433210245,
+      "MAE": 7.629198335973115,
+      "RMSE": 17.28741686874789,
+      "city_WAPE": 0.031539081406849044
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6501908712888599,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4361844123166084,
+      "MAE": 7.629044385109702,
+      "RMSE": 17.30845661728822,
+      "city_WAPE": 0.03152489782396425
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6502926331117667,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4363412772057058,
+      "MAE": 7.631788016398663,
+      "RMSE": 17.30340407250607,
+      "city_WAPE": 0.03155253517993997
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.0,
+    "objective": 0.6504908838942077,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4331973159825984,
+      "MAE": 7.576798844298812,
+      "RMSE": 17.582136217270968,
+      "city_WAPE": 0.03153966652178891
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.650558288892027,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4359636150000515,
+      "MAE": 7.625182549426073,
+      "RMSE": 17.357137075045614,
+      "city_WAPE": 0.03154514495714073
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.2,
+    "objective": 0.6506662514674395,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4346071392681038,
+      "MAE": 7.601457232165444,
+      "RMSE": 17.479340657559455,
+      "city_WAPE": 0.03153512154311159
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6508531547180293,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4364403091292558,
+      "MAE": 7.6335201253850755,
+      "RMSE": 17.34233808391054,
+      "city_WAPE": 0.031523942909234916
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.6508933133279058,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4364754143124601,
+      "MAE": 7.6341341294467835,
+      "RMSE": 17.342731207923986,
+      "city_WAPE": 0.03152562260178919
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6509379816491658,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43704083969497315,
+      "MAE": 7.644023651442188,
+      "RMSE": 17.298906160193205,
+      "city_WAPE": 0.03155134015937068
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6509896111384107,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43732977610263446,
+      "MAE": 7.649077267794078,
+      "RMSE": 17.27927394177663,
+      "city_WAPE": 0.03154273867228337
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.6,
+    "objective": 0.6511345449070293,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43694335034875925,
+      "MAE": 7.642318522766463,
+      "RMSE": 17.32358805258913,
+      "city_WAPE": 0.03154068963600194
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6514639285972424,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4378391500530051,
+      "MAE": 7.65798642723734,
+      "RMSE": 17.27635546742024,
+      "city_WAPE": 0.03154256467597207
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6516182435938658,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4378561865286395,
+      "MAE": 7.658284402188097,
+      "RMSE": 17.287812651005176,
+      "city_WAPE": 0.03154152626582084
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.4,
+    "objective": 0.6518368575691403,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43670885746851756,
+      "MAE": 7.638217146053222,
+      "RMSE": 17.40182371749293,
+      "city_WAPE": 0.03153057745353782
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6523331787084197,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43845142293412176,
+      "MAE": 7.6686953312099275,
+      "RMSE": 17.297755732839132,
+      "city_WAPE": 0.031543434901141525
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6526314942451725,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4385820855864599,
+      "MAE": 7.670980674624359,
+      "RMSE": 17.311529300235534,
+      "city_WAPE": 0.03155528527943083
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6527002326911192,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4387441063849373,
+      "MAE": 7.673814484884409,
+      "RMSE": 17.30375892859283,
+      "city_WAPE": 0.03155509581533906
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.6531590435212684,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.43969859752547763,
+      "MAE": 7.690508926663513,
+      "RMSE": 17.26261816375023,
+      "city_WAPE": 0.03154514015394032
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6533503475002755,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4390073512676466,
+      "MAE": 7.6784187459208635,
+      "RMSE": 17.336161292178122,
+      "city_WAPE": 0.031545303632457354
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6534085492617817,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4392239413934862,
+      "MAE": 7.682206996112182,
+      "RMSE": 17.323225793480837,
+      "city_WAPE": 0.03152949173262742
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.6535015113009435,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4400457728549202,
+      "MAE": 7.696581165659093,
+      "RMSE": 17.262275242972713,
+      "city_WAPE": 0.03154217765175305
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.65359827782019,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4400894110413478,
+      "MAE": 7.697344415449184,
+      "RMSE": 17.266715702602532,
+      "city_WAPE": 0.031541391738058325
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.6,
+    "objective": 0.6539076650376665,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4394033670576603,
+      "MAE": 7.685345224616366,
+      "RMSE": 17.34992423187296,
+      "city_WAPE": 0.03152603598765347
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.6543174483570027,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44060111015612113,
+      "MAE": 7.706294242972127,
+      "RMSE": 17.28397866054103,
+      "city_WAPE": 0.03154297137194571
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.6544007904818621,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4408834916231961,
+      "MAE": 7.711233210722949,
+      "RMSE": 17.267335649015646,
+      "city_WAPE": 0.03154635535239088
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.6547504471828958,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4407863834889284,
+      "MAE": 7.7095347496006275,
+      "RMSE": 17.304820874805774,
+      "city_WAPE": 0.03153106598149064
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.6548136103571249,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44102653631665706,
+      "MAE": 7.713735121118312,
+      "RMSE": 17.289621055427848,
+      "city_WAPE": 0.03155810687666866
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.6548299673489767,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4412908021529369,
+      "MAE": 7.718357239051731,
+      "RMSE": 17.26919828777793,
+      "city_WAPE": 0.031543928713523565
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.6549504219560667,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44136871775567926,
+      "MAE": 7.719720014920906,
+      "RMSE": 17.272764772572263,
+      "city_WAPE": 0.031542634647601146
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.6549586171792301,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44112841015925514,
+      "MAE": 7.715516936435219,
+      "RMSE": 17.293276717634317,
+      "city_WAPE": 0.03155443204181602
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.6551932695634742,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44109777300669245,
+      "MAE": 7.714981080063155,
+      "RMSE": 17.315950543694566,
+      "city_WAPE": 0.031520450162235016
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 0.8,
+    "objective": 0.6554710165620357,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44134769330773477,
+      "MAE": 7.7193522886977535,
+      "RMSE": 17.317890971473698,
+      "city_WAPE": 0.03154315798308293
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.6555907139844539,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44177540978104723,
+      "MAE": 7.7268332253543655,
+      "RMSE": 17.292189548304155,
+      "city_WAPE": 0.03154514811878419
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.6559194768609277,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4420263903945408,
+      "MAE": 7.731222979288887,
+      "RMSE": 17.29848537280545,
+      "city_WAPE": 0.031556309963607365
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.6560430502435307,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4421788601007138,
+      "MAE": 7.733889737024679,
+      "RMSE": 17.296024477554333,
+      "city_WAPE": 0.03155948206082422
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.6564595934936928,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4423628633891892,
+      "MAE": 7.737108030056582,
+      "RMSE": 17.315838124595633,
+      "city_WAPE": 0.03153336304677988
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.656661749212923,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4424266822244235,
+      "MAE": 7.738224247676609,
+      "RMSE": 17.327164500929715,
+      "city_WAPE": 0.03154546488671421
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 0.8,
+    "objective": 0.6568187280902212,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4426279589305024,
+      "MAE": 7.741744659871558,
+      "RMSE": 17.323872478868793,
+      "city_WAPE": 0.03152149706646669
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.6583953475746932,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4448204630890323,
+      "MAE": 7.780092457426094,
+      "RMSE": 17.27207415385875,
+      "city_WAPE": 0.031549973196779414
+    }
+  },
+  {
+    "name": "extended-21",
+    "tags": [
+      "extended-21"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.6583953475746932,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4448204630890323,
+      "MAE": 7.780092457426094,
+      "RMSE": 17.27207415385875,
+      "city_WAPE": 0.031549973196779414
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.6586258134290637,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4450268282070131,
+      "MAE": 7.783701868033534,
+      "RMSE": 17.274160539432952,
+      "city_WAPE": 0.03154529374427567
+    }
+  },
+  {
+    "name": "all",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91",
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.6586258134290637,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4450268282070131,
+      "MAE": 7.783701868033534,
+      "RMSE": 17.274160539432952,
+      "city_WAPE": 0.03154529374427567
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.6588547257103997,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44524481620739303,
+      "MAE": 7.787514567624255,
+      "RMSE": 17.27509672320118,
+      "city_WAPE": 0.031543744122962646
+    }
+  },
+  {
+    "name": "extended",
+    "tags": [
+      "extended-33",
+      "extended-21",
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.6588547257103997,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44524481620739303,
+      "MAE": 7.787514567624255,
+      "RMSE": 17.27509672320118,
+      "city_WAPE": 0.031543744122962646
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.6592563376761506,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4453840982878505,
+      "MAE": 7.789950668373978,
+      "RMSE": 17.296905572880835,
+      "city_WAPE": 0.03154686256864966
+    }
+  },
+  {
+    "name": "compact",
+    "tags": [
+      "compact-31",
+      "compact-42",
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.6592563376761506,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4453840982878505,
+      "MAE": 7.789950668373978,
+      "RMSE": 17.296905572880835,
+      "city_WAPE": 0.03154686256864966
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.6595668874354834,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44560725205139384,
+      "MAE": 7.793853719282499,
+      "RMSE": 17.30401069666722,
+      "city_WAPE": 0.03155753512041459
+    }
+  },
+  {
+    "name": "compact-31",
+    "tags": [
+      "compact-31"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.6595668874354834,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44560725205139384,
+      "MAE": 7.793853719282499,
+      "RMSE": 17.30401069666722,
+      "city_WAPE": 0.03155753512041459
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.6599902537320808,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44583577992211443,
+      "MAE": 7.797850765531129,
+      "RMSE": 17.320583725202315,
+      "city_WAPE": 0.031537345537692496
+    }
+  },
+  {
+    "name": "compact-42",
+    "tags": [
+      "compact-42"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.6599902537320808,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44583577992211443,
+      "MAE": 7.797850765531129,
+      "RMSE": 17.320583725202315,
+      "city_WAPE": 0.031537345537692496
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.6600769259525099,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44617374056359366,
+      "MAE": 7.803761835852444,
+      "RMSE": 17.29920411756232,
+      "city_WAPE": 0.03156367989084182
+    }
+  },
+  {
+    "name": "extended-33",
+    "tags": [
+      "extended-33"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.6600769259525099,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44617374056359366,
+      "MAE": 7.803761835852444,
+      "RMSE": 17.29920411756232,
+      "city_WAPE": 0.03156367989084182
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.66044350269946,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44617239301120254,
+      "MAE": 7.803738266608085,
+      "RMSE": 17.330165354270182,
+      "city_WAPE": 0.03154562718507628
+    }
+  },
+  {
+    "name": "compact-91",
+    "tags": [
+      "compact-91"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.66044350269946,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.44617239301120254,
+      "MAE": 7.803738266608085,
+      "RMSE": 17.330165354270182,
+      "city_WAPE": 0.03154562718507628
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "quantile",
+    "weight_mean": 1.0,
+    "objective": 0.6605108443357526,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4463220318589635,
+      "MAE": 7.806355511468439,
+      "RMSE": 17.32378505604484,
+      "city_WAPE": 0.031516959021255155
+    }
+  },
+  {
+    "name": "extended-47",
+    "tags": [
+      "extended-47"
+    ],
+    "method": "median",
+    "weight_mean": 1.0,
+    "objective": 0.6605108443357526,
+    "metrics": {
+      "n": 944785,
+      "WAPE": 0.4463220318589635,
+      "MAE": 7.806355511468439,
+      "RMSE": 17.32378505604484,
+      "city_WAPE": 0.031516959021255155
+    }
+  }
+]
