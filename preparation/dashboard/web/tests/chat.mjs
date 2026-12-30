@@ -23,6 +23,7 @@ const shot = async (name) => {
 };
 const ask = async (n) => {
   await l(".examples button").nth(n).click();
+  await page.getByLabel("输入问题").press("Enter");
   await l(".activeTurn .process pre").waitFor({ state: "attached" });
 };
 try {

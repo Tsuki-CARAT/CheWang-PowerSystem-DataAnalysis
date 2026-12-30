@@ -42,6 +42,10 @@ def test_rules_and_risk_mapping():
 def test_request_through_worker_api_and_vite():
     body=json.loads((E/"dws-request-example.json").read_text(encoding="utf-8"))
     with httpx.Client(trust_env=False,timeout=100) as c:
+        health = c.get(WORKER + "/health").raise_for_status().json()
+        assert health["inference_ready"] and health["release_id"] == RELEASE
+        profile = {"cpu": "deterministic-single-origin-cpu-fp32-v1",
+                   "cuda": "deterministic-single-origin-bf16-v1"}[health["device"]]
         replies=[]
         for base in [WORKER+"/api/v1/forecast",BASE,"http://127.0.0.1:8197/api/v1/forecast"]:
             r=c.post(base+"/predict",json=body)
@@ -49,7 +53,7 @@ def test_request_through_worker_api_and_vite():
             d=r.json()
             assert d["meta"]["source_mode"]=="historical_context_inference"
             assert d["meta"]["release_id"]==RELEASE and d["meta"]["scenario"]
-            assert d["meta"]["inference_profile"]=="deterministic-single-origin-bf16-v1"
+            assert d["meta"]["inference_profile"] == profile
             replies.append(d["data"])
         assert replies[0]==replies[1]==replies[2]
         body["features"][0]=body["features"][0][:-1]

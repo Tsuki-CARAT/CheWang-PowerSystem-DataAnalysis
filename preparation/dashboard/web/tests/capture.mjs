@@ -33,10 +33,6 @@ async function shot(name) {
   await page.screenshot({ path: ".cache/shots/" + name + ".png" });
 }
 try {
-  await page.goto("http://127.0.0.1:8196/?edition=classic", {
-    waitUntil: "networkidle",
-  });
-  await shot("classic");
   await page.goto("http://127.0.0.1:8196/", { waitUntil: "networkidle" });
   await shot("home");
   await page.locator(".tourStart").click();

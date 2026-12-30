@@ -170,7 +170,17 @@ API pytest、17.6/17.8/17.9/17.10 对账文件都在包内。只读接口检查�
 - **#3 前端**：Forecast.vue 的适配补丁随包保留。由前端负责人审核和应用，完成四步详情、生产代理、构建和浏览器复测，再提交/推送/合并目标分支。8197 是联调 UI，原预览 8196/8318 仍存在。
 - **版本边界**：默认预测/正式 ADS 继续用 v5。full82 是实验/课件模型。Hive/Spark 正式跨版本发布、远端生产化均未完成。
 
-## 10. 参考文件
+## 10. 本机阶段 5 增量
+
+本机当前 Agent 版本为 0.5.0，已完成真实 Hive/HBase 业务读取和多源问答验收。Hive 使用 `cpw_agent_ads` 隔离 ORC 快照，HBase 使用有界 REST 读取，二者均来自同一份 MySQL ADS 教学快照。阶段 5 代码、支持矩阵、资源边界和验收命令见 [preparation/agent/STAGE-05.md](../preparation/agent/STAGE-05.md)。这项增量不改变本指南中原机器的历史交付记录。
+
+本机 Docker Desktop 内存保持 10GB。Kafka/Flink 未在本机启动，实时问答读取保存的课程 ODS 回放末帧并在断流时标记 stale。没有完成生产级 Hive RBAC、ODS/DWD/DWS 全量重建或跨独立上游一致性证明。API Key 仅由本机服务端配置读取，没有进入代码、报告或交付文档。
+
+阶段 6 已完成问数页面的多源分别展示、计划和执行事件、来源表与分区追溯、真实状态徽章及独立大屏定位。实现和验收见 [preparation/agent/STAGE-06.md](../preparation/agent/STAGE-06.md)，浏览器脚本为 `preparation/dashboard/web/tests/chat-stage6.mjs`。该阶段保持 `stale`、空结果和不可用状态的真实表达，没有为了视觉效果修改业务状态。
+
+阶段 7 已启动 Kafka/Flink，并用真实课程 ODS 连续回放slot71和slot72。两个窗口全部消费和落表，5,000格逐行核心字段对账均在1e-6容差内零差异。完整结果、告警统计、资源和边界见 [preparation/agent/STAGE-07.md](../preparation/agent/STAGE-07.md)。Kafka/Flink为单节点教学配置，有限回放完成后实时状态按真实数据年龄显示 stale。
+
+## 11. 参考文件
 
 接口数据字典与调用示例.md；implementation/data-platform/README.md；implementation/data-platform/warehouse/17.10-离线数仓分层重跑与一致性验收.md；implementation/history-api/17.6、17.8、17.9；preparation/model/Swin-MoE-v5.md；preparation/model/Swin-MoE-82通道对齐与验收.md；preparation/model/feature_contract.json；任务书、扩展要求、P1-P4 PPT。
 

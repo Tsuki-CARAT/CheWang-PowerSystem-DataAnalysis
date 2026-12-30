@@ -90,15 +90,17 @@ def current():
 
 
 def realtime_map(dt, slot, metric, mode):
-    if metric != "charge_load":
-        raise HTTPException(422, "实时地图仅支持 charge_load")
+    if metric not in {"charge_load", "load_ratio"}:
+        raise HTTPException(422, "实时地图仅支持 charge_load 或 load_ratio")
     with reader() as q:
         w = window(q)
         if not w or (slot and (w["slot"] != slot or w["dt"] != dt)):
             raise HTTPException(404, "请求时段与最新已完成窗口不一致")
         state = progress(q)
         # Only coordinates and names come from ADS. Retain NULL observations.
-        rows = q("""SELECT r.grid_id AS id,a.lon,a.lat,a.xzq_name,a.jd_name,r.charge_load AS value
+        value_expr = ("r.charge_load" if metric == "charge_load" else
+                      "r.charge_load/NULLIF(a.capacity_kw,0)")
+        rows = q(f"""SELECT r.grid_id AS id,a.lon,a.lat,a.xzq_name,a.jd_name,{value_expr} AS value
                     FROM rt_grid_15min r JOIN ads_grid_15min a ON a.grid_id=r.grid_id
                     AND a.dt=%s AND a.slot=%s WHERE r.window_start=%s AND r.source_mode=%s
                     ORDER BY r.grid_id""", w["dt"], w["slot"], w["window_start"], w["source_mode"])

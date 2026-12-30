@@ -1,4 +1,4 @@
-"""DWS-only GPU inference. Frozen training/replay modules stay unchanged."""
+"""DWS inference with optional local CPU execution. Frozen training/replay modules stay unchanged."""
 import os
 os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 from functools import lru_cache
@@ -7,6 +7,9 @@ import numpy as np
 from dws_release import HERE, ROOT, DATA, WEIGHT_SHA, DATASET_SHA, read, sha, require, report, signature
 
 LOCK = Lock()
+DEVICE = os.environ.get("CPW_DWS_DEVICE", "cuda")
+if DEVICE not in {"cpu", "cuda"}:
+    raise ValueError("CPW_DWS_DEVICE must be cpu or cuda")
 
 
 def paths():
@@ -29,6 +32,19 @@ def loaded(key):
     require(sha(HERE/"runs/swin-v5/best.pt") == WEIGHT_SHA, "Checkpoint mismatch")
     import torch
     torch.use_deterministic_algorithms(True)
+    if DEVICE == "cpu":
+        from dws_dataset import PANEL, ids, channels
+        from dws_eval import switch, frozen_hash
+        from serve_swin5 import SwinService
+        switch(PANEL)
+        _, pick = frozen_hash()
+        service = SwinService("cpu")
+        require(service.cfg == pick and service.info["ids"] == ids
+                and service.info["channels"] == channels
+                and service.info["source"] == "cpw_dws.dws_model_82"
+                and service.info["pile_count"] == read(PANEL/"panel.json")["pile_count"],
+                "DWS CPU layout mismatch")
+        return service
     from p4_dws import load_service
     model, _, _ = load_service()
     return model

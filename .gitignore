@@ -12,3 +12,11 @@ __pycache__/
 *.pem
 *.key
 ~$*
+/.cpw-docker-data/
+/.docker-config/
+/.uv-cache/
+/.uv-python/
+/preparation/agent/*.log
+/preparation/agent/*.err
+**/secrets/
+**/.runtime/

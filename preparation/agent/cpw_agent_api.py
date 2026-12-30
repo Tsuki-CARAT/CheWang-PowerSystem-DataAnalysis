@@ -1,78 +1,96 @@
-"""FastAPI adapter for the CPW SupervisorAgent.
-
-The adapter keeps the orchestration code transport-agnostic while exposing the
-canonical chat contract. Replace Mock* child agents with the Hive, HBase,
-Flink and forecast adapters during cluster integration.
-"""
-from __future__ import annotations
-
-import asyncio
+"""Local CPW chat API."""
 import json
 import uuid
 from datetime import datetime, timezone
-from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, AliasChoices
 
-try:
-    from .cpw_agent import MockForecastAgent, MockHBaseAgent, MockHiveAgent, MockRealtimeAgent, SupervisorAgent
-except ImportError:
-    from cpw_agent import MockForecastAgent, MockHBaseAgent, MockHiveAgent, MockRealtimeAgent, SupervisorAgent
-
-
-class TurnRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=8000)
-    context: dict[str, Any] = Field(default_factory=dict)
+if __package__:
+    from .cpw_agent import SupervisorAgent, deepseek
+    from .sql_engine import SECRET, CA, SQL_SECONDS, MAX_ROWS, CONCURRENCY
+    from .cluster_probe import probe as cluster_probe
+else:
+    from cpw_agent import SupervisorAgent, deepseek
+    from sql_engine import SECRET, CA, SQL_SECONDS, MAX_ROWS, CONCURRENCY
+    from cluster_probe import probe as cluster_probe
 
 
 class SessionCreate(BaseModel):
-    context: dict[str, Any] = Field(default_factory=dict)
+    context: dict = Field(default_factory=dict)
 
 
-app = FastAPI(title="CPW 主子 Agent API", version="0.1.0")
-supervisor = SupervisorAgent([MockHiveAgent(), MockHBaseAgent(), MockRealtimeAgent(), MockForecastAgent()])
+class TurnRequest(SessionCreate):
+    question: str = Field(min_length=1, max_length=500, validation_alias=AliasChoices("question", "message"))
+    session_id: str | None = None
+
+
+app = FastAPI(title="车桩网问数 API", version="0.5.0")
+supervisor = SupervisorAgent()
+
+
+def new_id():
+    return "s_" + uuid.uuid4().hex
 
 
 @app.post("/api/v1/chat/sessions", status_code=201)
-async def create_session(body: SessionCreate | None = None) -> dict[str, Any]:
-    session_id = f"s_{uuid.uuid4().hex[:12]}"
-    memory = await supervisor.memory.get(session_id)
-    memory.slots.update((body.context if body else {}))
-    await supervisor.memory.put(memory)
-    return {"session_id": session_id, "created_at": datetime.now(timezone.utc), "context": memory.slots}
+async def create_session(body: SessionCreate | None = None):
+    sid = new_id()
+    state = supervisor.session(sid)
+    state["context"] = body.context if body else {}
+    return {"session_id": sid, "created_at": datetime.now(timezone.utc), "context": state["context"]}
 
 
 @app.post("/api/v1/chat/sessions/{session_id}/ask")
-async def ask(session_id: str, body: TurnRequest) -> dict[str, Any]:
-    result = await supervisor.turn(session_id, body.question, scope=body.context)
-    if "error" in result:
-        raise HTTPException(status_code=422, detail=result["error"])
-    return result
+async def ask(session_id: str, body: TurnRequest):
+    context = supervisor.session(session_id).get("context", {})
+    return await supervisor.turn(session_id, body.question, scope={**context, **body.context})
 
 
 @app.post("/api/v1/chat/turn")
-async def turn_alias(body: TurnRequest) -> dict[str, Any]:
-    session_id = str(body.context.get("session_id") or f"s_{uuid.uuid4().hex[:12]}")
-    return await ask(session_id, body)
+async def turn_alias(body: TurnRequest):
+    return await ask(str(body.session_id or body.context.get("session_id") or new_id()), body)
 
 
 @app.get("/api/v1/chat/sessions/{session_id}")
-async def session_state(session_id: str) -> dict[str, Any]:
-    memory = await supervisor.memory.get(session_id)
-    return {"session_id": session_id, "slots": memory.slots, "last_intent": memory.last_intent, "turns": memory.turns[-20:], "provenance": memory.provenance[-20:]}
+async def session_state(session_id: str):
+    if session_id not in supervisor.sessions:
+        raise HTTPException(404, "会话不存在或已过期")
+    return supervisor.session(session_id)
 
 
 @app.get("/api/v1/chat/runs/{run_id}/events")
-async def run_events(run_id: str) -> StreamingResponse:
-    async def stream():
-        yield f"data: {json.dumps({'schema_version': 'agent.v1', 'run_id': run_id, 'type': 'run.status', 'data': {'status': 'completed'}}, ensure_ascii=False)}\n\n"
-        await asyncio.sleep(0)
-    return StreamingResponse(stream(), media_type="text/event-stream")
+async def run_events(run_id: str):
+    if run_id not in supervisor.runs:
+        raise HTTPException(404, "运行记录不存在或已过期")
+    record = supervisor.runs[run_id]
+    if isinstance(record, dict):
+        events = [dict(schema_version="agent.v1", run_id=run_id, type=e.get("type", "run.status"), data=e)
+                  for e in record.get("events", [])]
+        events.append(dict(schema_version="agent.v1", run_id=run_id, type="run.status",
+                           data={"status": record.get("status", "completed")}))
+    else:
+        events = [dict(schema_version="agent.v1", run_id=run_id, type="run.status", data={"status": record})]
+    body = ["data: " + json.dumps(e, ensure_ascii=False) + "\n\n" for e in events]
+    return StreamingResponse(iter(body), media_type="text/event-stream")
 
 
 @app.get("/api/v1/agent/tools")
-async def tools() -> dict[str, Any]:
-    return {"agents": ["hive", "hbase", "realtime", "forecast"], "limits": {"max_steps": 6, "max_rows": 500, "timeout_seconds": 10}}
-
+async def tools():
+    key, model = deepseek.settings()
+    cluster = cluster_probe()
+    available = []
+    unavailable = []
+    for name, ready in (("hive", cluster["hive"]["ready"] and cluster["hive"].get("data_ready", False)),
+                        ("hbase", cluster["hbase"]["ready"])):
+        (available if ready else unavailable).append(name)
+    return dict(agents=[name for name in supervisor.agents if name not in unavailable], unavailable=unavailable,
+                deepseek_configured=bool(key), model=model, gateway="cpw-readonly",
+                history="mysql-select", sql_ready=SECRET.is_file() and CA.is_file(),
+                planner="deepseek-validated", plan_steps=6, event_stream="sse",
+                cluster=cluster,
+                sources={"hive": "HiveServer2 / HDFS ORC ADS快照", "hbase": "REST RowKey / 有界街道曲线",
+                         "realtime": "8320 课程ODS回放 / 保留stale", "forecast": "8320 正式v5预测归档"},
+                limits={"top": 20, "timeout_seconds": 9, "sql_seconds": SQL_SECONDS,
+                        "sql_rows": MAX_ROWS, "sql_concurrency": CONCURRENCY})

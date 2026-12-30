@@ -1,0 +1,24 @@
+{
+  "tables": {
+    "ads_grid_15min": 3360000,
+    "ads_grid_heatmap": 196770,
+    "ads_street_daily": 1582,
+    "ads_district_supply": 112,
+    "ads_street_series": 151872,
+    "ads_region_series": 11424,
+    "ads_grid_gap": 196770,
+    "ads_pile_structure": 28,
+    "ads_quality": 672,
+    "ads_kpi": 7,
+    "ads_forecast": 480000,
+    "ads_forecast_metrics": 1,
+    "ads_forecast_series": 96,
+    "rt_grid_15min": 25000,
+    "rt_window": 5,
+    "rt_rule_config": 3,
+    "rt_alert": 5173,
+    "rt_progress": 1
+  },
+  "sha256": "d24e4fe36ab2138d0a0ef8f7dff5079eda4fcf29c4395a287283ab73d4f442a1",
+  "file": "delivery/results/cpw_app_20261230.sql.gz"
+}

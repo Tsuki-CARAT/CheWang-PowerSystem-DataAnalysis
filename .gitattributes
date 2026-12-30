@@ -1,6 +1,20 @@
 *.csv filter=lfs diff=lfs merge=lfs -text
+*.sh text eol=lf
+Dockerfile text eol=lf
 preparation/dashboard/web/.cache/cpw.duckdb filter=lfs diff=lfs merge=lfs -text
 
+# Frozen v5 sources are checked by SHA-256, including line endings.
+preparation/model/demand.py text eol=lf
+preparation/model/dws_dataset.py text eol=lf
+preparation/model/dws_eval.py text eol=lf
+preparation/model/network.py text eol=lf
+preparation/model/p4_dws.py text eol=lf
+preparation/model/p4_rules.json text eol=lf
+preparation/model/panel.py text eol=lf
+preparation/model/serve_swin5.py text eol=lf
+preparation/model/spatial.py text eol=lf
+preparation/model/swin5.py text eol=lf
+preparation/model/train_swin5.py text eol=lf
 # Preserve frozen model and warehouse file hashes on all platforms.
 preparation/model/runs/**/*.npy filter=lfs diff=lfs merge=lfs -text
 preparation/model/runs/**/*.npz filter=lfs diff=lfs merge=lfs -text
@@ -11,3 +25,9 @@ preparation/model/runs/**/*.orc filter=lfs diff=lfs merge=lfs -text
 delivery/results/** filter=lfs diff=lfs merge=lfs -text
 
 
+implementation/data-platform/hbase/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+implementation/data-platform/flink/**/*.jar filter=lfs diff=lfs merge=lfs -text
+.cpw-docker-data/hive/mysql-connector-j-8.4.0.jar filter=lfs diff=lfs merge=lfs -text
+work/stage5-hive-snapshot/**/*.orc filter=lfs diff=lfs merge=lfs -text
+preparation/dashboard/web/dist/** -text
+work/**/manifest.json -text

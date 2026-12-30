@@ -1,0 +1,20 @@
+{
+  "source": "cpw_app MySQL ADS via TLS read-only reader",
+  "days": [
+    "20260901",
+    "20260902",
+    "20260903",
+    "20260904",
+    "20260905",
+    "20260906",
+    "20260907"
+  ],
+  "tables": {
+    "street_dim": 226,
+    "street_15min": 151872,
+    "street_daily": 1582,
+    "grid_latest": 28110
+  },
+  "sample_street": "06004",
+  "sample_grid": "92_131"
+}

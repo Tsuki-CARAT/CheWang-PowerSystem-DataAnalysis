@@ -2,9 +2,9 @@
 
 `preparation/dashboard/web` 是独立 Vue 3 + ECharts 5 应用。上一级目录保留团队原型。开发代理只监听本机。演示数据由 FastAPI 查询本机 DuckDB，团队集群通路尚未验证。
 
-## 展示版与第一版
+## 大屏
 
-[展示版](http://127.0.0.1:8196/) 默认打开。右上角“第一版”可保留当前日期、时段和筛选条件切回原布局。点击[第一版](http://127.0.0.1:8196/?edition=classic)左上角的上海车桩网标志可切回展示版。
+[运行总览](http://127.0.0.1:8196/) 是当前唯一的大屏界面。旧版入口已移除，带有旧版参数的链接也会自动进入当前界面。
 
 - 在展示版的总览网格地图中，外环从正上方零点开始，按顺时针排列全天 96 个 15 分钟时段。每段长度表示该时段全市充电负荷相对于当天观测峰值的比例。悬停显示原始值，点击切换时段。平移或缩放后可按“复位”找回外环。点左上角的最高值网格可查看网格详情。
 - “全市峰谷”按 00–06、06–11、11–16、16–22 四个左闭右开的时间窗口分别取最小值、最大值、最小值、最大值。相同读数取最早时段，空值跳过。若当天存在缺测，区间极值可能受到影响。顶部两个小曲线分别表示全市负荷及缺测格数。
@@ -54,6 +54,6 @@ node preview/start.mjs
 
 本机 Windows，Edge 159.0.4402.78 无头浏览器，Vite 开发服务，独立浏览器上下文。一次回归中，导航至 28,110 点和预测指标就绪用时 636 ms，点故障窗口至 5,000 点就绪用时 120 ms。该记录包含本机服务缓存，不等同于集群性能。总览在 1366×768、1920×1080、2560×1440 下检查了边界和文档高度。断流与恢复使用浏览器拦截的受控响应。
 
-[第一版总览截图](screenshots/home.png) · [地图](screenshots/map.png) · [容量对比](screenshots/capacity.png) · [预测占位](screenshots/forecast.png) · [实时等待](screenshots/realtime.png) · [历史](screenshots/history.png) · [问数三栏界面](screenshots/showcase/chat.png)
+[总览](screenshots/showcase/home.png) · [夜谷](screenshots/showcase/night.png) · [晚峰](screenshots/showcase/tour.png) · [高分屏 04:00](screenshots/showcase/high.png) · [问数三栏界面](screenshots/showcase/chat.png)
 
 截图由本地课程数据生成，日期为 2026-09-07，总览为全天，分屏与历史为 04:00。实时截图没有活动窗口。预测为 placeholder。

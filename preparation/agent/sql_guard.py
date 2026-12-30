@@ -1,186 +1,149 @@
-"""SQL policy gate for the CPW NL2SQL path.
-
-Install ``sqlglot`` in deployment. Without it the fallback is deliberately
-conservative and rejects anything that cannot be proven to be a single SELECT.
-"""
-from __future__ import annotations
-
+"""MySQL SELECT subset for P2. Never execute the caller's original SQL."""
+import math
 import re
 from dataclasses import dataclass
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Set, Tuple
 
-try:  # optional in the preparation workspace
-    import sqlglot
-    from sqlglot import exp
-except Exception:  # pragma: no cover
-    sqlglot = None
-    exp = None
+import sqlglot
+from sqlglot import exp
 
+if __package__:
+    from .sql_schema import ALLOWED
+else:
+    from sql_schema import ALLOWED
 
-# Logical names used by the four child agents. Physical catalog/schema can be
-# prepended by the adapter, but must still resolve to one of these names.
-ALLOWED_TABLES: Set[str] = {
-    "ads_kpi", "ads_region_rank", "ads_street_daily", "ads_grid_latest",
-    "ads_gap", "ads_forecast", "ads_forecast_metrics", "ads_forecast_series",
-    "dws_panel", "dwd_power_15min", "dwd_vehicle_15min", "dwd_pile_long",
-    "dim_grid", "dim_pile_info", "dim_station_info", "dim_grid_pile_profile",
-    "rt_grid_15min", "rt_alert",
-    # HBase logical table names accepted by the HBase adapter, not SQL clients.
-    "street_15min", "street_daily", "grid_latest",
+MAX_ROWS = 500
+ALLOWED_TABLES = frozenset(ALLOWED)
+NAME = re.compile(r"[a-zA-Z_][a-zA-Z_0-9]{0,63}")
+BIND = re.compile(r":([a-zA-Z_][a-zA-Z_0-9]*)")
+NODES = frozenset({
+    exp.Select, exp.From, exp.Table, exp.TableAlias, exp.Identifier, exp.Column, exp.Alias,
+    exp.Where, exp.And, exp.EQ, exp.NEQ, exp.GT, exp.GTE, exp.LT, exp.LTE, exp.Placeholder,
+    exp.Order, exp.Ordered, exp.Limit, exp.Literal, exp.Group, exp.Between, exp.In,
+    exp.Count, exp.Sum, exp.Avg, exp.Max, exp.Min, exp.Is, exp.Not, exp.Null, exp.Star,
+    exp.Join, exp.Paren,
+})
+# Only reviewed, keyed inner joins with the daily dimension of a grid.
+JOIN_KEYS = {
+    frozenset(("ads_grid_15min", "ads_grid_heatmap")): {"dt", "grid_id"},
+    frozenset(("ads_forecast", "ads_grid_heatmap")): {"dt", "grid_id"},
 }
-
-COMMON_COLUMNS: Set[str] = {
-    "grid_id", "xzq_name", "jd_name", "street_id", "data_date", "d", "p96",
-    "slot", "time_idx", "horizon", "pile_cnt", "capacity_kw", "rated_power_kw",
-    "charge_load", "station_load", "pv_gen", "energy_kwh", "load_ratio",
-    "veh", "num_vehicle", "chg_veh", "num_vehicle_c", "pile_occupied",
-    "status", "model_version", "pred_load", "actual_load", "pred_sum",
-    "actual_sum", "wape", "mae", "rmse", "alert_level", "alert_type",
-    "last_update", "missing", "missing_15min", "operator", "station_id",
-    "vehicle_type", "pile_type", "build_year", "v2g_capable", "swap_station",
-}
-
-FORBIDDEN_TOKENS = re.compile(
-    r"\b(?:information_schema|performance_schema|mysql|sys|load_file|sleep|benchmark|outfile|dumpfile)\b",
-    re.IGNORECASE,
-)
 
 
 class SQLPolicyError(ValueError):
-    def __init__(self, code: str, message: str):
-        self.code, self.message = code, message
+    def __init__(self, code, message):
+        self.code = code
+        self.message = message
         super().__init__(message)
 
 
 @dataclass(frozen=True)
 class SQLPolicyResult:
     sql: str
-    params: Mapping[str, Any]
-    tables: Tuple[str, ...]
-    columns: Tuple[str, ...]
+    params: dict
+    tables: tuple
+    columns: tuple
     rewritten_limit: bool = False
 
-
-def _strip_fence(sql: str) -> str:
-    sql = sql.strip()
-    if sql.startswith("```"):
-        sql = re.sub(r"^```(?:sql)?\s*", "", sql, flags=re.IGNORECASE)
-        sql = re.sub(r"\s*```$", "", sql)
-    return sql.strip()
+    @property
+    def driver_sql(self):
+        return BIND.sub(r"%(\1)s", self.sql)
 
 
-def _logical_name(name: str) -> str:
-    return name.strip('`').split(".")[-1].lower()
+def require(condition, code, message):
+    if not condition:
+        raise SQLPolicyError(code, message)
 
 
-def _has_unbound_value(sql: str) -> bool:
-    # Literal values are allowed for generated constants only when the adapter
-    # intentionally emits them. User-provided values must be bound.
-    # This hook is kept opt-in because date arithmetic and LIMIT literals are common.
-    return False
+def check_tables(tree, allowed_tables):
+    mapping = {}
+    tables = list(tree.find_all(exp.Table))
+    require(1 <= len(tables) <= 2, "table_count", "查询需要一张授权表或一对允许关联的表。")
+    for table in tables:
+        name = table.name
+        require(isinstance(table.this, exp.Identifier) and not table.catalog
+                and table.db in ("", "cpw_app") and name in ALLOWED and name in allowed_tables,
+                "table_not_allowed", "查询的库或表未获授权。")
+        alias = table.alias_or_name
+        require(alias not in mapping and not table.alias_column_names,
+                "table_alias", "数据表别名必须唯一且不能重新定义列。")
+        mapping[alias] = name
+        table.set("db", exp.to_identifier("cpw_app"))
+    if len(tables) > 1:
+        joins = tree.args.get("joins", [])
+        keys = JOIN_KEYS.get(frozenset(mapping.values()))
+        require(keys and len(joins) == 1, "bad_join", "仅允许已登记的关联关系。")
+        join = joins[0]
+        on = join.args.get("on")
+        require(on is not None and not join.side and join.kind in ("", "INNER") and not join.method,
+                "bad_join", "多表查询必须按指定键显式连接。")
+        found = set()
+        for term in on.flatten() if isinstance(on, exp.And) else [on]:
+            require(isinstance(term, exp.EQ) and isinstance(term.left, exp.Column)
+                    and isinstance(term.right, exp.Column) and term.left.name == term.right.name
+                    and {term.left.table, term.right.table} == set(mapping),
+                    "bad_join", "连接条件必须比较两表对应的键。")
+            found.add(term.left.name)
+        require(found == keys, "bad_join", "连接缺少必要的日期或网格键。")
+    return mapping
 
 
-def validate_sql(sql: str, params: Optional[Mapping[str, Any]] = None,
-                 *, allowed_tables: Iterable[str] = ALLOWED_TABLES,
-                 allowed_columns: Iterable[str] = COMMON_COLUMNS,
-                 max_rows: int = 500) -> SQLPolicyResult:
-    """Validate and optionally rewrite a generated SQL query.
+def check_bindings(tree, params):
+    names = {p.name for p in tree.find_all(exp.Placeholder)}
+    require(all(NAME.fullmatch(k) for k in names) and names == set(params),
+            "bad_binding", "占位符与参数不一致。")
+    for v in params.values():
+        valid = ((type(v) is int and abs(v) < 2**63) or (type(v) is float and math.isfinite(v))
+                 or (type(v) is str and len(v) <= 128 and v.isprintable()))
+        require(valid, "bad_value", "参数类型或长度超出查询范围。")
 
-    Raises SQLPolicyError with a user-safe Chinese explanation. The caller must
-    never execute the original SQL after an exception.
-    """
-    raw = _strip_fence(sql)
-    if not raw:
-        raise SQLPolicyError("empty_sql", "未能生成可执行的查询")
-    if len(raw) > 20_000:
-        raise SQLPolicyError("sql_too_long", "查询过长，请缩小问题范围")
-    if FORBIDDEN_TOKENS.search(raw):
-        raise SQLPolicyError("forbidden_token", "查询包含禁止访问的系统对象或函数")
-    # exactly one trailing semicolon is harmless, any other semicolon is multi-statement
-    if ";" in raw.rstrip(";"):
-        raise SQLPolicyError("multi_statement", "只允许执行一条 SELECT 查询")
-    allowed_t = {_logical_name(x) for x in allowed_tables}
-    allowed_c = {str(x).lower() for x in allowed_columns}
 
-    if sqlglot is None or exp is None:
-        # Conservative fallback for local smoke tests. Production must install sqlglot.
-        normalized = raw.rstrip(";").strip()
-        if not re.match(r"^(?:with\b[\s\S]+?\s+)?select\b", normalized, re.IGNORECASE):
-            raise SQLPolicyError("not_select", "只允许执行 SELECT 查询")
-        if re.search(r"\b(?:insert|update|delete|drop|alter|create|truncate|replace|grant|revoke)\b", normalized, re.I):
-            raise SQLPolicyError("write_statement", "只允许执行 SELECT 查询")
-        tables = tuple(dict.fromkeys(_logical_name(x) for x in re.findall(r"\b(?:from|join)\s+([\w.`]+)", normalized, re.I)))
-        if not tables:
-            raise SQLPolicyError("missing_table", "查询未指定白名单表")
-        bad = [x for x in tables if x not in allowed_t]
-        if bad:
-            raise SQLPolicyError("table_not_allowed", f"不允许访问表：{bad[0]}")
-        if not re.search(r"\blimit\s+\d+\b", normalized, re.I) and not re.search(r"\b(count|sum|avg|min|max)\s*\(", normalized, re.I):
-            normalized = normalized + f" LIMIT {max_rows}"
-            rewritten = True
-        else:
-            rewritten = False
-        return SQLPolicyResult(normalized, params or {}, tables, tuple(), rewritten)
-
+def validate_sql(sql, params=None, *, allowed_tables=ALLOWED_TABLES, max_rows=MAX_ROWS):
+    """Validate the entire AST, qualify tables and return canonical bound SQL."""
+    require(isinstance(sql, str) and 0 < len(sql.strip()) <= 8000,
+            "invalid_sql", "查询为空或过长。")
+    text = sql.strip().removesuffix(";").rstrip()
+    require(";" not in text, "multi_statement", "只允许单条查询。")
+    require(not re.search(r"[^a-zA-Z0-9_.,:()\s*<>=!]", text),
+            "invalid_syntax", "仅支持参数化查询，不允许注释、字符串或特殊指令。")
     try:
-        statements = sqlglot.parse(raw, read="mysql")
-    except Exception as exc:
-        raise SQLPolicyError("parse_error", "查询语法无法解析，请换个说法") from exc
-    if len(statements) != 1:
-        raise SQLPolicyError("multi_statement", "只允许执行一条 SELECT 查询")
+        statements = sqlglot.parse(text, read="mysql")
+    except (sqlglot.errors.SqlglotError, ValueError, RecursionError) as exc:
+        raise SQLPolicyError("parse_error", "SQL 语法无法解析，请换个说法。") from exc
+    require(len(statements) == 1 and type(statements[0]) is exp.Select,
+            "not_select", "只允许一条只读 SELECT。")
     tree = statements[0]
-    root = tree
-    if isinstance(root, exp.Semicolon):
-        root = root.this
-    if not isinstance(root, (exp.Select, exp.Union, exp.Subqueryable)):
-        raise SQLPolicyError("not_select", "只允许执行 SELECT 查询")
-    # exp.Subqueryable includes SELECT/UNION but not INSERT/UPDATE in supported versions.
-    if any(isinstance(node, (exp.Insert, exp.Update, exp.Delete, exp.Drop, exp.Create, exp.Alter, exp.Command))
-           for node in tree.walk()):
-        raise SQLPolicyError("write_statement", "只允许执行 SELECT 查询")
-
-    tables: List[str] = []
-    for node in tree.find_all(exp.Table):
-        name = _logical_name(node.name or node.sql_name())
-        tables.append(name)
-        if name not in allowed_t:
-            raise SQLPolicyError("table_not_allowed", f"不允许访问表：{name}")
-    if not tables:
-        raise SQLPolicyError("missing_table", "查询未指定白名单表")
-
-    columns: List[str] = []
-    for node in tree.find_all(exp.Column):
-        name = str(node.name).lower()
-        columns.append(name)
-        if name != "*" and name not in allowed_c:
-            raise SQLPolicyError("column_not_allowed", f"不允许访问字段：{name}")
-
-    # Reject cartesian joins unless an ON/USING predicate is present.
-    for join in tree.find_all(exp.Join):
-        if join.args.get("on") is None and join.args.get("using") is None:
-            raise SQLPolicyError("cartesian_join", "多表查询必须包含连接条件")
-
-    has_agg = any(isinstance(node, exp.AggFunc) for node in tree.walk())
-    has_limit = tree.args.get("limit") is not None
-    rewritten = False
-    if not has_agg and not has_limit:
+    require(not tree.args.get("into") and not tree.args.get("locks") and
+            not tree.args.get("operation_modifiers") and not tree.args.get("options"),
+            "modifier", "不允许查询修饰符、锁或外部输出。")
+    nodes = list(tree.walk())
+    require(len(nodes) <= 300, "too_complex", "查询过于复杂，请缩小范围。")
+    for n in nodes:
+        require(type(n) in NODES and (not isinstance(n, exp.Select) or n is tree),
+                "expression_not_allowed", "不允许该表达式、函数或子查询。")
+        if isinstance(n, exp.Identifier):
+            require(NAME.fullmatch(n.name), "identifier", "不允许该标识符。")
+        if isinstance(n, exp.Star):
+            require(isinstance(n.parent, exp.Count), "all_columns", "请显式指定列名。")
+        if isinstance(n, exp.Literal):
+            require(isinstance(n.parent, exp.Limit) and n.is_int,
+                    "literal", "业务值必须使用绑定参数。")
+    tables = check_tables(tree, set(allowed_tables))
+    columns = []
+    for col in tree.find_all(exp.Column):
+        owner = col.table or (next(iter(tables)) if len(tables) == 1 else "")
+        require(not col.db and not col.catalog and owner in tables and col.name in ALLOWED[tables[owner]],
+                "column_not_allowed", "字段不属于所选授权表，或未明确所属表。")
+        columns.append(col.name)
+    params = dict(params or {})
+    check_bindings(tree, params)
+    require(type(max_rows) is int and 1 <= max_rows <= MAX_ROWS, "limit", "最多允许返回 500 行。")
+    limit = tree.args.get("limit")
+    if limit is None:
         tree = tree.limit(max_rows)
-        rewritten = True
-    rendered = tree.sql(dialect="mysql")
-    if len(rendered) > 20_000:
-        raise SQLPolicyError("sql_too_long", "查询过长，请缩小问题范围")
-    return SQLPolicyResult(rendered, params or {}, tuple(dict.fromkeys(tables)), tuple(dict.fromkeys(columns)), rewritten)
-
-
-if __name__ == "__main__":
-    samples = [
-        "SELECT xzq_name, SUM(pile_cnt) AS piles FROM ads_region_rank GROUP BY xzq_name",
-        "SELECT * FROM ads_grid_latest WHERE xzq_name=:region",
-        "SELECT * FROM information_schema.tables",
-        "SELECT * FROM ads_grid_latest; DROP TABLE ads_grid_latest",
-    ]
-    for sample in samples:
-        try:
-            print(validate_sql(sample))
-        except SQLPolicyError as exc:
-            print(exc.code, exc.message)
+    else:
+        expr = limit.expression
+        n = (params[expr.name] if isinstance(expr, exp.Placeholder)
+             else int(expr.this) if isinstance(expr, exp.Literal) and len(expr.this) <= 3 else None)
+        require(type(n) is int and 1 <= n <= max_rows, "limit", "请将行数限制在 1 至 500 之间。")
+    return SQLPolicyResult(tree.sql(dialect="mysql"), params, tuple(tables.values()),
+                           tuple(dict.fromkeys(columns)), limit is None)

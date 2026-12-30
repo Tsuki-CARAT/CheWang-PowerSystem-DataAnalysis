@@ -1,256 +1,176 @@
-"""Minimal Agent orchestration skeleton.
-
-The module is dependency-free so it can be used during interface integration. Replace
-ModelGateway with the team's LLM client and ToolRegistry handlers with HTTP clients
-for data/inference/dashboard services.
-"""
-from __future__ import annotations
-
-import asyncio
-import json
+"""Read-only CPW tools. All business values must come from a verified gateway response."""
+import re
 import time
-import uuid
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Awaitable, Callable, Dict, Iterable, List, Mapping, Optional
+import httpx
+
+if __package__:
+    from .history import HistoryAgent, fmt
+    from .resolver import QueryError, need, window
+else:
+    from history import HistoryAgent, fmt
+    from resolver import QueryError, need, window
 
 
-def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+BASE = "http://127.0.0.1:8320/api/v1/"
 
 
-def new_id(prefix: str) -> str:
-    return f"{prefix}_{uuid.uuid4().hex[:16]}"
+class Gateway:
+    def __init__(self):
+        self.calls = []
+        self.deadline = time.monotonic() + 9
+        self.sql = None
+        self.template = None
+        self.allow_model = False
+        self.generation = None
+        self.degraded = False
+        self.definition = None
+        self.insights = []
+
+    async def read(self, path, **params):
+        async with httpx.AsyncClient(base_url=BASE, trust_env=False, timeout=8) as client:
+            response = await client.get(path, params=params)
+        if response.status_code == 404:
+            raise QueryError("没有找到对应日期或网格的数据。", "empty")
+        response.raise_for_status()
+        payload = response.json()
+        meta, data = payload["meta"], payload["data"]
+        mode = ("ods_replay" if path == "realtime/current" or
+                path == "heatmap" and params.get("source") == "realtime" else
+                "historical_replay" if path.startswith("forecast/") else "historical_ads")
+        source = "forecast_archive" if path.endswith("/outlook") else "mysql"
+        states = ("running", "stale", "ok") if mode == "ods_replay" else ("ok",)
+        if source == "forecast_archive":
+            states = ("ok", "partial", "missing")
+        elif mode == "ods_replay":
+            states = (*states, "waiting")
+        if (meta.get("source") != source or meta.get("source_mode") != mode
+                or meta.get("placeholder") is not False or meta.get("status") not in states
+                or (mode == "historical_replay" and meta.get("model_version") != "cpw-swin-v5")
+                or meta.get("data_unavailable") or not isinstance(data, dict)
+                or data.get("placeholder") or not meta.get("provenance")):
+            raise QueryError("网关未提供可核验的正式数据，已停止查询。")
+        self.calls.append({"request": "GET " + str(response.request.url), "meta": meta})
+        if meta["status"] == "waiting":
+            raise QueryError("等待数据，尚无回放窗口。", "empty")
+        if meta["status"] == "missing":
+            raise QueryError("没有找到相关数据，目标时段缺测或超出回放日。", "empty")
+        return data
 
 
-class AgentError(Exception):
-    def __init__(self, code: str, message: str, *, retryable: bool = False):
-        self.code, self.message, self.retryable = code, message, retryable
-        super().__init__(message)
+class RealtimeAgent:
+    name = "realtime"
+
+    async def query(self, api, q, s):
+        if s["areas"] or s.get("grid"):
+            need("目前只支持全市最新回放窗口和告警汇总。")
+        current = await api.read("realtime/current")
+        start, end = current["window_start"], current["window_end"]
+        if s.get("explicit_dt") and start[:10] != s["dt"] or s.get("slot") and s["slot"] != current["slot"]:
+            need("实时统计仅提供最后一个回放窗口，请取消指定日期和时段。")
+        realtime = current["realtime"]
+        stale = api.calls[-1]["meta"]["status"] == "stale"
+        label = ("回放已断流，最后保存的窗口为" if stale else "课程回放窗口为") + f" {start[:10]} {start[11:16]}–{end[11:16]}"
+        link = dict(dt=start[:10], slot=current["slot"])
+        if s.get("tool") == "alerts" or (not s.get("tool") and ("告警" in q or "预警" in q)):
+            if re.search("数量|几条|多少|总数|条数", q) and not s["top"]:
+                return [{"告警数":realtime["alert_count"]}], "single", f"{label}，上海全市共有 {realtime['alert_count']} 条告警。", link
+            alert_limit = s["top"] or len(current["alerts"])
+            rows = [{k: alert[k] for k in ("rule_id", "grid_id", "level", "metric_value", "threshold")}
+                    for alert in current["alerts"][:alert_limit]]
+            if rows:
+                api.insights.append(f"列出的 {len(rows)} 条告警涉及 {len({r['grid_id'] for r in rows})} 个不同网格。")
+            return rows, "table", f"{label}，上海全市共有 {realtime['alert_count']} 条告警，本次列出 {len(rows)} 条。", link
+        if s.get("metric") not in ("charge_load", None):
+            need("实时窗口当前支持负荷或告警查询。")
+        value = realtime["charge_load"]
+        rows = [{"窗口负荷(kW)": value, "离线负荷(kW)": (current.get("offline") or {}).get("charge_load"),
+                 "差值(kW)": current["delta"]["charge_load"]}]
+        offline = rows[0]["离线负荷(kW)"]
+        if value is None:
+            raise QueryError("该窗口充电负荷缺测。", "empty")
+        if offline is not None:
+            api.insights.append(f"同一窗口的离线负荷为 {fmt(offline)} kW，" +
+                                ("与回放值一致。" if value == offline else f"与回放值相差 {abs(value-offline):,.6g} kW。"))
+        else:
+            api.insights.append("同一窗口缺少离线负荷，无法核对差值。")
+        return rows, "table", f"{label}，上海全市充电负荷为 {fmt(value)} kW。", link
 
 
-@dataclass(frozen=True)
-class RunRequest:
-    session_id: str
-    message: str
-    scope: Mapping[str, Any] = field(default_factory=dict)
-    options: Mapping[str, Any] = field(default_factory=dict)
-    tenant_id: str = "demo"
-    user_id: str = "anonymous"
+class ForecastAgent:
+    name = "forecast"
 
-
-@dataclass
-class ToolSpec:
-    name: str
-    description: str
-    input_schema: Mapping[str, Any]
-    handler: Callable[[Mapping[str, Any], RunRequest], Awaitable[Mapping[str, Any]]]
-    timeout_s: float = 15.0
-    read_only: bool = True
-
-
-@dataclass
-class RunState:
-    run_id: str
-    request: RunRequest
-    status: str = "queued"
-    events: List[Mapping[str, Any]] = field(default_factory=list)
-    result: Optional[Mapping[str, Any]] = None
-    error: Optional[Mapping[str, Any]] = None
-
-
-class EventBus:
-    def __init__(self) -> None:
-        self._queues: Dict[str, List[asyncio.Queue]] = {}
-
-    async def publish(self, run_id: str, event_type: str, data: Mapping[str, Any]) -> Mapping[str, Any]:
-        event = {"schema_version": "agent.v1", "event_id": new_id("evt"),
-                 "run_id": run_id, "type": event_type, "ts": now_iso(), "data": dict(data)}
-        for queue in self._queues.get(run_id, []):
-            await queue.put(event)
-        return event
-
-    async def subscribe(self, run_id: str) -> asyncio.Queue:
-        queue: asyncio.Queue = asyncio.Queue(maxsize=100)
-        self._queues.setdefault(run_id, []).append(queue)
-        return queue
-
-    def unsubscribe(self, run_id: str, queue: asyncio.Queue) -> None:
-        queues = self._queues.get(run_id, [])
-        if queue in queues:
-            queues.remove(queue)
-
-
-class ToolRegistry:
-    def __init__(self) -> None:
-        self._tools: Dict[str, ToolSpec] = {}
-
-    def register(self, spec: ToolSpec) -> None:
-        if spec.name in self._tools:
-            raise ValueError(f"duplicate tool: {spec.name}")
-        self._tools[spec.name] = spec
-
-    def list(self) -> List[Mapping[str, Any]]:
-        return [{"name": s.name, "description": s.description,
-                 "input_schema": s.input_schema, "timeout_s": s.timeout_s,
-                 "read_only": s.read_only} for s in self._tools.values()]
-
-    def get(self, name: str) -> ToolSpec:
-        try:
-            return self._tools[name]
-        except KeyError as exc:
-            raise AgentError("unknown_tool", f"unknown tool: {name}") from exc
-
-    @staticmethod
-    def _validate_scope(args: Mapping[str, Any], request: RunRequest) -> None:
-        requested_org = args.get("org_id")
-        allowed_org = request.scope.get("org_id")
-        if requested_org and allowed_org and requested_org != allowed_org:
-            raise AgentError("scope_violation", "tool scope exceeds the run scope")
-
-    async def invoke(self, name: str, args: Mapping[str, Any], request: RunRequest) -> Mapping[str, Any]:
-        spec = self.get(name)
-        self._validate_scope(args, request)
-        if len(json.dumps(args, ensure_ascii=False)) > 32_000:
-            raise AgentError("invalid_arguments", "tool arguments exceed size limit")
-        try:
-            return await asyncio.wait_for(spec.handler(args, request), timeout=spec.timeout_s)
-        except asyncio.TimeoutError as exc:
-            raise AgentError("tool_timeout", f"tool timed out: {name}", retryable=True) from exc
-
-
-class ModelGateway:
-    """Adapter seam for the LLM. The default planner is deterministic for integration tests."""
-
-    async def plan(self, message: str, tools: Iterable[Mapping[str, Any]]) -> List[Mapping[str, Any]]:
-        text = message.lower()
-        if any(word in text for word in ("趋势", "trend", "变化", "上升", "下降")):
-            return [{"tool": "analyze_trend", "args": {"window": "30d"}},
-                    {"tool": "get_dashboard_snapshot", "args": {"window": "30d"}}]
-        if any(word in text for word in ("预测", "predict", "风险")):
-            return [{"tool": "predict", "args": {}}]
-        return [{"tool": "query_metrics", "args": {"window": "30d"}}]
-
-    async def synthesize(self, request: RunRequest, observations: List[Mapping[str, Any]]) -> Mapping[str, Any]:
-        cards, series, warnings = [], [], []
-        for item in observations:
-            if item.get("error"):
-                warnings.append(item["error"])
-                continue
-            payload = item.get("result", {})
-            cards.extend(payload.get("cards", []))
-            series.extend(payload.get("series", []))
-        answer = "已完成分析。请结合卡片、趋势序列和引用查看结果。"
-        return {"answer": answer, "confidence": 0.75 if not warnings else 0.45,
-                "citations": [{"source": "tool", "tool": x.get("tool")} for x in observations],
-                "cards": cards, "series": series, "warnings": warnings}
-
-
-class AgentService:
-    MAX_STEPS = 6
-
-    def __init__(self, registry: ToolRegistry, model: Optional[ModelGateway] = None,
-                 bus: Optional[EventBus] = None) -> None:
-        self.registry, self.model, self.bus = registry, model or ModelGateway(), bus or EventBus()
-        self.runs: Dict[str, RunState] = {}
-
-    async def create_run(self, request: RunRequest) -> RunState:
-        message = request.message.strip()
-        if not message:
-            raise AgentError("invalid_request", "message is required")
-        if len(message) > 8_000:
-            raise AgentError("invalid_request", "message exceeds 8000 characters")
-        run = RunState(new_id("run"), request)
-        self.runs[run.run_id] = run
-        asyncio.create_task(self._execute(run))
-        return run
-
-    async def _emit(self, run: RunState, event_type: str, data: Mapping[str, Any]) -> None:
-        event = await self.bus.publish(run.run_id, event_type, data)
-        run.events.append(event)
-
-    async def _execute(self, run: RunState) -> None:
-        started = time.perf_counter()
-        try:
-            run.status = "running"
-            await self._emit(run, "run.started", {"session_id": run.request.session_id})
-            plan = await self.model.plan(run.request.message, self.registry.list())
-            if not plan or len(plan) > self.MAX_STEPS:
-                raise AgentError("invalid_plan", "planner returned an invalid plan")
-            await self._emit(run, "plan.created", {"steps": [{"tool": x.get("tool")} for x in plan]})
-            observations: List[Mapping[str, Any]] = []
-            for index, step in enumerate(plan):
-                name, args = step.get("tool"), step.get("args") or {}
-                run.status = "waiting_tool"
-                await self._emit(run, "tool.started", {"index": index, "tool": name, "args": args})
-                try:
-                    result = await self.registry.invoke(name, args, run.request)
-                    observation = {"tool": name, "result": result}
-                    await self._emit(run, "tool.completed", {"index": index, "tool": name, "result": result})
-                except AgentError as exc:
-                    observation = {"tool": name, "error": {"code": exc.code, "message": exc.message,
-                                                            "retryable": exc.retryable}}
-                    await self._emit(run, "tool.failed", {"index": index, "tool": name,
-                                                          "error": observation["error"]})
-                observations.append(observation)
-            run.status = "synthesizing"
-            run.result = await self.model.synthesize(run.request, observations)
-            await self._emit(run, "answer.drafted", {"result": run.result})
-            run.status = "completed"
-            await self._emit(run, "run.completed", {"duration_ms": round((time.perf_counter() - started) * 1000),
-                                                     "result": run.result})
-        except AgentError as exc:
-            run.status, run.error = "failed", {"code": exc.code, "message": exc.message, "retryable": exc.retryable}
-            await self._emit(run, "run.failed", run.error)
-        except Exception as exc:  # pragma: no cover - defensive boundary
-            run.status, run.error = "failed", {"code": "internal_error", "message": str(exc), "retryable": True}
-            await self._emit(run, "run.failed", run.error)
-
-    def get_run(self, run_id: str) -> RunState:
-        try:
-            return self.runs[run_id]
-        except KeyError as exc:
-            raise AgentError("not_found", "run not found") from exc
-
-
-# Mock handlers make the contract executable before real services are wired.
-async def mock_query_metrics(args: Mapping[str, Any], request: RunRequest) -> Mapping[str, Any]:
-    return {"cards": [{"id": "risk_rate", "type": "metric", "title": "风险率",
-                       "value": 0.127, "unit": "%", "sample_size": 1200}], "series": []}
-
-
-async def mock_analyze_trend(args: Mapping[str, Any], request: RunRequest) -> Mapping[str, Any]:
-    return {"cards": [], "series": [{"id": "risk_trend", "type": "line",
-                                       "x": ["2026-12-01", "2026-12-15", "2026-12-28"],
-                                       "y": [0.11, 0.12, 0.127], "unit": "%", "sample_size": 1200}]}
-
-
-async def mock_predict(args: Mapping[str, Any], request: RunRequest) -> Mapping[str, Any]:
-    return {"cards": [{"id": "prediction", "type": "metric", "title": "预测风险",
-                       "value": 0.127, "unit": "%", "model_version": "mock-v1"}], "series": []}
-
-
-async def mock_dashboard_snapshot(args: Mapping[str, Any], request: RunRequest) -> Mapping[str, Any]:
-    return {"cards": [], "series": [], "dashboard_version": "mock-v1"}
-
-
-def build_default_service() -> AgentService:
-    registry = ToolRegistry()
-    common = {"type": "object", "properties": {"window": {"type": "string"},
-                                                   "org_id": {"type": "string"}},
-              "additionalProperties": False}
-    registry.register(ToolSpec("query_metrics", "查询聚合指标", common, mock_query_metrics))
-    registry.register(ToolSpec("analyze_trend", "分析时间趋势", common, mock_analyze_trend))
-    registry.register(ToolSpec("predict", "调用预测模型", common, mock_predict))
-    registry.register(ToolSpec("get_dashboard_snapshot", "获取大屏快照", common, mock_dashboard_snapshot))
-    return AgentService(registry)
-
-
-if __name__ == "__main__":
-    async def demo() -> None:
-        service = build_default_service()
-        run = await service.create_run(RunRequest("s_demo", "查看最近30天风险趋势"))
-        while service.get_run(run.run_id).status not in {"completed", "failed"}:
-            await asyncio.sleep(0.01)
-        print(json.dumps(service.get_run(run.run_id).result, ensure_ascii=False, indent=2))
-    asyncio.run(demo())
+    async def query(self, api, q, s):
+        day, grid, slot = s["dt"], s.get("grid"), s.get("slot")
+        if re.search(r"模型版本|预测版本|版本号", q) and not re.search(r"评估|误差|负荷|电量|指标|曲线|预测值", q):
+            contract = await api.read("forecast/release")
+            version = contract.get("model_version")
+            if not version:
+                raise QueryError("正式预测发布契约未提供模型版本，未返回推测值。", "unavailable")
+            return ([{"模型版本": version}], "table", f"正式预测发布契约登记的模型版本为 {version}。", dict(dt=None, slot=0))
+        if s["areas"] or day != "2026-09-07":
+            need("正式预测回放仅支持 2026-09-07 全市或指定网格。")
+        link = dict(dt=day, slot=slot or 0)
+        if s.get("tool") == "metrics" or (not s.get("tool") and re.search("误差|评估|精度|准确|指标|WAPE|MAE|RMSE", q, re.I)):
+            if grid or slot:
+                need("预测评估目前支持全市全天汇总。")
+            scores = (await api.read("forecast/metrics", dt=day))["metrics"]
+            row = {"WAPE(%)": scores["wape"] * 100, "MAE(kW)": scores["mae_kw"], "RMSE(kW)": scores["rmse_kw"]}
+            names = {"WAPE": f"加权绝对百分比误差（WAPE）为 {row['WAPE(%)']:.4f}%",
+                     "MAE": f"平均绝对误差（MAE）为 {scores['mae_kw']:,.4f} kW",
+                     "RMSE": f"均方根误差（RMSE）为 {scores['rmse_kw']:,.4f} kW"}
+            selected = [v for k,v in names.items() if k in q.upper()] or list(names.values())
+            api.insights.append(f"评估使用全市全天 {scores['n']:,} 个可评分样本。")
+            return [row], "table", f"{day} 上海市 v5 负荷预测的" + "，".join(selected) + "。", link
+        if s.get("metric") not in ("charge_load", None) or re.search("预警|告警|full82|车辆", q, re.I):
+            need("目前支持正式 v5 预测负荷和全市误差指标。")
+        outlook = s.get("tool") == "outlook" if s.get("tool") else bool(re.search("未来|接下来|四步|下一个|后续|之后", q))
+        if outlook and grid and slot is not None:
+            data = await api.read(f"forecast/grids/{grid}/outlook", dt=day, slot=slot)
+            link["grid"] = grid
+        elif outlook:
+            need("四步回放请提供网格编号和最后输入时段，例如网格 100_119、slot 72。")
+        else:
+            path = f"forecast/grids/{grid}" if grid else "forecast/series"
+            data = await api.read(path, dt=day)
+            if grid:
+                link["grid"] = grid
+        if s.get("paired"):
+            if (data.get("date") != day or data.get("horizon") != 1 or data.get("grid_id") != grid):
+                raise QueryError("预测日期、网格或步长与请求不一致。")
+            rows = []
+            for p in data["points"]:
+                if slot and p["slot"] != slot:
+                    continue
+                count = p["scored"] if grid else p["n_scored"]
+                if count and p["actual_kw"] is not None and p["pred_kw"] is not None:
+                    rows.append({"slot": p["slot"], "预测(kW)": p["pred_kw"], "实测(kW)": p["actual_kw"],
+                                 "可评分样本": count})
+            if not rows:
+                raise QueryError("没有找到可同时评分的预测和实测值。", "empty")
+            if len({r["slot"] for r in rows}) != len(rows):
+                raise QueryError("预测目标时段不唯一。")
+            api.definition = "v5 一步预测与同目标时段可评分样本实测值，排除不可评分记录"
+            return rows, "table", f"{day} {grid or '全市'} v5 同样本对照，共 {len(rows)} 个有效时段。", link
+        rows = [{"slot": p["slot"], "kW": p["pred_kw"]} for p in data["points"]
+                if p["slot"] is not None and (outlook or not slot or p["slot"] == slot)]
+        if outlook and "下一个" in q:
+            rows = rows[:1]
+        if not rows:
+            raise QueryError("没有找到预测记录。", "empty")
+        if not any(r["kW"] is not None for r in rows):
+            raise QueryError("没有找到相关数据，目标时段的预测缺测。", "empty")
+        link["slot"] = rows[0]["slot"] if outlook else slot or 0
+        valid = [r for r in rows if r["kW"] is not None]
+        prefix = f"{day} " + (f"网格 {grid}" if grid else "上海全市") + "的 v5 负荷预测"
+        extra = "，超出回放日的时段无数据" if outlook and slot + 4 > 96 and "下一个" not in q else ""
+        if outlook or len(rows) == 1:
+            values = "、".join(window(r["slot"]) + ("缺测" if r["kW"] is None else f"为 {fmt(r['kW'])} kW") for r in rows)
+            answer = f"{prefix}，{values}{extra}。"
+            if outlook:
+                api.insights.append(f"以{window(slot)}为最后输入时段，后续每一步对应 15 分钟。")
+        else:
+            peak = max(r["kW"] for r in valid)
+            times = "、".join(window(r["slot"]) for r in valid if r["kW"] == peak)
+            answer = f"{prefix}中，{times}的预测负荷最高，为 {fmt(peak)} kW。"
+            api.insights.append(f"共返回 {len(rows)} 个目标时段，{len(valid)} 个有有效预测值。")
+        return rows, "line" if len(rows) > 1 else "table", answer, link

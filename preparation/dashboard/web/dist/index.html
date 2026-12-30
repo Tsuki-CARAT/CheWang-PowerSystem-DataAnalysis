@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>上海车桩网 · 充电服务运行监测</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/assets/index-BpnzjFaU.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/renderer-COl2g23F.js">
+    <link rel="modulepreload" crossorigin href="/assets/charts-CBgZJn4v.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-6hRXXexq.css">
+  </head>
+  <body style="margin: 0; background: #0d1118">
+    <div id="app">
+      <main style="max-width:560px;margin:16vh auto;padding:32px;color:#e8eef6;font:16px/1.8 'Microsoft YaHei',sans-serif">
+        <h1 style="font-size:25px">上海车桩网 · 充电服务运行监测</h1>
+        <p id="status">正在加载大屏…</p>
+        <div id="local-help" hidden>
+          <p>请在项目文件夹里双击 <strong style="color:#ff956e">启动上海车桩网.cmd</strong>，保留启动窗口。服务就绪后会自动打开大屏。</p>
+          <a href="http://127.0.0.1:8196/" style="color:#6ce3d2">打开本机大屏 →</a>
+        </div>
+      </main>
+    </div>
+    <script>
+      if (location.protocol === "file:") {
+        const statusLine = document.getElementById("status");
+        statusLine.textContent = "正在连接本机车桩网服务…";
+        document.getElementById("local-help").hidden = false;
+        const probe = new Image();
+        probe.onload = () => location.replace("http://127.0.0.1:8196/");
+        probe.onerror = () => {
+          statusLine.textContent = "本机服务尚未连接。大屏需要通过本地服务加载地图和数据。";
+        };
+        probe.src = "http://127.0.0.1:8196/cpw-ready.svg?t=" + Date.now();
+      }
+    </script>
+  </body>
+</html>

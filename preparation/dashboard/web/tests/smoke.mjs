@@ -86,15 +86,14 @@ try {
   assert.equal(param("slot"), "25");
   await click("footer .tool");
   await count(28110);
-  await click(".edition");
-  await page.waitForSelector(".stage:not(.showcase)");
+  assert.equal(await L(".edition").count(), 0);
+  await page.goto(base + "/?edition=classic");
   await count(28110);
-  assert.equal(param("edition"), "classic");
-  await click(".brand");
-  await page.waitForSelector(".showcase");
+  await page.waitForSelector(".stage.showcase");
   await count(28110);
+  assert.equal(param("edition"), null);
   console.log(
-    "ring, peak detail, automatic tour, scene selection, return and classic edition passed",
+    "ring, peak detail, automatic tour, scene selection and single-edition navigation passed",
   );
   await click(".rankrow");
   await page.waitForFunction(() =>
@@ -137,6 +136,7 @@ try {
   assert.ok([70, 71].includes(+param("slot")));
   await nav(4);
   await click(".examples button");
+  await L("textarea[aria-label='输入问题']").press("Enter");
   await L(".result .plot canvas").waitFor();
   assert.equal(await page.locator(".result details, .result pre").count(), 0);
   await click(".activeTurn .processHead");

@@ -23,7 +23,6 @@ import {
   TriangleAlert,
   CircleHelp,
   ChartBar,
-  Layers3,
   Sparkles,
   ArrowRight,
   MapPin,
@@ -59,20 +58,18 @@ import {
   daily,
   pointList,
 } from "./api";
-const showcase =
-  new URLSearchParams(location.search).get("edition") !== "classic";
+const showcase = true;
+const initialUrl = new URL(location.href);
+if (initialUrl.searchParams.has("edition")) {
+  initialUrl.searchParams.delete("edition");
+  history.replaceState({}, "", initialUrl);
+}
 const tour = ref(false),
   loadingFrame = ref(false),
   tourTop = ref(0),
   preparing = ref(false),
   tourError = ref(false);
 let beforeTour;
-function switchView() {
-  const next = new URL(location.href);
-  if (showcase) next.searchParams.set("edition", "classic");
-  else next.searchParams.delete("edition");
-  location.assign(next.href);
-}
 const nav = [
   ["/", "运行总览", LayoutDashboard],
   ["/history", "历史分析", History],
@@ -321,7 +318,6 @@ function filterStreet(event) {
 }
 const supply = computed(() => (idle.value ? gap.value.idle : gap.value.items));
 const state = () => ({
-  ...(showcase ? {} : { edition: "classic" }),
   dt: dt.value,
   focus: focus.value,
   street: street.value,
@@ -359,7 +355,6 @@ function url(route, params) {
   return route + "?" + q;
 }
 function go(route, params = state()) {
-  if (!showcase) params.edition = "classic";
   if (route === "/chat") sessionStorage.cpwReturn = path.value;
   else if (page.value !== "chat") delete params.view;
   if (route === "/forecast" && !params.slot) params.slot = 17;
@@ -376,7 +371,7 @@ function chatLocate(a) {
     grid: a.grid,
     street: a.street,
     slot: a.slot ?? slot.value,
-    metric: metric.value,
+    metric: a.metric || metric.value,
   });
 }
 watch(state, () => {
@@ -730,16 +725,11 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
     <header>
       <div
         class="brand"
-        @click="switchView"
-        :title="showcase ? '切回第一版' : '打开展示版'"
       >
-        <svg v-if="showcase" viewBox="0 0 48 48" aria-hidden="true">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#ffb46c" d="M6 13L25 3H43L33 14H22L14 24H2Z" />
           <path fill="#ff7036" d="M20 18H39L9 46L18 29H10Z" />
           <path fill="#ffad6b" d="M35 26L46 16L42 28L24 40Z" />
-        </svg>
-        <svg v-else viewBox="0 0 40 40">
-          <path fill="#ff6939" d="M14 2H35L22 17H36L10 39L17 23H3Z" />
         </svg>
         <div>上海车桩网<small>充电服务运行监测</small></div>
       </div>
@@ -767,14 +757,6 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
       <span v-if="tour" class="tourDate"
         >{{ dt }}　峰谷巡演　·　四时段统一色阶</span
       >
-      <button
-        class="edition"
-        v-if="showcase && !tour"
-        @click="switchView"
-        title="切回第一版"
-      >
-        <Layers3 />第一版
-      </button>
       <button
         class="tourLiveStart"
         v-if="

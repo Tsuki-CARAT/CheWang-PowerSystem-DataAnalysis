@@ -20,9 +20,24 @@ use([
   CanvasRenderer,
   SVGRenderer,
 ]);
-const p = defineProps(["rows", "slot", "dt", "forecast", "chat", "big"]);
+const p = defineProps([
+  "rows",
+  "slot",
+  "dt",
+  "forecast",
+  "chat",
+  "big",
+  "peakSlot",
+  "selectedDay",
+]);
 const emit = defineEmits(["slot"]);
 const el = ref();
+const chatPlotHeight = () => {
+  if (!p.chat) return undefined;
+  const count = (p.rows || []).length;
+  const height = count <= 1 ? 126 : count <= 4 ? 174 : count <= 8 ? 226 : 286;
+  return `${height}px`;
+};
 let chart, observer;
 function paint() {
   if (!chart) return;
@@ -31,6 +46,15 @@ function paint() {
     forecast = p.forecast,
     chat = p.chat,
     bar = chat && chat !== "line";
+  const energyRank = chat && rows[0]?.kWh != null;
+  const daily = chat && rows[0]?.dt && !bar;
+  const formatValue = (n, digits) =>
+    energyRank && Number.isFinite(n)
+      ? n.toLocaleString("zh-CN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 4,
+        })
+      : fmt(n, digits);
   const labels = rows.map((x) =>
     chat && x.slot == null ? String(Object.values(x)[0]) : clock(x.slot),
   );
@@ -53,6 +77,7 @@ function paint() {
     data: labels,
     axisLabel: {
       ...label,
+      ...(daily ? { formatter: (v) => v.slice(5) } : {}),
       interval: chat ? (rows[0]?.slot != null ? 15 : "auto") : big ? 11 : 15,
     },
     boundaryGap: !!bar,
@@ -85,11 +110,58 @@ function paint() {
           show: true,
           position: "right",
           color: "#fff",
-          formatter: (o) => fmt(o.value, 1),
+          formatter: (o) =>
+            formatValue(o.value, Number.isInteger(o.value) ? 0 : 2),
         },
         barMaxWidth: 26,
       });
-    else line("查询结果", ys, "#63b1ff");
+    else {
+      const index = daily && p.selectedDay
+        ? rows.findIndex((row) => row.dt === p.selectedDay)
+        : p.peakSlot ? rows.findIndex((row) => row.slot === p.peakSlot) : -1;
+      const selectedDay = daily && index >= 0 && energyRank;
+      const peak =
+        index >= 0 &&
+        rows[index].kW != null &&
+        rows[index].kW === Math.max(...ys.filter(Number.isFinite));
+      line(
+        energyRank ? "日充电量（kWh）" : peak ? "充电负荷（kW）" : "查询结果",
+        ys,
+        "#63b1ff",
+        peak || selectedDay
+          ? {
+              showSymbol: true,
+              symbol: "circle",
+              symbolSize: (_, point) => (point.dataIndex === index ? 9 : 0),
+              itemStyle: {
+                color: "#ffbf73",
+                borderColor: "#152239",
+                borderWidth: 1.5,
+              },
+              lineStyle: { width: big ? 3 : 2.3, color: "#63b1ff" },
+              markLine: {
+                silent: true,
+                symbol: ["none", "none"],
+                lineStyle: { color: "#ffbf73", type: "dashed", width: 1.5 },
+                label: {
+                  formatter: selectedDay
+                    ? (ys[index] === Math.max(...ys) ? "最高 " : "最低 ") + labels[index].slice(5)
+                    : "峰值 " + labels[index],
+                  color: "#ffcb8d",
+                  position: "end",
+                  rotate: 0,
+                  distance: 7,
+                  offset: [
+                    index === 0 ? 32 : index === rows.length - 1 ? -32 : 0,
+                    0,
+                  ],
+                },
+                data: [{ xAxis: index }],
+              },
+            }
+          : {},
+      );
+    }
   } else {
     const marks = {
       markArea:
@@ -182,8 +254,8 @@ function paint() {
       grid: {
         containLabel: true,
         left: big ? 14 : 2,
-        right: bar ? 100 : big ? 24 : 14,
-        top: forecast && !big ? 7 : 14,
+        right: bar ? 100 : daily ? 35 : big ? 24 : 14,
+        top: chat && (p.peakSlot || p.selectedDay) ? 33 : forecast && !big ? 7 : 14,
         bottom: 5,
       },
       tooltip: {
@@ -193,7 +265,7 @@ function paint() {
         backgroundColor: "#131e2c",
         borderColor: "#435160",
         textStyle: { color: "white" },
-        valueFormatter: (v) => fmt(v, 2),
+        valueFormatter: (v) => formatValue(v, 2),
       },
       xAxis: bar ? axis : cat,
       yAxis: bar
@@ -226,10 +298,17 @@ onMounted(() => {
   });
   paint();
 });
-watch(() => [p.rows, p.slot, p.big, p.forecast, p.chat], paint);
+watch(() => [p.rows, p.slot, p.big, p.forecast, p.chat, p.peakSlot, p.selectedDay], paint);
 onBeforeUnmount(() => {
   observer.disconnect();
   chart.dispose();
 });
 </script>
-<template><div ref="el" class="plot"></div></template>
+<template>
+  <div
+    ref="el"
+    class="plot"
+    :class="{ chatPlot: !!chat }"
+    :style="chat ? { '--chat-plot-height': chatPlotHeight() } : undefined"
+  ></div>
+</template>

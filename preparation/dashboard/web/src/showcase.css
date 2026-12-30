@@ -1,6 +1,3 @@
-.brand {
-  cursor: pointer;
-}
 .showcase {
   --panel: #101b2b;
   --orange: #ff8546;
@@ -49,14 +46,6 @@
     transparent
   );
   box-shadow: 0 -4px 19px #ff6b3333;
-}
-.edition {
-  color: #b4c7de;
-  font-size: 15px;
-  gap: 6px;
-}
-.edition svg {
-  width: 16px;
 }
 .showcase .state {
   font-size: 14px;

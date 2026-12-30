@@ -82,7 +82,8 @@ def predict(body: PredictRequest, queue: float=Query(.8,gt=0,le=1)):
         request_sha256=digest,queue_threshold=queue,overload_threshold=.9,threshold_trial=queue!=.8,
         context_grid_count=5000,updated_grid_count=len(indices),interval_horizon=1,
         interval_method=r["error_band"]["method"],context_policy=contract()["context_policy"],
-        inference_profile="deterministic-single-origin-bf16-v1",
+        inference_profile=("deterministic-single-origin-cpu-fp32-v1" if engine.DEVICE == "cpu"
+                           else "deterministic-single-origin-bf16-v1"),
         reference_profile="frozen-batched-bf16-v1",
         bitwise_archive_parity=False,
         generated_at=dt.datetime.now(dt.timezone.utc).isoformat(),

@@ -2,6 +2,18 @@
 
 以下 20 次 GET 对应 19 个查询端点。示例保留对象字段，数组只显示第一项，确认人字段已移除。响应中的总数按实际请求返回。实时状态随回放变化。完整参数范围以 [网关 OpenAPI](../preparation/model/forecast_gateway_openapi.json) 为准。
 
+## 本机阶段 5 Agent 增量
+
+`http://127.0.0.1:8319` 的问数 API 当前为 0.5.0。阶段 5 支持 Hive、HBase、MySQL 历史、实时回放和预测归档的单源与联合问答。联合响应在 `trace.plan` 中保留模型或规则规划方式，在 `trace.events` 中保留每个受控读取步骤，在 `trace.sqls` 中保留实际 SQL，在 `source_results` 中保留每个来源的真实结果、图表类型、来源表和 provenance。
+
+Hive 只接受登记的六张 `cpw_agent_ads` 表、单日分区和最多 500 行。HBase 只接受登记 RowKey 格式和单街道 96 行 Scanner。Hive/HBase 对账仅对同日、同地域、同指标、同时段的精确键计算差值，缺测状态单独返回。两者使用同一 MySQL ADS 教学快照，不能据此宣称独立上游验证。
+
+阶段 5 验收命令为 `preparation/agent/.venv/Scripts/python.exe -B -X utf8 preparation/agent/check_stage05.py`。本机 Docker 内存保持 10GB，Kafka/Flink 未启动，实时回放可能为 stale。服务不会在 API 响应中返回密钥。
+
+阶段 6 前端会读取联合响应中的 `source_results`。每个元素分别渲染 `source`、`rows`、`chart_type`、`answer`、`link` 和 `meta.provenance`。查询过程读取 `trace.plan`、`trace.events`、`trace.requests` 与 `trace.sqls`。来源卡片的定位按钮把对应 `link` 交给大屏 URL 状态恢复，不会自行发起第二套数据查询。浏览器验收命令为 `cd preparation/dashboard/web; npm run test:chat-stage6`。
+
+阶段 7 已验收 Kafka/Flink真实课程ODS有限回放。2026-09-07 slot71和slot72均完成5,000网格逐项对账，见 [阶段 7 运行记录](../preparation/agent/STAGE-07.md)。当前 `GET /api/v1/realtime/current` 返回最新slot72真实结果。回放结束后 `meta.status=stale` 属于有限数据的真实状态，API不会伪造新的窗口。
+
 ## GET /health
 
 ~~~powershell

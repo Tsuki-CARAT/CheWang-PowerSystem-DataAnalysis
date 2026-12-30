@@ -10,11 +10,24 @@ const labels = {
   kW: "充电负荷",
   负载率百分比: "负载率",
   桩数: "充电桩数量",
+  正常桩数: "正常充电桩数量",
+  rule_id: "告警规则",
+  level: "级别",
+  metric_value: "指标值",
+  threshold: "阈值",
+  pile_cnt: "登记桩数（根）",
+  energy_kwh: "日充电量（kWh）",
+  avg_load_kw: "日均负荷（kW）",
+  capacity_kw: "额定容量（kW）",
+  load_ratio: "负载率（比值）",
 };
 const units = {
   kW: "kW",
   kWh: "kWh",
   桩数: "根",
+  正常桩数: "根",
+  告警数: "条",
+  站点数: "个",
   负载率百分比: "%",
   网格数: "个",
   有桩网格: "个",
@@ -33,22 +46,62 @@ function display(key, v) {
         : 2,
   );
 }
+export function resultMarker(turn) {
+  const rows = turn?.rows;
+  if (turn?.chart_type !== "line" || !rows?.length || !turn.link) return null;
+  const daily = !!(rows[0].dt && turn.link.dt && turn.scope?.date_range);
+  const key = daily ? "kWh" : "kW";
+  const values = rows.map(r => r[key]).filter(Number.isFinite);
+  if (!values.length) return null;
+  if (daily) {
+    const index = rows.findIndex(r => r.dt === turn.link.dt);
+    const value = rows[index]?.kWh;
+    if (value === Math.max(...values)) return { index, label: "最高" };
+    if (value === Math.min(...values)) return { index, label: "最低" };
+    return null;
+  }
+  // A forecast link can reference the first target rather than a peak.
+  if (turn.source === "forecast" || turn.source === "forecast_archive" ||
+      turn.trace?.path?.endsWith("forecast") || !turn.link.slot) return null;
+  const index = rows.findIndex(r => r.slot === turn.link.slot);
+  return rows[index]?.kW === Math.max(...values) ? { index, label: "峰值" } : null;
+}
+
 export function describe(t) {
   const rows = t.rows || [];
   if (!rows.length) return { analysis: t.conclusion };
+  const historical =
+    t.source === "mysql" ||
+    t.meta?.source_mode?.includes("historical") ||
+    t.trace?.path?.includes("本地规则查询") ||
+    /规则\s*→\s*history/i.test(t.trace?.path || "");
   const keys = Object.keys(rows[0]);
   const id = keys[0],
     key = keys.at(-1);
   const name = (k) =>
-    k === "kW" && (t.sql?.includes("capacity_kw") || t.q?.includes("容量"))
-      ? "额定容量"
-      : labels[k] || k;
+    k === "kW" && (t.trace?.path?.endsWith("forecast") || t.source === "forecast" || t.source === "forecast_archive")
+      ? "预测负荷"
+      : k === "kW" && t.metric_title
+      ? t.metric_title
+      : k === "kW" && (t.sql?.includes("capacity_kw") || t.q?.includes("容量"))
+        ? "额定容量"
+        : labels[k] || k;
   const columns = keys.map((k) => ({
     key: k,
     title: name(k) + (units[k] ? "（" + units[k] + "）" : ""),
     numeric: rows.some((row) => typeof row[k] === "number") && k !== "slot",
   }));
-  const values = rows.map((row) => keys.map((k) => display(k, row[k])));
+  const values = rows.map((row) =>
+    keys.map((k) =>
+      ((k === "kWh" && (id === "jd_name" || t.schema_version === "chat.v1" || t.step_id)) ||
+        /^(WAPE|RMSE|MAE|预测|实测|差值)\(/.test(k)) && Number.isFinite(row[k])
+        ? row[k].toLocaleString("zh-CN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 4,
+          })
+        : display(k, row[k]),
+    ),
+  );
   const model = {
     columns,
     values,
@@ -56,12 +109,16 @@ export function describe(t) {
     lead: `本次查询返回 ${rows.length} 行数据，包含${columns.map((c) => c.title).join("、")}。`,
     analysis: t.conclusion || "本次查询没有附带分析结论。",
   };
-  if (
-    !units[key] ||
-    keys.length > 2 ||
-    !t.trace?.path?.includes("本地规则查询")
-  )
+  // The backend has the complete question, supplements and calculation basis.
+  // Keep the shape-based narrator below only for old local conversation records.
+  if (t.schema_version === "chat.v1" && (t.conclusion || t.answer)) {
+    model.lead = t.conclusion || t.answer;
+    model.analysis = "";
+    model.ranked = t.chart_type === "bar_horizontal" && ["xzq_name", "jd_name"].includes(id);
+    if (model.ranked) model.ranks = rows.map((_, i) => i + 1);
     return model;
+  }
+  if (!units[key] || keys.length > 2 || !historical) return model;
   const usable = rows.filter((row) => Number.isFinite(row[key]));
   if (!usable.length) {
     model.analysis = "当前范围内没有有效读数，无法计算均值或比较高低。";
@@ -71,14 +128,28 @@ export function describe(t) {
     display(key, v) + (unit === "%" ? "" : " ") + unit;
   const metric = name(key);
   const label = (r) => (id === "grid_id" ? "网格 " : "") + display(id, r[id]);
-  const params = t.trace.params || [];
+  const params = t.trace?.params || [];
   const area =
+    t.scope?.street ||
+    t.scope?.district ||
+    t.scope?.grid ||
     params
       .filter((v) => typeof v === "string" && v.endsWith("区"))
-      .join("、") || "上海市";
+      .join("、") ||
+    "";
   const time = t.link?.slot ? clock(t.link.slot) : "";
   if (rows.length === 1) {
     const row = rows[0];
+    if (["xzq_name", "jd_name"].includes(id) && t.conclusion) {
+      model.lead = t.conclusion;
+      model.analysis =
+        "按" +
+        metric +
+        "从高到低排序，表中只显示排名第一的" +
+        (id === "jd_name" ? "街镇" : "区") +
+        "。";
+      return model;
+    }
     model.highlight = number(row[key]);
     const threshold = params.at(-1);
     if (
@@ -129,7 +200,10 @@ export function describe(t) {
   const avg = usable.reduce((total, r) => total + r[key], 0) / usable.length;
   const difference = (a, b) =>
     number(a[key] - b[key], units[key] === "%" ? "个百分点" : units[key]);
-  const ranked = rows.every((row, i) => row === ordered[i]) && id !== "slot";
+  const ranked =
+    rows.every((row, i) => row === ordered[i]) &&
+    id !== "slot" &&
+    !(id === "dt" && t.scope?.date_range);
   model.ranked = ranked;
   if (ranked) {
     let rank = 1;
@@ -144,6 +218,18 @@ export function describe(t) {
     tied.slice(0, 2).map(label).join("、") +
     (tied.length > 2 ? `等 ${tied.length} 项` : "");
   const daily = id === "dt" && key === "kWh";
+  if (daily && t.scope?.date_range && t.conclusion) {
+    // The user's choice (highest, lowest or just a series) belongs to this turn.
+    model.lead = t.conclusion;
+    model.analysis =
+      count +
+      " 天日均充电量为 " +
+      number(avg) +
+      "，最高与最低相差 " +
+      difference(high, low) +
+      "。";
+    return model;
+  }
   model.highlight = number(high[key]);
   if (high[key] === low[key]) {
     model.lead = `${count} 条有效记录的${metric}均为 `;
@@ -172,6 +258,14 @@ export function describe(t) {
         ? `，${tie ? "最高值" : daily ? "当天" : "第一名"}高出 ${pct((high[key] - avg) / avg)}`
         : "";
     model.analysis = `${comparison}。${mean}${above}。`;
+  }
+  if (
+    ["jd_name", "xzq_name"].includes(id) &&
+    t.conclusion &&
+    t.chart_type === "bar_horizontal"
+  ) {
+    model.lead = t.conclusion;
+    model.highlight = null;
   }
   if (usable.length !== rows.length)
     model.analysis +=

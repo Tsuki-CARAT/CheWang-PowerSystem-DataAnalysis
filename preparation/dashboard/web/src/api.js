@@ -34,7 +34,7 @@ export async function api(path, params = {}, body, method = "POST") {
     Object.entries(params).filter(([, v]) => v != null && v !== ""),
   );
   const r = await fetch("/api/v1/" + path + (query.size ? "?" + query : ""), {
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(path.startsWith("chat/") ? 15000 : 10000),
     ...(body
       ? {
           method,

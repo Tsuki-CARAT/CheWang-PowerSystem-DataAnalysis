@@ -15,7 +15,7 @@ services:
       - "127.0.0.1:13306:3306"
     volumes:
       - type: bind
-        source: E:/CPW-Docker-Data/mysql
+        source: ${CPW_DATA_ROOT:-E:/CPW-Docker-Data}/mysql
         target: /var/lib/mysql
         bind:
           create_host_path: false
@@ -49,7 +49,7 @@ services:
       - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
       - type: bind
-        source: E:/CPW-Docker-Data/hadoop/namenode
+        source: ${CPW_DATA_ROOT:-E:/CPW-Docker-Data}/hadoop/namenode
         target: /data/name
         bind:
           create_host_path: false
@@ -79,7 +79,7 @@ services:
       - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
       - type: bind
-        source: E:/CPW-Docker-Data/hadoop/datanode
+        source: ${CPW_DATA_ROOT:-E:/CPW-Docker-Data}/hadoop/datanode
         target: /data/data
         bind:
           create_host_path: false
@@ -123,7 +123,7 @@ services:
     command: ["metastore"]
     mem_limit: "1792m"
     environment: {"TZ": "Asia/Shanghai", "HADOOP_HEAPSIZE_MAX": "1024", "HADOOP_HEAPSIZE": "1024", "HADOOP_CONF_DIR": "/opt/hadoop/etc/hadoop", "HIVE_CONF_DIR": "/tmp/cpw-conf", "JAVA_TOOL_OPTIONS": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED"}
-    volumes: ["./hive:/cpw:ro", "./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro", "./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro", "./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro", "./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro", "E:/CPW-Docker-Data/hive/mysql-connector-j-8.4.0.jar:/opt/hive/lib/mysql-connector-j-8.4.0.jar:ro"]
+    volumes: ["./hive:/cpw:ro", "./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro", "./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro", "./hadoop/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro", "./hadoop/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro", "${CPW_DATA_ROOT:-E:/CPW-Docker-Data}/hive/mysql-connector-j-8.4.0.jar:/opt/hive/lib/mysql-connector-j-8.4.0.jar:ro"]
     healthcheck: {"test": ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9083"], "interval": "10s", "timeout": "5s", "retries": 12, "start_period": "40s"}
     secrets: ["cpw_hive_password"]
     depends_on: {"mysql": {"condition": "service_healthy"}, "namenode": {"condition": "service_healthy"}}
@@ -156,7 +156,7 @@ services:
     volumes:
       - ./spark:/cpw:ro
       - ./warehouse:/warehouse:ro
-      - E:/CPW-Docker-Data/hive/mysql-connector-j-8.4.0.jar:/jdbc/mysql.jar:ro
+      - ${CPW_DATA_ROOT:-E:/CPW-Docker-Data}/hive/mysql-connector-j-8.4.0.jar:/jdbc/mysql.jar:ro
     secrets: [cpw_app_password]
     depends_on:
       mysql: {condition: service_healthy}
@@ -204,6 +204,16 @@ services:
     ports: ["127.0.0.1:16030:16030"]
     depends_on: {zk: {condition: service_healthy}, hmaster: {condition: service_started}}
     healthcheck: {test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/16030"], interval: 10s, timeout: 4s, retries: 18}
+  hbase-rest:
+    <<: *cpw_hbase_common
+    hostname: cpw-hbase-rest
+    container_name: cpw-hbase-rest
+    environment: {TZ: Asia/Shanghai, HBASE_HEAPSIZE: "384", JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2"}
+    command: ["rest", "start", "-p", "8080"]
+    mem_limit: 640m
+    ports: ["127.0.0.1:18080:8080"]
+    depends_on: {zk: {condition: service_healthy}, hmaster: {condition: service_healthy}, region: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"], interval: 10s, timeout: 4s, retries: 18}
   kafka:
     image: apache/kafka:3.9.1
     profiles: ["kafka"]
@@ -260,7 +270,7 @@ services:
     volumes: &flink_mounts
       - cpw_flink_checkpoints:/checkpoints
       - ./flink/flink-sql-connector-kafka-3.3.0-1.20.jar:/opt/flink/lib/cpw-kafka.jar:ro
-      - E:/CPW-Docker-Data/hive/mysql-connector-j-8.4.0.jar:/opt/flink/lib/cpw-mysql.jar:ro
+      - ${CPW_DATA_ROOT:-E:/CPW-Docker-Data}/hive/mysql-connector-j-8.4.0.jar:/opt/flink/lib/cpw-mysql.jar:ro
       - ./flink:/cpw:ro
     healthcheck:
       test: ["CMD-SHELL","curl -fsS http://localhost:8081/overview >/dev/null"]

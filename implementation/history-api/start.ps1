@@ -21,7 +21,7 @@ try {
     }
     if (!$ready){throw 'API unavailable. Inspect .runtime/api-error.log'}
     $env:CPW_API='http://127.0.0.1:8320'
-    $env:CPW_AGENT='http://127.0.0.1:8318'
+    $env:CPW_AGENT='http://127.0.0.1:8319'
     $env:CPW_MODEL=$env:CPW_API
     $env:CPW_STREAM=$env:CPW_API
     $n=Start-Process -WindowStyle Hidden -FilePath (Get-Command node.exe).Source -ArgumentList @('node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','8197','--strictPort') -WorkingDirectory $web -RedirectStandardError (Join-Path $wd '.runtime/web-error.log') -RedirectStandardOutput (Join-Path $wd '.runtime/web.log') -PassThru

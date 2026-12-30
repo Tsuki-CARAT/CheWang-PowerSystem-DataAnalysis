@@ -53,6 +53,22 @@ def test_live_map(client,mode):
     assert client.get("heatmap",params=params).status_code==404
 
 
+def test_live_grid_load_ratio_is_power_over_registered_capacity(client):
+    d=fetch(client,"realtime/current")["data"]
+    params=dict(dt=d["window_start"][:10],slot=d["slot"],mode="grid",
+                metric="load_ratio",source="realtime")
+    rows=fetch(client,"heatmap",**params)["data"]["points"]
+    assert len(rows)==5000
+    with reader() as q:
+        expected=q("""SELECT r.grid_id AS id,r.charge_load/NULLIF(a.capacity_kw,0) AS value
+                     FROM rt_grid_15min r JOIN ads_grid_15min a ON a.grid_id=r.grid_id
+                     AND a.dt=%s AND a.slot=%s WHERE r.window_start=%s AND r.source_mode=%s
+                     ORDER BY r.grid_id""",d["window_start"][:10].replace("-",""),d["slot"],
+                    d["window_start"][:19],d["source_mode"])
+    assert len(expected)==5000
+    assert {r["id"]:r["value"] for r in rows}=={r["id"]:r["value"] for r in expected}
+
+
 def test_rules(client):
     rows=fetch(client,"rules")["data"]["rules"]
     assert {r["id"]:r["adjustable"] for r in rows}=={"R-OVERLOAD":False,"R-CITY-PEAK":True,"R-MISSING":True}
