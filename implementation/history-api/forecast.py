@@ -7,6 +7,7 @@ import io
 import json
 import logging
 import math
+import forecast_policy as policy
 from pathlib import Path
 from uuid import uuid4
 import sys
@@ -111,18 +112,24 @@ def summary(report):
 
 
 @router.get("/metrics")
-def metrics(dt: str | None=None,date: str | None=None):
+def metrics(dt: str | None=None,date: str | None=None, model:Literal["v5","full82"]="v5"):
     date_check(dt,date)
+    if model == "full82":
+        import full82
+        return full82.series("metrics")
     with reader() as q:
         report=release(q)
     return output({**summary(report),**scores(report["model"])},report,1,["ads_forecast_metrics"])
 
 
 @router.get("/series")
-def series(dt: str | None=None,date: str | None=None,scope: str="city",horizon:int=Query(1,ge=1,le=1)):
+def series(dt: str | None=None,date: str | None=None,scope: str="city",horizon:int=Query(1,ge=1,le=1), model:Literal["v5","full82"]="v5"):
     date_check(dt,date)
     if scope!="city":
         raise HTTPException(422,"单网格请使用 forecast/grids/{grid_id}")
+    if model == "full82":
+        import full82
+        return full82.series("series")
     with reader() as q:
         report=release(q)
         pts=q("""SELECT slot,pred_sum AS pred_kw,actual_sum AS actual_kw,lower_kw,upper_kw,n_scored,n_predicted
@@ -136,8 +143,11 @@ def series(dt: str | None=None,date: str | None=None,scope: str="city",horizon:i
 
 
 @router.get("/grids/{grid_id}")
-def grid_forecast(grid_id: str,dt: str | None=None,date: str | None=None,horizon:int=Query(1,ge=1,le=1)):
+def grid_forecast(grid_id: str,dt: str | None=None,date: str | None=None,horizon:int=Query(1,ge=1,le=1), model:Literal["v5","full82"]="v5"):
     date_check(dt,date)
+    if model == "full82":
+        import full82
+        return full82.series("grid", grid_id)
     with reader() as q:
         report=release(q)
         pts=q("""SELECT slot,p96,time_idx,charge_load_kw AS pred_kw,actual_kw,lower_kw,upper_kw,
@@ -150,10 +160,13 @@ def grid_forecast(grid_id: str,dt: str | None=None,date: str | None=None,horizon
     return output(dict(grid_id=grid_id,points=pts,date=DAY,horizon=1),report,len(pts),["ads_forecast","ads_forecast_metrics"])
 
 
-def forecast_map(dt,slot,metric,mode):
+def forecast_map(dt,slot,metric,mode, model:Literal["v5","full82"]="v5"):
     date_check(dt,None)
     if not slot or metric not in ("charge_load","pred_kw"):
         raise HTTPException(422,"预测地图需要 1–96 的时段及负荷指标")
+    if model == "full82":
+        import full82
+        return full82.heatmap(slot, metric, mode)
     with reader() as q:
         report=release(q)
         geo=geography()
@@ -260,12 +273,16 @@ def evaluate(a,slot,horizon,overload,queue):
 @router.get("/alerts")
 def alerts(dt: str | None=None,date: str | None=None,slot:int=Query(0,ge=0,le=96),
            horizon:int=Query(4,ge=1,le=4),overload:float=Query(.9,ge=0,le=2),
-           queue:float=Query(.8,gt=0,le=1),mode:Literal["official","trial"]="official"):
+           queue:float|None=Query(None,gt=0,le=1),mode:Literal["official","trial"]="official", model:Literal["v5","full82"]="v5"):
     date_check(dt,date)
+    queue,cfg=policy.resolve(mode,queue)
+    if mode=="official" and overload!=.9:
+        raise HTTPException(422,"正式过载阈值固定为 90%")
+    if model == "full82":
+        import full82
+        return full82.alerts(slot, horizon, overload, queue, mode, cfg)
     with reader() as q:
         report=release(q)
-    if mode=="official" and (overload,queue)!=(.9,.8):
-        raise HTTPException(422,"正式 P0/P1 规则为 90%/80%，临时阈值请显式指定 mode=trial")
     a=archive_for(report)
     items,windows=evaluate(a,slot,horizon,overload,queue)
     # Alternate thresholds are what-if calculations and never modify the accepted P0/P1 rules.
@@ -273,9 +290,11 @@ def alerts(dt: str | None=None,date: str | None=None,slot:int=Query(0,ge=0,le=96
     if trial:
         logging.getLogger("uvicorn.error").info("P4 trial slot=%d overload=%s queue=%s count=%d",
                                                slot,overload,queue,len(items))
+    if not trial and cfg["revision"]:
+        policy.annotate(items,release_metadata()["release_id"],DAY,slot,cfg["revision"])
     return output(dict(date=DAY,slot=slot,horizon=horizon,items=items,windows=windows,
                        thresholds=dict(overload=overload,queue=queue,trial=trial,mode=mode,
-                           official_overload=.9,official_queue=.8),
+                           official_overload=.9,**cfg),
                        total=len(items),placeholder=False),report,len(items),
                   ["ads_forecast_metrics","ads_grid_15min"],archive=True)
 
@@ -313,7 +332,10 @@ def warm_maps():
 
 
 @router.get("/release")
-def release_contract():
+def release_contract(model:Literal["v5","full82"]="v5"):
+    if model == "full82":
+        import full82
+        return full82.release()
     with reader() as q:
         report=release(q)
     try:

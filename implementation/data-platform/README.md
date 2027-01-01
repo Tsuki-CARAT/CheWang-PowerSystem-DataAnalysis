@@ -10,7 +10,7 @@ Compose 项目为 cpw-data-platform，使用 cpw-network。历史初始规划已
 - [MySQL 交付](spark/MySQL-delivery.md)、[HBase 访问与 RowKey](hbase/README.md)
 - [Kafka/Flink](flink/README.md)、[P3 联调](../history-api/P3-integration.md)
 - [正式预测 ADS](warehouse/Forecast-ADS.md)、[统一接口与负责人交接](../history-api/17.6-统一预测接口与负责人交接.md)
-- [完成和待办](../../outputs/你负责部分的完成与待办-17.6.md)
+- [当前交付与职责](../../delivery/FINAL-DELIVERY.md) · [分层重跑验收](warehouse/17.10-离线数仓分层重跑与一致性验收.md) · [第 17.6 步历史待办](../../outputs/你负责部分的完成与待办-17.6.md)
 
 ## 本机入口
 
@@ -18,25 +18,23 @@ Compose 项目为 cpw-data-platform，使用 cpw-network。历史初始规划已
 |---|---|---|
 | MySQL | 127.0.0.1:13306 | cpw_app，使用受控凭据 |
 | HiveServer2 | 127.0.0.1:11000 → 容器10000 | Hive 客户端，不能连接本机其他软件占用的10000 |
-| HBase 管理页 | 127.0.0.1:16010、16030 | 管理页，业务使用 Docker 内 HBase 客户端，未提供外部 Thrift/REST |
+| HBase | 127.0.0.1:16010、16030 和 18080 | 前两个为管理页，18080 为 REST，供 Agent 进行有界查询 |
 | Kafka | 127.0.0.1:19092 | ODS 10秒确定性回放 |
 | Flink 控制台 | 127.0.0.1:18081 | 作业监测 |
 | 数据 API | 127.0.0.1:8320/docs | 历史、实时、预测统一文档 |
-| 独立联调前端 | 127.0.0.1:8197 | 三类数据页面，问数仍为预览 |
+| 正式联调 | 127.0.0.1:8197 | 8320 提供历史、正式实时与预测，8319 提供问数 |
+| 隔离演示 | 127.0.0.1:8198/realtime | 8322 单独连接演示实时库，Agent 仍读正式来源 |
 
-查询账户权限和跨机访问需要单独落实，不交付写入账户或 secrets 文件。当前不支持其他电脑直接使用本机回环地址。各子目录说明若写未接前端，属于其初次交付记录，后续接口状态以上方 17.6 交接为准。
+## 准备与维护
 
-## 尚需收尾
+[Compose 文件](docker-compose.yml)定义容器、挂载与 profiles。参考 [.env.example](.env.example) 确认本机数据根目录、回环地址和端口。在本目录用 `docker compose --profile spark --profile hbase --profile kafka --profile flink config --services` 检查服务清单。需要先在本机准备 secrets、JDBC 驱动、Java 17 和自建镜像，参见 [Hive Dockerfile](hive/Dockerfile)、[HBase](hbase/README.md)、[Kafka](kafka/README.md)、[Flink](flink/README.md)。已有集群日常启动由运行工作树中的 `启动课设.cmd` 负责。勿重新格式化 NameNode 或删除现有卷。
 
-预测不同版本的受控更新、分层重跑覆盖、Agent 四源真实联合验收和最终交付发布仍待完成。现有原始源数据容量/画像差异已记录，不能把 DIM 的 SOURCE_DIFFERENCES 写成无差异。恢复和重跑前先确认分区、版本和对下游的影响，本轮未自动重跑或重置任何平台。模型训练环境保持独立。
+`cpw_app` 供正式服务使用。最新[快照清单](../../delivery/results-20261230.json)覆盖 slot69–73，最后窗口为 18:00–18:15。恢复工具固定指向 `cpw-mysql` 中的 `cpw_app`，新备份必须显式加 `--latest`。只在新空库按[交付指南第 3 节](../../delivery/FINAL-DELIVERY.md)执行导入。问数侧的 `cpw_agent_ads` 由正式 ADS 快照提供，需单独准备。HBase 的 RowKey 查询与 HiveServer2 快照读取已有[核验记录](../../delivery/智能问数数据来源核验.md)。
 
-## 17.10 与最终交付状态（2026-12-29）
+`cpw_demo` 使用独立账号、主题、作业和检查点，循环 slot69–73。两种演示共用容器及 8198 入口，切换时会替换演示作业。`CPW-P3-15min` 属于正式链路，`CPW-DEMO-15min` 属于演示链路。Flink 作业存活和生产者在发送是两项独立检查，见[断流排查](../../本机联调.md)。
 
-- 17.10 已在隔离路径完成 ODS/DIM 核验、DWD/DWS 重跑对账、ADS 七日对账及不完整快照晋级拒绝测试。隔离验收不改正式 Hive 分区。
-- 数据模型交付包在 outputs/最终交付-数据与模型。总指南、接口字典、模型 ZIP、原始数据 ZIP 及 SHA-256 清单均单独提供。
-- 本机 14 个 cpw 容器报告 healthy；统一网关对 19 个 GET 端点本次烟测均返回 200。PATCH 写路径没有被烟测触发。
-- 智能问数正式 Agent 四源接入、前端负责人补丁提交/合并和生产分支复测、正式 Hive/Spark 跨版本发布，仍是独立后续事项。
+## 验收范围
 
-## 阶段 7 本机实时链路增量
-
-阶段 7 已在本机启动 Kafka 和 Flink，并使用真实课程 ODS 的 2026-09-07 slot71/72 连续回放。CPW-P3-15min 当前运行，两个窗口均完成 5,000 网格逐项核对，MySQL实时接口读取slot72并在回放结束后准确标记 stale。此前段落的“Agent 四源真实联合验收仍待完成”是交付时历史记录，当前状态以 `preparation/agent/STAGE-05.md`、`STAGE-06.md` 和 `STAGE-07.md` 为准。Docker Desktop仍保持10GB，没有执行完整数仓重跑或远端生产发布。
+- 17.10 在隔离路径完成 ODS/DIM 核验、DWD/DWS 重跑对账、ADS 七日对账及不完整快照拒绝晋级。原始容量和画像存在已记录差异。
+- [阶段 7](../../preparation/agent/STAGE-07.md)记录 slot71、72 的完整处理。slot73 的补齐见[修复记录](../../work/cpw-repair-20260907-73-e8da31b65e.json)。历史报告中的窗口和端口只适用于各自阶段。
+- 仍待当前整合版真实停流和恢复验证。正式 Hive/Spark 跨版本发布、生产级 Hive 权限隔离和换机演练尚未完成。

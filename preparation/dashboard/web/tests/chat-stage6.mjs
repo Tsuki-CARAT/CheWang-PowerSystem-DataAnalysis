@@ -14,7 +14,7 @@ try {
   page.setDefaultTimeout(15000);
   page.on("pageerror", (error) => errors.push(error.message));
   const query =
-    "分别查询Hive全市 2026-09-07 日充电量，HBase桃浦镇 2026-09-07 全天充电负荷曲线，实时负荷，预测评估指标";
+    "分别查询Hive全市 2026-09-07 日充电量，HBase桃浦镇 2026-09-07 全天充电负荷曲线，实时全市最新负荷，v5全市预测评估指标";
   const response = page.waitForResponse((r) =>
     /\/api\/v1\/chat\/sessions\/[^/]+\/ask$/.test(r.url()),
   );

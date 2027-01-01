@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const require=createRequire(new URL('../preparation/dashboard/web/package.json',import.meta.url));
+const {chromium}=require('playwright-core');
+const OUT=new URL('../delivery/18.12-验收证据/',import.meta.url);
+const base='http://127.0.0.1:18672';
+const browser=await chromium.launch({channel:'msedge',headless:true});
+const page=await browser.newPage({viewport:{width:1920,height:1080}});
+page.setDefaultTimeout(8500);
+await page.route('**/api/**',r=>['GET','HEAD','OPTIONS'].includes(r.request().method()) ? r.continue():r.abort());
+
+const results=[],errors=[],requests=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('request',r=>{if(r.url().includes('/api/')) requests.push({url:r.url(),method:r.method()});});
+async function check(name,fn){const t=Date.now();try{const detail=await fn();results.push({name,status:'passed',ms:Date.now()-t,detail});console.log('PASS',name);}catch(e){results.push({name,status:'failed',ms:Date.now()-t,error:String(e)});console.log('FAIL',name,String(e));}}
+const count=n=>page.locator(`[data-count="${n}"]`).waitFor();
+const param=k=>new URL(page.url()).searchParams.get(k);
+try {
+await check('P4 dedicated queue control',async()=>{
+ await page.goto(base+'/forecast?slot=72');await page.locator('.scores').waitFor();await page.waitForTimeout(1800);
+ const btn=s=>page.getByRole('button',{name:s,exact:true}).first();
+ await btn('规则').click();
+ const input=page.getByLabel("排队阈值",{exact:true});const before=await input.inputValue();
+ const wait=page.waitForResponse(r=>r.url().includes('forecast/alerts')&&r.url().includes('queue=0.95'));
+ await input.fill('95');await input.press("Tab");const result=await (await wait).json();await page.waitForTimeout(700);
+ await page.screenshot({path:fileURLToPath(new URL('trial.png',OUT))});
+ return {before,trial:result.data.thresholds,count:result.data.total};
+});
+await check('chat narrow + chips',async()=>{
+ await page.setViewportSize({width:390,height:844});await page.goto(base+'/chat');await page.locator('.chat').waitFor();await page.waitForTimeout(1400);
+ await page.screenshot({path:fileURLToPath(new URL('chat-mobile.png',OUT))});
+ return await page.evaluate(()=>({width:innerWidth,doc:document.documentElement.scrollWidth,buttons:[...document.querySelectorAll('button')].map(b=>b.innerText).slice(0,25),text:document.body.innerText.slice(0,320)}))
+});
+await check('focus street slot grid & heatmap',async()=>{
+ await page.setViewportSize({width:1920,height:1080});await page.goto(base+'/?focus=普陀区&street=桃浦镇&slot=72&grid=92_131');await count(5000);await page.locator('.detail').first().waitFor();
+ const detail=await page.locator('.detail').first().innerText();
+ const heat=page.locator('[title="切换热力点"]');const toggle=await heat.count();
+ if(toggle) await heat.first().click();
+ await page.waitForTimeout(1300);await page.screenshot({path:fileURLToPath(new URL('focus.png',OUT))});
+ return {detail,toggle,location:page.url(),summary:await page.locator('.stage').innerText()};
+});
+await check('history map and replay network',async()=>{
+ await page.goto(base+'/history');await count(28110);await page.waitForTimeout(900);
+ await page.screenshot({path:fileURLToPath(new URL('history-ready.png',OUT))});
+ return await page.locator('.stage').innerText();
+});
+} finally {
+ fs.writeFileSync(new URL('supplement.json',OUT),JSON.stringify({checked_at:new Date().toISOString(),base,browser:browser.version(),scope:'Read-only API plus local browser state, no PATCH or service stops',results,errors,requests},null,2));await browser.close();
+}

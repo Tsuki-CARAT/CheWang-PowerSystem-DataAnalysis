@@ -1,0 +1,39 @@
+{
+  "data": {
+    "rules": [
+      {
+        "id": "R-OVERLOAD",
+        "priority": "p0",
+        "threshold": 0.05,
+        "adjustable": false
+      },
+      {
+        "id": "R-CITY-PEAK",
+        "priority": "p1",
+        "threshold": 230000.0,
+        "adjustable": true
+      },
+      {
+        "id": "R-MISSING",
+        "priority": "p1",
+        "threshold": 0.05,
+        "adjustable": true
+      }
+    ]
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "ods_replay",
+    "placeholder": false,
+    "status": "ok",
+    "trace_id": "7c61c59e8946487f9b71d59061ab53e3",
+    "row_count": 3,
+    "generated_at": "2026-12-31T12:01:04.780405+08:00",
+    "demo": false,
+    "provenance": [
+      {
+        "table": "cpw_app.rt_rule_config"
+      }
+    ]
+  }
+}

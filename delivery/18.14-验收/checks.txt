@@ -1,0 +1,10 @@
+test_grid (__main__.EvidenceChecks.test_grid) ... ok
+test_original (__main__.EvidenceChecks.test_original) ... ok
+test_over_budget (__main__.EvidenceChecks.test_over_budget) ... ok
+test_source_digest (__main__.EvidenceChecks.test_source_digest) ... ok
+test_wrong_quantity (__main__.EvidenceChecks.test_wrong_quantity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.430s
+
+OK

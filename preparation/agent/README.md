@@ -1,6 +1,8 @@
 # 车桩网问数服务
 
-启动 Docker Desktop 后，在项目根目录运行 `启动课设.cmd`。打开 [本机大屏](http://127.0.0.1:8197/)，进入智能问数。启动器复用已恢复的 MySQL 数据库。使用 `启动课设.cmd --no-model` 也能查询历史预测归档。
+在已配置的运行目录 `work/agent30` 启动 `启动课设.cmd`。正式问数位于 [8197/chat](http://127.0.0.1:8197/chat)，服务端为 8319，`--no-model` 仍可查询历史预测归档。开发副本 `work/final-integration` 尚未配置独立凭据和依赖，详见[操作说明](../../本机联调.md)。
+
+8197 与 8198 上的问数均读正式库，演示实时画面会独立循环。正式 slot73 的最后负荷是 170,906 kW。问数回答的 `stale` 只描述正式回放来源。预测负荷可以按网格查四步，预警原因、预测车数和文字定位追问仍待补齐。已验证范围见[问数实证](../../delivery/智能问数数据来源核验.md)。
 
 ## 阶段 2 入口
 
@@ -35,13 +37,13 @@ DEEPSEEK_MODEL=deepseek-v4-flash
 
 ## 阶段 4 集群接入
 
-Docker Desktop 只配置为 10GB。HBase 通过新增的 `cpw-hbase-rest` 只读服务接入，Agent 只使用 REST RowKey Get 和单街道、单日期的 96 行范围 Scanner。Master、RegionServer 端口只用于健康检查，不作为业务查询入口。可直接提问 `HBase 查询桃浦镇 2026-09-07 街道曲线` 或 `HBase 查询网格 92_131`，回答会附带表名、RowKey 范围、传输方式和耗时。
+阶段 4 的 Docker Desktop 设置为 10 GB。HBase 通过 `cpw-hbase-rest` 的 18080 读取，支持登记的 RowKey Get 和单街道、单日有界扫描。管理端口不用于业务数据查询。
 
-Hive Metastore schema 已按官方脚本初始化，HiveServer2 当前可以建立真实连接。探针只有在 HiveServer2 端口可达、HBase Master、RegionServer 与 REST 服务均可达时才报告可用。当前 Hive 目录没有 `cpw_ads` 数据库，Agent 会返回可追溯的空结果，不会虚构 Hive 数据。HBase 四张交付表是使用真实 `cpw_app` ADS 只读快照导入的课程交付快照，来源差异会保留在 provenance 中。
+Hive 问数读取 `cpw_agent_ads` 的六张 ORC 快照表。注册的 Hive 和 HBase 快照源于同一份正式 MySQL ADS。独立数仓的 `cpw_ads` 与问数库用途不同，问数快照验证不能替代全量数仓重跑。
 
 | 问题示例 | 来源 |
 |---|---|
-| 充电桩数量最多的5个区 | 先确认日期，再按所选日的登记桩数降序取前五 |
+| 充电桩数量最多的5个区 | 按登记桩数降序取前五，静态档案允许直接查询 |
 | 9月1日到5日各天充电桩数量最多的5个区 | 校验每天的行政区集合后分日取前五，可切换日期 |
 | 哪一天的电量最高 → 课程7天 → 嘉定区 | 给出极值日、第二高日期及差额，有并列时说明并列 |
 | 杨浦区9月6日18点充电负荷 → 浦东新区呢 | MySQL 分区曲线，支持简单追问 |
@@ -50,7 +52,7 @@ Hive Metastore schema 已按官方脚本初始化，HiveServer2 当前可以建�
 | 负载率不超过百分之一的网格有几个 | MySQL 对快照表直接计数，排除缺测及无定义值 |
 | 浦东新区和杨浦区的桩数对比 | 区日汇总，按查询结果计算差值 |
 | 实时负荷 | 课程 ODS 回放保存的最后窗口，断流时明确标记 |
-| 网格 100_119 slot 72 四步预测 | 2026-09-07 正式 v5 预测归档 |
+| 2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测负荷 | 读取 v5 四步预测归档，输出 slot73–76 |
 
 课程口径的“18点”取截至 18 点的第 72 时段，大屏 HH:MM 表示时段起点，17:45 同样取第 72 时段。缺测值保留为空。
 
@@ -64,7 +66,7 @@ Hive Metastore schema 已按官方脚本初始化，HiveServer2 当前可以建�
 
 在问数目录运行 `.venv\Scripts\python.exe check_daily_rank.py` 可直接核对档案、区日汇总、单日查询与极值日下钻。在 `preparation/dashboard/web` 下运行 `node tests/chat-grounded-answers.mjs` 可验证真实问答、两栏文字和分日切换。
 
-实时计算任务仍未启动。历史回答可展开和复制实际执行 SQL，网关回放仅展示真实请求，HBase 回答会展示 REST 来源。会话和运行状态保存在内存中，服务重启后清空。浏览器仍会保留旧对话，验收时请新建对话。
+历史回答可展开并复制实际执行 SQL，实时和预测展示网关请求，HBase 展示 REST 来源。会话和运行状态保存在内存中，服务重启后清空。浏览器仍会保留旧对话，验收时请新建对话。
 
 ## 阶段 5 Hive、HBase 与联合问答
 
@@ -86,9 +88,11 @@ Hive Metastore schema 已按官方脚本初始化，HiveServer2 当前可以建�
 
 前端真实联调可运行 `npm run test:chat-followup`，它会验证卡片展示、卡片内输入、原问题上下文保留和取消操作。
 
-## 验收
+## 分阶段验收与当前复核
 
-在本目录运行。前两项离线，第三项要求本机只读 MySQL 和 8320 已就绪，第四项还要求新版 8319 和 8197。浏览器验收需要项目的 Node 依赖及 Edge。
+在已配置的问数目录运行 `.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider` 检查问数单测。整合版九类问题、历史恢复和连续问答见[专项结果](../../delivery/requirements-audit/agent-requirement-cases-v3.log)及[浏览器证据](../../delivery/requirements-audit/browser-extra.json)。
+
+下列命令仅用于追溯早期阶段，部分脚本仍预期 Hive/HBase 不可用。不要把这些预期用作当前联调验收条件。涉及真实模型的联调可能产生费用。
 
 ```powershell
 .\.venv\Scripts\python.exe -B -X utf8 check_stage01.py

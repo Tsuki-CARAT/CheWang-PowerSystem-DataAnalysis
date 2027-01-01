@@ -491,3 +491,306 @@
     transform: translateX(0);
   }
 }
+
+/* The two summary panels share the same fixed-height row as the city curve. */
+.showcase .footcharts:not(.historyPage) {
+  height: 211px;
+  grid-template-columns: 1.05fr 0.93fr 1.16fr;
+}
+.showcase .panel.mini {
+  padding: 11px 15px;
+  font-variant-numeric: tabular-nums;
+}
+.showcase .mini h2 {
+  margin-bottom: 5px;
+}
+.showcase .mini .rtline {
+  margin: 0 0 6px;
+}
+.showcase .mini .compact-live {
+  background: #1b3148;
+  border-radius: 4px;
+  padding: 4px 10px;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.showcase .mini .compact-live b {
+  display: inline;
+  font-size: 18px;
+}
+.showcase .mini .compare {
+  grid-template-columns: 1.3fr 1fr 1fr 0.7fr;
+  padding: 0 7px;
+  font-size: 14px;
+  flex: 1;
+  text-align: right;
+  border-bottom: 1px solid #273c51;
+}
+.showcase .mini .compare span:first-child {
+  text-align: left;
+}
+.showcase .mini .pair-head {
+  color: #9cb4cd;
+}
+.showcase .mini .pair-row b {
+  font-size: 16px;
+}
+.showcase .mini .pair-row:last-child {
+  border-bottom: none;
+}
+.showcase .mini .pair-row b:last-child {
+  color: var(--mint);
+}
+.showcase .pair-row b.different:last-child {
+  color: #ffad6d;
+}
+.showcase .stale .rtcontent {
+  opacity: 0.81;
+}
+.showcase .split .realtime:has(.demoProgress) h3 {
+  margin: 12px 0 6px;
+}
+.showcase .split .realtime:has(.demoProgress) .compare {
+  padding: 10px 14px;
+}
+.showcase .split .realtime:has(.demoProgress) .rtgrid {
+  padding: 13px 18px;
+}
+.showcase .split .realtime:has(.demoProgress) .rule {
+  margin: 4px 0;
+}
+.predict-body,
+.forecast-chart {
+  display: contents;
+}
+.showcase .mini .predict-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 14px;
+  min-height: 0;
+  flex: 1;
+  padding: 3px 0 7px;
+}
+.showcase .mini .forecast-chart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.showcase .mini .scores {
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  padding: 0 0 0 12px;
+}
+.showcase .mini .scores > div {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr;
+  text-align: right;
+  align-items: center;
+  white-space: nowrap;
+}
+.showcase .mini .scores > div > :first-child {
+  text-align: left;
+}
+.showcase .mini .scores small,
+.showcase .mini .scores b {
+  margin: 0;
+}
+.showcase .mini .scores b {
+  font-size: 15px;
+}
+.showcase .mini .score-labels {
+  color: #9bb1cb;
+}
+.showcase .mini .score-labels span:nth-child(2) {
+  color: var(--mint);
+}
+.showcase .mini .windows {
+  margin: 0;
+  gap: 7px;
+}
+.showcase .windows button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #dceafa;
+  font-variant-numeric: tabular-nums;
+  border-radius: 4px;
+}
+.showcase .mini .windows button {
+  height: 35px;
+  font-weight: normal;
+  font-size: 14px;
+  border: 0;
+  border-left: 3px solid currentColor;
+  gap: 7px;
+  padding: 0 4px;
+}
+.showcase .windows button.过载 {
+  color: #ff937c;
+  background: #422831;
+}
+.showcase .windows button.排队 {
+  color: #ffd178;
+  background: #403321;
+}
+.showcase .windows button.正常 {
+  color: #63e6cd;
+  background: #153934;
+}
+.showcase .windows button span {
+  color: #ebf2fc;
+}
+.showcase .windows button:disabled {
+  background: #273648;
+  color: #c0cbd7;
+  border-color: #8090a3;
+}
+.showcase .windows button.active,
+.showcase .windows button:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px currentColor;
+  filter: brightness(1.2);
+}
+.showcase .kpis .tip {
+  width: 365px;
+  color: #f2f7ff;
+  background: #12243a;
+  line-height: 1.55;
+}
+.showcase .tip p {
+  margin: 6px 0;
+}
+.showcase .tip code,
+.grid-outlook code {
+  display: block;
+  font:
+    14px/1.5 Consolas,
+    monospace;
+  color: #7ae2d9;
+  overflow-wrap: anywhere;
+}
+.showcase .map .detail {
+  top: 66px;
+  max-height: calc(100% - 78px);
+  overflow-y: auto;
+  background: #0e1e31fa;
+  border: 1px solid #486582;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.showcase .map .detail.predicting {
+  width: 448px;
+  right: 64px;
+  padding: 11px 15px;
+}
+.grid-tabs,
+.model-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0;
+}
+.grid-tabs button,
+.model-switch button {
+  flex: 1;
+  color: #c2d3e4;
+  border: 1px solid #344d68;
+  background: #16293f;
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 14px;
+}
+.grid-tabs button[aria-pressed="true"],
+.model-switch button[aria-pressed="true"] {
+  color: #71ece0;
+  background: #144043;
+  border-color: #358479;
+}
+.model-switch button {
+  flex: none;
+  padding: 3px 8px;
+}
+.model-switch button:last-of-type[aria-pressed="true"] {
+  color: #ffc490;
+  border-color: #a56535;
+  background: #3a2c25;
+}
+.model-switch span {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 14px;
+}
+.grid-outlook {
+  font-size: 14px;
+}
+.input-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.input-label b {
+  color: #ffc28f;
+  font-weight: 500;
+}
+.thresholds {
+  font-size: 13px;
+  margin: 6px 0 8px;
+  color: #bfd0e4;
+}
+.step-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1fr 1.3fr;
+  text-align: right;
+  align-items: center;
+  font-size: 15px;
+  border-top: 1px solid #30435b;
+  padding: 5px 7px;
+}
+.step-row > :first-child {
+  text-align: left;
+}
+.step-row small {
+  grid-column: 1/-1;
+  text-align: left;
+  margin-top: 2px;
+  font-size: 13px;
+}
+.step-row .normal {
+  color: var(--mint);
+}
+.step-row .missing {
+  color: #b1bfcd;
+}
+.step-head {
+  background: #21354b;
+  font-size: 14px;
+  color: #becfe0;
+}
+.grid-outlook code {
+  font-size: 13px;
+  margin-top: 2px;
+}
+.detail.predicting > .link {
+  margin-top: 6px;
+}
+.outlook-message {
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  color: #ffcb99;
+}
+
+.forecast .forecast-pick {
+  margin-left: 12px;
+  background: #102a40;
+  color: #88e4df;
+  font-size: 15px;
+  padding: 4px 8px;
+  border: 1px solid #366582;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.forecast .forecast-pick:focus-visible {
+  outline: 2px solid #69e6e2;
+}

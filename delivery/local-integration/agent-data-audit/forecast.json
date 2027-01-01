@@ -1,0 +1,106 @@
+{
+  "schema_version": "chat.v1",
+  "run_id": "run_8ba6cb50ef40432d865b54bb177fe233",
+  "session_id": "s_00994840163041d68ceb4aa6b815efda",
+  "status": "ok",
+  "answer": "2026-09-07 上海市 v5 负荷预测的加权绝对百分比误差（WAPE）为 39.9006%，平均绝对误差（MAE）为 8.3198 kW，均方根误差（RMSE）为 19.7602 kW。",
+  "conclusion": "2026-09-07 上海市 v5 负荷预测的加权绝对百分比误差（WAPE）为 39.9006%，平均绝对误差（MAE）为 8.3198 kW，均方根误差（RMSE）为 19.7602 kW。",
+  "rows": [
+    {
+      "WAPE(%)": 39.90056620863196,
+      "MAE(kW)": 8.319816934560855,
+      "RMSE(kW)": 19.760244233096007
+    }
+  ],
+  "chart_type": "table",
+  "link": {
+    "dt": "2026-09-07",
+    "slot": 0
+  },
+  "scope": {
+    "dt": "2026-09-07",
+    "district": "上海市",
+    "grid": null,
+    "slot": null,
+    "street": null,
+    "street_id": null
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "historical_replay",
+    "status": "ok",
+    "model": "Swin-MoE v5",
+    "row_count": 1,
+    "generated_at": "2026-12-28T14:02:16.540445+00:00",
+    "served_at": "2026-12-31T03:35:02.354812+00:00",
+    "trace_id": "e6e7a09e3e7a453dbbadfded2da7fc04",
+    "provenance": [
+      {
+        "table": "cpw_app.ads_forecast_metrics",
+        "partition": "20260907"
+      }
+    ],
+    "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+    "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+    "dataset_id": "cpw-dws-82-e89ecdfc746a",
+    "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+    "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+    "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+    "model_version": "cpw-swin-v5",
+    "input_schema": "cpw-dws-inference-v1",
+    "placeholder": false,
+    "trained_at": "2026-12-28T07:06:46.640438+00:00",
+    "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+  },
+  "source": "mysql",
+  "trace": {
+    "path": "规则 → forecast",
+    "requests": [
+      {
+        "request": "GET http://127.0.0.1:8320/api/v1/forecast/metrics?dt=2026-09-07",
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_replay",
+          "status": "ok",
+          "model": "Swin-MoE v5",
+          "row_count": 1,
+          "generated_at": "2026-12-28T14:02:16.540445+00:00",
+          "served_at": "2026-12-31T03:35:02.354812+00:00",
+          "trace_id": "e6e7a09e3e7a453dbbadfded2da7fc04",
+          "provenance": [
+            {
+              "table": "cpw_app.ads_forecast_metrics",
+              "partition": "20260907"
+            }
+          ],
+          "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+          "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+          "dataset_id": "cpw-dws-82-e89ecdfc746a",
+          "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+          "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+          "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+          "model_version": "cpw-swin-v5",
+          "input_schema": "cpw-dws-inference-v1",
+          "placeholder": false,
+          "trained_at": "2026-12-28T07:06:46.640438+00:00",
+          "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+        }
+      }
+    ],
+    "tables": [
+      "cpw_app.ads_forecast_metrics"
+    ],
+    "row_count": 1,
+    "query_ms": 205,
+    "intent": "aggregate",
+    "metric": null,
+    "threshold": null,
+    "definition": "v5 课程预测回放，四步查询的 slot 为最后输入时段，其余按目标时段"
+  },
+  "sql": null,
+  "insights": [
+    "评估使用全市全天 451,070 个可评分样本。"
+  ],
+  "warnings": [],
+  "clarification": null
+}

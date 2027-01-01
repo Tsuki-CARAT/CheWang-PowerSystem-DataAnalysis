@@ -1,0 +1,70 @@
+{
+  "jobs": [
+    {
+      "jid": "47d105b7fcc6f329d0dbec5fa7c80a86",
+      "name": "CPW-DEMO-15min",
+      "start-time": 1798687121821,
+      "end-time": -1,
+      "duration": 2543820,
+      "state": "RUNNING",
+      "last-modification": 1798687121943,
+      "tasks": {
+        "running": 2,
+        "canceling": 0,
+        "canceled": 0,
+        "total": 2,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    },
+    {
+      "jid": "9c64a662a1a63df8f66233bef73ee996",
+      "name": "CPW-DEMO-15min",
+      "start-time": 1798685898255,
+      "end-time": 1798687100822,
+      "duration": 1202567,
+      "state": "CANCELED",
+      "last-modification": 1798687100822,
+      "tasks": {
+        "running": 0,
+        "canceling": 0,
+        "canceled": 2,
+        "total": 2,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    },
+    {
+      "jid": "157da398cb1cc08c260d75a02c2de689",
+      "name": "CPW-P3-15min",
+      "start-time": 1798464331307,
+      "end-time": -1,
+      "duration": 225334335,
+      "state": "RUNNING",
+      "last-modification": 1798560921087,
+      "tasks": {
+        "running": 2,
+        "canceling": 0,
+        "canceled": 0,
+        "total": 2,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    }
+  ]
+}

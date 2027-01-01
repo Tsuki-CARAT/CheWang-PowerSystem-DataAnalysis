@@ -1,0 +1,58 @@
+{
+  "data": {
+    "date": "2026-09-07",
+    "model_version": "cpw-swin-v5",
+    "placeholder": false,
+    "horizon": 1,
+    "metrics": {
+      "wape": 0.39900566208631955,
+      "mae_kw": 8.319816934560855,
+      "rmse_kw": 19.760244233096007,
+      "city_wape": 0.018540052211059588,
+      "n": 451070
+    },
+    "baseline": {
+      "wape": 0.460837978330371,
+      "mae_kw": 9.609105786003495,
+      "rmse_kw": 22.151232973029217,
+      "city_wape": 0.020980152826470096,
+      "n": 451070
+    },
+    "baseline_name": "grid_slot_mean",
+    "coverage": 0.8874830957501053,
+    "city_coverage": 0.96875,
+    "relative_gain": 0.13417365571316775,
+    "wape": 0.39900566208631955,
+    "mae_kw": 8.319816934560855,
+    "rmse_kw": 19.760244233096007,
+    "city_wape": 0.018540052211059588,
+    "n": 451070
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "historical_replay",
+    "status": "ok",
+    "model": "Swin-MoE v5",
+    "row_count": 1,
+    "generated_at": "2026-12-28T14:02:16.540445+00:00",
+    "served_at": "2026-12-31T04:01:04.359689+00:00",
+    "trace_id": "20922c9351e1450aa4d35f3352374061",
+    "provenance": [
+      {
+        "table": "cpw_app.ads_forecast_metrics",
+        "partition": "20260907"
+      }
+    ],
+    "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+    "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+    "dataset_id": "cpw-dws-82-e89ecdfc746a",
+    "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+    "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+    "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+    "model_version": "cpw-swin-v5",
+    "input_schema": "cpw-dws-inference-v1",
+    "placeholder": false,
+    "trained_at": "2026-12-28T07:06:46.640438+00:00",
+    "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+  }
+}

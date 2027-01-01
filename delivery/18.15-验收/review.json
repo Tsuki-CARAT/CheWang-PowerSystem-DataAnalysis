@@ -1,0 +1,561 @@
+{
+  "passed": true,
+  "run": {
+    "passed": true,
+    "issues": {},
+    "examples": {},
+    "start": "2027-01-01T20:10:41.041+08:00",
+    "end": "2027-01-01T20:40:41.055+08:00",
+    "browser": "159.0.4402.78",
+    "wall_ms": 1800014,
+    "monotonic_ms": 1800014,
+    "events": {
+      "poll": 3599,
+      "map": 654,
+      "draw": 654,
+      "heartbeat": 360
+    },
+    "outside_errors": {
+      "before": 0,
+      "after": 0
+    },
+    "boundary_ms": {
+      "poll": [
+        3,
+        122
+      ],
+      "map": [
+        1429,
+        2077
+      ],
+      "draw": [
+        1418,
+        2086
+      ],
+      "heartbeat": [
+        5013,
+        0
+      ]
+    },
+    "seq": [
+      2597,
+      3250
+    ],
+    "slot_counts": {
+      "69": 131,
+      "70": 131,
+      "71": 131,
+      "72": 131,
+      "73": 130
+    },
+    "stale": 0,
+    "unmatched_boundary_maps": [],
+    "draw_gap_over_5s": [],
+    "negative_deltas": {
+      "commit_to_receipt": [
+        {
+          "seq": 2629,
+          "signed_ms": -1
+        },
+        {
+          "seq": 2632,
+          "signed_ms": -1
+        },
+        {
+          "seq": 2676,
+          "signed_ms": -51
+        },
+        {
+          "seq": 2695,
+          "signed_ms": -5
+        },
+        {
+          "seq": 2731,
+          "signed_ms": -89
+        },
+        {
+          "seq": 2762,
+          "signed_ms": -41
+        },
+        {
+          "seq": 2764,
+          "signed_ms": -28
+        },
+        {
+          "seq": 2792,
+          "signed_ms": -19
+        },
+        {
+          "seq": 2795,
+          "signed_ms": -56
+        },
+        {
+          "seq": 3094,
+          "signed_ms": -22
+        },
+        {
+          "seq": 3151,
+          "signed_ms": -2
+        },
+        {
+          "seq": 3160,
+          "signed_ms": -84
+        },
+        {
+          "seq": 3229,
+          "signed_ms": -1
+        }
+      ],
+      "commit_to_first_poll": [
+        {
+          "seq": 3160,
+          "signed_ms": -53
+        }
+      ]
+    },
+    "start_to_draw_over_5s": [],
+    "commits": 654,
+    "timers": 654,
+    "records": 3411810540,
+    "worst": {
+      "poll": {
+        "start": "2027-01-01T20:40:13.410+08:00",
+        "end": "2027-01-01T20:40:14.726+08:00",
+        "to_seq": 3241,
+        "to_slot": 73
+      },
+      "map": {
+        "start": "2027-01-01T20:39:18.951+08:00",
+        "end": "2027-01-01T20:39:22.506+08:00",
+        "to_seq": null,
+        "to_slot": 69
+      },
+      "draw": {
+        "start": "2027-01-01T20:39:18.940+08:00",
+        "end": "2027-01-01T20:39:22.495+08:00",
+        "to_seq": 3222,
+        "to_slot": 69
+      },
+      "heartbeat": {
+        "start": "2027-01-01T20:13:21.322+08:00",
+        "end": "2027-01-01T20:13:26.338+08:00",
+        "to_seq": null,
+        "to_slot": null
+      }
+    },
+    "timing_ms": {
+      "poll_gap": {
+        "n": 3598,
+        "min": 17,
+        "mean": 500.247,
+        "p95": 532,
+        "p99": 550,
+        "max": 1316,
+        "over5000": 0
+      },
+      "map_gap": {
+        "n": 653,
+        "min": 1709,
+        "mean": 2751.161,
+        "p95": 3045,
+        "p99": 3477,
+        "max": 3555,
+        "over5000": 0
+      },
+      "draw_gap": {
+        "n": 653,
+        "min": 1719,
+        "mean": 2751.164,
+        "p95": 3044,
+        "p99": 3471,
+        "max": 3555,
+        "over5000": 0
+      },
+      "heartbeat_gap": {
+        "n": 359,
+        "min": 2230,
+        "mean": 5000.003,
+        "p95": 5015,
+        "p99": 5016,
+        "max": 5016,
+        "over5000": 348
+      },
+      "poll_request": {
+        "n": 3599,
+        "min": 10,
+        "mean": 57.228,
+        "p95": 82,
+        "p99": 109,
+        "max": 895,
+        "over5000": 0
+      },
+      "map_request": {
+        "n": 654,
+        "min": 41,
+        "mean": 96.173,
+        "p95": 128,
+        "p99": 183,
+        "max": 505,
+        "over5000": 0
+      },
+      "receipt_gap": {
+        "n": 653,
+        "min": 1972,
+        "mean": 2750.666,
+        "p95": 2969,
+        "p99": 3182,
+        "max": 3458,
+        "over5000": 0
+      },
+      "transaction_gap": {
+        "n": 653,
+        "min": 1975,
+        "mean": 2750.646,
+        "p95": 2980,
+        "p99": 3214,
+        "max": 3492,
+        "over5000": 0
+      },
+      "map_probe_distance": {
+        "n": 654,
+        "min": 8,
+        "mean": 12.128,
+        "p95": 16,
+        "p99": 26,
+        "max": 156,
+        "over5000": 0
+      },
+      "send": {
+        "n": 654,
+        "min": 1136,
+        "mean": 1151.35,
+        "p95": 1162,
+        "p99": 1164,
+        "max": 1166,
+        "over5000": 0
+      },
+      "flush": {
+        "n": 654,
+        "min": 0,
+        "mean": 1.913,
+        "p95": 4,
+        "p99": 6,
+        "max": 11,
+        "over5000": 0
+      },
+      "end_to_timer": {
+        "n": 654,
+        "min": 20,
+        "mean": 87.274,
+        "p95": 143,
+        "p99": 157,
+        "max": 344,
+        "over5000": 0
+      },
+      "aggregate_publish": {
+        "n": 654,
+        "min": 170,
+        "mean": 221.139,
+        "p95": 304,
+        "p99": 427,
+        "max": 538,
+        "over5000": 0
+      },
+      "jdbc_commit": {
+        "n": 654,
+        "min": 57,
+        "mean": 192.971,
+        "p95": 320,
+        "p99": 570,
+        "max": 918,
+        "over5000": 0
+      },
+      "commit_to_receipt": {
+        "n": 654,
+        "min": -89,
+        "mean": 17.728,
+        "p95": 35,
+        "p99": 38,
+        "max": 46,
+        "over5000": 0
+      },
+      "start_to_receipt": {
+        "n": 654,
+        "min": 1515,
+        "mean": 1670.462,
+        "p95": 1856,
+        "p99": 2049,
+        "max": 2555,
+        "over5000": 0
+      },
+      "loaded_to_draw": {
+        "n": 654,
+        "min": 1.4,
+        "mean": 2.002,
+        "p95": 2.5,
+        "p99": 3.3,
+        "max": 9.8,
+        "over5000": 0
+      },
+      "js_draw": {
+        "n": 654,
+        "min": 5.6,
+        "mean": 7.552,
+        "p95": 10.1,
+        "p99": 13.5,
+        "max": 46.4,
+        "over5000": 0
+      },
+      "double_raf": {
+        "n": 654,
+        "min": 3.6,
+        "mean": 11.702,
+        "p95": 14.3,
+        "p99": 17.2,
+        "max": 69.4,
+        "over5000": 0
+      },
+      "commit_to_draw": {
+        "n": 654,
+        "min": 22,
+        "mean": 359.847,
+        "p95": 593,
+        "p99": 644,
+        "max": 931,
+        "over5000": 0
+      },
+      "end_send_to_draw": {
+        "n": 654,
+        "min": 525,
+        "mean": 861.231,
+        "p95": 1138,
+        "p99": 1351,
+        "max": 1820,
+        "over5000": 0
+      },
+      "start_to_draw": {
+        "n": 654,
+        "min": 1688,
+        "mean": 2012.581,
+        "p95": 2281,
+        "p99": 2499,
+        "max": 2976,
+        "over5000": 0
+      },
+      "commit_to_first_poll": {
+        "n": 654,
+        "min": -53,
+        "mean": 299.076,
+        "p95": 534,
+        "p99": 562,
+        "max": 936,
+        "over5000": 0
+      },
+      "before_commit_to_draw": {
+        "n": 654,
+        "min": 268,
+        "mean": 552.818,
+        "p95": 809,
+        "p99": 1001,
+        "max": 1369,
+        "over5000": 0
+      },
+      "prior_map_gap": {
+        "n": 6,
+        "min": 5999,
+        "mean": 6498.5,
+        "p95": 7026,
+        "p99": 7026,
+        "max": 7026,
+        "over5000": 6
+      }
+    },
+    "health": {
+      "samples": 179,
+      "healthy": 179,
+      "checkpoints": [
+        {
+          "completed": 3,
+          "failed": 1
+        },
+        {
+          "completed": 122,
+          "failed": 1
+        }
+      ],
+      "pretest": {
+        "completed": 3,
+        "failed": 1
+      },
+      "new_failures": 0,
+      "topic_offsets": {
+        "power": [
+          65990.0,
+          125488.0
+        ],
+        "pile": [
+          65990.0,
+          125488.0
+        ],
+        "vehicle": [
+          65990.0,
+          125488.0
+        ]
+      },
+      "repeated_offsets": {
+        "power": [
+          "2027-01-01T20:11:45.683+08:00"
+        ],
+        "pile": [
+          "2027-01-01T20:11:45.683+08:00"
+        ],
+        "vehicle": [
+          "2027-01-01T20:11:45.683+08:00"
+        ]
+      },
+      "lag_max": 0.0,
+      "pending_max": 0.0,
+      "min_available_mib": 4264,
+      "cpu_pct": {
+        "n": 179,
+        "min": 22.21,
+        "mean": 32.127,
+        "p95": 42.11,
+        "p99": 47.23,
+        "max": 48.21,
+        "over5000": 0
+      }
+    }
+  },
+  "browser": {
+    "first": 2597,
+    "last": 3250,
+    "draws": 654,
+    "left_ms": 1418,
+    "right_ms": 2086,
+    "gap_ms": {
+      "n": 653,
+      "min": 1719,
+      "mean": 2751.164,
+      "p95": 3044,
+      "p99": 3471,
+      "max": 3555,
+      "over5000": 0
+    },
+    "start_to_draw_ms": {
+      "n": 654,
+      "min": 1688,
+      "mean": 2012.581,
+      "p95": 2281,
+      "p99": 2499,
+      "max": 2976,
+      "over5000": 0
+    },
+    "skips": 0
+  },
+  "wire_checked": 1365,
+  "emitted_bytes": 186418608,
+  "prior_format_bytes": 16126110216,
+  "reduced_percent": 98.844,
+  "stages_ms": {
+    "preparation_and_clear": {
+      "n": 654,
+      "min": 23,
+      "mean": 35.193,
+      "p95": 65,
+      "p99": 117,
+      "max": 232,
+      "over5000": 0
+    },
+    "compute_writes_and_publish": {
+      "n": 654,
+      "min": 144,
+      "mean": 184.998,
+      "p95": 251,
+      "p99": 314,
+      "max": 471,
+      "over5000": 0
+    },
+    "producer_flush": {
+      "n": 654,
+      "min": 0,
+      "mean": 0.058,
+      "p95": 0,
+      "p99": 1,
+      "max": 16,
+      "over5000": 0
+    },
+    "final_updates": {
+      "n": 654,
+      "min": 0,
+      "mean": 0.89,
+      "p95": 1,
+      "p99": 2,
+      "max": 97,
+      "over5000": 0
+    }
+  },
+  "resources": {
+    "samples": 29,
+    "errors": 0,
+    "start": "2027-01-01T20:11:26+08:00",
+    "end": "2027-01-01T20:40:30+08:00",
+    "mysql_global_changes": {
+      "Innodb_buffer_pool_wait_free": 0,
+      "Innodb_data_fsyncs": 212066,
+      "Innodb_data_written": 7948411904,
+      "Innodb_log_waits": 0,
+      "Innodb_os_log_written": 4046298112,
+      "Innodb_row_lock_time": 14,
+      "Innodb_row_lock_waits": 2
+    },
+    "container_cpu_percent": {
+      "cpw-kafka": {
+        "n": 29,
+        "min": 3.34,
+        "mean": 14.7,
+        "p95": 37.6,
+        "p99": 127.83,
+        "max": 127.83,
+        "over5000": 0
+      },
+      "cpw-mysql": {
+        "n": 29,
+        "min": 4.16,
+        "mean": 22.847,
+        "p95": 54.75,
+        "p99": 56.88,
+        "max": 56.88,
+        "over5000": 0
+      },
+      "cpw-speed90": {
+        "n": 29,
+        "min": 9.68,
+        "mean": 14.232,
+        "p95": 22.95,
+        "p99": 25.01,
+        "max": 25.01,
+        "over5000": 0
+      },
+      "cpw-s5lab": {
+        "n": 29,
+        "min": 0.79,
+        "mean": 14.579,
+        "p95": 24.69,
+        "p99": 25.91,
+        "max": 25.91,
+        "over5000": 0
+      }
+    }
+  },
+  "freeze": {
+    "test": "browser snapshot held locally; real broker uninterrupted",
+    "seq": 3314,
+    "kw": 196728.4,
+    "start": "2027-01-01T20:43:34.276+08:00",
+    "ageAtStale": 8677,
+    "next": 3318,
+    "delay": 817,
+    "errors": []
+  }
+}

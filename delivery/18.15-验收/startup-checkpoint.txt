@@ -1,0 +1,1 @@
+2027-01-01 12:09:49,060 INFO  org.apache.flink.runtime.checkpoint.CheckpointFailureManager [] - Failed to trigger checkpoint for job [id] since Checkpoint triggering task 15 min event-time + MySQL + Kafka -> Sink: Writer (1/1) of job [id] is not being executed at the moment. Aborting checkpoint. Failure reason: Not all required tasks are currently running..

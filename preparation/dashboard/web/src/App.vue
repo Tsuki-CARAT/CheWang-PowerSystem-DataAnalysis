@@ -1,4 +1,5 @@
 <script setup>
+import { forecastModel } from "./forecastSelection";
 import {
   ref,
   computed,
@@ -105,7 +106,10 @@ const k = ref({}),
   busy = ref(false),
   source = ref(""),
   forecast = shallowRef(null),
-  fcError = ref(false),
+  fcError = ref(""),
+  trialQueue = ref(80),
+  officialQueue = ref(80),
+  alertOrigin = ref(null),
   live = shallowRef(null),
   disconnected = ref(false),
   now = ref(Date.now()),
@@ -121,7 +125,22 @@ const liveSlot = computed(() => {
     ? Number(d.slice(0, 2)) * 4 + Math.floor(Number(d.slice(-2)) / 15) + 1
     : 0;
 });
-const at = computed(() => (rt.value ? liveSlot.value : slot.value));
+// A slot-zero outlook starts at the previous midnight boundary. The map needs a real target.
+const at = computed(() =>
+  rt.value ? liveSlot.value : pred.value && !slot.value ? 1 : slot.value,
+);
+const origin = computed(() => {
+  const selected = alertOrigin.value;
+  if (
+    pred.value &&
+    selected &&
+    selected.grid === grid.value &&
+    selected.target === slot.value &&
+    selected.dt === dt.value
+  )
+    return selected.input;
+  return rt.value ? liveSlot.value : slot.value;
+});
 const metrics = computed(() =>
   pred.value
     ? { charge_load: ["预测负荷", "kW"] }
@@ -288,6 +307,23 @@ const cards = computed(() => {
     ],
   ];
 });
+const lineage = computed(() => {
+  const series = slot.value ? "ads_region_series" : "ads_kpi";
+  return [
+    ["ads_kpi", "dim_grid_capacity → ads_grid_heatmap → ads_district_supply"],
+    ["ads_kpi", "dim_grid_capacity → ads_grid_heatmap → ads_district_supply"],
+    ["ads_kpi", "dim_grid_capacity → ads_grid_heatmap → ads_district_supply"],
+    [
+      series,
+      "dws_source → ads_grid_15min → ads_street_series → ads_region_series",
+    ],
+    [series, "ads_street_series → ads_region_series · 按容量加权"],
+    [
+      slot.value ? "ads_region_series" : "ads_quality",
+      "dws_panel → ads_grid_15min → ads_street_series → ads_region_series",
+    ],
+  ];
+});
 const selection = computed(() =>
   inspect.value >= 0 ? cards.value[inspect.value] : null,
 );
@@ -334,7 +370,9 @@ function restore() {
   inspect.value = -1;
   playing.value = false;
   const a = Object.fromEntries(new URLSearchParams(location.search));
-  if (location.pathname === "/forecast" && !Number(a.slot)) a.slot = 17;
+  alertOrigin.value = null;
+  trialQueue.value = 80;
+  if (location.pathname === "/forecast" && a.slot == null) a.slot = 17;
   dt.value = dateList.includes(a.dt) ? a.dt : last;
   slot.value = Math.min(96, Math.max(0, parseInt(a.slot) || 0));
   focus.value = a.focus || "";
@@ -357,7 +395,7 @@ function url(route, params) {
 function go(route, params = state()) {
   if (route === "/chat") sessionStorage.cpwReturn = path.value;
   else if (page.value !== "chat") delete params.view;
-  if (route === "/forecast" && !params.slot) params.slot = 17;
+  if (route === "/forecast" && params.slot == null) params.slot = 17;
   window.history.pushState({}, "", url(route, params));
   restore();
 }
@@ -387,6 +425,7 @@ function clear() {
   focus.value = street.value = grid.value = "";
 }
 function chooseGrid(id) {
+  alertOrigin.value = null;
   grid.value = id;
   mode.value = "grid";
 }
@@ -407,8 +446,18 @@ function locate(a) {
   if (a.slot) seek(a.slot);
   else if (!a.pile_cnt) seek(0);
   chooseGrid(a.grid_id);
+  // Alert rows locate the target on the map but all four predictions share the original input.
+  if (pred.value && a.horizon && a.grid_id) {
+    alertOrigin.value = {
+      dt: dt.value,
+      grid: a.grid_id,
+      input: a.slot - a.horizon,
+      target: a.slot,
+    };
+  }
 }
 function seek(s) {
+  alertOrigin.value = null;
   playing.value = false;
   slot.value = Math.min(96, Math.max(0, Math.round(+s)));
 }
@@ -443,7 +492,10 @@ onMounted(() => {
   window.addEventListener("resize", updateScale);
   window.addEventListener("popstate", restore);
   window.addEventListener("keydown", keydown);
-  timer = setInterval(refreshLive, 4000);
+  timer = setInterval(
+    refreshLive,
+    window.location.port === "8198" ? 1000 : 4000,
+  );
   heartbeat = setInterval(() => (now.value = Date.now()), 500);
   fcTimer = setInterval(refreshModel, 30000);
 });
@@ -460,7 +512,7 @@ async function refreshLive() {
   try {
     const d = await api("realtime/current");
     disconnected.value = false;
-    if (d.last_update || !live.value?.last_update) live.value = d;
+    live.value = d;
   } catch {
     disconnected.value = true;
   } finally {
@@ -471,23 +523,26 @@ async function refreshModel() {
   const seq = ++fcSeq;
   if (!home.value && !pred.value) return;
   try {
-    const d = await model(dt.value);
+    const d = await model(dt.value, forecastModel.value);
     if (seq === fcSeq) {
       forecast.value = d;
-      fcError.value = false;
+      fcError.value = "";
     }
   } catch {
     if (seq === fcSeq) {
       forecast.value = null;
-      fcError.value = true;
+      fcError.value =
+        dt.value === last
+          ? "预测数据不可用，请检查服务"
+          : "该日暂无预测，回放仅覆盖 9 月 7 日";
     }
   }
 }
 watch(
-  [dt, page],
+  [dt, page, forecastModel],
   () => {
     forecast.value = null;
-    fcError.value = false;
+    fcError.value = "";
     refreshModel();
     refreshLive();
   },
@@ -621,6 +676,12 @@ function params(s) {
     metric: m,
     slot: s,
     source: rt.value ? "realtime" : fc && s ? "forecast" : "history",
+    ...(fc && s
+      ? {
+          model: forecastModel.value,
+          release_id: forecast.value?.meta.release_id,
+        }
+      : {}),
   };
 }
 watch(
@@ -630,7 +691,10 @@ watch(
     mode,
     mapMetric,
     at,
-    () => (rt.value ? live.value?.last_update : null),
+    () =>
+      rt.value
+        ? live.value?.window_updated_at || live.value?.last_update
+        : null,
     () => (pred.value ? forecast.value : null),
     fcError,
   ],
@@ -687,6 +751,7 @@ watch(
 );
 watch([playing, dt, page, mode, metric], async () => {
   const v = ++playID;
+  if (playing.value) alertOrigin.value = null;
   while (playing.value && v === playID) {
     const s = (slot.value % 96) + 1;
     try {
@@ -711,7 +776,15 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
 <template>
   <Chat
     v-if="page === 'chat'"
-    :context="{ dt, district: focus, street, grid, slot, metric }"
+    :context="{
+      dt,
+      district: focus,
+      street,
+      grid,
+      slot,
+      metric,
+      forecast_model: forecastModel,
+    }"
     @back="returnToBoard"
     @locate="chatLocate"
   />
@@ -723,9 +796,7 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
     @click="help = -1"
   >
     <header>
-      <div
-        class="brand"
-      >
+      <div class="brand">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#ffb46c" d="M6 13L25 3H43L33 14H22L14 24H2Z" />
           <path fill="#ff7036" d="M20 18H39L9 46L18 29H10Z" />
@@ -737,21 +808,28 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
         <button
           v-for="[route, name, icon] in nav"
           :class="{ active: route === path }"
-          @click="go(route)"
+          @click="
+            go(
+              route,
+              route === '/forecast' && !slot
+                ? { ...state(), slot: 17 }
+                : state(),
+            )
+          "
         >
           <component :is="icon" />{{ name }}
         </button>
       </nav>
       <span class="spacer"></span
       ><span class="state"
-        ><i :class="{ waiting: status !== '实时运行中' }"></i
+        ><i :class="{ waiting: disconnected || status !== '实时运行中' }"></i
         >{{ rt ? "实时流" : dataErr || source }} ·
         {{ disconnected ? "实时服务离线" : status }}</span
       >
       <label v-if="!rt" class="date"
         ><CalendarDays /><select v-model="dt" @change="playing = false">
           <option v-for="d in dateList">{{ d }}</option></select
-        >{{ clock(slot) }}</label
+        >{{ pred && !slot ? "前日末窗" : clock(slot) }}</label
       >
       <small v-else>{{ live?.window_start?.slice(0, 16) || "等待窗口" }}</small>
       <span v-if="tour" class="tourDate"
@@ -785,14 +863,31 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
         />
         <span
           ><component :is="icon" />{{ label
-          }}<button class="help" @click.stop="help = help === i ? -1 : i">
+          }}<button
+            class="help"
+            :aria-label="label + '计算口径'"
+            :aria-expanded="help === i"
+            @click.stop="help = help === i ? -1 : i"
+          >
             <CircleHelp /></button
         ></span>
         <strong
           >{{ value }} <small>{{ unit }}</small></strong
         ><small>{{ sub }}</small>
         <article v-if="help === i" class="tip">
-          {{ tip }}<br />{{ dt }} · {{ source }}
+          <b>{{ label }} · 计算口径</b>
+          <p>{{ tip }}</p>
+          <template v-if="k.meta?.source_mode === 'historical_ads'">
+            <small>MySQL 结果表</small>
+            <code>cpw_app.{{ lineage[i][0] }}</code>
+            <small>Hive 上游</small>
+            <code>{{ lineage[i][1] }}</code>
+            <code
+              >dt={{ dt.replaceAll("-", "")
+              }}{{ slot && i >= 3 ? " · slot=" + slot : "" }}</code
+            >
+          </template>
+          <small v-else>{{ dt }} · {{ source || "等待数据来源" }}</small>
         </article>
       </div>
     </div>
@@ -876,7 +971,7 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
         :tour="tour"
         :tourTop="tourTop"
         @seek="seek"
-        :class="{ stale: rt && status === '断流' }"
+        :class="{ stale: rt && (disconnected || status === '断流') }"
         :points="points"
         :mode="mode"
         :metric="mapMetric"
@@ -885,6 +980,15 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
         :street="street"
         :grid="grid"
         :detail="detail"
+        :forecast-page="pred"
+        :outlook-context="{
+          dt: rt ? live?.window_start?.slice(0, 10) : dt,
+          slot: origin,
+          queue: pred ? trialQueue : 80,
+          official: pred ? officialQueue : 80,
+          release: forecast?.meta?.release_id,
+          preview: !!forecast?.placeholder,
+        }"
         :slot="at"
         :expanded="expanded"
         :error="mapErr"
@@ -893,9 +997,13 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
           pred
             ? forecast?.placeholder
               ? '占位预测'
-              : '预测负荷'
+              : !slot
+                ? '首个目标窗 · 00:00 预测负荷'
+                : '预测负荷'
             : rt
-              ? status
+              ? disconnected
+                ? '实时接口离线'
+                : status
               : ''
         "
         @focus="chooseArea"
@@ -927,7 +1035,10 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
           <h2>
             <component :is="selection[0]" />{{ selection[1]
             }}<span class="spacer"></span
-            ><small>上海市　/　{{ dt }}　{{ clock(slot) }}</small
+            ><small
+              >上海市　/　{{ dt }}　{{
+                pred && !slot ? "前日末窗" : clock(slot)
+              }}</small
             ><button class="tool" @click="inspect = -1">
               <ArrowLeft />返回大屏
             </button>
@@ -968,6 +1079,12 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
           :dt="dt"
           :slot="slot"
           :error="fcError"
+          @queue="
+            (q, base) => {
+              trialQueue = q;
+              officialQueue = base;
+            }
+          "
           @locate="locate"
           @slot="seek"
         />
@@ -1066,12 +1183,19 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
             }}</small>
           </section>
           <section class="panel quality">
-            <h2><Database />数据质量 <small>power_15min · pile_info</small></h2>
+            <h2>
+              <Database />数据质量
+              <small>{{
+                k.meta?.source_mode === "historical_ads"
+                  ? "ads_quality · ads_kpi"
+                  : source
+              }}</small>
+            </h2>
             <p>
-              {{ outages ? "故障窗口" : "晚高峰" }} 17:00–19:45　缺测保留为空
+              {{ outages ? "故障窗口" : "晚高峰" }} 17:00–19:45　缺测 ≠ 实测零
             </p>
             <small
-              >全量与正常桩容量差
+              >{{ dt }} · 全量与正常桩容量差
               {{
                 pct(ratio(k.capacity_kw - k.normal_capacity_kw, k.capacity_kw))
               }}</small
@@ -1117,10 +1241,6 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
         :live="live"
         :status="status"
         :error="disconnected"
-        :offline="{
-          label: slot ? clock(slot) : '日均',
-          value: slot ? load : k.avg_load_kw,
-        }"
         @open="go('/realtime')"
       />
       <Forecast
@@ -1147,13 +1267,8 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
       </section>
     </div>
     <footer v-if="!rt && !tour">
-      <button
-        v-if="!pred"
-        class="tool"
-        :class="{ picked: !slot }"
-        @click="seek(0)"
-      >
-        全天
+      <button class="tool" :class="{ picked: !slot }" @click="seek(0)">
+        {{ pred ? "前日末窗" : "全天" }}
       </button>
       <button @click="seek(slot > 1 ? slot - 1 : 96)" title="上一时段">
         <StepBack /></button
@@ -1166,7 +1281,7 @@ const swatches = ["#52dcca", "#ff8756", "#95adfa", "#ded6a0"];
       ><button @click="seek((slot % 96) + 1)" title="下一时段">
         <StepForward />
       </button>
-      <b>{{ clock(slot) }}</b>
+      <b>{{ pred && !slot ? "前日末窗" : clock(slot) }}</b>
       <div class="timeline">
         <div v-if="showcase && home && !selection" class="cuePoints">
           <button

@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "checked": "2027-01-01T15:36:59+08:00",
+    "original": {
+      "status": "running",
+      "slot": 69,
+      "seq": 2441,
+      "time": "2027-01-01T15:36:58.897+08:00",
+      "load": 174246.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "formal": {
+      "status": "stale",
+      "slot": 73,
+      "seq": null,
+      "time": "2026-12-30T00:17:06.013+08:00",
+      "load": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "files": {
+      "tools/turbo/analyze_speed90.py": "cd37a183f863e50fd9aabc9d50fe0053350123b33b400db4c2d4800465489fe7",
+      "tools/turbo/build.py": "aa9e9a9c2e31e9bdc4eea41f2be57323e9325bec1826e05f19b30ea7b7208928",
+      "tools/turbo/cluster.py": "163ba3f0871e995e9d297bfe9dac6c5b6186f142749dd7f4aafb359814a07e8f",
+      "tools/turbo/defense.py": "af6262528d578b386645ff08e5ba40cc9e16fa9e78a56158f7c5478583b6af8a",
+      "tools/turbo/host.py": "10fbb8607c205af4c9385fc27dc582bd48dcfcefd68b74e5b9b48aa8eee8d753",
+      "tools/turbo/monitor_speed90.py": "3cb377fc831db88466cc2e8febf81cf9bf810abd9d6370d0f27026702f90b6e5",
+      "tools/turbo/p4_preview.py": "42af9b5759807e679dc2e3010293882a5e03a130e1274662eab93761579a3f6c",
+      "tools/turbo/p4_verify.py": "38a4d8694be97d3d50354ab0e3ea711efbc1cc83a2b56b176ad44a04a5adf545",
+      "tools/turbo/pack.py": "c67758315fbfbc3295085000d57a6e90d69cd71fee4d6c604b61c7d485fdce90",
+      "tools/turbo/producer.py": "64d1e5d50d5c04ad398d16c7d0d9a878f65288a78cc1e505c4ef4666a2e20426",
+      "tools/turbo/test_defense.py": "a9f21eb41131b91d37697af3750c541058d56725b21e2a043ef4709ac5aec2fd",
+      "tools/turbo/test_producer_commit.py": "2462310e3814a8fecdb761dfd80e788157005423a959e9d9072fa223eb6959b8",
+      "tools/turbo/verify.py": "4400fe912f88d806a4cf93b4a34da34975fa26bb1a281057eeb1950dca1306da",
+      "tools/turbo/verify_quality.py": "4ffc4e6f62f5766c62b7207be4fbcfc69594893a3ad04debf9586b16713dc39a",
+      "tools/turbo/verify_realtime_ads.py": "5330d3f932e923dd15e292e0611457572c196e49edc67d0a3b477704816be025",
+      "tools/turbo/verify_realtime_hive.py": "393de3263b034f6c128b645ed765c76cfac418cb141751449e1c0d29196b410d",
+      "tools/turbo/verify_realtime_scope.py": "ab770749ba5dc05fb79c1755128786e4ca5f1602f7b4d32e206b170ed24507f9",
+      "tools/turbo/verify_speed90_rollout.py": "c4b08f28b9fe0e3da62cb9661e55e3bbced17a12dfff4d487b4fee776526d7dc",
+      "preparation/dashboard/web/src/App.vue": "4f02c3e3e504ab8da18e03b8d85ef87f737e26c76d327eef15d34e386f5e3432",
+      "preparation/dashboard/web/src/CityMap.vue": "7246d766799c84985f8763419a71fc1c1a2138a9d549f76b18cb074bfcc21e93",
+      "preparation/dashboard/web/src/Realtime.vue": "553f23c3cb435c2b82c631747e0fee1a61b38d785ea2b00e8c906bfac071f446",
+      "implementation/data-platform/flink/CpwJob.java": "baa49a2fff8e8234ca46329bb960e304f2ad45a4c1e4c5566f7caaabfae8360a",
+      "implementation/history-api/realtime.py": "1e2dd6ae45b0d1dd7ae37495a199ce51c2e772056a0e3885d3d971ca9fdb0c32"
+    }
+  },
+  "checked": "2027-01-01T17:18:43+08:00",
+  "after": {
+    "tools/turbo/analyze_speed90.py": "cd37a183f863e50fd9aabc9d50fe0053350123b33b400db4c2d4800465489fe7",
+    "tools/turbo/build.py": "aa9e9a9c2e31e9bdc4eea41f2be57323e9325bec1826e05f19b30ea7b7208928",
+    "tools/turbo/cluster.py": "163ba3f0871e995e9d297bfe9dac6c5b6186f142749dd7f4aafb359814a07e8f",
+    "tools/turbo/defense.py": "af6262528d578b386645ff08e5ba40cc9e16fa9e78a56158f7c5478583b6af8a",
+    "tools/turbo/host.py": "10fbb8607c205af4c9385fc27dc582bd48dcfcefd68b74e5b9b48aa8eee8d753",
+    "tools/turbo/monitor_speed90.py": "3cb377fc831db88466cc2e8febf81cf9bf810abd9d6370d0f27026702f90b6e5",
+    "tools/turbo/p4_preview.py": "42af9b5759807e679dc2e3010293882a5e03a130e1274662eab93761579a3f6c",
+    "tools/turbo/p4_verify.py": "38a4d8694be97d3d50354ab0e3ea711efbc1cc83a2b56b176ad44a04a5adf545",
+    "tools/turbo/pack.py": "c67758315fbfbc3295085000d57a6e90d69cd71fee4d6c604b61c7d485fdce90",
+    "tools/turbo/producer.py": "64d1e5d50d5c04ad398d16c7d0d9a878f65288a78cc1e505c4ef4666a2e20426",
+    "tools/turbo/test_defense.py": "a9f21eb41131b91d37697af3750c541058d56725b21e2a043ef4709ac5aec2fd",
+    "tools/turbo/test_producer_commit.py": "2462310e3814a8fecdb761dfd80e788157005423a959e9d9072fa223eb6959b8",
+    "tools/turbo/verify.py": "4400fe912f88d806a4cf93b4a34da34975fa26bb1a281057eeb1950dca1306da",
+    "tools/turbo/verify_quality.py": "4ffc4e6f62f5766c62b7207be4fbcfc69594893a3ad04debf9586b16713dc39a",
+    "tools/turbo/verify_realtime_ads.py": "5330d3f932e923dd15e292e0611457572c196e49edc67d0a3b477704816be025",
+    "tools/turbo/verify_realtime_hive.py": "393de3263b034f6c128b645ed765c76cfac418cb141751449e1c0d29196b410d",
+    "tools/turbo/verify_realtime_scope.py": "ab770749ba5dc05fb79c1755128786e4ca5f1602f7b4d32e206b170ed24507f9",
+    "tools/turbo/verify_speed90_rollout.py": "c4b08f28b9fe0e3da62cb9661e55e3bbced17a12dfff4d487b4fee776526d7dc",
+    "preparation/dashboard/web/src/App.vue": "4f02c3e3e504ab8da18e03b8d85ef87f737e26c76d327eef15d34e386f5e3432",
+    "preparation/dashboard/web/src/CityMap.vue": "7246d766799c84985f8763419a71fc1c1a2138a9d549f76b18cb074bfcc21e93",
+    "preparation/dashboard/web/src/Realtime.vue": "553f23c3cb435c2b82c631747e0fee1a61b38d785ea2b00e8c906bfac071f446",
+    "implementation/data-platform/flink/CpwJob.java": "baa49a2fff8e8234ca46329bb960e304f2ad45a4c1e4c5566f7caaabfae8360a",
+    "implementation/history-api/realtime.py": "1e2dd6ae45b0d1dd7ae37495a199ce51c2e772056a0e3885d3d971ca9fdb0c32"
+  },
+  "ports": {
+    "8197": true,
+    "18572": true,
+    "18672": true,
+    "18770": false,
+    "18771": false,
+    "18772": false,
+    "18781": false
+  },
+  "services": {
+    "8197": {
+      "status": "stale",
+      "slot": 73,
+      "seq": null,
+      "time": "2026-12-30T00:17:06.013+08:00",
+      "load": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "18572": {
+      "status": "running",
+      "slot": 72,
+      "seq": 3334,
+      "time": "2027-01-01T17:18:42.115+08:00",
+      "load": 204550.6,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "18672": {
+      "status": "running",
+      "slot": 72,
+      "seq": 3334,
+      "time": "2027-01-01T17:18:42.115+08:00",
+      "load": 204550.6,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    }
+  },
+  "file_matches": true,
+  "formal_matches": true,
+  "worker_removed": true
+}

@@ -1,0 +1,26 @@
+['node', '--test', 'tests/api.test.mjs', 'tests/answerData.test.mjs']
+0
+✔ daily values include peak, lead and average without changing the source (30.1978ms)
+✔ load series exclude missing data and preserve zero and chronological order (0.6216ms)
+✔ tied rankings, grid counts and unrecognized agent fields (0.6488ms)
+✔ summaries distinguish ties, incomplete readings and percentage points (0.6856ms)
+✔ local single values reflect the actual time and threshold (0.7941ms)
+✔ slot and outage boundaries (1.443ms)
+✔ zero and missing have different labels (14.6622ms)
+✔ 8 s stream boundary and recovery (1.0353ms)
+✔ strict overload and queue rules (0.2605ms)
+✔ day scenes ignore missing readings and do not turn null into a minimum (0.3296ms)
+✔ clockwise perimeter maps all 96 bins into the correct slot (4.7021ms)
+✔ all saved outlook responses match their date, model, thresholds and four target slots (1.2711ms)
+✔ a different grid, version, origin, source or trial cannot replace current outlook (0.2492ms)
+✔ partial charging counts and missing load must remain explicit (0.3188ms)
+✔ day-end windows never show zero as a next-day prediction (0.2785ms)
+✔ double alarms report both reasons and are labelled together (0.1499ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.2869

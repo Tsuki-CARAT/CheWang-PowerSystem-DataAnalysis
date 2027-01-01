@@ -1,0 +1,127 @@
+{
+  "71": {
+    "sequence": 1010,
+    "slot": 71,
+    "load": 196728.4,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "agent_kw": 196728.4,
+    "agent_alerts": 1096,
+    "missing": 889,
+    "pudong": {
+      "id": "浦东新区",
+      "charge_load": 30349.400000000038,
+      "capacity_kw": 2475358,
+      "grid_count": 1606,
+      "missing_count": 283,
+      "observed_count": 1323,
+      "coverage": 0.823785803237858,
+      "value": 0.012260610384437338,
+      "missing": false
+    },
+    "districts": 16
+  },
+  "72": {
+    "sequence": 1011,
+    "slot": 72,
+    "load": 204550.6,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "agent_kw": 204550.6,
+    "agent_alerts": 1123,
+    "missing": 880,
+    "pudong": {
+      "id": "浦东新区",
+      "charge_load": 29978.300000000003,
+      "capacity_kw": 2475358,
+      "grid_count": 1606,
+      "missing_count": 292,
+      "observed_count": 1314,
+      "coverage": 0.8181818181818182,
+      "value": 0.012110692675564505,
+      "missing": false
+    },
+    "districts": 16
+  },
+  "73": {
+    "sequence": 1012,
+    "slot": 73,
+    "load": 170906.0,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "agent_kw": 170906.0,
+    "agent_alerts": 911,
+    "missing": 866,
+    "pudong": {
+      "id": "浦东新区",
+      "charge_load": 22408.799999999952,
+      "capacity_kw": 2475358,
+      "grid_count": 1606,
+      "missing_count": 279,
+      "observed_count": 1327,
+      "coverage": 0.8262764632627646,
+      "value": 0.009052751157610315,
+      "missing": false
+    },
+    "districts": 16
+  },
+  "69": {
+    "sequence": 1013,
+    "slot": 69,
+    "load": 174246.0,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "agent_kw": 174246.0,
+    "agent_alerts": 995,
+    "missing": 892,
+    "pudong": {
+      "id": "浦东新区",
+      "charge_load": 26066.400000000063,
+      "capacity_kw": 2475358,
+      "grid_count": 1606,
+      "missing_count": 291,
+      "observed_count": 1315,
+      "coverage": 0.8188044831880449,
+      "value": 0.010530355609168478,
+      "missing": false
+    },
+    "districts": 16
+  },
+  "70": {
+    "sequence": 1014,
+    "slot": 70,
+    "load": 194712.4,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "agent_kw": 194712.4,
+    "agent_alerts": 1044,
+    "missing": 871,
+    "pudong": {
+      "id": "浦东新区",
+      "charge_load": 28423.299999999963,
+      "capacity_kw": 2475358,
+      "grid_count": 1606,
+      "missing_count": 279,
+      "observed_count": 1327,
+      "coverage": 0.8262764632627646,
+      "value": 0.01148250071302816,
+      "missing": false
+    },
+    "districts": 16
+  }
+}

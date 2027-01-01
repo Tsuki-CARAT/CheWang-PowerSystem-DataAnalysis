@@ -1,0 +1,122 @@
+{
+  "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+  "slots": {
+    "dt": null,
+    "statistics": false,
+    "explicit_dt": false,
+    "areas": [
+      "浦东新区",
+      "杨浦区"
+    ],
+    "metric": "pile_count",
+    "slot": null,
+    "street": null,
+    "street_id": null,
+    "rank_street": false,
+    "top": 0,
+    "capped": false,
+    "ranking": false,
+    "grid": null,
+    "route": "history",
+    "threshold": null,
+    "week": false,
+    "date_range": null,
+    "intent": "compare",
+    "confirmed_city": false,
+    "_last_rows": [
+      {
+        "xzq_name": "浦东新区",
+        "桩数": 17754
+      },
+      {
+        "xzq_name": "杨浦区",
+        "桩数": 4939
+      }
+    ]
+  },
+  "last_intent": "compare",
+  "turns": [
+    {
+      "run_id": "run_afb427ee49ae440cb5271b78aed8c83d",
+      "question": "2026-09-07 杨浦区日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_1c9e21b83ea845dca4060e3de6e4047c",
+      "question": "其中长海路街道呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_a6481de0ed5f49b5990e19f9520331b0",
+      "question": "全市日充电量",
+      "status": "clarify",
+      "chart_type": "table"
+    },
+    {
+      "run_id": "run_54e328b7aa5e450ebb0d908a6fb42eac",
+      "question": "浦东新区呢",
+      "status": "clarify",
+      "chart_type": "table"
+    },
+    {
+      "run_id": "run_0a0e7bbca4af4acfa313a53152602c9f",
+      "question": "杨浦区呢",
+      "status": "clarify",
+      "chart_type": "table"
+    },
+    {
+      "run_id": "run_4cd5d3a011644264be0677c8aecbca33",
+      "question": "全市充电桩数量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_c22404024635481a897564683c4d2abc",
+      "question": "正常充电桩数量",
+      "status": "clarify",
+      "chart_type": "table"
+    },
+    {
+      "run_id": "run_86c711f0537348e891f0013e50c61017",
+      "question": "有桩网格数量",
+      "status": "clarify",
+      "chart_type": "table"
+    },
+    {
+      "run_id": "run_40777b4c92a44d63b5b517efeff1881c",
+      "question": "全市日均负载率",
+      "status": "clarify",
+      "chart_type": "table"
+    },
+    {
+      "run_id": "run_d2de020b198940e29ac701e0beaa6a4d",
+      "question": "全市日充电量",
+      "status": "clarify",
+      "chart_type": "table"
+    },
+    {
+      "run_id": "run_0f6397673e0543d98f1cbffcac06d823",
+      "question": "全市充电桩数量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_744178ec6d10465dbc71b5b982b791b9",
+      "question": "浦东新区和杨浦区的桩数对比",
+      "status": "ok",
+      "chart_type": "table"
+    }
+  ],
+  "provenance": [
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_street_daily",
+    "cpw_app.ads_kpi",
+    "cpw_app.ads_kpi",
+    "cpw_app.ads_district_supply"
+  ],
+  "context": {
+    "dt": "2026-09-07"
+  }
+}

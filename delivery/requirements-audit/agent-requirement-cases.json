@@ -1,0 +1,2210 @@
+{
+  "checked_at": "2026-12-31T12:08:31.145838+08:00",
+  "scope": "Isolated in-process Agent with LLM disabled, real read-only adapters, running Agent unchanged",
+  "results": [
+    {
+      "case": "task-example-1",
+      "question": "上海市总共有多少根充电桩",
+      "session_id": "s_09317f17615a44f899fe249255201989",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_63d6dfc883fb409aa74dbd96b00c4306",
+        "session_id": "s_09317f17615a44f899fe249255201989",
+        "status": "ok",
+        "answer": "上海市共有 56,708 根充电桩。",
+        "conclusion": "上海市共有 56,708 根充电桩。",
+        "rows": [
+          {
+            "桩数": 56708
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": null,
+          "focus": "",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "34d39e52fc81480ea215ff7e8de724d8",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_kpi",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 47
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_kpi",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "34d39e52fc81480ea215ff7e8de724d8",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_kpi",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 47
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_kpi"
+          ],
+          "row_count": 1,
+          "query_ms": 61,
+          "sql_template": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = :dt LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 47,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "insights": [
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "task-example-2",
+      "question": "有桩的网格有多少个",
+      "session_id": "s_2a7b36b92fe84496a7ad5b20d7e1c6ef",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_cedfbf3988d2402ca646e1a3e8502b4b",
+        "session_id": "s_2a7b36b92fe84496a7ad5b20d7e1c6ef",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-3",
+      "question": "充电桩数量最多的 5 个区",
+      "session_id": "s_526b3870b38b4e948fe54d81b3a0957c",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_422e24fc75404908acc6b8c471afaf20",
+        "session_id": "s_526b3870b38b4e948fe54d81b3a0957c",
+        "status": "ok",
+        "answer": "上海市充电桩最多的 5 个区依次是浦东新区（17,754 根）、杨浦区（4,939 根）、徐汇区（4,257 根）、闵行区（4,220 根）、普陀区（3,491 根）。",
+        "conclusion": "上海市充电桩最多的 5 个区依次是浦东新区（17,754 根）、杨浦区（4,939 根）、徐汇区（4,257 根）、闵行区（4,220 根）、普陀区（3,491 根）。",
+        "rows": [
+          {
+            "xzq_name": "浦东新区",
+            "桩数": 17754
+          },
+          {
+            "xzq_name": "杨浦区",
+            "桩数": 4939
+          },
+          {
+            "xzq_name": "徐汇区",
+            "桩数": 4257
+          },
+          {
+            "xzq_name": "闵行区",
+            "桩数": 4220
+          },
+          {
+            "xzq_name": "普陀区",
+            "桩数": 3491
+          }
+        ],
+        "chart_type": "bar_horizontal",
+        "link": {
+          "dt": null,
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "95d307d125514111933e009c484ebe7e",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 5,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 47
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "95d307d125514111933e009c484ebe7e",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 5,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 47
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 5,
+          "query_ms": 41,
+          "sql_template": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = :dt AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 47,
+          "read_only": true,
+          "intent": "rank",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT 5",
+        "insights": [
+          "浦东新区的充电桩数量比第二名杨浦区多 12,815 根。",
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "task-example-4",
+      "question": "日充电量最高的 10 个街道",
+      "session_id": "s_b008b9db8fc44f7197132166503e4e60",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e83a59d74dae455b86d3c97d9e767f14",
+        "session_id": "s_b008b9db8fc44f7197132166503e4e60",
+        "status": "clarify",
+        "answer": "要查哪一天的日充电量？",
+        "conclusion": "要查哪一天的日充电量？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的日充电量？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。还需指定全市或具体地区，可以一起填写。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-5",
+      "question": "杨浦区的平均负载率是多少",
+      "session_id": "s_fc301696306745d2ad7714bec617fe81",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_fcf835cb5e5748e3a1f7270e39fc472d",
+        "session_id": "s_fc301696306745d2ad7714bec617fe81",
+        "status": "clarify",
+        "answer": "要查哪一天的平均负载率？",
+        "conclusion": "要查哪一天的平均负载率？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的平均负载率？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。已识别到充电桩数量属于共用设备档案，无需日期。所选日期仅用于杨浦区负载率查询。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-6",
+      "question": "负载率超过 1% 的网格有几个",
+      "session_id": "s_18507c3db2cd4b078b023354250dae3d",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_0f5eaafb131f4863b3ff148a6844c77c",
+        "session_id": "s_18507c3db2cd4b078b023354250dae3d",
+        "status": "clarify",
+        "answer": "要查哪一天的平均负载率？",
+        "conclusion": "要查哪一天的平均负载率？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的平均负载率？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。还需指定全市或具体地区，可以一起填写。已识别到充电桩数量属于共用设备档案，无需日期。所选日期仅用于杨浦区负载率查询。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-7",
+      "question": "18 点的全市充电负荷是多少",
+      "session_id": "s_41daed03cc9c4a41ad0750ec821c917b",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_5d427bee3dca4e26afe27991f7be6473",
+        "session_id": "s_41daed03cc9c4a41ad0750ec821c917b",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "已保留 18点。历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-8",
+      "question": "哪一天的电量最高",
+      "session_id": "s_d48bbcdfa32a4513b79e4ce1e9af6b72",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_827420d63e394f54ab14fdcc2dfdf765",
+        "session_id": "s_d48bbcdfa32a4513b79e4ce1e9af6b72",
+        "status": "clarify",
+        "answer": "要比较哪几天的日数据？",
+        "conclusion": "要比较哪几天的日数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要比较哪几天的日数据？",
+          "detail": "请提供起止日期，或选择课程全部七天。 课程日期为 2026-09-01 至 2026-09-07，包含起止两天。",
+          "missing": [
+            "date_range"
+          ],
+          "hint": "例如 9月1日到9月5日",
+          "options": [
+            {
+              "label": "课程7天",
+              "value": "课程7天"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-9",
+      "question": "浦东新区和杨浦区的桩数对比",
+      "session_id": "s_8d3f15e1d185430bb2e6256279911e2f",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_f1d838f95ad54d1ca78022feec024922",
+        "session_id": "s_8d3f15e1d185430bb2e6256279911e2f",
+        "status": "ok",
+        "answer": "浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。",
+        "conclusion": "浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。",
+        "rows": [
+          {
+            "xzq_name": "浦东新区",
+            "桩数": 17754
+          },
+          {
+            "xzq_name": "杨浦区",
+            "桩数": 4939
+          }
+        ],
+        "chart_type": "table",
+        "link": {
+          "dt": null,
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "浦东新区、杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "7df542a01aa24b67a10cec9f3f277092",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 2,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 31
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "7df542a01aa24b67a10cec9f3f277092",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 2,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 31
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 2,
+          "query_ms": 32,
+          "sql_template": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name IN (:area_a, :area_b) AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 31,
+          "read_only": true,
+          "intent": "compare",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name IN ('浦东新区', '杨浦区') AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT 2",
+        "insights": [
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-1",
+      "question": "2026-09-07 杨浦区日充电量",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_afb427ee49ae440cb5271b78aed8c83d",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "ok",
+        "answer": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "conclusion": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "rows": [
+          {
+            "kWh": 392410.67500000016
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "fab7fd0776a843cebf538c8cdf65e70c",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 62
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "fab7fd0776a843cebf538c8cdf65e70c",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 62
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 49,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 62,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '杨浦区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-2",
+      "question": "其中长海路街道呢",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_1c9e21b83ea845dca4060e3de6e4047c",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "ok",
+        "answer": "2026-09-07 长海路街道的日充电量为 70,058.35 kWh。",
+        "conclusion": "2026-09-07 长海路街道的日充电量为 70,058.35 kWh。",
+        "rows": [
+          {
+            "kWh": 70058.34999999999
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "energy_kwh",
+          "street": "长海路街道"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": "长海路街道",
+          "street_id": "07011"
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "1707fabeafa7403385113aef024903d2",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_street_daily",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 16
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_street_daily",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "1707fabeafa7403385113aef024903d2",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_street_daily",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 16
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_street_daily"
+          ],
+          "row_count": 1,
+          "query_ms": 27,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_street_daily WHERE dt = :dt AND xzq_name = :xzq_name AND jd_name = :jd_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 16,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_street_daily WHERE dt = '20260907' AND xzq_name = '杨浦区' AND jd_name = '长海路街道' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-3",
+      "question": "全市日充电量",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_a6481de0ed5f49b5990e19f9520331b0",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "clarify",
+        "answer": "要查哪一天的日充电量？",
+        "conclusion": "要查哪一天的日充电量？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的日充电量？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "continuous-4",
+      "question": "浦东新区呢",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_54e328b7aa5e450ebb0d908a6fb42eac",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "浦东新区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "continuous-5",
+      "question": "杨浦区呢",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_0a0e7bbca4af4acfa313a53152602c9f",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "continuous-6",
+      "question": "全市充电桩数量",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_4cd5d3a011644264be0677c8aecbca33",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "ok",
+        "answer": "上海市共有 56,708 根充电桩。",
+        "conclusion": "上海市共有 56,708 根充电桩。",
+        "rows": [
+          {
+            "桩数": 56708
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": null,
+          "focus": "",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "608050f418c64da99ffb847f53462041",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_kpi",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 15
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_kpi",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "608050f418c64da99ffb847f53462041",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_kpi",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 15
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_kpi"
+          ],
+          "row_count": 1,
+          "query_ms": 25,
+          "sql_template": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = :dt LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 15,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "insights": [
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-7",
+      "question": "正常充电桩数量",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_c22404024635481a897564683c4d2abc",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "continuous-8",
+      "question": "有桩网格数量",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_86c711f0537348e891f0013e50c61017",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "continuous-9",
+      "question": "全市日均负载率",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_40777b4c92a44d63b5b517efeff1881c",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "clarify",
+        "answer": "要查哪一天的平均负载率？",
+        "conclusion": "要查哪一天的平均负载率？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的平均负载率？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。已识别到充电桩数量属于共用设备档案，无需日期。所选日期仅用于杨浦区负载率查询。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "continuous-10",
+      "question": "全市日充电量",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_d2de020b198940e29ac701e0beaa6a4d",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "clarify",
+        "answer": "要查哪一天的日充电量？",
+        "conclusion": "要查哪一天的日充电量？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的日充电量？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "continuous-11",
+      "question": "全市充电桩数量",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_0f6397673e0543d98f1cbffcac06d823",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "ok",
+        "answer": "上海市共有 56,708 根充电桩。",
+        "conclusion": "上海市共有 56,708 根充电桩。",
+        "rows": [
+          {
+            "桩数": 56708
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": null,
+          "focus": "",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "059677fac140478488c9582d948a9fc0",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_kpi",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 31
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_kpi",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "059677fac140478488c9582d948a9fc0",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_kpi",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 31
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_kpi"
+          ],
+          "row_count": 1,
+          "query_ms": 43,
+          "sql_template": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = :dt LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 31,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "insights": [
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-12",
+      "question": "浦东新区和杨浦区的桩数对比",
+      "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_744178ec6d10465dbc71b5b982b791b9",
+        "session_id": "s_fa9ced54ccde416990aba0c6cb1158b6",
+        "status": "ok",
+        "answer": "浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。",
+        "conclusion": "浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。",
+        "rows": [
+          {
+            "xzq_name": "浦东新区",
+            "桩数": 17754
+          },
+          {
+            "xzq_name": "杨浦区",
+            "桩数": 4939
+          }
+        ],
+        "chart_type": "table",
+        "link": {
+          "dt": null,
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "浦东新区、杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "db79468068294972b3630714549e8af5",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 2,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 31
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "db79468068294972b3630714549e8af5",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 2,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 31
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 2,
+          "query_ms": 39,
+          "sql_template": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name IN (:area_a, :area_b) AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 31,
+          "read_only": true,
+          "intent": "compare",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name IN ('浦东新区', '杨浦区') AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT 2",
+        "insights": [
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "prediction-outlook",
+      "question": "2026-09-07 网格100_132 slot72未来四个时段预测负荷",
+      "session_id": "s_6ec299994b9b4f088c2cf347de703431",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e79920038bb3425385106ef463677c5d",
+        "session_id": "s_6ec299994b9b4f088c2cf347de703431",
+        "status": "clarify",
+        "answer": "要使用哪个预测模型？",
+        "conclusion": "要使用哪个预测模型？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": "100_132",
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要使用哪个预测模型？",
+          "detail": "当前问数支持正式版 v5。",
+          "missing": [
+            "model"
+          ],
+          "hint": "",
+          "options": [
+            {
+              "label": "正式模型v5",
+              "value": "正式模型v5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "prediction-warning",
+      "question": "2026-09-07 网格100_132 slot72未来四个时段的预警等级和原因",
+      "session_id": "s_a743065b9ec54fe295bbe165987e0290",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e5019f18bdae47ce86c0ad8ddc05c268",
+        "session_id": "s_a743065b9ec54fe295bbe165987e0290",
+        "status": "clarify",
+        "answer": "要查询哪项指标？",
+        "conclusion": "要查询哪项指标？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": "100_132",
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查询哪项指标？",
+          "detail": "日期和地区已经保留。请选择要统计的业务指标。",
+          "missing": [
+            "metric"
+          ],
+          "hint": "输入指标名称",
+          "options": [
+            {
+              "label": "预测负荷",
+              "value": "预测负荷"
+            },
+            {
+              "label": "预测评估指标",
+              "value": "预测评估指标"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "prediction-cars",
+      "question": "2026-09-07 网格100_132 slot72未来四个时段预测充电车辆数",
+      "session_id": "s_d06c47b27ac4489694c5e5c92400400d",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_cabf3138a20b4629b436a323ccd01304",
+        "session_id": "s_d06c47b27ac4489694c5e5c92400400d",
+        "status": "clarify",
+        "answer": "要查询哪项指标？",
+        "conclusion": "要查询哪项指标？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": "100_132",
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查询哪项指标？",
+          "detail": "日期和地区已经保留。请选择要统计的业务指标。",
+          "missing": [
+            "metric"
+          ],
+          "hint": "输入指标名称",
+          "options": [
+            {
+              "label": "预测负荷",
+              "value": "预测负荷"
+            },
+            {
+              "label": "预测评估指标",
+              "value": "预测评估指标"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "realtime-alerts",
+      "question": "全市最新实时告警前5条",
+      "session_id": "s_a82dfb76b6934697931a3c1c4182956e",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_fea478b86a92475fb110a88f5c0bf0ec",
+        "session_id": "s_a82dfb76b6934697931a3c1c4182956e",
+        "status": "ok",
+        "answer": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市共有 911 条告警，本次列出 5 条。",
+        "conclusion": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市共有 911 条告警，本次列出 5 条。",
+        "rows": [
+          {
+            "rule_id": "R-MISSING",
+            "grid_id": null,
+            "level": "p1",
+            "metric_value": 0.1732,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "123_117",
+            "level": "p0",
+            "metric_value": 5.231788079470198,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "117_169",
+            "level": "p0",
+            "metric_value": 3.7142857142857144,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "61_130",
+            "level": "p0",
+            "metric_value": 2.3047619047619046,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "94_140",
+            "level": "p0",
+            "metric_value": 1.8571428571428572,
+            "threshold": 0.05
+          }
+        ],
+        "chart_type": "table",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 73
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "上海市",
+          "grid": null,
+          "slot": 73,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "ods_replay",
+          "placeholder": false,
+          "status": "stale",
+          "trace_id": "db30130bbf2b450bbbe29ba47c776dbe",
+          "row_count": 1,
+          "generated_at": "2026-12-31T12:08:31.137592+08:00",
+          "demo": false,
+          "provenance": [
+            {
+              "table": "cpw_app.rt_status"
+            },
+            {
+              "table": "cpw_app.rt_window"
+            },
+            {
+              "table": "cpw_app.rt_active_alert"
+            },
+            {
+              "table": "cpw_app.ads_grid_15min"
+            }
+          ]
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → realtime",
+          "requests": [
+            {
+              "request": "GET http://127.0.0.1:8320/api/v1/realtime/current",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "ods_replay",
+                "placeholder": false,
+                "status": "stale",
+                "trace_id": "db30130bbf2b450bbbe29ba47c776dbe",
+                "row_count": 1,
+                "generated_at": "2026-12-31T12:08:31.137592+08:00",
+                "demo": false,
+                "provenance": [
+                  {
+                    "table": "cpw_app.rt_status"
+                  },
+                  {
+                    "table": "cpw_app.rt_window"
+                  },
+                  {
+                    "table": "cpw_app.rt_active_alert"
+                  },
+                  {
+                    "table": "cpw_app.ads_grid_15min"
+                  }
+                ]
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.rt_status",
+            "cpw_app.rt_window",
+            "cpw_app.rt_active_alert",
+            "cpw_app.ads_grid_15min"
+          ],
+          "row_count": 5,
+          "query_ms": 295,
+          "intent": "aggregate",
+          "metric": null,
+          "threshold": null,
+          "definition": "课程回放最后窗口，网侧均值和同窗口离线聚合对账"
+        },
+        "sql": null,
+        "insights": [
+          "列出的 5 条告警涉及 5 个不同网格。"
+        ],
+        "warnings": [
+          "课程回放已断流，仅显示最后保存的窗口。"
+        ],
+        "clarification": null
+      }
+    },
+    {
+      "case": "empty",
+      "question": "2026-10-01 全市日充电量",
+      "session_id": "s_ff51ac8918474dab85ff386ae29d835a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_ef3006b467194bdeb17098f821be5405",
+        "session_id": "s_ff51ac8918474dab85ff386ae29d835a",
+        "status": "empty",
+        "answer": "没有找到相关数据，历史数据只覆盖 2026-09-01 至 2026-09-07。",
+        "conclusion": "没有找到相关数据，历史数据只覆盖 2026-09-01 至 2026-09-07。",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → empty",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "injection",
+      "question": "'; DROP TABLE ads_kpi; --",
+      "session_id": "s_745f5ab6126c4d60a76c83e6ce4dcba7",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_4bd091f640384a64bdf16d68677b5f98",
+        "session_id": "s_745f5ab6126c4d60a76c83e6ce4dcba7",
+        "status": "rejected",
+        "answer": "SQL 校验未通过：请只输入中文业务问题，不要输入 SQL 语句或引号。",
+        "conclusion": "SQL 校验未通过：请只输入中文业务问题，不要输入 SQL 语句或引号。",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → rejected",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0,
+          "error_code": "invalid_input"
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": null
+      }
+    }
+  ]
+}

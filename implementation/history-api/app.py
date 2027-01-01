@@ -10,25 +10,47 @@ from fastapi.middleware.gzip import GZipMiddleware
 from contextlib import asynccontextmanager
 from threading import Thread
 import forecast
+import os
 import outlook
+import forecast_policy
 import realtime
 import orjson
 import pymysql
+from pathlib import Path
 
 from database import reader
 
 @asynccontextmanager
 async def lifespan(app):
+    forecast_policy.initialize()
     Thread(target=forecast.warm_maps, daemon=True, name="p4-map-warmup").start()
     yield
 
 
 app = FastAPI(title="车桩网 · 历史、实时与预测", version="1.2", lifespan=lifespan)
+if os.getenv("CPW_LOCAL_VERIFY")=="1" or forecast_policy.PROFILE=="test":
+    @app.middleware("http")
+    async def verify_readonly(request, call_next):
+        test_edit = (forecast_policy.PROFILE == "test" and os.getenv("CPW_LOCAL_VERIFY") != "1"
+                     and request.method == "PATCH" and request.url.path in
+                     {"/api/v1/forecast/policy", "/api/v1/forecast/confirmations"})
+        if request.method != "GET" and not test_edit:
+            return Response(status_code=405)
+        return await call_next(request)
+
 app.include_router(forecast.router)
 app.include_router(outlook.router)
+if forecast_policy.PROFILE:
+    app.include_router(forecast_policy.router)
 app.include_router(realtime.router)
 app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=1)
 api = APIRouter(prefix="/api/v1")
+
+
+@api.get("/runtime")
+def runtime_identity():
+    return {"source_root": str(Path(__file__).resolve().parents[2]),
+            "integration": "agent30-continuous-demo-v1", "service": "history-api"}
 Day = Annotated[str, Query(pattern=r"^(2026090[1-7]|2026-09-0[1-7])$")]
 Slot = Annotated[int, Query(ge=0, le=96)]
 LAST = "2026-09-07"
@@ -126,11 +148,11 @@ def quality(dt: Day = LAST):
 
 @api.get("/heatmap")
 def heatmap(dt: Day = LAST, slot: Slot = 0, metric: str = "", mode: Literal["grid","district"] = "grid",
-            source: Literal["history","forecast","realtime"] = "history"):
+            source: Literal["history","forecast","realtime"] = "history", model: Literal["v5","full82"] = "v5"):
     d = dt.replace("-", "")
     metric = metric or ("charge_load" if slot or source=="realtime" else "energy_kwh")
     if source == "forecast":
-        return forecast.forecast_map(d,slot,metric,mode)
+        return forecast.forecast_map(d,slot,metric,mode,model)
     if source == "realtime":
         return realtime.realtime_map(d,slot,metric or "charge_load",mode)
     field = expr(INSTANT if slot else DAILY, metric)

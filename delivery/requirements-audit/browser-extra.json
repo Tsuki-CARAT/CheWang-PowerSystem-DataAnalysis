@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-31T04:22:03.783Z",
+  "scope": "Independent headless browser, actual read-only Agent queries, browser-local favorite state only",
+  "results": [
+    {
+      "name": "URL focus street slot grid applies and detail opens",
+      "status": "passed",
+      "detail": {
+        "url": "http://127.0.0.1:8197/?focus=%E6%99%AE%E9%99%80%E5%8C%BA&street=%E6%A1%83%E6%B5%A6%E9%95%87&slot=72&grid=92_131",
+        "detail": "92_131\n\n普陀区　桃浦镇　·　全天\n\n日充电量\n329.65 kWh\n日均功率\n13.74 kW\n装机容量\n28.00 kW\n平均负载率\n49.06%\n充电桩数\n4 根\n日均车流\n90.75 辆\n日均充电车\n4.56 辆\n车桩比\n22.69 辆/根\n聚焦此网格"
+      }
+    },
+    {
+      "name": "P1 mini module omitted fields recorded",
+      "status": "passed",
+      "detail": {
+        "live": "实时监测\n断流\n查看详情\n窗口　18:00:00 – 18:15:00\n最后更新　00:17:06\n充电负荷\n170,906 kW\n在线桩\n45,652 根\n充电车辆\n13,862 辆\n告警\n911 条",
+        "forecast": "预测预警\n查看详情\n实际 kW\n预测 kW\n误差带\nSwin-MoE v5\n0\n10万\n20万\n30万\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\nWAPE 39.90%\nMAE 8.32 kW\nRMSE 19.76 kW",
+        "four_cards": 0,
+        "note": "Inventory only. This check records available content and does not assert task compliance."
+      }
+    },
+    {
+      "name": "chat q parameter and at least three shortcuts",
+      "status": "passed",
+      "detail": {
+        "chips": 10,
+        "answer": "2026-09-07 上海市的日充电量为 2,465,487.45 kWh。"
+      }
+    },
+    {
+      "name": "twelve actual UI turns, SQL, favorite, refresh and location link",
+      "status": "passed",
+      "detail": {
+        "turns": 12,
+        "favorite": true,
+        "sql": [
+          "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '长宁区' LIMIT 1"
+        ],
+        "url": "http://127.0.0.1:8197/?dt=2026-09-07&focus=%E9%95%BF%E5%AE%81%E5%8C%BA&metric=energy_kwh&mode=grid&slot=0"
+      }
+    },
+    {
+      "name": "chat narrow viewport readable",
+      "status": "passed",
+      "detail": {
+        "x": 38,
+        "y": 758,
+        "width": 272,
+        "height": 52
+      }
+    }
+  ]
+}

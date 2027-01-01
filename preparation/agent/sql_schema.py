@@ -4,9 +4,11 @@ if __package__:
 else:
     from domain import PLATFORM, catalog
 
+import os
+from pathlib import Path
 USER = "cpw_p2_reader"
-SECRET = PLATFORM / "secrets/p2-reader.txt"
-CA = PLATFORM.parent / "history-api/.runtime/mysql-ca.pem"
+SECRET = Path(os.getenv("CPW_READER_FILE") or PLATFORM / "secrets/p2-reader.txt")
+CA = Path(os.getenv("CPW_MYSQL_CA") or PLATFORM.parent / "history-api/.runtime/mysql-ca.pem")
 COUNTS = "grid_cnt piled_grid_cnt pile_cnt normal_pile_cnt capacity_kw normal_capacity_kw station_cnt"
 DAILY = f"dt {COUNTS} energy_kwh avg_load_kw load_ratio"
 REGION = f"{DAILY} xzq_name veh_avg chg_avg veh_pile_ratio"

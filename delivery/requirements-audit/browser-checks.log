@@ -1,0 +1,19 @@
+PASS P1 initial actual API, six KPI, 16 districts, ten streets
+PASS P1 size 1920x1080
+PASS P1 size 1366x768
+PASS P1 size 2560x1440
+PASS KPI formulas and provenance tooltips
+PASS district and street drill-down
+PASS supply row grid detail with eight metrics
+PASS grid/district mode, metric switch, zoom and Canvas retained
+PASS fault-window link, slot frame, controlled playback
+PASS P1/P2 return retains selected district, street, slot and metric
+PASS direct and reload /history
+PASS direct and reload /forecast
+PASS direct and reload /realtime
+PASS direct and reload /chat
+PASS history seven dates and street filter
+PASS forecast actual release, four cards, trial threshold GET
+PASS forecast unavailable clears previous curve and metrics
+PASS API failure remains readable
+PASS console pageerror empty

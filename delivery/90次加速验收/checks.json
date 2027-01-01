@@ -1,0 +1,173 @@
+{
+  "completed": [
+    {
+      "slot": 72,
+      "seq": 48,
+      "logical": 1788819300000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5216850,
+      "received": 5216850,
+      "commit": "2026-12-31T18:25:17.390000",
+      "elapsed": 6.484
+    },
+    {
+      "slot": 73,
+      "seq": 49,
+      "logical": 1788820200000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5202630,
+      "received": 5202630,
+      "commit": "2026-12-31T18:25:23.968000",
+      "elapsed": 6.563
+    },
+    {
+      "slot": 69,
+      "seq": 50,
+      "logical": 1788821100000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5211360,
+      "received": 5211360,
+      "commit": "2026-12-31T18:25:30.419000",
+      "elapsed": 6.453
+    },
+    {
+      "slot": 70,
+      "seq": 51,
+      "logical": 1788822000000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5222880,
+      "received": 5222880,
+      "commit": "2026-12-31T18:25:36.944000",
+      "elapsed": 6.562
+    },
+    {
+      "slot": 71,
+      "seq": 52,
+      "logical": 1788822900000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5230350,
+      "received": 5230350,
+      "commit": "2026-12-31T18:25:43.549000",
+      "elapsed": 6.563
+    }
+  ],
+  "wall_seconds": [
+    6.578,
+    6.451,
+    6.525,
+    6.605
+  ],
+  "slots": {
+    "72": {
+      "seq": 48,
+      "city_kw": 204550.6,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "grid_check": {
+        "grids": 5000,
+        "bad_ticks": 0,
+        "missing_flags": 0,
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0,
+        "station_load": 0,
+        "pv_gen": 0
+      }
+    },
+    "73": {
+      "seq": 49,
+      "city_kw": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "grid_check": {
+        "grids": 5000,
+        "bad_ticks": 0,
+        "missing_flags": 0,
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0,
+        "station_load": 0,
+        "pv_gen": 0
+      }
+    },
+    "69": {
+      "seq": 50,
+      "city_kw": 174246.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "grid_check": {
+        "grids": 5000,
+        "bad_ticks": 0,
+        "missing_flags": 0,
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0,
+        "station_load": 0,
+        "pv_gen": 0
+      }
+    },
+    "70": {
+      "seq": 51,
+      "city_kw": 194712.4,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "grid_check": {
+        "grids": 5000,
+        "bad_ticks": 0,
+        "missing_flags": 0,
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0,
+        "station_load": 0,
+        "pv_gen": 0
+      }
+    },
+    "71": {
+      "seq": 52,
+      "city_kw": 196728.4,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "grid_check": {
+        "grids": 5000,
+        "bad_ticks": 0,
+        "missing_flags": 0,
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0,
+        "station_load": 0,
+        "pv_gen": 0
+      }
+    }
+  },
+  "flink": [
+    {
+      "name": "CPW-SPEED90-15min",
+      "state": "RUNNING"
+    }
+  ]
+}

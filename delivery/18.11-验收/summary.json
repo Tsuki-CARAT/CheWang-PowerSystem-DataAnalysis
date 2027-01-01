@@ -1,0 +1,281 @@
+{
+  "recovery": [
+    {
+      "slot": 73,
+      "seq": 1517,
+      "logical": 1790147700000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5202630,
+      "received": 5202630,
+      "commit": "2026-12-31T23:55:38.981000",
+      "ack_uncertain": false,
+      "elapsed": 6.297
+    },
+    {
+      "slot": 69,
+      "seq": 1518,
+      "logical": 1790153100000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5211360,
+      "received": 5211360,
+      "commit": "2027-01-01T13:56:50.112000",
+      "ack_uncertain": false,
+      "elapsed": 6.704
+    }
+  ],
+  "before_stop": {
+    "checked": "2027-01-01T13:57:51.519646+08:00",
+    "source": {
+      "status": "running",
+      "slot": 73,
+      "seq": 1527,
+      "time": "2027-01-01T13:57:51.441+08:00",
+      "load": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "ui": {
+      "status": "running",
+      "slot": 73,
+      "seq": 1527,
+      "time": "2027-01-01T13:57:51.441+08:00",
+      "load": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "models": {
+      "official_queue": 0.8,
+      "revision": 1,
+      "audit_digest": "be647fbf85d97f654ebdd9feff0fa53cb155d33a9ff547a60abcc31435600c69",
+      "v5": {
+        "release": "cpw-dws-v5-20260907-63dc369943ed",
+        "total": 934,
+        "confirmed": 0
+      },
+      "full82": {
+        "release": "full82-20260907-acbc10f102c153c4",
+        "total": 700,
+        "confirmed": 0
+      }
+    },
+    "formal": {
+      "status": "stale",
+      "slot": 73,
+      "seq": null,
+      "time": "2026-12-30T00:17:06.013+08:00",
+      "load": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "jobs": [
+      {
+        "name": "CPW-P3-15min",
+        "state": "RUNNING"
+      },
+      {
+        "name": "CPW-DEMO-15min",
+        "state": "RUNNING"
+      }
+    ]
+  },
+  "stopped": {
+    "stop": {
+      "exit": 0,
+      "seconds": 23.73,
+      "stdout": "正在关闭本工作树的预警管理版…\n预警管理版已停止。\n等待当前采样窗口提交后停止独立回放…\n加速演示已停止。原系统继续运行。\n两个大屏入口均已关闭。共享容器、正式回放和其他项目保持原状。\n"
+    },
+    "check": {
+      "ports": {
+        "18570": false,
+        "18571": false,
+        "18572": false,
+        "18581": false,
+        "18670": false,
+        "18671": false,
+        "18672": false
+      },
+      "worker": false,
+      "formal": {
+        "status": "stale",
+        "slot": 73,
+        "seq": null,
+        "time": "2026-12-30T00:17:06.013+08:00",
+        "load": 170906.0,
+        "delta": {
+          "charge_load": 0.0,
+          "veh": 0.0,
+          "chg_veh": 0.0
+        }
+      },
+      "jobs": [
+        {
+          "name": "CPW-DEMO-15min",
+          "state": "RUNNING"
+        },
+        {
+          "name": "CPW-P3-15min",
+          "state": "RUNNING"
+        }
+      ]
+    }
+  },
+  "started": {
+    "exit": 0,
+    "seconds": 42.64,
+    "stdout": "Docker 和 15 个课设容器健康，MySQL、Kafka、Flink 就绪。\n隔离库、五个时段的采样帧、Kafka 主题及本机构建已核对。\n正在启动 18572 ，后台日志 18572.log\n正在启动 18572 ，后台日志 18572.log\n正在启动 18672 ，后台日志 18672.log\n七天历史、智能问数 SQL、V5 和 Full82 预测接口正常。DeepSeek 已配置（未发起付费请求）。\n正在等候新的 90 次采样完整窗口，起始序号 1532\n双端实时对账通过，完成序号 1532 → 1533，slot71，充电负荷 196,728.4 kW。\n答辩系统已就绪，可关闭本窗口。 http://127.0.0.1:18672/realtime\n"
+  },
+  "after_start": {
+    "checked": "2027-01-01T13:59:01.434282+08:00",
+    "source": {
+      "status": "running",
+      "slot": 71,
+      "seq": 1533,
+      "time": "2027-01-01T13:59:01.136+08:00",
+      "load": 196728.4,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "ui": {
+      "status": "running",
+      "slot": 71,
+      "seq": 1533,
+      "time": "2027-01-01T13:59:01.488+08:00",
+      "load": 196728.4,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "models": {
+      "official_queue": 0.8,
+      "revision": 1,
+      "audit_digest": "be647fbf85d97f654ebdd9feff0fa53cb155d33a9ff547a60abcc31435600c69",
+      "v5": {
+        "release": "cpw-dws-v5-20260907-63dc369943ed",
+        "total": 934,
+        "confirmed": 0
+      },
+      "full82": {
+        "release": "full82-20260907-acbc10f102c153c4",
+        "total": 700,
+        "confirmed": 0
+      }
+    },
+    "formal": {
+      "status": "stale",
+      "slot": 73,
+      "seq": null,
+      "time": "2026-12-30T00:17:06.013+08:00",
+      "load": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "jobs": [
+      {
+        "name": "CPW-DEMO-15min",
+        "state": "RUNNING"
+      },
+      {
+        "name": "CPW-P3-15min",
+        "state": "RUNNING"
+      }
+    ]
+  },
+  "reuse": {
+    "start": {
+      "exit": 0,
+      "seconds": 6.72,
+      "stdout": "Docker 和 15 个课设容器健康，MySQL、Kafka、Flink 就绪。\n隔离库、五个时段的采样帧、Kafka 主题及本机构建已核对。\n复用已运行的 18572。\n复用已运行的预警管理版 18672。\n七天历史、智能问数 SQL、V5 和 Full82 预测接口正常。DeepSeek 已配置（未发起付费请求）。\n正在等候新的 90 次采样完整窗口，起始序号 1542\n双端实时对账通过，完成序号 1542 → 1543，slot71，充电负荷 196,728.4 kW。\n答辩系统已就绪，可关闭本窗口。 http://127.0.0.1:18672/realtime\n"
+    },
+    "diagnostic": {
+      "exit": 0,
+      "seconds": 13.83,
+      "stdout": "Docker 和 15 个课设容器健康，MySQL、Kafka、Flink 就绪。\n隔离库、五个时段的采样帧、Kafka 主题及本机构建已核对。\n独立 Flink 运行中\n18572 序号 1543 slot 71 实时对账正常\n18672 序号 1543 slot 71 实时对账正常\n七天历史、智能问数 SQL、V5 和 Full82 预测接口正常。DeepSeek 已配置（未发起付费请求）。\n正在等候新的 90 次采样完整窗口，起始序号 1544\n双端实时对账通过，完成序号 1544 → 1545，slot73，充电负荷 170,906.0 kW。\n全部检查通过。 http://127.0.0.1:18672/realtime\n"
+    },
+    "same_registration": true,
+    "after": {
+      "checked": "2027-01-01T14:00:20.283776+08:00",
+      "source": {
+        "status": "running",
+        "slot": 73,
+        "seq": 1545,
+        "time": "2027-01-01T14:00:20.120+08:00",
+        "load": 170906.0,
+        "delta": {
+          "charge_load": 0.0,
+          "veh": 0.0,
+          "chg_veh": 0.0
+        }
+      },
+      "ui": {
+        "status": "running",
+        "slot": 73,
+        "seq": 1545,
+        "time": "2027-01-01T14:00:20.120+08:00",
+        "load": 170906.0,
+        "delta": {
+          "charge_load": 0.0,
+          "veh": 0.0,
+          "chg_veh": 0.0
+        }
+      },
+      "models": {
+        "official_queue": 0.8,
+        "revision": 1,
+        "audit_digest": "be647fbf85d97f654ebdd9feff0fa53cb155d33a9ff547a60abcc31435600c69",
+        "v5": {
+          "release": "cpw-dws-v5-20260907-63dc369943ed",
+          "total": 934,
+          "confirmed": 0
+        },
+        "full82": {
+          "release": "full82-20260907-acbc10f102c153c4",
+          "total": 700,
+          "confirmed": 0
+        }
+      },
+      "formal": {
+        "status": "stale",
+        "slot": 73,
+        "seq": null,
+        "time": "2026-12-30T00:17:06.013+08:00",
+        "load": 170906.0,
+        "delta": {
+          "charge_load": 0.0,
+          "veh": 0.0,
+          "chg_veh": 0.0
+        }
+      },
+      "jobs": [
+        {
+          "name": "CPW-DEMO-15min",
+          "state": "RUNNING"
+        },
+        {
+          "name": "CPW-P3-15min",
+          "state": "RUNNING"
+        }
+      ]
+    }
+  }
+}

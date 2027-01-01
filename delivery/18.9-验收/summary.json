@@ -1,0 +1,61 @@
+{
+  "checked": "2026-12-31T20:01:46+08:00",
+  "services": {
+    "18572": {
+      "state": "running",
+      "sequence": 530,
+      "slot": 73
+    },
+    "18672": {
+      "state": "running",
+      "sequence": 530,
+      "slot": 73
+    }
+  },
+  "windows": 90,
+  "seq": [
+    441,
+    530
+  ],
+  "ticks": 90,
+  "expected_received_match": true,
+  "min_seconds": 6.375,
+  "mean_seconds": 6.483,
+  "max_seconds": 6.693,
+  "at_least_10s": 0,
+  "committed_after_timeout": {
+    "seq": 440,
+    "records": 5211360,
+    "phase": "complete",
+    "committed_at": "2026-12-31T19:07:51.779+08:00"
+  },
+  "district_example": {
+    "slot": 69,
+    "area": "浦东新区",
+    "before": 62.49309060379599,
+    "actual": {
+      "id": "浦东新区",
+      "charge_load": 26066.400000000063,
+      "capacity_kw": 2475358,
+      "grid_count": 1606,
+      "missing_count": 291,
+      "observed_count": 1315,
+      "coverage": 0.8188044831880449,
+      "value": 0.010530355609168478,
+      "missing": false
+    }
+  },
+  "tests": {
+    "district": 5,
+    "producer_commit": 5,
+    "formal_isolated_slot": 73,
+    "formal_metrics": [
+      "charge_load",
+      "load_ratio"
+    ],
+    "modes": [
+      "grid",
+      "district"
+    ]
+  }
+}

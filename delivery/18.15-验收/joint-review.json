@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "failures": {},
+  "timing": {
+    "first": 2597,
+    "last": 3250,
+    "draws": 654,
+    "left_ms": 1418,
+    "right_ms": 2086,
+    "gap_ms": {
+      "n": 653,
+      "min": 1719,
+      "mean": 2751.164,
+      "p95": 3044,
+      "p99": 3471,
+      "max": 3555,
+      "over5000": 0
+    },
+    "start_to_draw_ms": {
+      "n": 654,
+      "min": 1688,
+      "mean": 2012.581,
+      "p95": 2281,
+      "p99": 2499,
+      "max": 2976,
+      "over5000": 0
+    },
+    "skips": 0
+  },
+  "rounds": 180,
+  "round_errors": 0,
+  "window_boundary_retries": 45,
+  "UI_errors": [
+    {
+      "error": "AssertionError",
+      "ms": 1798805982494,
+      "errors": [
+        [
+          "/api/v1/heatmap",
+          404
+        ]
+      ]
+    }
+  ],
+  "periodic_browser_success": 4,
+  "periodic_browser_total": 5,
+  "additional_browser_success": 5,
+  "history_regions": 16,
+  "model_releases": {
+    "v5": "cpw-dws-v5-20260907-63dc369943ed",
+    "full82": "full82-20260907-acbc10f102c153c4"
+  },
+  "freeze": {
+    "test": "browser snapshot held locally; real broker uninterrupted",
+    "seq": 3314,
+    "kw": 196728.4,
+    "start": "2027-01-01T20:43:34.276+08:00",
+    "ageAtStale": 8677,
+    "next": 3318,
+    "delay": 817,
+    "errors": []
+  },
+  "resources": {
+    "samples": 29,
+    "errors": 0,
+    "start": "2027-01-01T20:11:26+08:00",
+    "end": "2027-01-01T20:40:30+08:00",
+    "mysql_global_changes": {
+      "Innodb_buffer_pool_wait_free": 0,
+      "Innodb_data_fsyncs": 212066,
+      "Innodb_data_written": 7948411904,
+      "Innodb_log_waits": 0,
+      "Innodb_os_log_written": 4046298112,
+      "Innodb_row_lock_time": 14,
+      "Innodb_row_lock_waits": 2
+    },
+    "container_cpu_percent": {
+      "cpw-kafka": {
+        "n": 29,
+        "min": 3.34,
+        "mean": 14.7,
+        "p95": 37.6,
+        "p99": 127.83,
+        "max": 127.83,
+        "over5000": 0
+      },
+      "cpw-mysql": {
+        "n": 29,
+        "min": 4.16,
+        "mean": 22.847,
+        "p95": 54.75,
+        "p99": 56.88,
+        "max": 56.88,
+        "over5000": 0
+      },
+      "cpw-speed90": {
+        "n": 29,
+        "min": 9.68,
+        "mean": 14.232,
+        "p95": 22.95,
+        "p99": 25.01,
+        "max": 25.01,
+        "over5000": 0
+      },
+      "cpw-s5lab": {
+        "n": 29,
+        "min": 0.79,
+        "mean": 14.579,
+        "p95": 24.69,
+        "p99": 25.91,
+        "max": 25.91,
+        "over5000": 0
+      }
+    }
+  },
+  "failed_checkpoints": 0
+}

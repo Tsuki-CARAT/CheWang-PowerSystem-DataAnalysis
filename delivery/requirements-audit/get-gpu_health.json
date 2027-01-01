@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "device": "cuda",
+  "inference_ready": true,
+  "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+  "dataset_id": "cpw-dws-82-e89ecdfc746a",
+  "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+  "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+  "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+  "model_version": "cpw-swin-v5",
+  "input_schema": "cpw-dws-inference-v1",
+  "placeholder": false,
+  "trained_at": "2026-12-28T07:06:46.640438+00:00",
+  "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+}

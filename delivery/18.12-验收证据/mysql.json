@@ -1,0 +1,338 @@
+{
+  "checked": "2027-01-01T14:17:14+08:00",
+  "overview": {
+    "sql": "SELECT dt,grid_cnt,piled_grid_cnt,station_cnt,pile_cnt,normal_pile_cnt,capacity_kw,normal_capacity_kw,energy_kwh,load_ratio,peak_slot,peak_kw,peak_load_ratio,fault_missing,fault_rate_all,fault_rate_piled FROM ads_kpi ORDER BY dt",
+    "rows": [
+      {
+        "dt": "20260901",
+        "grid_cnt": 28110,
+        "piled_grid_cnt": 5000,
+        "station_cnt": 11401,
+        "pile_cnt": 56708,
+        "normal_pile_cnt": 54987,
+        "capacity_kw": 7176144,
+        "normal_capacity_kw": 6972965,
+        "energy_kwh": 2566769.0749999993,
+        "load_ratio": 0.01490336752695226,
+        "peak_slot": 73,
+        "peak_kw": 239976.10000000012,
+        "peak_load_ratio": 0.03344081445411354,
+        "fault_missing": 0,
+        "fault_rate_all": null,
+        "fault_rate_piled": null
+      },
+      {
+        "dt": "20260902",
+        "grid_cnt": 28110,
+        "piled_grid_cnt": 5000,
+        "station_cnt": 11401,
+        "pile_cnt": 56708,
+        "normal_pile_cnt": 54987,
+        "capacity_kw": 7176144,
+        "normal_capacity_kw": 6972965,
+        "energy_kwh": 2569595.9749999996,
+        "load_ratio": 0.01491978128620793,
+        "peak_slot": 73,
+        "peak_kw": 240740.39999999997,
+        "peak_load_ratio": 0.03354732012066647,
+        "fault_missing": 0,
+        "fault_rate_all": null,
+        "fault_rate_piled": null
+      },
+      {
+        "dt": "20260903",
+        "grid_cnt": 28110,
+        "piled_grid_cnt": 5000,
+        "station_cnt": 11401,
+        "pile_cnt": 56708,
+        "normal_pile_cnt": 54987,
+        "capacity_kw": 7176144,
+        "normal_capacity_kw": 6972965,
+        "energy_kwh": 2545088.1250000005,
+        "load_ratio": 0.014777481965477098,
+        "peak_slot": 74,
+        "peak_kw": 245745.89999999988,
+        "peak_load_ratio": 0.034244839568436734,
+        "fault_missing": 0,
+        "fault_rate_all": null,
+        "fault_rate_piled": null
+      },
+      {
+        "dt": "20260904",
+        "grid_cnt": 28110,
+        "piled_grid_cnt": 5000,
+        "station_cnt": 11401,
+        "pile_cnt": 56708,
+        "normal_pile_cnt": 54987,
+        "capacity_kw": 7176144,
+        "normal_capacity_kw": 6972965,
+        "energy_kwh": 2565085.6,
+        "load_ratio": 0.014893592807873793,
+        "peak_slot": 74,
+        "peak_kw": 242671.30000000002,
+        "peak_load_ratio": 0.03381639220171725,
+        "fault_missing": 0,
+        "fault_rate_all": null,
+        "fault_rate_piled": null
+      },
+      {
+        "dt": "20260905",
+        "grid_cnt": 28110,
+        "piled_grid_cnt": 5000,
+        "station_cnt": 11401,
+        "pile_cnt": 56708,
+        "normal_pile_cnt": 54987,
+        "capacity_kw": 7176144,
+        "normal_capacity_kw": 6972965,
+        "energy_kwh": 2100236.150000001,
+        "load_ratio": 0.012194548992235018,
+        "peak_slot": 72,
+        "peak_kw": 205379.0000000001,
+        "peak_load_ratio": 0.028619687676278528,
+        "fault_missing": 0,
+        "fault_rate_all": null,
+        "fault_rate_piled": null
+      },
+      {
+        "dt": "20260906",
+        "grid_cnt": 28110,
+        "piled_grid_cnt": 5000,
+        "station_cnt": 11401,
+        "pile_cnt": 56708,
+        "normal_pile_cnt": 54987,
+        "capacity_kw": 7176144,
+        "normal_capacity_kw": 6972965,
+        "energy_kwh": 2089761.4500000002,
+        "load_ratio": 0.012133730001794836,
+        "peak_slot": 75,
+        "peak_kw": 204097.50000000003,
+        "peak_load_ratio": 0.028441109877393768,
+        "fault_missing": 0,
+        "fault_rate_all": null,
+        "fault_rate_piled": null
+      },
+      {
+        "dt": "20260907",
+        "grid_cnt": 28110,
+        "piled_grid_cnt": 5000,
+        "station_cnt": 11401,
+        "pile_cnt": 56708,
+        "normal_pile_cnt": 54987,
+        "capacity_kw": 7176144,
+        "normal_capacity_kw": 6972965,
+        "energy_kwh": 2465487.4500000007,
+        "load_ratio": 0.014315298543340273,
+        "peak_slot": 72,
+        "peak_kw": 204550.60000000006,
+        "peak_load_ratio": 0.02850424963601623,
+        "fault_missing": 10519,
+        "fault_rate_all": 0.031184038894817977,
+        "fault_rate_piled": 0.17531666666666668
+      }
+    ]
+  },
+  "dimension": {
+    "sql": "SELECT count(*) AS grids,count(distinct xzq_name) AS districts,count(distinct jd_name) AS streets,sum(pile_cnt>0) as piled,sum(pile_cnt) AS piles,sum(capacity_kw) AS kw,sum(energy_kwh) AS kwh FROM ads_grid_heatmap WHERE dt='20260907'",
+    "rows": [
+      {
+        "grids": 28110,
+        "districts": 16,
+        "streets": 226,
+        "piled": "5000",
+        "piles": "56708",
+        "kw": "7176144",
+        "kwh": 2465487.4500000034
+      }
+    ]
+  },
+  "raw": {
+    "sql": "SELECT COUNT(*) AS n, SUM(charge_load)*0.25 AS kwh,SUM(slot between 69 and 80 AND missing_power) AS missing,SUM(slot=72 AND charge_load IS NOT NULL) AS peak_n,SUM(IF(slot=72,charge_load,0)) AS peak,SUM(missing_pile=0) AS pile_keys,SUM(missing_pile=0 AND missing_power=0) AS matched,SUM(missing_pile=0 AND missing_power=0 AND ABS(pile_power_kw-charge_load)>0.5) AS exceed FROM ads_grid_15min WHERE dt='20260907'",
+    "rows": [
+      {
+        "n": 480000,
+        "kwh": 2465487.4499999075,
+        "missing": "10519",
+        "peak_n": "4120",
+        "peak": 204550.59999999957,
+        "pile_keys": "458400",
+        "matched": "451542",
+        "exceed": "0"
+      }
+    ]
+  },
+  "fault": {
+    "sql": "SELECT slot, count(*) AS n,SUM(missing_power) AS missing, AVG(missing_power) AS ratio FROM ads_grid_15min WHERE dt='20260907' AND slot BETWEEN 69 AND 80 GROUP BY slot ORDER BY slot",
+    "rows": [
+      {
+        "slot": 69,
+        "n": 5000,
+        "missing": "892",
+        "ratio": "0.1784"
+      },
+      {
+        "slot": 70,
+        "n": 5000,
+        "missing": "871",
+        "ratio": "0.1742"
+      },
+      {
+        "slot": 71,
+        "n": 5000,
+        "missing": "889",
+        "ratio": "0.1778"
+      },
+      {
+        "slot": 72,
+        "n": 5000,
+        "missing": "880",
+        "ratio": "0.1760"
+      },
+      {
+        "slot": 73,
+        "n": 5000,
+        "missing": "866",
+        "ratio": "0.1732"
+      },
+      {
+        "slot": 74,
+        "n": 5000,
+        "missing": "866",
+        "ratio": "0.1732"
+      },
+      {
+        "slot": 75,
+        "n": 5000,
+        "missing": "864",
+        "ratio": "0.1728"
+      },
+      {
+        "slot": 76,
+        "n": 5000,
+        "missing": "873",
+        "ratio": "0.1746"
+      },
+      {
+        "slot": 77,
+        "n": 5000,
+        "missing": "884",
+        "ratio": "0.1768"
+      },
+      {
+        "slot": 78,
+        "n": 5000,
+        "missing": "872",
+        "ratio": "0.1744"
+      },
+      {
+        "slot": 79,
+        "n": 5000,
+        "missing": "887",
+        "ratio": "0.1774"
+      },
+      {
+        "slot": 80,
+        "n": 5000,
+        "missing": "875",
+        "ratio": "0.1750"
+      }
+    ]
+  },
+  "forecast": {
+    "error": "OperationalError"
+  },
+  "metrics": {
+    "error": "OperationalError"
+  },
+  "samples": {
+    "sql": "SELECT grid_id,slot,data_date,horizon,charge_load,actual_kw,scored,dirty,model_version,source,placeholder FROM ads_forecast WHERE data_date='2026-09-07' AND (grid_id,slot) IN (('100_119',73),('100_134',73),('103_132',73))",
+    "rows": [
+      {
+        "grid_id": "100_119",
+        "slot": 73,
+        "data_date": "2026-09-07",
+        "horizon": 1,
+        "charge_load": 24.424406051635742,
+        "actual_kw": 32.20000076293945,
+        "scored": 1,
+        "dirty": 0,
+        "model_version": "cpw-swin-v5",
+        "source": "cpw_dws.dws_model_82/20260901-20260907",
+        "placeholder": 0
+      },
+      {
+        "grid_id": "100_134",
+        "slot": 73,
+        "data_date": "2026-09-07",
+        "horizon": 1,
+        "charge_load": 95.10274505615234,
+        "actual_kw": 63.0,
+        "scored": 1,
+        "dirty": 0,
+        "model_version": "cpw-swin-v5",
+        "source": "cpw_dws.dws_model_82/20260901-20260907",
+        "placeholder": 0
+      },
+      {
+        "grid_id": "103_132",
+        "slot": 73,
+        "data_date": "2026-09-07",
+        "horizon": 1,
+        "charge_load": 90.74766540527344,
+        "actual_kw": 76.80000305175781,
+        "scored": 1,
+        "dirty": 0,
+        "model_version": "cpw-swin-v5",
+        "source": "cpw_dws.dws_model_82/20260901-20260907",
+        "placeholder": 0
+      }
+    ]
+  },
+  "p3": {
+    "sql": "SELECT window_start,COUNT(*) AS n,SUM(charge_load) AS kw,SUM(dirty) AS dirty FROM rt_grid_15min GROUP BY window_start ORDER BY window_start",
+    "rows": [
+      {
+        "window_start": "2026-09-07 17:00:00",
+        "n": 5000,
+        "kw": 174246.00000000035,
+        "dirty": "0"
+      },
+      {
+        "window_start": "2026-09-07 17:15:00",
+        "n": 5000,
+        "kw": 194712.39999999976,
+        "dirty": "0"
+      },
+      {
+        "window_start": "2026-09-07 17:30:00",
+        "n": 5000,
+        "kw": 196728.3999999997,
+        "dirty": "0"
+      },
+      {
+        "window_start": "2026-09-07 17:45:00",
+        "n": 5000,
+        "kw": 204550.59999999957,
+        "dirty": "1"
+      },
+      {
+        "window_start": "2026-09-07 18:00:00",
+        "n": 5000,
+        "kw": 170906.00000000006,
+        "dirty": "0"
+      }
+    ]
+  },
+  "keys": {
+    "sql": "SELECT table_name, GROUP_CONCAT(column_name ORDER BY seq_in_index) AS pk FROM information_schema.statistics WHERE table_schema='cpw_app' AND table_name IN ('ads_forecast','rt_grid_15min') AND index_name='PRIMARY' GROUP BY table_name",
+    "rows": [
+      {
+        "TABLE_NAME": "ads_forecast",
+        "pk": "grid_id,data_date,slot,horizon"
+      },
+      {
+        "TABLE_NAME": "rt_grid_15min",
+        "pk": "grid_id,window_start"
+      }
+    ]
+  }
+}

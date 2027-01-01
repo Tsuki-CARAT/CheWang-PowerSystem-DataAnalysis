@@ -1,0 +1,36 @@
+{
+  "time": "2027-01-01T20:08:48+08:00",
+  "original": {
+    "status": "running",
+    "slot": 72,
+    "seq": 4854,
+    "time": "2027-01-01T20:08:48.630+08:00",
+    "load": 204550.6,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    }
+  },
+  "policy": {
+    "official_queue": 0.8,
+    "revision": 1,
+    "audit_digest": "be647fbf85d97f654ebdd9feff0fa53cb155d33a9ff547a60abcc31435600c69",
+    "v5": {
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "total": 934,
+      "confirmed": 0
+    },
+    "full82": {
+      "release": "full82-20260907-acbc10f102c153c4",
+      "total": 700,
+      "confirmed": 0
+    }
+  },
+  "closed": [
+    18770,
+    18771,
+    18772,
+    18781
+  ]
+}

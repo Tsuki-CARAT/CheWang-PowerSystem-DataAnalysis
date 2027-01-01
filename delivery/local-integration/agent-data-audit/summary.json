@@ -1,0 +1,2211 @@
+{
+  "checked_at": "2026-12-31T11:45:46.491493+08:00",
+  "status": "passed",
+  "reused_http_results": true,
+  "checks": {
+    "history_actual_source": {
+      "passed": true,
+      "tables": [
+        "cpw_app.ads_kpi"
+      ]
+    },
+    "realtime_actual_source": {
+      "passed": true,
+      "tables": [
+        "cpw_app.rt_status",
+        "cpw_app.rt_window",
+        "cpw_app.rt_active_alert",
+        "cpw_app.ads_grid_15min"
+      ]
+    },
+    "forecast_actual_source": {
+      "passed": true,
+      "tables": [
+        "cpw_app.ads_forecast_metrics"
+      ]
+    },
+    "hive_actual_source": {
+      "passed": true,
+      "tables": [
+        "cpw_agent_ads.ads_kpi"
+      ]
+    },
+    "hbase_actual_source": {
+      "passed": true,
+      "tables": [
+        "cpw:street_15min"
+      ]
+    },
+    "multi_actual_source": {
+      "passed": true,
+      "tables": [
+        "cpw_agent_ads.ads_kpi",
+        "cpw:street_15min",
+        "cpw_app.rt_status",
+        "cpw_app.rt_window",
+        "cpw_app.rt_active_alert",
+        "cpw_app.ads_grid_15min",
+        "cpw_app.ads_forecast_metrics"
+      ]
+    },
+    "history_agent_vs_mysql": {
+      "passed": true,
+      "actual": 2465487.4500000007,
+      "expected": 2465487.4500000007
+    },
+    "history_vs_96slot_recomputation": {
+      "passed": true,
+      "actual": 2465487.4500000007,
+      "expected": 2465487.4499999075
+    },
+    "hive_vs_mysql": {
+      "passed": true,
+      "actual": 2465487.4500000007,
+      "expected": 2465487.4500000007
+    },
+    "realtime_vs_mysql": {
+      "passed": true,
+      "actual": 170906.0,
+      "expected": 170906.0
+    },
+    "hbase_slot_1": {
+      "passed": true,
+      "actual": 788.3,
+      "expected": 788.3
+    },
+    "hbase_slot_2": {
+      "passed": true,
+      "actual": 896,
+      "expected": 896.0
+    },
+    "hbase_slot_3": {
+      "passed": true,
+      "actual": 823.4,
+      "expected": 823.4
+    },
+    "hbase_slot_4": {
+      "passed": true,
+      "actual": 692.4,
+      "expected": 692.4
+    },
+    "hbase_slot_5": {
+      "passed": true,
+      "actual": 750.6,
+      "expected": 750.6
+    },
+    "hbase_slot_6": {
+      "passed": true,
+      "actual": 757.2,
+      "expected": 757.2
+    },
+    "hbase_slot_7": {
+      "passed": true,
+      "actual": 754.2,
+      "expected": 754.2
+    },
+    "hbase_slot_8": {
+      "passed": true,
+      "actual": 677.2,
+      "expected": 677.2
+    },
+    "hbase_slot_9": {
+      "passed": true,
+      "actual": 777.7,
+      "expected": 777.7
+    },
+    "hbase_slot_10": {
+      "passed": true,
+      "actual": 824.8,
+      "expected": 824.8
+    },
+    "hbase_slot_11": {
+      "passed": true,
+      "actual": 802.1000000000001,
+      "expected": 802.1000000000001
+    },
+    "hbase_slot_12": {
+      "passed": true,
+      "actual": 791.3000000000001,
+      "expected": 791.3000000000001
+    },
+    "hbase_slot_13": {
+      "passed": true,
+      "actual": 896.8000000000001,
+      "expected": 896.8000000000001
+    },
+    "hbase_slot_14": {
+      "passed": true,
+      "actual": 834.1999999999998,
+      "expected": 834.1999999999998
+    },
+    "hbase_slot_15": {
+      "passed": true,
+      "actual": 759.8000000000002,
+      "expected": 759.8000000000002
+    },
+    "hbase_slot_16": {
+      "passed": true,
+      "actual": 749,
+      "expected": 749.0
+    },
+    "hbase_slot_17": {
+      "passed": true,
+      "actual": 762.7,
+      "expected": 762.7
+    },
+    "hbase_slot_18": {
+      "passed": true,
+      "actual": 920.3999999999999,
+      "expected": 920.3999999999999
+    },
+    "hbase_slot_19": {
+      "passed": true,
+      "actual": 703.8,
+      "expected": 703.8
+    },
+    "hbase_slot_20": {
+      "passed": true,
+      "actual": 824.3,
+      "expected": 824.3
+    },
+    "hbase_slot_21": {
+      "passed": true,
+      "actual": 921.4000000000002,
+      "expected": 921.4000000000002
+    },
+    "hbase_slot_22": {
+      "passed": true,
+      "actual": 790.3,
+      "expected": 790.3
+    },
+    "hbase_slot_23": {
+      "passed": true,
+      "actual": 1117.8,
+      "expected": 1117.8
+    },
+    "hbase_slot_24": {
+      "passed": true,
+      "actual": 1102,
+      "expected": 1102.0
+    },
+    "hbase_slot_25": {
+      "passed": true,
+      "actual": 3208.1000000000004,
+      "expected": 3208.1000000000004
+    },
+    "hbase_slot_26": {
+      "passed": true,
+      "actual": 3116.8,
+      "expected": 3116.8
+    },
+    "hbase_slot_27": {
+      "passed": true,
+      "actual": 3507.8,
+      "expected": 3507.8
+    },
+    "hbase_slot_28": {
+      "passed": true,
+      "actual": 3497.4999999999995,
+      "expected": 3497.4999999999995
+    },
+    "hbase_slot_29": {
+      "passed": true,
+      "actual": 5004.200000000001,
+      "expected": 5004.200000000001
+    },
+    "hbase_slot_30": {
+      "passed": true,
+      "actual": 4920.799999999999,
+      "expected": 4920.799999999999
+    },
+    "hbase_slot_31": {
+      "passed": true,
+      "actual": 4774.5,
+      "expected": 4774.5
+    },
+    "hbase_slot_32": {
+      "passed": true,
+      "actual": 5259.6,
+      "expected": 5259.6
+    },
+    "hbase_slot_33": {
+      "passed": true,
+      "actual": 5987.2,
+      "expected": 5987.2
+    },
+    "hbase_slot_34": {
+      "passed": true,
+      "actual": 5351.099999999999,
+      "expected": 5351.099999999999
+    },
+    "hbase_slot_35": {
+      "passed": true,
+      "actual": 4871.1,
+      "expected": 4871.1
+    },
+    "hbase_slot_36": {
+      "passed": true,
+      "actual": 4892.2,
+      "expected": 4892.2
+    },
+    "hbase_slot_37": {
+      "passed": true,
+      "actual": 5238.1,
+      "expected": 5238.1
+    },
+    "hbase_slot_38": {
+      "passed": true,
+      "actual": 4795.599999999999,
+      "expected": 4795.599999999999
+    },
+    "hbase_slot_39": {
+      "passed": true,
+      "actual": 4201.200000000001,
+      "expected": 4201.200000000001
+    },
+    "hbase_slot_40": {
+      "passed": true,
+      "actual": 4351.5,
+      "expected": 4351.5
+    },
+    "hbase_slot_41": {
+      "passed": true,
+      "actual": 4356.7,
+      "expected": 4356.7
+    },
+    "hbase_slot_42": {
+      "passed": true,
+      "actual": 3275.7999999999993,
+      "expected": 3275.7999999999993
+    },
+    "hbase_slot_43": {
+      "passed": true,
+      "actual": 3420.3000000000006,
+      "expected": 3420.3000000000006
+    },
+    "hbase_slot_44": {
+      "passed": true,
+      "actual": 3072.2999999999997,
+      "expected": 3072.2999999999997
+    },
+    "hbase_slot_45": {
+      "passed": true,
+      "actual": 3131.8999999999996,
+      "expected": 3131.8999999999996
+    },
+    "hbase_slot_46": {
+      "passed": true,
+      "actual": 2414.7000000000003,
+      "expected": 2414.7000000000003
+    },
+    "hbase_slot_47": {
+      "passed": true,
+      "actual": 2246.1,
+      "expected": 2246.1
+    },
+    "hbase_slot_48": {
+      "passed": true,
+      "actual": 2351.4,
+      "expected": 2351.4
+    },
+    "hbase_slot_49": {
+      "passed": true,
+      "actual": 2541.6000000000004,
+      "expected": 2541.6000000000004
+    },
+    "hbase_slot_50": {
+      "passed": true,
+      "actual": 2297.7,
+      "expected": 2297.7
+    },
+    "hbase_slot_51": {
+      "passed": true,
+      "actual": 2095.4,
+      "expected": 2095.4
+    },
+    "hbase_slot_52": {
+      "passed": true,
+      "actual": 2310.9,
+      "expected": 2310.9
+    },
+    "hbase_slot_53": {
+      "passed": true,
+      "actual": 1833.9,
+      "expected": 1833.9
+    },
+    "hbase_slot_54": {
+      "passed": true,
+      "actual": 2433.1,
+      "expected": 2433.1
+    },
+    "hbase_slot_55": {
+      "passed": true,
+      "actual": 2265.2,
+      "expected": 2265.2
+    },
+    "hbase_slot_56": {
+      "passed": true,
+      "actual": 2503.5000000000005,
+      "expected": 2503.5000000000005
+    },
+    "hbase_slot_57": {
+      "passed": true,
+      "actual": 2568.3999999999996,
+      "expected": 2568.3999999999996
+    },
+    "hbase_slot_58": {
+      "passed": true,
+      "actual": 2295.5,
+      "expected": 2295.5
+    },
+    "hbase_slot_59": {
+      "passed": true,
+      "actual": 2995.9,
+      "expected": 2995.9
+    },
+    "hbase_slot_60": {
+      "passed": true,
+      "actual": 2361.3,
+      "expected": 2361.3
+    },
+    "hbase_slot_61": {
+      "passed": true,
+      "actual": 2967,
+      "expected": 2967.0
+    },
+    "hbase_slot_62": {
+      "passed": true,
+      "actual": 3260.2,
+      "expected": 3260.2
+    },
+    "hbase_slot_63": {
+      "passed": true,
+      "actual": 3351.1,
+      "expected": 3351.1
+    },
+    "hbase_slot_64": {
+      "passed": true,
+      "actual": 4043.5,
+      "expected": 4043.5
+    },
+    "hbase_slot_65": {
+      "passed": true,
+      "actual": 4084.7,
+      "expected": 4084.7
+    },
+    "hbase_slot_66": {
+      "passed": true,
+      "actual": 4905.4,
+      "expected": 4905.4
+    },
+    "hbase_slot_67": {
+      "passed": true,
+      "actual": 4978.700000000001,
+      "expected": 4978.700000000001
+    },
+    "hbase_slot_68": {
+      "passed": true,
+      "actual": 5588.5,
+      "expected": 5588.5
+    },
+    "hbase_slot_69": {
+      "passed": true,
+      "actual": 5204.000000000001,
+      "expected": 5204.000000000001
+    },
+    "hbase_slot_70": {
+      "passed": true,
+      "actual": 4691.599999999999,
+      "expected": 4691.599999999999
+    },
+    "hbase_slot_71": {
+      "passed": true,
+      "actual": 5311.5,
+      "expected": 5311.5
+    },
+    "hbase_slot_72": {
+      "passed": true,
+      "actual": 4866.1,
+      "expected": 4866.1
+    },
+    "hbase_slot_73": {
+      "passed": true,
+      "actual": 4383.299999999999,
+      "expected": 4383.299999999999
+    },
+    "hbase_slot_74": {
+      "passed": true,
+      "actual": 5427.299999999999,
+      "expected": 5427.299999999999
+    },
+    "hbase_slot_75": {
+      "passed": true,
+      "actual": 4702.799999999999,
+      "expected": 4702.799999999999
+    },
+    "hbase_slot_76": {
+      "passed": true,
+      "actual": 5003.5,
+      "expected": 5003.5
+    },
+    "hbase_slot_77": {
+      "passed": true,
+      "actual": 4742,
+      "expected": 4742.0
+    },
+    "hbase_slot_78": {
+      "passed": true,
+      "actual": 4119.8,
+      "expected": 4119.8
+    },
+    "hbase_slot_79": {
+      "passed": true,
+      "actual": 3926.2,
+      "expected": 3926.2
+    },
+    "hbase_slot_80": {
+      "passed": true,
+      "actual": 3380.3,
+      "expected": 3380.3
+    },
+    "hbase_slot_81": {
+      "passed": true,
+      "actual": 5017.599999999999,
+      "expected": 5017.599999999999
+    },
+    "hbase_slot_82": {
+      "passed": true,
+      "actual": 4037.5,
+      "expected": 4037.5
+    },
+    "hbase_slot_83": {
+      "passed": true,
+      "actual": 3694.3999999999996,
+      "expected": 3694.3999999999996
+    },
+    "hbase_slot_84": {
+      "passed": true,
+      "actual": 3548.4999999999995,
+      "expected": 3548.4999999999995
+    },
+    "hbase_slot_85": {
+      "passed": true,
+      "actual": 4043.2000000000003,
+      "expected": 4043.2000000000003
+    },
+    "hbase_slot_86": {
+      "passed": true,
+      "actual": 3341.8999999999996,
+      "expected": 3341.8999999999996
+    },
+    "hbase_slot_87": {
+      "passed": true,
+      "actual": 3654.7,
+      "expected": 3654.7
+    },
+    "hbase_slot_88": {
+      "passed": true,
+      "actual": 3631.7000000000003,
+      "expected": 3631.7000000000003
+    },
+    "hbase_slot_89": {
+      "passed": true,
+      "actual": 3360.0999999999995,
+      "expected": 3360.0999999999995
+    },
+    "hbase_slot_90": {
+      "passed": true,
+      "actual": 3114.1000000000004,
+      "expected": 3114.1000000000004
+    },
+    "hbase_slot_91": {
+      "passed": true,
+      "actual": 2749.8,
+      "expected": 2749.8
+    },
+    "hbase_slot_92": {
+      "passed": true,
+      "actual": 2733.2,
+      "expected": 2733.2
+    },
+    "hbase_slot_93": {
+      "passed": true,
+      "actual": 1000.2,
+      "expected": 1000.2
+    },
+    "hbase_slot_94": {
+      "passed": true,
+      "actual": 806.5,
+      "expected": 806.5
+    },
+    "hbase_slot_95": {
+      "passed": true,
+      "actual": 775.3,
+      "expected": 775.3
+    },
+    "hbase_slot_96": {
+      "passed": true,
+      "actual": 855.3,
+      "expected": 855.3
+    },
+    "forecast_wape_percent": {
+      "passed": true,
+      "actual": 39.90056620863196,
+      "expected": 39.90056620863196
+    },
+    "forecast_mae": {
+      "passed": true,
+      "actual": 8.319816934560855,
+      "expected": 8.319816934560855
+    },
+    "forecast_rmse": {
+      "passed": true,
+      "actual": 19.760244233096007,
+      "expected": 19.760244233096007
+    },
+    "deepseek_multisource_plan": {
+      "passed": true,
+      "method": "deepseek-v4-flash",
+      "sources": [
+        "hive",
+        "hbase",
+        "realtime",
+        "forecast"
+      ]
+    }
+  },
+  "tools": {
+    "agents": [
+      "history",
+      "realtime",
+      "forecast",
+      "hive",
+      "hbase"
+    ],
+    "unavailable": [],
+    "source_root": "E:\\能源电力课设\\电力&能源\\电力系统数据分析综合实践\\work\\agent30",
+    "deepseek_configured": true,
+    "model": "deepseek-v4-flash",
+    "gateway": "cpw-readonly",
+    "history": "mysql-select",
+    "sql_ready": true,
+    "planner": "deepseek-validated",
+    "plan_steps": 6,
+    "event_stream": "sse",
+    "cluster": {
+      "configured": true,
+      "hive": {
+        "ready": true,
+        "data_ready": true,
+        "business": {
+          "ready": true,
+          "database": "cpw_agent_ads",
+          "tables": [
+            "ads_district_supply",
+            "ads_grid_heatmap",
+            "ads_kpi",
+            "ads_region_series",
+            "ads_street_daily",
+            "ads_street_series"
+          ],
+          "transport": "hiveserver2-thrift",
+          "storage": "hdfs-orc",
+          "origin": "cpw_app TLS read-only ADS snapshot"
+        },
+        "endpoint": {
+          "name": "hive_server2",
+          "container": "cpw-hiveserver2",
+          "host": "127.0.0.1",
+          "port": 11000,
+          "container_status": "Up 2 days (healthy)",
+          "container_running": true,
+          "tcp_reachable": true
+        }
+      },
+      "hbase": {
+        "ready": true,
+        "endpoints": [
+          {
+            "name": "hbase_master",
+            "container": "cpw-hmaster",
+            "host": "127.0.0.1",
+            "port": 16010,
+            "container_status": "Up 2 days (healthy)",
+            "container_running": true,
+            "tcp_reachable": true
+          },
+          {
+            "name": "hbase_region",
+            "container": "cpw-region",
+            "host": "127.0.0.1",
+            "port": 16030,
+            "container_status": "Up 2 days (healthy)",
+            "container_running": true,
+            "tcp_reachable": true
+          },
+          {
+            "name": "hbase_rest",
+            "container": "cpw-hbase-rest",
+            "host": "127.0.0.1",
+            "port": 18080,
+            "container_status": "Up 2 hours (healthy)",
+            "container_running": true,
+            "tcp_reachable": true
+          }
+        ]
+      },
+      "containers_seen": 23,
+      "note": "镜像存在不等于容器运行，ready 只在容器状态和端口均通过时为 true"
+    },
+    "sources": {
+      "hive": "HiveServer2 / HDFS ORC ADS快照",
+      "hbase": "REST RowKey / 有界街道曲线",
+      "realtime": "8320 课程ODS回放 / 保留stale",
+      "forecast": "8320 正式v5预测归档"
+    },
+    "limits": {
+      "top": 20,
+      "timeout_seconds": 9,
+      "sql_seconds": 8,
+      "sql_rows": 500,
+      "sql_concurrency": 2
+    }
+  },
+  "direct_queries": {
+    "history": [
+      {
+        "dt": "20260907",
+        "energy_kwh": 2465487.4500000007,
+        "pile_cnt": 56708
+      }
+    ],
+    "history_recomputed": [
+      {
+        "energy_kwh": 2465487.4499999075
+      }
+    ],
+    "realtime": [
+      {
+        "window_start": "2026-09-07 18:00:00",
+        "window_end": "2026-09-07 18:15:00",
+        "charge_load": 170906.0,
+        "veh": 333958.9999999977,
+        "chg_veh": 13861.999999962176,
+        "source_mode": "ods_replay",
+        "last_update": "2026-12-30 00:17:05.991000"
+      }
+    ],
+    "forecast": [
+      {
+        "dt": "20260907",
+        "horizon": 1,
+        "model_version": "cpw-swin-v5",
+        "wape": 0.39900566208631955,
+        "mae": 8.319816934560855,
+        "rmse": 19.760244233096007,
+        "baseline_wape": 0.460837978330371,
+        "n_scored": 451070
+      }
+    ],
+    "hbase_reference": [
+      {
+        "slot": 1,
+        "charge_load_kw": 788.3
+      },
+      {
+        "slot": 2,
+        "charge_load_kw": 896.0
+      },
+      {
+        "slot": 3,
+        "charge_load_kw": 823.4
+      },
+      {
+        "slot": 4,
+        "charge_load_kw": 692.4
+      },
+      {
+        "slot": 5,
+        "charge_load_kw": 750.6
+      },
+      {
+        "slot": 6,
+        "charge_load_kw": 757.2
+      },
+      {
+        "slot": 7,
+        "charge_load_kw": 754.2
+      },
+      {
+        "slot": 8,
+        "charge_load_kw": 677.2
+      },
+      {
+        "slot": 9,
+        "charge_load_kw": 777.7
+      },
+      {
+        "slot": 10,
+        "charge_load_kw": 824.8
+      },
+      {
+        "slot": 11,
+        "charge_load_kw": 802.1000000000001
+      },
+      {
+        "slot": 12,
+        "charge_load_kw": 791.3000000000001
+      },
+      {
+        "slot": 13,
+        "charge_load_kw": 896.8000000000001
+      },
+      {
+        "slot": 14,
+        "charge_load_kw": 834.1999999999998
+      },
+      {
+        "slot": 15,
+        "charge_load_kw": 759.8000000000002
+      },
+      {
+        "slot": 16,
+        "charge_load_kw": 749.0
+      },
+      {
+        "slot": 17,
+        "charge_load_kw": 762.7
+      },
+      {
+        "slot": 18,
+        "charge_load_kw": 920.3999999999999
+      },
+      {
+        "slot": 19,
+        "charge_load_kw": 703.8
+      },
+      {
+        "slot": 20,
+        "charge_load_kw": 824.3
+      },
+      {
+        "slot": 21,
+        "charge_load_kw": 921.4000000000002
+      },
+      {
+        "slot": 22,
+        "charge_load_kw": 790.3
+      },
+      {
+        "slot": 23,
+        "charge_load_kw": 1117.8
+      },
+      {
+        "slot": 24,
+        "charge_load_kw": 1102.0
+      },
+      {
+        "slot": 25,
+        "charge_load_kw": 3208.1000000000004
+      },
+      {
+        "slot": 26,
+        "charge_load_kw": 3116.8
+      },
+      {
+        "slot": 27,
+        "charge_load_kw": 3507.8
+      },
+      {
+        "slot": 28,
+        "charge_load_kw": 3497.4999999999995
+      },
+      {
+        "slot": 29,
+        "charge_load_kw": 5004.200000000001
+      },
+      {
+        "slot": 30,
+        "charge_load_kw": 4920.799999999999
+      },
+      {
+        "slot": 31,
+        "charge_load_kw": 4774.5
+      },
+      {
+        "slot": 32,
+        "charge_load_kw": 5259.6
+      },
+      {
+        "slot": 33,
+        "charge_load_kw": 5987.2
+      },
+      {
+        "slot": 34,
+        "charge_load_kw": 5351.099999999999
+      },
+      {
+        "slot": 35,
+        "charge_load_kw": 4871.1
+      },
+      {
+        "slot": 36,
+        "charge_load_kw": 4892.2
+      },
+      {
+        "slot": 37,
+        "charge_load_kw": 5238.1
+      },
+      {
+        "slot": 38,
+        "charge_load_kw": 4795.599999999999
+      },
+      {
+        "slot": 39,
+        "charge_load_kw": 4201.200000000001
+      },
+      {
+        "slot": 40,
+        "charge_load_kw": 4351.5
+      },
+      {
+        "slot": 41,
+        "charge_load_kw": 4356.7
+      },
+      {
+        "slot": 42,
+        "charge_load_kw": 3275.7999999999993
+      },
+      {
+        "slot": 43,
+        "charge_load_kw": 3420.3000000000006
+      },
+      {
+        "slot": 44,
+        "charge_load_kw": 3072.2999999999997
+      },
+      {
+        "slot": 45,
+        "charge_load_kw": 3131.8999999999996
+      },
+      {
+        "slot": 46,
+        "charge_load_kw": 2414.7000000000003
+      },
+      {
+        "slot": 47,
+        "charge_load_kw": 2246.1
+      },
+      {
+        "slot": 48,
+        "charge_load_kw": 2351.4
+      },
+      {
+        "slot": 49,
+        "charge_load_kw": 2541.6000000000004
+      },
+      {
+        "slot": 50,
+        "charge_load_kw": 2297.7
+      },
+      {
+        "slot": 51,
+        "charge_load_kw": 2095.4
+      },
+      {
+        "slot": 52,
+        "charge_load_kw": 2310.9
+      },
+      {
+        "slot": 53,
+        "charge_load_kw": 1833.9
+      },
+      {
+        "slot": 54,
+        "charge_load_kw": 2433.1
+      },
+      {
+        "slot": 55,
+        "charge_load_kw": 2265.2
+      },
+      {
+        "slot": 56,
+        "charge_load_kw": 2503.5000000000005
+      },
+      {
+        "slot": 57,
+        "charge_load_kw": 2568.3999999999996
+      },
+      {
+        "slot": 58,
+        "charge_load_kw": 2295.5
+      },
+      {
+        "slot": 59,
+        "charge_load_kw": 2995.9
+      },
+      {
+        "slot": 60,
+        "charge_load_kw": 2361.3
+      },
+      {
+        "slot": 61,
+        "charge_load_kw": 2967.0
+      },
+      {
+        "slot": 62,
+        "charge_load_kw": 3260.2
+      },
+      {
+        "slot": 63,
+        "charge_load_kw": 3351.1
+      },
+      {
+        "slot": 64,
+        "charge_load_kw": 4043.5
+      },
+      {
+        "slot": 65,
+        "charge_load_kw": 4084.7
+      },
+      {
+        "slot": 66,
+        "charge_load_kw": 4905.4
+      },
+      {
+        "slot": 67,
+        "charge_load_kw": 4978.700000000001
+      },
+      {
+        "slot": 68,
+        "charge_load_kw": 5588.5
+      },
+      {
+        "slot": 69,
+        "charge_load_kw": 5204.000000000001
+      },
+      {
+        "slot": 70,
+        "charge_load_kw": 4691.599999999999
+      },
+      {
+        "slot": 71,
+        "charge_load_kw": 5311.5
+      },
+      {
+        "slot": 72,
+        "charge_load_kw": 4866.1
+      },
+      {
+        "slot": 73,
+        "charge_load_kw": 4383.299999999999
+      },
+      {
+        "slot": 74,
+        "charge_load_kw": 5427.299999999999
+      },
+      {
+        "slot": 75,
+        "charge_load_kw": 4702.799999999999
+      },
+      {
+        "slot": 76,
+        "charge_load_kw": 5003.5
+      },
+      {
+        "slot": 77,
+        "charge_load_kw": 4742.0
+      },
+      {
+        "slot": 78,
+        "charge_load_kw": 4119.8
+      },
+      {
+        "slot": 79,
+        "charge_load_kw": 3926.2
+      },
+      {
+        "slot": 80,
+        "charge_load_kw": 3380.3
+      },
+      {
+        "slot": 81,
+        "charge_load_kw": 5017.599999999999
+      },
+      {
+        "slot": 82,
+        "charge_load_kw": 4037.5
+      },
+      {
+        "slot": 83,
+        "charge_load_kw": 3694.3999999999996
+      },
+      {
+        "slot": 84,
+        "charge_load_kw": 3548.4999999999995
+      },
+      {
+        "slot": 85,
+        "charge_load_kw": 4043.2000000000003
+      },
+      {
+        "slot": 86,
+        "charge_load_kw": 3341.8999999999996
+      },
+      {
+        "slot": 87,
+        "charge_load_kw": 3654.7
+      },
+      {
+        "slot": 88,
+        "charge_load_kw": 3631.7000000000003
+      },
+      {
+        "slot": 89,
+        "charge_load_kw": 3360.0999999999995
+      },
+      {
+        "slot": 90,
+        "charge_load_kw": 3114.1000000000004
+      },
+      {
+        "slot": 91,
+        "charge_load_kw": 2749.8
+      },
+      {
+        "slot": 92,
+        "charge_load_kw": 2733.2
+      },
+      {
+        "slot": 93,
+        "charge_load_kw": 1000.2
+      },
+      {
+        "slot": 94,
+        "charge_load_kw": 806.5
+      },
+      {
+        "slot": 95,
+        "charge_load_kw": 775.3
+      },
+      {
+        "slot": 96,
+        "charge_load_kw": 855.3
+      }
+    ]
+  },
+  "results": {
+    "history": {
+      "status": "ok",
+      "source": "mysql",
+      "rows": [
+        {
+          "kWh": 2465487.4500000007
+        }
+      ],
+      "meta": {
+        "source": "mysql",
+        "source_mode": "historical_ads",
+        "status": "ok",
+        "trace_id": "73ef4f0b0be04efd967bb2494a9629f3",
+        "placeholder": false,
+        "read_only": true,
+        "row_count": 1,
+        "provenance": [
+          {
+            "table": "cpw_app.ads_kpi",
+            "partition": "20260907"
+          }
+        ],
+        "query_ms": 62
+      },
+      "sql": "SELECT energy_kwh FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+      "trace": {
+        "path": "规则 → 参数化 SQL → MySQL",
+        "requests": [
+          {
+            "request": "SELECT · cpw_app.ads_kpi",
+            "meta": {
+              "source": "mysql",
+              "source_mode": "historical_ads",
+              "status": "ok",
+              "trace_id": "73ef4f0b0be04efd967bb2494a9629f3",
+              "placeholder": false,
+              "read_only": true,
+              "row_count": 1,
+              "provenance": [
+                {
+                  "table": "cpw_app.ads_kpi",
+                  "partition": "20260907"
+                }
+              ],
+              "query_ms": 62
+            }
+          }
+        ],
+        "tables": [
+          "cpw_app.ads_kpi"
+        ],
+        "row_count": 1,
+        "query_ms": 65,
+        "sql_template": "SELECT energy_kwh FROM cpw_app.ads_kpi WHERE dt = :dt LIMIT :n",
+        "policy": "sqlglot/mysql",
+        "db_ms": 62,
+        "read_only": true,
+        "intent": "aggregate",
+        "metric": "energy_kwh",
+        "threshold": null,
+        "definition": "96段网侧充电负荷之和×0.25小时"
+      }
+    },
+    "realtime": {
+      "status": "ok",
+      "source": "mysql",
+      "rows": [
+        {
+          "窗口负荷(kW)": 170906.0,
+          "离线负荷(kW)": 170906.0,
+          "差值(kW)": 0.0
+        }
+      ],
+      "meta": {
+        "source": "mysql",
+        "source_mode": "ods_replay",
+        "placeholder": false,
+        "status": "stale",
+        "trace_id": "1fadf3dc5aa84d90a80101a13347d9d3",
+        "row_count": 1,
+        "generated_at": "2026-12-31T11:35:02.113259+08:00",
+        "demo": false,
+        "provenance": [
+          {
+            "table": "cpw_app.rt_status"
+          },
+          {
+            "table": "cpw_app.rt_window"
+          },
+          {
+            "table": "cpw_app.rt_active_alert"
+          },
+          {
+            "table": "cpw_app.ads_grid_15min"
+          }
+        ]
+      },
+      "sql": null,
+      "trace": {
+        "path": "规则 → realtime",
+        "requests": [
+          {
+            "request": "GET http://127.0.0.1:8320/api/v1/realtime/current",
+            "meta": {
+              "source": "mysql",
+              "source_mode": "ods_replay",
+              "placeholder": false,
+              "status": "stale",
+              "trace_id": "1fadf3dc5aa84d90a80101a13347d9d3",
+              "row_count": 1,
+              "generated_at": "2026-12-31T11:35:02.113259+08:00",
+              "demo": false,
+              "provenance": [
+                {
+                  "table": "cpw_app.rt_status"
+                },
+                {
+                  "table": "cpw_app.rt_window"
+                },
+                {
+                  "table": "cpw_app.rt_active_alert"
+                },
+                {
+                  "table": "cpw_app.ads_grid_15min"
+                }
+              ]
+            }
+          }
+        ],
+        "tables": [
+          "cpw_app.rt_status",
+          "cpw_app.rt_window",
+          "cpw_app.rt_active_alert",
+          "cpw_app.ads_grid_15min"
+        ],
+        "row_count": 1,
+        "query_ms": 249,
+        "intent": "time",
+        "metric": "charge_load",
+        "threshold": null,
+        "definition": "课程回放最后窗口，网侧均值和同窗口离线聚合对账"
+      }
+    },
+    "forecast": {
+      "status": "ok",
+      "source": "mysql",
+      "rows": [
+        {
+          "WAPE(%)": 39.90056620863196,
+          "MAE(kW)": 8.319816934560855,
+          "RMSE(kW)": 19.760244233096007
+        }
+      ],
+      "meta": {
+        "source": "mysql",
+        "source_mode": "historical_replay",
+        "status": "ok",
+        "model": "Swin-MoE v5",
+        "row_count": 1,
+        "generated_at": "2026-12-28T14:02:16.540445+00:00",
+        "served_at": "2026-12-31T03:35:02.354812+00:00",
+        "trace_id": "e6e7a09e3e7a453dbbadfded2da7fc04",
+        "provenance": [
+          {
+            "table": "cpw_app.ads_forecast_metrics",
+            "partition": "20260907"
+          }
+        ],
+        "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "dataset_id": "cpw-dws-82-e89ecdfc746a",
+        "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+        "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+        "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+        "model_version": "cpw-swin-v5",
+        "input_schema": "cpw-dws-inference-v1",
+        "placeholder": false,
+        "trained_at": "2026-12-28T07:06:46.640438+00:00",
+        "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+      },
+      "sql": null,
+      "trace": {
+        "path": "规则 → forecast",
+        "requests": [
+          {
+            "request": "GET http://127.0.0.1:8320/api/v1/forecast/metrics?dt=2026-09-07",
+            "meta": {
+              "source": "mysql",
+              "source_mode": "historical_replay",
+              "status": "ok",
+              "model": "Swin-MoE v5",
+              "row_count": 1,
+              "generated_at": "2026-12-28T14:02:16.540445+00:00",
+              "served_at": "2026-12-31T03:35:02.354812+00:00",
+              "trace_id": "e6e7a09e3e7a453dbbadfded2da7fc04",
+              "provenance": [
+                {
+                  "table": "cpw_app.ads_forecast_metrics",
+                  "partition": "20260907"
+                }
+              ],
+              "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+              "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+              "dataset_id": "cpw-dws-82-e89ecdfc746a",
+              "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+              "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+              "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+              "model_version": "cpw-swin-v5",
+              "input_schema": "cpw-dws-inference-v1",
+              "placeholder": false,
+              "trained_at": "2026-12-28T07:06:46.640438+00:00",
+              "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+            }
+          }
+        ],
+        "tables": [
+          "cpw_app.ads_forecast_metrics"
+        ],
+        "row_count": 1,
+        "query_ms": 205,
+        "intent": "aggregate",
+        "metric": null,
+        "threshold": null,
+        "definition": "v5 课程预测回放，四步查询的 slot 为最后输入时段，其余按目标时段"
+      }
+    },
+    "hive": {
+      "status": "ok",
+      "source": "hive",
+      "rows": [
+        {
+          "kWh": 2465487.4500000007
+        }
+      ],
+      "meta": {
+        "source": "hive",
+        "source_mode": "mysql_ads_snapshot",
+        "placeholder": false,
+        "status": "ok",
+        "read_only": true,
+        "provenance": [
+          {
+            "table": "cpw_agent_ads.ads_kpi",
+            "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+            "partition": "20260907"
+          }
+        ],
+        "sources": [
+          {
+            "source": "hive",
+            "status": "ok",
+            "source_mode": "mysql_ads_snapshot"
+          }
+        ],
+        "trace_id": "eb34d14b6f804664904a8fcf4ff41744",
+        "query_ms": 174,
+        "row_count": 1,
+        "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建"
+      },
+      "sql": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+      "trace": {
+        "path": "规则 → 受控数据源子智能体 → 口径核验",
+        "plan": {
+          "method": "规则",
+          "steps": [
+            {
+              "id": "s1",
+              "agent": "hive",
+              "tool": "read",
+              "depends_on": [],
+              "status": "completed"
+            }
+          ]
+        },
+        "events": [
+          {
+            "type": "plan.step.started",
+            "step_id": "s1",
+            "agent": "hive",
+            "tool": "read"
+          },
+          {
+            "type": "plan.step.completed",
+            "step_id": "s1",
+            "rows": 1
+          }
+        ],
+        "requests": [
+          {
+            "request": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+            "meta": {
+              "source": "hive",
+              "source_mode": "mysql_ads_snapshot",
+              "status": "ok",
+              "placeholder": false,
+              "trace_id": "eb34d14b6f804664904a8fcf4ff41744",
+              "query_ms": 174,
+              "read_only": true,
+              "row_count": 1,
+              "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+              "provenance": [
+                {
+                  "table": "cpw_agent_ads.ads_kpi",
+                  "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+                  "partition": "20260907"
+                }
+              ]
+            }
+          }
+        ],
+        "sqls": [
+          "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500"
+        ],
+        "read_only": true,
+        "tables": [
+          "cpw_agent_ads.ads_kpi"
+        ],
+        "query_ms": 175,
+        "row_count": 1
+      }
+    },
+    "hbase": {
+      "status": "ok",
+      "source": "hbase",
+      "rows": [
+        {
+          "slot": 1,
+          "kW": 788.3
+        },
+        {
+          "slot": 2,
+          "kW": 896
+        },
+        {
+          "slot": 3,
+          "kW": 823.4
+        },
+        {
+          "slot": 4,
+          "kW": 692.4
+        },
+        {
+          "slot": 5,
+          "kW": 750.6
+        },
+        {
+          "slot": 6,
+          "kW": 757.2
+        },
+        {
+          "slot": 7,
+          "kW": 754.2
+        },
+        {
+          "slot": 8,
+          "kW": 677.2
+        },
+        {
+          "slot": 9,
+          "kW": 777.7
+        },
+        {
+          "slot": 10,
+          "kW": 824.8
+        },
+        {
+          "slot": 11,
+          "kW": 802.1000000000001
+        },
+        {
+          "slot": 12,
+          "kW": 791.3000000000001
+        },
+        {
+          "slot": 13,
+          "kW": 896.8000000000001
+        },
+        {
+          "slot": 14,
+          "kW": 834.1999999999998
+        },
+        {
+          "slot": 15,
+          "kW": 759.8000000000002
+        },
+        {
+          "slot": 16,
+          "kW": 749
+        },
+        {
+          "slot": 17,
+          "kW": 762.7
+        },
+        {
+          "slot": 18,
+          "kW": 920.3999999999999
+        },
+        {
+          "slot": 19,
+          "kW": 703.8
+        },
+        {
+          "slot": 20,
+          "kW": 824.3
+        },
+        {
+          "slot": 21,
+          "kW": 921.4000000000002
+        },
+        {
+          "slot": 22,
+          "kW": 790.3
+        },
+        {
+          "slot": 23,
+          "kW": 1117.8
+        },
+        {
+          "slot": 24,
+          "kW": 1102
+        },
+        {
+          "slot": 25,
+          "kW": 3208.1000000000004
+        },
+        {
+          "slot": 26,
+          "kW": 3116.8
+        },
+        {
+          "slot": 27,
+          "kW": 3507.8
+        },
+        {
+          "slot": 28,
+          "kW": 3497.4999999999995
+        },
+        {
+          "slot": 29,
+          "kW": 5004.200000000001
+        },
+        {
+          "slot": 30,
+          "kW": 4920.799999999999
+        },
+        {
+          "slot": 31,
+          "kW": 4774.5
+        },
+        {
+          "slot": 32,
+          "kW": 5259.6
+        },
+        {
+          "slot": 33,
+          "kW": 5987.2
+        },
+        {
+          "slot": 34,
+          "kW": 5351.099999999999
+        },
+        {
+          "slot": 35,
+          "kW": 4871.1
+        },
+        {
+          "slot": 36,
+          "kW": 4892.2
+        },
+        {
+          "slot": 37,
+          "kW": 5238.1
+        },
+        {
+          "slot": 38,
+          "kW": 4795.599999999999
+        },
+        {
+          "slot": 39,
+          "kW": 4201.200000000001
+        },
+        {
+          "slot": 40,
+          "kW": 4351.5
+        },
+        {
+          "slot": 41,
+          "kW": 4356.7
+        },
+        {
+          "slot": 42,
+          "kW": 3275.7999999999993
+        },
+        {
+          "slot": 43,
+          "kW": 3420.3000000000006
+        },
+        {
+          "slot": 44,
+          "kW": 3072.2999999999997
+        },
+        {
+          "slot": 45,
+          "kW": 3131.8999999999996
+        },
+        {
+          "slot": 46,
+          "kW": 2414.7000000000003
+        },
+        {
+          "slot": 47,
+          "kW": 2246.1
+        },
+        {
+          "slot": 48,
+          "kW": 2351.4
+        },
+        {
+          "slot": 49,
+          "kW": 2541.6000000000004
+        },
+        {
+          "slot": 50,
+          "kW": 2297.7
+        },
+        {
+          "slot": 51,
+          "kW": 2095.4
+        },
+        {
+          "slot": 52,
+          "kW": 2310.9
+        },
+        {
+          "slot": 53,
+          "kW": 1833.9
+        },
+        {
+          "slot": 54,
+          "kW": 2433.1
+        },
+        {
+          "slot": 55,
+          "kW": 2265.2
+        },
+        {
+          "slot": 56,
+          "kW": 2503.5000000000005
+        },
+        {
+          "slot": 57,
+          "kW": 2568.3999999999996
+        },
+        {
+          "slot": 58,
+          "kW": 2295.5
+        },
+        {
+          "slot": 59,
+          "kW": 2995.9
+        },
+        {
+          "slot": 60,
+          "kW": 2361.3
+        },
+        {
+          "slot": 61,
+          "kW": 2967
+        },
+        {
+          "slot": 62,
+          "kW": 3260.2
+        },
+        {
+          "slot": 63,
+          "kW": 3351.1
+        },
+        {
+          "slot": 64,
+          "kW": 4043.5
+        },
+        {
+          "slot": 65,
+          "kW": 4084.7
+        },
+        {
+          "slot": 66,
+          "kW": 4905.4
+        },
+        {
+          "slot": 67,
+          "kW": 4978.700000000001
+        },
+        {
+          "slot": 68,
+          "kW": 5588.5
+        },
+        {
+          "slot": 69,
+          "kW": 5204.000000000001
+        },
+        {
+          "slot": 70,
+          "kW": 4691.599999999999
+        },
+        {
+          "slot": 71,
+          "kW": 5311.5
+        },
+        {
+          "slot": 72,
+          "kW": 4866.1
+        },
+        {
+          "slot": 73,
+          "kW": 4383.299999999999
+        },
+        {
+          "slot": 74,
+          "kW": 5427.299999999999
+        },
+        {
+          "slot": 75,
+          "kW": 4702.799999999999
+        },
+        {
+          "slot": 76,
+          "kW": 5003.5
+        },
+        {
+          "slot": 77,
+          "kW": 4742
+        },
+        {
+          "slot": 78,
+          "kW": 4119.8
+        },
+        {
+          "slot": 79,
+          "kW": 3926.2
+        },
+        {
+          "slot": 80,
+          "kW": 3380.3
+        },
+        {
+          "slot": 81,
+          "kW": 5017.599999999999
+        },
+        {
+          "slot": 82,
+          "kW": 4037.5
+        },
+        {
+          "slot": 83,
+          "kW": 3694.3999999999996
+        },
+        {
+          "slot": 84,
+          "kW": 3548.4999999999995
+        },
+        {
+          "slot": 85,
+          "kW": 4043.2000000000003
+        },
+        {
+          "slot": 86,
+          "kW": 3341.8999999999996
+        },
+        {
+          "slot": 87,
+          "kW": 3654.7
+        },
+        {
+          "slot": 88,
+          "kW": 3631.7000000000003
+        },
+        {
+          "slot": 89,
+          "kW": 3360.0999999999995
+        },
+        {
+          "slot": 90,
+          "kW": 3114.1000000000004
+        },
+        {
+          "slot": 91,
+          "kW": 2749.8
+        },
+        {
+          "slot": 92,
+          "kW": 2733.2
+        },
+        {
+          "slot": 93,
+          "kW": 1000.2
+        },
+        {
+          "slot": 94,
+          "kW": 806.5
+        },
+        {
+          "slot": 95,
+          "kW": 775.3
+        },
+        {
+          "slot": 96,
+          "kW": 855.3
+        }
+      ],
+      "meta": {
+        "source": "hbase",
+        "source_mode": "mysql_ads_snapshot",
+        "placeholder": false,
+        "status": "ok",
+        "read_only": true,
+        "provenance": [
+          {
+            "table": "cpw:street_15min",
+            "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+            "row_prefix": "06004|20260907|",
+            "limit": 96,
+            "transport": "hbase-rest"
+          }
+        ],
+        "sources": [
+          {
+            "source": "hbase",
+            "status": "ok",
+            "source_mode": "mysql_ads_snapshot"
+          }
+        ],
+        "trace_id": "9bf190e87f6c4aa4a08edc1c9aeff32f",
+        "query_ms": 1621,
+        "row_count": 96,
+        "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建"
+      },
+      "sql": null,
+      "trace": {
+        "path": "规则 → 受控数据源子智能体 → 口径核验",
+        "plan": {
+          "method": "规则",
+          "steps": [
+            {
+              "id": "s1",
+              "agent": "hbase",
+              "tool": "read",
+              "depends_on": [],
+              "status": "completed"
+            }
+          ]
+        },
+        "events": [
+          {
+            "type": "plan.step.started",
+            "step_id": "s1",
+            "agent": "hbase",
+            "tool": "read"
+          },
+          {
+            "type": "plan.step.completed",
+            "step_id": "s1",
+            "rows": 96
+          }
+        ],
+        "requests": [
+          {
+            "request": "HBase REST bounded read",
+            "meta": {
+              "source": "hbase",
+              "source_mode": "mysql_ads_snapshot",
+              "status": "ok",
+              "placeholder": false,
+              "trace_id": "9bf190e87f6c4aa4a08edc1c9aeff32f",
+              "query_ms": 1621,
+              "read_only": true,
+              "row_count": 96,
+              "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+              "provenance": [
+                {
+                  "table": "cpw:street_15min",
+                  "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+                  "row_prefix": "06004|20260907|",
+                  "limit": 96,
+                  "transport": "hbase-rest"
+                }
+              ]
+            }
+          }
+        ],
+        "sqls": [],
+        "read_only": true,
+        "tables": [
+          "cpw:street_15min"
+        ],
+        "query_ms": 2145,
+        "row_count": 96
+      }
+    },
+    "multi": {
+      "status": "ok",
+      "source": "multi",
+      "rows": [
+        {
+          "来源": "hive",
+          "结论": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+          "行数": 1,
+          "状态": "ok"
+        },
+        {
+          "来源": "hbase",
+          "结论": "HBase 2026-09-07 桃浦镇全天 96 个有效时段中，充电负荷峰值为 5,987.2 kW，出现在第33时段（08:00–08:15）。",
+          "行数": 96,
+          "状态": "ok"
+        },
+        {
+          "来源": "realtime",
+          "结论": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市充电负荷为 170,906 kW。",
+          "行数": 1,
+          "状态": "stale"
+        },
+        {
+          "来源": "forecast",
+          "结论": "2026-09-07 上海市 v5 负荷预测的加权绝对百分比误差（WAPE）为 39.9006%，平均绝对误差（MAE）为 8.3198 kW，均方根误差（RMSE）为 19.7602 kW。",
+          "行数": 1,
+          "状态": "ok"
+        }
+      ],
+      "meta": {
+        "source": "multi",
+        "source_mode": "multi_source",
+        "placeholder": false,
+        "status": "ok",
+        "read_only": true,
+        "provenance": [
+          {
+            "table": "cpw_agent_ads.ads_kpi",
+            "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+            "partition": "20260907"
+          },
+          {
+            "table": "cpw:street_15min",
+            "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+            "row_prefix": "06004|20260907|",
+            "limit": 96,
+            "transport": "hbase-rest"
+          },
+          {
+            "table": "cpw_app.rt_status"
+          },
+          {
+            "table": "cpw_app.rt_window"
+          },
+          {
+            "table": "cpw_app.rt_active_alert"
+          },
+          {
+            "table": "cpw_app.ads_grid_15min"
+          },
+          {
+            "table": "cpw_app.ads_forecast_metrics",
+            "partition": "20260907"
+          }
+        ],
+        "sources": [
+          {
+            "source": "hive",
+            "status": "ok",
+            "source_mode": "mysql_ads_snapshot"
+          },
+          {
+            "source": "hbase",
+            "status": "ok",
+            "source_mode": "mysql_ads_snapshot"
+          },
+          {
+            "source": "realtime",
+            "status": "stale",
+            "source_mode": "ods_replay"
+          },
+          {
+            "source": "forecast",
+            "status": "ok",
+            "source_mode": "historical_replay"
+          }
+        ]
+      },
+      "sql": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+      "trace": {
+        "path": "deepseek-v4-flash → 受控数据源子智能体 → 口径核验",
+        "plan": {
+          "method": "deepseek-v4-flash",
+          "steps": [
+            {
+              "id": "s1",
+              "agent": "hive",
+              "tool": "read",
+              "depends_on": [],
+              "status": "completed"
+            },
+            {
+              "id": "s2",
+              "agent": "hbase",
+              "tool": "read",
+              "depends_on": [],
+              "status": "completed"
+            },
+            {
+              "id": "s3",
+              "agent": "realtime",
+              "tool": "read",
+              "depends_on": [],
+              "status": "completed"
+            },
+            {
+              "id": "s4",
+              "agent": "forecast",
+              "tool": "read",
+              "depends_on": [],
+              "status": "completed"
+            },
+            {
+              "id": "s5",
+              "agent": "answer",
+              "tool": "merge",
+              "depends_on": [
+                "s1",
+                "s2",
+                "s3",
+                "s4"
+              ],
+              "status": "completed"
+            }
+          ]
+        },
+        "events": [
+          {
+            "type": "plan.step.started",
+            "step_id": "s1",
+            "agent": "hive",
+            "tool": "read"
+          },
+          {
+            "type": "plan.step.completed",
+            "step_id": "s1",
+            "rows": 1
+          },
+          {
+            "type": "plan.step.started",
+            "step_id": "s2",
+            "agent": "hbase",
+            "tool": "read"
+          },
+          {
+            "type": "plan.step.completed",
+            "step_id": "s2",
+            "rows": 96
+          },
+          {
+            "type": "plan.step.started",
+            "step_id": "s3",
+            "agent": "realtime",
+            "tool": "read"
+          },
+          {
+            "type": "plan.step.completed",
+            "step_id": "s3",
+            "rows": 1
+          },
+          {
+            "type": "plan.step.started",
+            "step_id": "s4",
+            "agent": "forecast",
+            "tool": "read"
+          },
+          {
+            "type": "plan.step.completed",
+            "step_id": "s4",
+            "rows": 1
+          },
+          {
+            "type": "plan.step.started",
+            "step_id": "s5",
+            "agent": "answer",
+            "tool": "merge"
+          },
+          {
+            "type": "plan.step.completed",
+            "step_id": "s5",
+            "rows": 0
+          }
+        ],
+        "requests": [
+          {
+            "request": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+            "meta": {
+              "source": "hive",
+              "source_mode": "mysql_ads_snapshot",
+              "status": "ok",
+              "placeholder": false,
+              "trace_id": "c7fd43eff12241ef94cb875771191e8e",
+              "query_ms": 158,
+              "read_only": true,
+              "row_count": 1,
+              "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+              "provenance": [
+                {
+                  "table": "cpw_agent_ads.ads_kpi",
+                  "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+                  "partition": "20260907"
+                }
+              ]
+            }
+          },
+          {
+            "request": "HBase REST bounded read",
+            "meta": {
+              "source": "hbase",
+              "source_mode": "mysql_ads_snapshot",
+              "status": "ok",
+              "placeholder": false,
+              "trace_id": "aeb7aaeea4994defb1937763d82c48b7",
+              "query_ms": 1390,
+              "read_only": true,
+              "row_count": 96,
+              "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+              "provenance": [
+                {
+                  "table": "cpw:street_15min",
+                  "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+                  "row_prefix": "06004|20260907|",
+                  "limit": 96,
+                  "transport": "hbase-rest"
+                }
+              ]
+            }
+          },
+          {
+            "request": "GET http://127.0.0.1:8320/api/v1/realtime/current",
+            "meta": {
+              "source": "mysql",
+              "source_mode": "ods_replay",
+              "placeholder": false,
+              "status": "stale",
+              "trace_id": "6a1776e001644790b5c1f8392a968dab",
+              "row_count": 1,
+              "generated_at": "2026-12-31T11:35:07.905659+08:00",
+              "demo": false,
+              "provenance": [
+                {
+                  "table": "cpw_app.rt_status"
+                },
+                {
+                  "table": "cpw_app.rt_window"
+                },
+                {
+                  "table": "cpw_app.rt_active_alert"
+                },
+                {
+                  "table": "cpw_app.ads_grid_15min"
+                }
+              ]
+            }
+          },
+          {
+            "request": "GET http://127.0.0.1:8320/api/v1/forecast/metrics?dt=2026-09-07",
+            "meta": {
+              "source": "mysql",
+              "source_mode": "historical_replay",
+              "status": "ok",
+              "model": "Swin-MoE v5",
+              "row_count": 1,
+              "generated_at": "2026-12-28T14:02:16.540445+00:00",
+              "served_at": "2026-12-31T03:35:08.129381+00:00",
+              "trace_id": "8bf23be6c5a84225b5e7b6b1fe44089c",
+              "provenance": [
+                {
+                  "table": "cpw_app.ads_forecast_metrics",
+                  "partition": "20260907"
+                }
+              ],
+              "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+              "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+              "dataset_id": "cpw-dws-82-e89ecdfc746a",
+              "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+              "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+              "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+              "model_version": "cpw-swin-v5",
+              "input_schema": "cpw-dws-inference-v1",
+              "placeholder": false,
+              "trained_at": "2026-12-28T07:06:46.640438+00:00",
+              "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+            }
+          }
+        ],
+        "sqls": [
+          "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500"
+        ],
+        "read_only": true,
+        "tables": [
+          "cpw_agent_ads.ads_kpi",
+          "cpw:street_15min",
+          "cpw_app.rt_status",
+          "cpw_app.rt_window",
+          "cpw_app.rt_active_alert",
+          "cpw_app.ads_grid_15min",
+          "cpw_app.ads_forecast_metrics"
+        ],
+        "query_ms": 2459,
+        "row_count": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+  "slots": {
+    "dt": "2026-09-07",
+    "statistics": false,
+    "explicit_dt": true,
+    "areas": [
+      "长宁区"
+    ],
+    "metric": "energy_kwh",
+    "slot": null,
+    "street": null,
+    "street_id": null,
+    "rank_street": false,
+    "top": 0,
+    "capped": false,
+    "ranking": false,
+    "grid": null,
+    "route": "history",
+    "threshold": null,
+    "week": false,
+    "date_range": null,
+    "intent": "aggregate",
+    "confirmed_city": false,
+    "_last_rows": [
+      {
+        "kWh": 236047.3999999999
+      }
+    ]
+  },
+  "last_intent": "aggregate",
+  "turns": [
+    {
+      "run_id": "run_464c156398da429985dc49a29155a623",
+      "question": "2026-09-07 全市日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_9cebd18ee0d34e519ce380ef7cec5f99",
+      "question": "其中杨浦区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_b75c97c5bfa542bc807ff55d4bc58f3d",
+      "question": "其中长海路街道呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_a6e97721f4f04bbfbbc843adb247847a",
+      "question": "换成浦东新区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_cb1ce0405af54d4ca49e470d82a2ca3c",
+      "question": "换成杨浦区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_2d1a525479064b1b8816e8088edda499",
+      "question": "换成徐汇区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_da13b963f0f54b92a2ad62040415c6e7",
+      "question": "换成闵行区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_8b50442ffa9147aeb16ceea31e0b2089",
+      "question": "换成普陀区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_88eac39734354698bf497f31daa019e2",
+      "question": "换成宝山区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_e3dc5aac39e041828d09907dd8b9b4e9",
+      "question": "换成静安区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_5f2d894627ec466dbb23ae4f0a79fb62",
+      "question": "换成虹口区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_dc8a07d8371b4fbf8a853f61a47c66f3",
+      "question": "换成长宁区呢,2026-09-07,日充电量",
+      "status": "ok",
+      "chart_type": "single"
+    },
+    {
+      "run_id": "run_9bdf4477fed641a5b7a000ab7f770ca9",
+      "question": "定位到地图",
+      "status": "clarify",
+      "chart_type": "table"
+    }
+  ],
+  "provenance": [
+    "cpw_app.ads_kpi",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_street_daily",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_district_supply",
+    "cpw_app.ads_district_supply"
+  ],
+  "context": {
+    "dt": "2026-09-07"
+  }
+}

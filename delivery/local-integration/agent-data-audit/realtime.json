@@ -1,0 +1,105 @@
+{
+  "schema_version": "chat.v1",
+  "run_id": "run_40e65ce3dcb64361b6257ceb866c843b",
+  "session_id": "s_70dde1918cee49ab810f2fa0eb3248f8",
+  "status": "ok",
+  "answer": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市充电负荷为 170,906 kW。",
+  "conclusion": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市充电负荷为 170,906 kW。",
+  "rows": [
+    {
+      "窗口负荷(kW)": 170906.0,
+      "离线负荷(kW)": 170906.0,
+      "差值(kW)": 0.0
+    }
+  ],
+  "chart_type": "table",
+  "link": {
+    "dt": "2026-09-07",
+    "slot": 73
+  },
+  "scope": {
+    "dt": "2026-09-07",
+    "district": "上海市",
+    "grid": null,
+    "slot": 73,
+    "street": null,
+    "street_id": null
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "ods_replay",
+    "placeholder": false,
+    "status": "stale",
+    "trace_id": "1fadf3dc5aa84d90a80101a13347d9d3",
+    "row_count": 1,
+    "generated_at": "2026-12-31T11:35:02.113259+08:00",
+    "demo": false,
+    "provenance": [
+      {
+        "table": "cpw_app.rt_status"
+      },
+      {
+        "table": "cpw_app.rt_window"
+      },
+      {
+        "table": "cpw_app.rt_active_alert"
+      },
+      {
+        "table": "cpw_app.ads_grid_15min"
+      }
+    ]
+  },
+  "source": "mysql",
+  "trace": {
+    "path": "规则 → realtime",
+    "requests": [
+      {
+        "request": "GET http://127.0.0.1:8320/api/v1/realtime/current",
+        "meta": {
+          "source": "mysql",
+          "source_mode": "ods_replay",
+          "placeholder": false,
+          "status": "stale",
+          "trace_id": "1fadf3dc5aa84d90a80101a13347d9d3",
+          "row_count": 1,
+          "generated_at": "2026-12-31T11:35:02.113259+08:00",
+          "demo": false,
+          "provenance": [
+            {
+              "table": "cpw_app.rt_status"
+            },
+            {
+              "table": "cpw_app.rt_window"
+            },
+            {
+              "table": "cpw_app.rt_active_alert"
+            },
+            {
+              "table": "cpw_app.ads_grid_15min"
+            }
+          ]
+        }
+      }
+    ],
+    "tables": [
+      "cpw_app.rt_status",
+      "cpw_app.rt_window",
+      "cpw_app.rt_active_alert",
+      "cpw_app.ads_grid_15min"
+    ],
+    "row_count": 1,
+    "query_ms": 249,
+    "intent": "time",
+    "metric": "charge_load",
+    "threshold": null,
+    "definition": "课程回放最后窗口，网侧均值和同窗口离线聚合对账"
+  },
+  "sql": null,
+  "insights": [
+    "同一窗口的离线负荷为 170,906 kW，与回放值一致。"
+  ],
+  "warnings": [
+    "课程回放已断流，仅显示最后保存的窗口。"
+  ],
+  "clarification": null
+}

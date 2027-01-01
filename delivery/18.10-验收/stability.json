@@ -1,0 +1,78 @@
+{
+  "start": "2026-12-31T23:06:28.084+08:00",
+  "end": "2026-12-31T23:36:28.676+08:00",
+  "seconds": 1800.594,
+  "poll_rounds": 901,
+  "responses": 1802,
+  "poll_errors": {},
+  "longest_poll_gap": 2.016,
+  "first_seq": 1144,
+  "last_seq": 1423,
+  "windows": 280,
+  "observed": {
+    "18572": 280,
+    "18672": 280
+  },
+  "interval_s": {
+    "min": 6.212,
+    "max": 7.013,
+    "mean": 6.433,
+    "p95": 6.535
+  },
+  "at_least_10s": 0,
+  "sequence_errors": 0,
+  "invalid_samples": 0,
+  "invalid_commits": 0,
+  "ack_uncertain": 0,
+  "different_poll_windows": 8,
+  "disagreement_same_window": 0,
+  "non_running": 0,
+  "nonzero_delta": 0,
+  "resources": 181,
+  "flink_states": {
+    "RUNNING": 181
+  },
+  "checkpoints_start": {
+    "completed": 77,
+    "failed": 0
+  },
+  "checkpoints_end": {
+    "completed": 197,
+    "failed": 0
+  },
+  "pending_records": {
+    "min": 0,
+    "max": 0,
+    "mean": 0.0,
+    "p95": 0
+  },
+  "consumer_lag_max": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "p95": 0.0
+  },
+  "cpu_pct": {
+    "min": 9.89,
+    "max": 45.08,
+    "mean": 21.05,
+    "p95": 31.23
+  },
+  "memory_pct": {
+    "min": 88,
+    "max": 90,
+    "mean": 89.182,
+    "p95": 90
+  },
+  "available_mib": {
+    "min": 3012,
+    "max": 3624,
+    "mean": 3339.11,
+    "p95": 3515
+  },
+  "min_free_gib": {
+    "C": 27.94,
+    "E": 1721.46
+  },
+  "meets_window_target": true
+}

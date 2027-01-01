@@ -1,0 +1,81 @@
+{
+  "time": "2027-01-01T20:07:58+08:00",
+  "current": {
+    "status": "running",
+    "slot": 71,
+    "seq": 2575,
+    "time": "2027-01-01T20:07:57.625+08:00",
+    "load": 196728.4,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    }
+  },
+  "audit": {
+    "official_queue": 0.95,
+    "revision": 2,
+    "items": [
+      {
+        "id": 2,
+        "at": "2027-01-01T12:07:35.359+00:00",
+        "operator": "联调验收",
+        "action": "confirm",
+        "revision": 2,
+        "previous": "unread",
+        "current": "read",
+        "model": "v5",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "day": "2026-09-07",
+        "origin": 72,
+        "target": 73,
+        "grid": "100_164",
+        "risk": "queue"
+      },
+      {
+        "id": 1,
+        "at": "2027-01-01T12:07:35.093+00:00",
+        "operator": "联调验收",
+        "action": "threshold",
+        "revision": 2,
+        "previous": "80%",
+        "current": "95%",
+        "model": null,
+        "release_id": null,
+        "day": null,
+        "origin": null,
+        "target": null,
+        "grid": null,
+        "risk": null
+      }
+    ],
+    "more": false
+  },
+  "original": {
+    "official_queue": 0.8,
+    "revision": 1,
+    "audit_digest": "be647fbf85d97f654ebdd9feff0fa53cb155d33a9ff547a60abcc31435600c69",
+    "v5": {
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "total": 934,
+      "confirmed": 0
+    },
+    "full82": {
+      "release": "full82-20260907-acbc10f102c153c4",
+      "total": 700,
+      "confirmed": 0
+    }
+  },
+  "orig_stream": {
+    "status": "running",
+    "slot": 69,
+    "seq": 4846,
+    "time": "2027-01-01T20:07:58.313+08:00",
+    "load": 174246.0,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    }
+  }
+}

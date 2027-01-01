@@ -1,0 +1,897 @@
+{
+  "status": "ok",
+  "meta": {
+    "source": "multi",
+    "source_mode": "multi_source",
+    "placeholder": false,
+    "status": "ok",
+    "read_only": true,
+    "provenance": [
+      {
+        "table": "cpw_agent_ads.ads_kpi",
+        "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+        "partition": "20260907"
+      },
+      {
+        "table": "cpw:street_15min",
+        "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+        "row_prefix": "06004|20260907|",
+        "limit": 96,
+        "transport": "hbase-rest"
+      },
+      {
+        "table": "cpw_app.rt_status"
+      },
+      {
+        "table": "cpw_app.rt_window"
+      },
+      {
+        "table": "cpw_app.rt_active_alert"
+      },
+      {
+        "table": "cpw_app.ads_grid_15min"
+      },
+      {
+        "table": "cpw_app.ads_forecast_metrics",
+        "partition": "20260907"
+      }
+    ],
+    "sources": [
+      {
+        "source": "hive",
+        "status": "ok",
+        "source_mode": "mysql_ads_snapshot"
+      },
+      {
+        "source": "hbase",
+        "status": "ok",
+        "source_mode": "mysql_ads_snapshot"
+      },
+      {
+        "source": "realtime",
+        "status": "stale",
+        "source_mode": "ods_replay"
+      },
+      {
+        "source": "forecast",
+        "status": "ok",
+        "source_mode": "historical_replay"
+      }
+    ]
+  },
+  "source": "multi",
+  "trace": {
+    "path": "deepseek-v4-flash → 受控数据源子智能体 → 口径核验",
+    "plan": {
+      "method": "deepseek-v4-flash",
+      "steps": [
+        {
+          "id": "s1",
+          "agent": "hive",
+          "tool": "read",
+          "depends_on": [],
+          "status": "completed"
+        },
+        {
+          "id": "s2",
+          "agent": "hbase",
+          "tool": "read",
+          "depends_on": [],
+          "status": "completed"
+        },
+        {
+          "id": "s3",
+          "agent": "realtime",
+          "tool": "read",
+          "depends_on": [],
+          "status": "completed"
+        },
+        {
+          "id": "s4",
+          "agent": "forecast",
+          "tool": "read",
+          "depends_on": [],
+          "status": "completed"
+        },
+        {
+          "id": "s5",
+          "agent": "answer",
+          "tool": "merge",
+          "depends_on": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "status": "completed"
+        }
+      ]
+    },
+    "events": [
+      {
+        "type": "plan.step.started",
+        "step_id": "s1",
+        "agent": "hive",
+        "tool": "read"
+      },
+      {
+        "type": "plan.step.completed",
+        "step_id": "s1",
+        "rows": 1
+      },
+      {
+        "type": "plan.step.started",
+        "step_id": "s2",
+        "agent": "hbase",
+        "tool": "read"
+      },
+      {
+        "type": "plan.step.completed",
+        "step_id": "s2",
+        "rows": 96
+      },
+      {
+        "type": "plan.step.started",
+        "step_id": "s3",
+        "agent": "realtime",
+        "tool": "read"
+      },
+      {
+        "type": "plan.step.completed",
+        "step_id": "s3",
+        "rows": 1
+      },
+      {
+        "type": "plan.step.started",
+        "step_id": "s4",
+        "agent": "forecast",
+        "tool": "read"
+      },
+      {
+        "type": "plan.step.completed",
+        "step_id": "s4",
+        "rows": 1
+      },
+      {
+        "type": "plan.step.started",
+        "step_id": "s5",
+        "agent": "answer",
+        "tool": "merge"
+      },
+      {
+        "type": "plan.step.completed",
+        "step_id": "s5",
+        "rows": 0
+      }
+    ],
+    "requests": [
+      {
+        "request": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+        "meta": {
+          "source": "hive",
+          "source_mode": "mysql_ads_snapshot",
+          "status": "ok",
+          "placeholder": false,
+          "trace_id": "c7fd43eff12241ef94cb875771191e8e",
+          "query_ms": 158,
+          "read_only": true,
+          "row_count": 1,
+          "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+          "provenance": [
+            {
+              "table": "cpw_agent_ads.ads_kpi",
+              "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+              "partition": "20260907"
+            }
+          ]
+        }
+      },
+      {
+        "request": "HBase REST bounded read",
+        "meta": {
+          "source": "hbase",
+          "source_mode": "mysql_ads_snapshot",
+          "status": "ok",
+          "placeholder": false,
+          "trace_id": "aeb7aaeea4994defb1937763d82c48b7",
+          "query_ms": 1390,
+          "read_only": true,
+          "row_count": 96,
+          "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+          "provenance": [
+            {
+              "table": "cpw:street_15min",
+              "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+              "row_prefix": "06004|20260907|",
+              "limit": 96,
+              "transport": "hbase-rest"
+            }
+          ]
+        }
+      },
+      {
+        "request": "GET http://127.0.0.1:8320/api/v1/realtime/current",
+        "meta": {
+          "source": "mysql",
+          "source_mode": "ods_replay",
+          "placeholder": false,
+          "status": "stale",
+          "trace_id": "6a1776e001644790b5c1f8392a968dab",
+          "row_count": 1,
+          "generated_at": "2026-12-31T11:35:07.905659+08:00",
+          "demo": false,
+          "provenance": [
+            {
+              "table": "cpw_app.rt_status"
+            },
+            {
+              "table": "cpw_app.rt_window"
+            },
+            {
+              "table": "cpw_app.rt_active_alert"
+            },
+            {
+              "table": "cpw_app.ads_grid_15min"
+            }
+          ]
+        }
+      },
+      {
+        "request": "GET http://127.0.0.1:8320/api/v1/forecast/metrics?dt=2026-09-07",
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_replay",
+          "status": "ok",
+          "model": "Swin-MoE v5",
+          "row_count": 1,
+          "generated_at": "2026-12-28T14:02:16.540445+00:00",
+          "served_at": "2026-12-31T03:35:08.129381+00:00",
+          "trace_id": "8bf23be6c5a84225b5e7b6b1fe44089c",
+          "provenance": [
+            {
+              "table": "cpw_app.ads_forecast_metrics",
+              "partition": "20260907"
+            }
+          ],
+          "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+          "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+          "dataset_id": "cpw-dws-82-e89ecdfc746a",
+          "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+          "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+          "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+          "model_version": "cpw-swin-v5",
+          "input_schema": "cpw-dws-inference-v1",
+          "placeholder": false,
+          "trained_at": "2026-12-28T07:06:46.640438+00:00",
+          "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+        }
+      }
+    ],
+    "sqls": [
+      "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500"
+    ],
+    "read_only": true,
+    "tables": [
+      "cpw_agent_ads.ads_kpi",
+      "cpw:street_15min",
+      "cpw_app.rt_status",
+      "cpw_app.rt_window",
+      "cpw_app.rt_active_alert",
+      "cpw_app.ads_grid_15min",
+      "cpw_app.ads_forecast_metrics"
+    ],
+    "query_ms": 2459,
+    "row_count": 4
+  },
+  "sql": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+  "sqls": [
+    "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500"
+  ],
+  "warnings": [
+    "Hive/HBase 为现有 ADS 导出的真实课程快照，未执行 ODS/DWD/DWS 全量重建。",
+    "课程实时回放已断流，仅展示最后保存的窗口。"
+  ],
+  "source_results": [
+    {
+      "source": "hive",
+      "rows": [
+        {
+          "kWh": 2465487.4500000007
+        }
+      ],
+      "chart_type": "single",
+      "answer": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+      "link": {
+        "dt": "2026-09-07",
+        "focus": "",
+        "slot": 0,
+        "metric": "energy_kwh"
+      },
+      "meta": {
+        "source": "hive",
+        "source_mode": "mysql_ads_snapshot",
+        "status": "ok",
+        "placeholder": false,
+        "trace_id": "c7fd43eff12241ef94cb875771191e8e",
+        "query_ms": 158,
+        "read_only": true,
+        "row_count": 1,
+        "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+        "provenance": [
+          {
+            "table": "cpw_agent_ads.ads_kpi",
+            "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+            "partition": "20260907"
+          }
+        ]
+      },
+      "insights": [],
+      "sql": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500"
+    },
+    {
+      "source": "hbase",
+      "rows": [
+        {
+          "slot": 1,
+          "kW": 788.3
+        },
+        {
+          "slot": 2,
+          "kW": 896
+        },
+        {
+          "slot": 3,
+          "kW": 823.4
+        },
+        {
+          "slot": 4,
+          "kW": 692.4
+        },
+        {
+          "slot": 5,
+          "kW": 750.6
+        },
+        {
+          "slot": 6,
+          "kW": 757.2
+        },
+        {
+          "slot": 7,
+          "kW": 754.2
+        },
+        {
+          "slot": 8,
+          "kW": 677.2
+        },
+        {
+          "slot": 9,
+          "kW": 777.7
+        },
+        {
+          "slot": 10,
+          "kW": 824.8
+        },
+        {
+          "slot": 11,
+          "kW": 802.1000000000001
+        },
+        {
+          "slot": 12,
+          "kW": 791.3000000000001
+        },
+        {
+          "slot": 13,
+          "kW": 896.8000000000001
+        },
+        {
+          "slot": 14,
+          "kW": 834.1999999999998
+        },
+        {
+          "slot": 15,
+          "kW": 759.8000000000002
+        },
+        {
+          "slot": 16,
+          "kW": 749
+        },
+        {
+          "slot": 17,
+          "kW": 762.7
+        },
+        {
+          "slot": 18,
+          "kW": 920.3999999999999
+        },
+        {
+          "slot": 19,
+          "kW": 703.8
+        },
+        {
+          "slot": 20,
+          "kW": 824.3
+        },
+        {
+          "slot": 21,
+          "kW": 921.4000000000002
+        },
+        {
+          "slot": 22,
+          "kW": 790.3
+        },
+        {
+          "slot": 23,
+          "kW": 1117.8
+        },
+        {
+          "slot": 24,
+          "kW": 1102
+        },
+        {
+          "slot": 25,
+          "kW": 3208.1000000000004
+        },
+        {
+          "slot": 26,
+          "kW": 3116.8
+        },
+        {
+          "slot": 27,
+          "kW": 3507.8
+        },
+        {
+          "slot": 28,
+          "kW": 3497.4999999999995
+        },
+        {
+          "slot": 29,
+          "kW": 5004.200000000001
+        },
+        {
+          "slot": 30,
+          "kW": 4920.799999999999
+        },
+        {
+          "slot": 31,
+          "kW": 4774.5
+        },
+        {
+          "slot": 32,
+          "kW": 5259.6
+        },
+        {
+          "slot": 33,
+          "kW": 5987.2
+        },
+        {
+          "slot": 34,
+          "kW": 5351.099999999999
+        },
+        {
+          "slot": 35,
+          "kW": 4871.1
+        },
+        {
+          "slot": 36,
+          "kW": 4892.2
+        },
+        {
+          "slot": 37,
+          "kW": 5238.1
+        },
+        {
+          "slot": 38,
+          "kW": 4795.599999999999
+        },
+        {
+          "slot": 39,
+          "kW": 4201.200000000001
+        },
+        {
+          "slot": 40,
+          "kW": 4351.5
+        },
+        {
+          "slot": 41,
+          "kW": 4356.7
+        },
+        {
+          "slot": 42,
+          "kW": 3275.7999999999993
+        },
+        {
+          "slot": 43,
+          "kW": 3420.3000000000006
+        },
+        {
+          "slot": 44,
+          "kW": 3072.2999999999997
+        },
+        {
+          "slot": 45,
+          "kW": 3131.8999999999996
+        },
+        {
+          "slot": 46,
+          "kW": 2414.7000000000003
+        },
+        {
+          "slot": 47,
+          "kW": 2246.1
+        },
+        {
+          "slot": 48,
+          "kW": 2351.4
+        },
+        {
+          "slot": 49,
+          "kW": 2541.6000000000004
+        },
+        {
+          "slot": 50,
+          "kW": 2297.7
+        },
+        {
+          "slot": 51,
+          "kW": 2095.4
+        },
+        {
+          "slot": 52,
+          "kW": 2310.9
+        },
+        {
+          "slot": 53,
+          "kW": 1833.9
+        },
+        {
+          "slot": 54,
+          "kW": 2433.1
+        },
+        {
+          "slot": 55,
+          "kW": 2265.2
+        },
+        {
+          "slot": 56,
+          "kW": 2503.5000000000005
+        },
+        {
+          "slot": 57,
+          "kW": 2568.3999999999996
+        },
+        {
+          "slot": 58,
+          "kW": 2295.5
+        },
+        {
+          "slot": 59,
+          "kW": 2995.9
+        },
+        {
+          "slot": 60,
+          "kW": 2361.3
+        },
+        {
+          "slot": 61,
+          "kW": 2967
+        },
+        {
+          "slot": 62,
+          "kW": 3260.2
+        },
+        {
+          "slot": 63,
+          "kW": 3351.1
+        },
+        {
+          "slot": 64,
+          "kW": 4043.5
+        },
+        {
+          "slot": 65,
+          "kW": 4084.7
+        },
+        {
+          "slot": 66,
+          "kW": 4905.4
+        },
+        {
+          "slot": 67,
+          "kW": 4978.700000000001
+        },
+        {
+          "slot": 68,
+          "kW": 5588.5
+        },
+        {
+          "slot": 69,
+          "kW": 5204.000000000001
+        },
+        {
+          "slot": 70,
+          "kW": 4691.599999999999
+        },
+        {
+          "slot": 71,
+          "kW": 5311.5
+        },
+        {
+          "slot": 72,
+          "kW": 4866.1
+        },
+        {
+          "slot": 73,
+          "kW": 4383.299999999999
+        },
+        {
+          "slot": 74,
+          "kW": 5427.299999999999
+        },
+        {
+          "slot": 75,
+          "kW": 4702.799999999999
+        },
+        {
+          "slot": 76,
+          "kW": 5003.5
+        },
+        {
+          "slot": 77,
+          "kW": 4742
+        },
+        {
+          "slot": 78,
+          "kW": 4119.8
+        },
+        {
+          "slot": 79,
+          "kW": 3926.2
+        },
+        {
+          "slot": 80,
+          "kW": 3380.3
+        },
+        {
+          "slot": 81,
+          "kW": 5017.599999999999
+        },
+        {
+          "slot": 82,
+          "kW": 4037.5
+        },
+        {
+          "slot": 83,
+          "kW": 3694.3999999999996
+        },
+        {
+          "slot": 84,
+          "kW": 3548.4999999999995
+        },
+        {
+          "slot": 85,
+          "kW": 4043.2000000000003
+        },
+        {
+          "slot": 86,
+          "kW": 3341.8999999999996
+        },
+        {
+          "slot": 87,
+          "kW": 3654.7
+        },
+        {
+          "slot": 88,
+          "kW": 3631.7000000000003
+        },
+        {
+          "slot": 89,
+          "kW": 3360.0999999999995
+        },
+        {
+          "slot": 90,
+          "kW": 3114.1000000000004
+        },
+        {
+          "slot": 91,
+          "kW": 2749.8
+        },
+        {
+          "slot": 92,
+          "kW": 2733.2
+        },
+        {
+          "slot": 93,
+          "kW": 1000.2
+        },
+        {
+          "slot": 94,
+          "kW": 806.5
+        },
+        {
+          "slot": 95,
+          "kW": 775.3
+        },
+        {
+          "slot": 96,
+          "kW": 855.3
+        }
+      ],
+      "chart_type": "line",
+      "answer": "HBase 2026-09-07 桃浦镇全天 96 个有效时段中，充电负荷峰值为 5,987.2 kW，出现在第33时段（08:00–08:15）。",
+      "link": {
+        "dt": "2026-09-07",
+        "focus": "普陀区",
+        "slot": 33,
+        "metric": "charge_load",
+        "street": "桃浦镇",
+        "street_id": "06004"
+      },
+      "meta": {
+        "source": "hbase",
+        "source_mode": "mysql_ads_snapshot",
+        "status": "ok",
+        "placeholder": false,
+        "trace_id": "aeb7aaeea4994defb1937763d82c48b7",
+        "query_ms": 1390,
+        "read_only": true,
+        "row_count": 96,
+        "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+        "provenance": [
+          {
+            "table": "cpw:street_15min",
+            "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+            "row_prefix": "06004|20260907|",
+            "limit": 96,
+            "transport": "hbase-rest"
+          }
+        ]
+      },
+      "insights": [
+        "有效时段中，第8时段（01:45–02:00）的负荷最低，为 677.2 kW。峰值比它高 5,310 kW。"
+      ],
+      "sql": null
+    },
+    {
+      "source": "realtime",
+      "rows": [
+        {
+          "窗口负荷(kW)": 170906.0,
+          "离线负荷(kW)": 170906.0,
+          "差值(kW)": 0.0
+        }
+      ],
+      "chart_type": "table",
+      "answer": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市充电负荷为 170,906 kW。",
+      "link": {
+        "dt": "2026-09-07",
+        "slot": 73
+      },
+      "meta": {
+        "source": "mysql",
+        "source_mode": "ods_replay",
+        "placeholder": false,
+        "status": "stale",
+        "trace_id": "6a1776e001644790b5c1f8392a968dab",
+        "row_count": 1,
+        "generated_at": "2026-12-31T11:35:07.905659+08:00",
+        "demo": false,
+        "provenance": [
+          {
+            "table": "cpw_app.rt_status"
+          },
+          {
+            "table": "cpw_app.rt_window"
+          },
+          {
+            "table": "cpw_app.rt_active_alert"
+          },
+          {
+            "table": "cpw_app.ads_grid_15min"
+          }
+        ]
+      },
+      "insights": [
+        "同一窗口的离线负荷为 170,906 kW，与回放值一致。"
+      ],
+      "sql": null
+    },
+    {
+      "source": "forecast",
+      "rows": [
+        {
+          "WAPE(%)": 39.90056620863196,
+          "MAE(kW)": 8.319816934560855,
+          "RMSE(kW)": 19.760244233096007
+        }
+      ],
+      "chart_type": "table",
+      "answer": "2026-09-07 上海市 v5 负荷预测的加权绝对百分比误差（WAPE）为 39.9006%，平均绝对误差（MAE）为 8.3198 kW，均方根误差（RMSE）为 19.7602 kW。",
+      "link": {
+        "dt": "2026-09-07",
+        "slot": 0
+      },
+      "meta": {
+        "source": "mysql",
+        "source_mode": "historical_replay",
+        "status": "ok",
+        "model": "Swin-MoE v5",
+        "row_count": 1,
+        "generated_at": "2026-12-28T14:02:16.540445+00:00",
+        "served_at": "2026-12-31T03:35:08.129381+00:00",
+        "trace_id": "8bf23be6c5a84225b5e7b6b1fe44089c",
+        "provenance": [
+          {
+            "table": "cpw_app.ads_forecast_metrics",
+            "partition": "20260907"
+          }
+        ],
+        "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "dataset_id": "cpw-dws-82-e89ecdfc746a",
+        "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+        "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+        "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+        "model_version": "cpw-swin-v5",
+        "input_schema": "cpw-dws-inference-v1",
+        "placeholder": false,
+        "trained_at": "2026-12-28T07:06:46.640438+00:00",
+        "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+      },
+      "insights": [
+        "评估使用全市全天 451,070 个可评分样本。"
+      ],
+      "sql": null
+    }
+  ],
+  "insights": [
+    "有效时段中，第8时段（01:45–02:00）的负荷最低，为 677.2 kW。峰值比它高 5,310 kW。",
+    "同一窗口的离线负荷为 170,906 kW，与回放值一致。",
+    "评估使用全市全天 451,070 个可评分样本。"
+  ],
+  "answer": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。HBase 2026-09-07 桃浦镇全天 96 个有效时段中，充电负荷峰值为 5,987.2 kW，出现在第33时段（08:00–08:15）。回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市充电负荷为 170,906 kW。2026-09-07 上海市 v5 负荷预测的加权绝对百分比误差（WAPE）为 39.9006%，平均绝对误差（MAE）为 8.3198 kW，均方根误差（RMSE）为 19.7602 kW。",
+  "conclusion": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。HBase 2026-09-07 桃浦镇全天 96 个有效时段中，充电负荷峰值为 5,987.2 kW，出现在第33时段（08:00–08:15）。回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市充电负荷为 170,906 kW。2026-09-07 上海市 v5 负荷预测的加权绝对百分比误差（WAPE）为 39.9006%，平均绝对误差（MAE）为 8.3198 kW，均方根误差（RMSE）为 19.7602 kW。",
+  "rows": [
+    {
+      "来源": "hive",
+      "结论": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+      "行数": 1,
+      "状态": "ok"
+    },
+    {
+      "来源": "hbase",
+      "结论": "HBase 2026-09-07 桃浦镇全天 96 个有效时段中，充电负荷峰值为 5,987.2 kW，出现在第33时段（08:00–08:15）。",
+      "行数": 96,
+      "状态": "ok"
+    },
+    {
+      "来源": "realtime",
+      "结论": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市充电负荷为 170,906 kW。",
+      "行数": 1,
+      "状态": "stale"
+    },
+    {
+      "来源": "forecast",
+      "结论": "2026-09-07 上海市 v5 负荷预测的加权绝对百分比误差（WAPE）为 39.9006%，平均绝对误差（MAE）为 8.3198 kW，均方根误差（RMSE）为 19.7602 kW。",
+      "行数": 1,
+      "状态": "ok"
+    }
+  ],
+  "chart_type": "table",
+  "link": {
+    "dt": "2026-09-07",
+    "focus": "",
+    "slot": 0,
+    "metric": "energy_kwh"
+  },
+  "scope": {
+    "dt": "2026-09-07",
+    "district": "上海市",
+    "street": null,
+    "street_id": null,
+    "grid": null,
+    "slot": 0
+  },
+  "schema_version": "chat.v1",
+  "run_id": "run_f642dc9430a94bf383a317677477a331",
+  "session_id": "s_26d58f3ec3d541d4992ccec82b23e789"
+}

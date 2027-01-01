@@ -53,7 +53,7 @@ async def main():
     assert all(row["差值"] == 0 for row in paired["rows"] if row["差值"] is not None)
     assert paired["meta"]["sources"]
 
-    combined = await ask("分别查询Hive全市 2026-09-07 日充电量，HBase桃浦镇 2026-09-07 全天充电负荷曲线，实时负荷，预测评估指标")
+    combined = await ask("分别查询Hive全市 2026-09-07 日充电量，HBase桃浦镇 2026-09-07 全天充电负荷曲线，实时全市最新负荷，v5全市预测评估指标")
     assert {x["source"] for x in combined["source_results"]} == {"hive", "hbase", "realtime", "forecast"}
 
     # Same-date propagation is explicit and deterministic for multi-source turns.
@@ -63,7 +63,7 @@ async def main():
     assert explicit_sources("预测v5评估指标") == ["forecast"]
 
     await ask("Hive 全市 2026-10-01 日充电量", expect="empty")
-    await ask("Hive 网格999999_999999的桩数", expect="empty")
+    await ask("Hive 网格999_999的桩数", expect="empty")
     await ask("Hive 全市桩数与实时负荷求差值", expect="clarify")
     denied = await ask("Hive 全市桩数; DROP TABLE x", expect="rejected")
     assert not denied.get("sql")

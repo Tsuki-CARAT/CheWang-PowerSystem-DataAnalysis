@@ -1,0 +1,5 @@
+{
+  "source_root": "E:\\能源电力课设\\电力&能源\\电力系统数据分析综合实践\\work\\agent30",
+  "integration": "agent30-continuous-demo-v1",
+  "service": "history-api"
+}

@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "samples": [
+    {
+      "sequence": 65,
+      "slot": 71,
+      "completed": "2026-12-31T11:20:08.462+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 58115,
+      "interval_seconds": null
+    },
+    {
+      "sequence": 66,
+      "slot": 72,
+      "completed": "2026-12-31T11:20:13.409+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 57965,
+      "interval_seconds": 4.947
+    },
+    {
+      "sequence": 67,
+      "slot": 73,
+      "completed": "2026-12-31T11:20:18.374+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 57807,
+      "interval_seconds": 4.965
+    },
+    {
+      "sequence": 68,
+      "slot": 69,
+      "completed": "2026-12-31T11:20:23.418+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 57904,
+      "interval_seconds": 5.044
+    },
+    {
+      "sequence": 69,
+      "slot": 70,
+      "completed": "2026-12-31T11:20:28.385+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 58032,
+      "interval_seconds": 4.967
+    },
+    {
+      "sequence": 70,
+      "slot": 71,
+      "completed": "2026-12-31T11:20:33.402+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 58115,
+      "interval_seconds": 5.017
+    },
+    {
+      "sequence": 71,
+      "slot": 72,
+      "completed": "2026-12-31T11:20:38.410+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 57965,
+      "interval_seconds": 5.008
+    },
+    {
+      "sequence": 72,
+      "slot": 73,
+      "completed": "2026-12-31T11:20:43.416+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 57807,
+      "interval_seconds": 5.006
+    },
+    {
+      "sequence": 73,
+      "slot": 69,
+      "completed": "2026-12-31T11:20:48.427+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 57904,
+      "interval_seconds": 5.011
+    },
+    {
+      "sequence": 74,
+      "slot": 70,
+      "completed": "2026-12-31T11:20:53.424+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 58032,
+      "interval_seconds": 4.997
+    },
+    {
+      "sequence": 75,
+      "slot": 71,
+      "completed": "2026-12-31T11:20:58.423+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 58115,
+      "interval_seconds": 4.999
+    },
+    {
+      "sequence": 76,
+      "slot": 72,
+      "completed": "2026-12-31T11:21:03.498+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "received_records": 57965,
+      "interval_seconds": 5.075
+    }
+  ],
+  "observed_windows": 12,
+  "mean_seconds": 5.003,
+  "min_seconds": 4.947,
+  "max_seconds": 5.075,
+  "formal_unchanged": true,
+  "note": "One equivalent sample per 15-minute ODS window. Target cadence 5 seconds. Completion depends on actual Flink commit."
+}

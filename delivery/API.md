@@ -1,6 +1,14 @@
 # 接口实测与 82 通道对照
 
-以下 20 次 GET 对应 19 个查询端点。示例保留对象字段，数组只显示第一项，确认人字段已移除。响应中的总数按实际请求返回。实时状态随回放变化。完整参数范围以 [网关 OpenAPI](../preparation/model/forecast_gateway_openapi.json) 为准。
+先读[交付指南第 6 节](FINAL-DELIVERY.md)了解每组接口用途。正式 8197 的网关为 8320，问数使用 8319。8198 的实时、实时规则和告警走 8322 演示库，预测及问数保留正式来源。
+
+| 服务 | 运行中查看 | 本地存档 |
+| --- | --- | --- |
+| 正式统一网关 | [8320/docs](http://127.0.0.1:8320/docs) | [网关 OpenAPI](requirements-audit/openapi-8320.json) |
+| 问数 | [8319/docs](http://127.0.0.1:8319/docs) | [Agent OpenAPI](requirements-audit/openapi-8319.json) |
+| 模型推理 | [8014/docs](http://127.0.0.1:8014/docs) | [模型 OpenAPI](requirements-audit/openapi-8014.json) |
+
+下文 20 次 GET 是早期实测样例，覆盖 19 个查询端点，数组仅展示第一项。历史响应原样保留。以当前服务的 OpenAPI 和实际响应为准。第 18.2 步没有更改接口结构。
 
 ## 本机阶段 5 Agent 增量
 
@@ -8,11 +16,11 @@
 
 Hive 只接受登记的六张 `cpw_agent_ads` 表、单日分区和最多 500 行。HBase 只接受登记 RowKey 格式和单街道 96 行 Scanner。Hive/HBase 对账仅对同日、同地域、同指标、同时段的精确键计算差值，缺测状态单独返回。两者使用同一 MySQL ADS 教学快照，不能据此宣称独立上游验证。
 
-阶段 5 验收命令为 `preparation/agent/.venv/Scripts/python.exe -B -X utf8 preparation/agent/check_stage05.py`。本机 Docker 内存保持 10GB，Kafka/Flink 未启动，实时回放可能为 stale。服务不会在 API 响应中返回密钥。
+阶段 5 验收命令为 `preparation/agent/.venv/Scripts/python.exe -B -X utf8 preparation/agent/check_stage05.py`，会生成验收记录。阶段 5 当时尚未启动流处理。后续已接入 Kafka/Flink。
 
 阶段 6 前端会读取联合响应中的 `source_results`。每个元素分别渲染 `source`、`rows`、`chart_type`、`answer`、`link` 和 `meta.provenance`。查询过程读取 `trace.plan`、`trace.events`、`trace.requests` 与 `trace.sqls`。来源卡片的定位按钮把对应 `link` 交给大屏 URL 状态恢复，不会自行发起第二套数据查询。浏览器验收命令为 `cd preparation/dashboard/web; npm run test:chat-stage6`。
 
-阶段 7 已验收 Kafka/Flink真实课程ODS有限回放。2026-09-07 slot71和slot72均完成5,000网格逐项对账，见 [阶段 7 运行记录](../preparation/agent/STAGE-07.md)。当前 `GET /api/v1/realtime/current` 返回最新slot72真实结果。回放结束后 `meta.status=stale` 属于有限数据的真实状态，API不会伪造新的窗口。
+[阶段 7 记录](../preparation/agent/STAGE-07.md)覆盖 slot71 和 slot72。其后补齐 slot73。查看[正式窗口响应](requirements-audit/get-realtime_official.json)和[循环响应](requirements-audit/get-realtime_demo.json)可比较 `meta.source_mode`、`data.slot`、`data.last_update`、`data.delta`。最新快照为 2026-09-07 18:00–18:15、170,906 kW。回放结束后超过 8 秒无新数据会返回 `stale`。
 
 ## GET /health
 
@@ -527,6 +535,8 @@ Invoke-RestMethod 'http://127.0.0.1:8320/api/v1/supply-demand/gaps?dt=2026-09-07
 ~~~
 
 ## GET /realtime/current
+
+> 以下为旧窗口样例。要读当前正式或演示窗口，分别通过 8197、8198 访问相同路径。演示另有 `data.demo.ingest` 消费进度。网关健康接口返回的写能力以[近期响应](requirements-audit/get-health.json)为准，P3 的调规则与确认告警都会写库。
 
 ~~~powershell
 Invoke-RestMethod 'http://127.0.0.1:8320/api/v1/realtime/current' | ConvertTo-Json -Depth 10

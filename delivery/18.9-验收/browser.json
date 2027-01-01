@@ -1,0 +1,667 @@
+{
+  "frames": [
+    {
+      "seq": 443,
+      "ms": 431,
+      "label": "窗口　17:30:00 – 17:45:00\n最后更新　19:52:26\n循环轮次　91 · 原始 slot 71",
+      "summary": "窗口　17:30:00 – 17:45:00\n最后更新　19:52:26\n循环轮次　91 · 原始 slot 71\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 72\n实际消费 5,216,850 / 5,216,850 条 · 100%\n完成序号 443 · 进度来自消费者计数\n充电负荷\n196,728 kW\n在线桩\n45,782 根\n充电车辆\n16,221 辆\n告警\n1,096 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n196,728.4\n196,728.4\n0\n车辆总数 / 辆\n395,467\n395,467\n0\n充电车辆 / 辆\n16,221\n16,221\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口"
+    },
+    {
+      "seq": 444,
+      "ms": 1157,
+      "label": "窗口　17:45:00 – 18:00:00\n最后更新　19:52:27\n循环轮次　91 · 原始 slot 72",
+      "summary": "窗口　17:45:00 – 18:00:00\n最后更新　19:52:27\n循环轮次　91 · 原始 slot 72\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 73\n实际消费 346,842 / 5,202,630 条 · 6.7%\n完成序号 444 · 进度来自消费者计数\n充电负荷\n204,551 kW\n在线桩\n45,716 根\n充电车辆\n17,030 辆\n告警\n1,123 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n204,550.6\n204,550.6\n0\n车辆总数 / 辆\n412,834\n412,834\n0\n充电车辆 / 辆\n17,030\n17,030\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口告警"
+    },
+    {
+      "seq": 445,
+      "ms": 7156,
+      "label": "窗口　18:00:00 – 18:15:00\n最后更新　19:52:33\n循环轮次　91 · 原始 slot 73",
+      "summary": "窗口　18:00:00 – 18:15:00\n最后更新　19:52:33\n循环轮次　91 · 原始 slot 73\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 69\n实际消费 0 / 5,211,360 条 · 0%\n完成序号 445 · 进度来自消费者计数\n充电负荷\n170,906 kW\n在线桩\n45,652 根\n充电车辆\n13,862 辆\n告警\n911 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n170,906.0\n170,906.0\n0\n车辆总数 / 辆\n333,959\n333,959\n0\n充电车辆 / 辆\n13,862\n13,862\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口告警\n911 条\nR-M"
+    },
+    {
+      "seq": 446,
+      "ms": 14159,
+      "label": "窗口　17:00:00 – 17:15:00\n最后更新　19:52:40\n循环轮次　92 · 原始 slot 69",
+      "summary": "窗口　17:00:00 – 17:15:00\n最后更新　19:52:40\n循环轮次　92 · 原始 slot 69\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 70\n实际消费 348,192 / 5,222,880 条 · 6.7%\n完成序号 446 · 进度来自消费者计数\n充电负荷\n174,246 kW\n在线桩\n45,481 根\n充电车辆\n14,495 辆\n告警\n995 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n174,246.0\n174,246.0\n0\n车辆总数 / 辆\n362,296\n362,296\n0\n充电车辆 / 辆\n14,495\n14,495\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口告警\n9"
+    },
+    {
+      "seq": 447,
+      "ms": 21177,
+      "label": "窗口　17:15:00 – 17:30:00\n最后更新　19:52:47\n循环轮次　92 · 原始 slot 70",
+      "summary": "窗口　17:15:00 – 17:30:00\n最后更新　19:52:47\n循环轮次　92 · 原始 slot 70\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 71\n实际消费 755,495 / 5,230,350 条 · 14.4%\n完成序号 447 · 进度来自消费者计数\n充电负荷\n194,712 kW\n在线桩\n45,564 根\n充电车辆\n15,792 辆\n告警\n1,044 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n194,712.4\n194,712.4\n0\n车辆总数 / 辆\n386,919\n386,919\n0\n充电车辆 / 辆\n15,792\n15,792\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口告"
+    },
+    {
+      "seq": 448,
+      "ms": 27152,
+      "label": "窗口　17:30:00 – 17:45:00\n最后更新　19:52:53\n循环轮次　92 · 原始 slot 71",
+      "summary": "窗口　17:30:00 – 17:45:00\n最后更新　19:52:53\n循环轮次　92 · 原始 slot 71\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 72\n实际消费 347,790 / 5,216,850 条 · 6.7%\n完成序号 448 · 进度来自消费者计数\n充电负荷\n196,728 kW\n在线桩\n45,782 根\n充电车辆\n16,221 辆\n告警\n1,096 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n196,728.4\n196,728.4\n0\n车辆总数 / 辆\n395,467\n395,467\n0\n充电车辆 / 辆\n16,221\n16,221\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口告警"
+    },
+    {
+      "seq": 449,
+      "ms": 33167,
+      "label": "窗口　17:45:00 – 18:00:00\n最后更新　19:52:59\n循环轮次　92 · 原始 slot 72",
+      "summary": "窗口　17:45:00 – 18:00:00\n最后更新　19:52:59\n循环轮次　92 · 原始 slot 72\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 73\n实际消费 48,912 / 5,202,630 条 · 0.9%\n完成序号 449 · 进度来自消费者计数\n充电负荷\n204,551 kW\n在线桩\n45,716 根\n充电车辆\n17,030 辆\n告警\n1,123 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n204,550.6\n204,550.6\n0\n车辆总数 / 辆\n412,834\n412,834\n0\n充电车辆 / 辆\n17,030\n17,030\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口告警\n"
+    },
+    {
+      "seq": 450,
+      "ms": 40157,
+      "label": "窗口　18:00:00 – 18:15:00\n最后更新　19:53:06\n循环轮次　92 · 原始 slot 73",
+      "summary": "窗口　18:00:00 – 18:15:00\n最后更新　19:53:06\n循环轮次　92 · 原始 slot 73\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 69\n实际消费 410,296 / 5,211,360 条 · 7.9%\n完成序号 450 · 进度来自消费者计数\n充电负荷\n170,906 kW\n在线桩\n45,652 根\n充电车辆\n13,862 辆\n告警\n911 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n170,906.0\n170,906.0\n0\n车辆总数 / 辆\n333,959\n333,959\n0\n充电车辆 / 辆\n13,862\n13,862\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口告警\n9"
+    }
+  ],
+  "intervals": [
+    5999,
+    7003,
+    7018,
+    5975,
+    6015,
+    6990
+  ],
+  "events": [
+    {
+      "ms": 1004,
+      "seq": 443,
+      "slot": 71,
+      "kw": 196728.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 1936,
+      "seq": 444,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 2907,
+      "seq": 444,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 3927,
+      "seq": 444,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 4927,
+      "seq": 444,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 5923,
+      "seq": 444,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 6935,
+      "seq": 444,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 7932,
+      "seq": 445,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 8921,
+      "seq": 445,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 9943,
+      "seq": 445,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 10932,
+      "seq": 445,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 11925,
+      "seq": 445,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 12911,
+      "seq": 445,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 13910,
+      "seq": 445,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 14934,
+      "seq": 446,
+      "slot": 69,
+      "kw": 174246,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 15925,
+      "seq": 446,
+      "slot": 69,
+      "kw": 174246,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 16937,
+      "seq": 446,
+      "slot": 69,
+      "kw": 174246,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 17924,
+      "seq": 446,
+      "slot": 69,
+      "kw": 174246,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 18922,
+      "seq": 446,
+      "slot": 69,
+      "kw": 174246,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 19963,
+      "seq": 446,
+      "slot": 69,
+      "kw": 174246,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 20916,
+      "seq": 446,
+      "slot": 69,
+      "kw": 174246,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 21951,
+      "seq": 447,
+      "slot": 70,
+      "kw": 194712.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 22917,
+      "seq": 447,
+      "slot": 70,
+      "kw": 194712.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 23909,
+      "seq": 447,
+      "slot": 70,
+      "kw": 194712.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 24919,
+      "seq": 447,
+      "slot": 70,
+      "kw": 194712.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 25923,
+      "seq": 447,
+      "slot": 70,
+      "kw": 194712.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 26911,
+      "seq": 447,
+      "slot": 70,
+      "kw": 194712.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 27926,
+      "seq": 448,
+      "slot": 71,
+      "kw": 196728.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 28914,
+      "seq": 448,
+      "slot": 71,
+      "kw": 196728.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 29925,
+      "seq": 448,
+      "slot": 71,
+      "kw": 196728.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 30904,
+      "seq": 448,
+      "slot": 71,
+      "kw": 196728.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 31943,
+      "seq": 448,
+      "slot": 71,
+      "kw": 196728.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 32935,
+      "seq": 448,
+      "slot": 71,
+      "kw": 196728.4,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 33946,
+      "seq": 449,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 34910,
+      "seq": 449,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 35931,
+      "seq": 449,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 36910,
+      "seq": 449,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 37919,
+      "seq": 449,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 38916,
+      "seq": 449,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 39921,
+      "seq": 449,
+      "slot": 72,
+      "kw": 204550.6,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 40933,
+      "seq": 450,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    },
+    {
+      "ms": 42053,
+      "seq": 450,
+      "slot": 73,
+      "kw": 170906,
+      "delta": {
+        "charge_load": 0,
+        "veh": 0,
+        "chg_veh": 0
+      },
+      "state": "running"
+    }
+  ],
+  "polls": [
+    932,
+    971,
+    1020,
+    1000,
+    996,
+    1012,
+    997,
+    989,
+    1022,
+    989,
+    993,
+    986,
+    999,
+    1024,
+    991,
+    1012,
+    987,
+    998,
+    1041,
+    953,
+    1035,
+    966,
+    992,
+    1010,
+    1004,
+    988,
+    1015,
+    988,
+    1011,
+    979,
+    1039,
+    992,
+    1011,
+    964,
+    1021,
+    979,
+    1009,
+    997,
+    1005,
+    1012
+  ],
+  "map": [
+    {
+      "ms": 1182,
+      "slot": 71,
+      "rows": 5000,
+      "kw": 196728.4,
+      "missing": 889
+    },
+    {
+      "ms": 2003,
+      "slot": 72,
+      "rows": 5000,
+      "kw": 204550.6,
+      "missing": 880
+    },
+    {
+      "ms": 7990,
+      "slot": 73,
+      "rows": 5000,
+      "kw": 170906,
+      "missing": 866
+    },
+    {
+      "ms": 14988,
+      "slot": 69,
+      "rows": 5000,
+      "kw": 174246,
+      "missing": 892
+    },
+    {
+      "ms": 22018,
+      "slot": 70,
+      "rows": 5000,
+      "kw": 194712.4,
+      "missing": 871
+    },
+    {
+      "ms": 28003,
+      "slot": 71,
+      "rows": 5000,
+      "kw": 196728.4,
+      "missing": 889
+    },
+    {
+      "ms": 34016,
+      "slot": 72,
+      "rows": 5000,
+      "kw": 204550.6,
+      "missing": 880
+    },
+    {
+      "ms": 41007,
+      "slot": 73,
+      "rows": 5000,
+      "kw": 170906,
+      "missing": 866
+    }
+  ],
+  "errors": []
+}

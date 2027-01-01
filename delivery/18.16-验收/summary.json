@@ -1,0 +1,30 @@
+{
+  "scope": "read-only status checks and isolated browser fault simulation",
+  "written_to_database": false,
+  "kafka_stopped": false,
+  "flink_stopped": false,
+  "formal_service_restarted": false,
+  "deepseek_called": false,
+  "current_api_gets": {
+    "18772_health_runtime_overview_current_forecast_release": "all HTTP 200",
+    "8197_health_current": "HTTP 200",
+    "18772_heatmap_repeated": {"requests": 6, "http_200": 6, "response_bytes_each": 630701}
+  },
+  "runtime": {
+    "formal_8197": {"status": "stale", "slot": 73, "source_mode": "ods_replay"},
+    "isolated_18772": {"status": "running", "source_mode": "continuous_demo", "database": "cpw_s5lab"}
+  },
+  "active_flink_jobs": {
+    "18081": ["CPW-P3-15min", "CPW-DEMO-15min"],
+    "18781": ["CPW-S5LAB-15min"]
+  },
+  "offline_tests": {"joint_verifier": {"passed": 5, "failed": 0}, "startup_defense": {"passed": 12, "failed": 0}},
+  "browser_fault_simulations": [
+    {"case": "forecast API synthetic 503", "result": "visible unavailable message, restored to V5 24.42 kW", "backend_reached": false},
+    {"case": "realtime current synthetic 503", "result": "visible interface offline, restored to running", "backend_reached": false},
+    {"case": "Agent POST synthetic 503", "result": "visible retry message", "backend_reached": false}
+  ],
+  "page_errors": 0,
+  "heatmap_404": {"previous_occurrences": 1, "reproduced_this_pass": false, "root_cause": "unknown"},
+  "not_tested": ["real Kafka outage and recovery", "formal producer restart", "Docker cold boot", "DeepSeek online failure", "current-version soak test beyond existing 30-minute evidence"]
+}

@@ -75,3 +75,76 @@ test("clockwise perimeter maps all 96 bins into the correct slot", () => {
   }
   assert.equal(ringHit(505, 516, 1000, 1000, a), undefined);
 });
+
+import { readFileSync } from "node:fs";
+import { checkOutlook, pointLabel, pointReason } from "../src/outlook.js";
+
+const examples = JSON.parse(
+  readFileSync(
+    new URL(
+      "../../../../implementation/history-api/evidence/outlook-examples-17.8.json",
+      import.meta.url,
+    ),
+    "utf8",
+  ).replace(/^\uFEFF/, ""),
+);
+function sample(id) {
+  const { data, meta } = structuredClone(examples[id]);
+  return { ...data, meta };
+}
+const params = (model = "v5", slot = 72) => ({
+  model,
+  slot,
+  dt: "2026-09-07",
+  mode: "official",
+  queue: 0.8,
+});
+test("all saved outlook responses match their date, model, thresholds and four target slots", () => {
+  for (const id of Object.keys(examples)) {
+    const [model, grid, slot] = id.split("-");
+    assert.equal(
+      checkOutlook(sample(id), grid, params(model, +slot)),
+      true,
+      id,
+    );
+  }
+});
+test("a different grid, version, origin, source or trial cannot replace current outlook", () => {
+  const data = sample("v5-100_119-72");
+  assert.ok(!checkOutlook(data, "103_132", params()));
+  for (const change of [
+    { release_id: "old" },
+    { slot: 73 },
+    { model: "full82" },
+    { mode: "trial", queue: 0.95 },
+  ])
+    assert.ok(!checkOutlook(data, "100_119", { ...params(), ...change }));
+  data.meta.placeholder = true;
+  assert.ok(!checkOutlook(data, "100_119", params()));
+});
+test("partial charging counts and missing load must remain explicit", () => {
+  const { points } = sample("full82-100_134-72");
+  assert.equal(pointLabel(points[0]), "缺失");
+  assert.match(pointReason(points[0]), /负荷输入缺测/);
+  assert.match(pointReason(points[0]), /4\/6/);
+  assert.equal(pointLabel(points[2]), "排队");
+  assert.match(pointReason(points[2]), /排队阈值/);
+  assert.equal(
+    forecastLevel({ pred_veh: 3, pile_cnt: 10, pred_kw: null }, 0.9, 0.8),
+    "missing",
+  );
+});
+test("day-end windows never show zero as a next-day prediction", () => {
+  const { points } = sample("v5-100_119-95");
+  assert.equal(points[0].slot, 96);
+  assert.ok(
+    points
+      .slice(1)
+      .every((p) => pointReason(p) === "超出回放日" && p.pred_kw === null),
+  );
+});
+test("double alarms report both reasons and are labelled together", () => {
+  const p = { overload: true, queue: true, status: "ok", level: "overload" };
+  assert.equal(pointLabel(p), "过载及排队");
+  assert.match(pointReason(p), /容量阈值.*排队阈值/);
+});

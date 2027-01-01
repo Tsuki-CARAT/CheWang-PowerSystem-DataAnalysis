@@ -1,0 +1,89 @@
+{
+  "checked": "2026-12-31T18:57:29+08:00",
+  "browser": "trial, save, confirm, reload, unread filter, model switch, audit",
+  "v5": {
+    "default": 934,
+    "saved": 571,
+    "after_restart": 571,
+    "confirmed": 1
+  },
+  "full82": {
+    "default": 700,
+    "saved": 402,
+    "after_restart": 402,
+    "confirmed": 0
+  },
+  "events": [
+    {
+      "id": 8,
+      "at": "2026-12-31T10:58:02.457+00:00",
+      "operator": "验收",
+      "action": "threshold",
+      "revision": 5,
+      "previous": "95%",
+      "current": "80%",
+      "model": null,
+      "release_id": null,
+      "day": null,
+      "origin": null,
+      "target": null,
+      "grid": null,
+      "risk": null
+    },
+    {
+      "id": 7,
+      "at": "2026-12-31T10:58:02.374+00:00",
+      "operator": "联调验收",
+      "action": "reopen",
+      "revision": 4,
+      "previous": "read",
+      "current": "unread",
+      "model": "v5",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "day": "2026-09-07",
+      "origin": 72,
+      "target": 73,
+      "grid": "100_164",
+      "risk": "queue"
+    },
+    {
+      "id": 6,
+      "at": "2026-12-31T10:57:46.370+00:00",
+      "operator": "联调验收",
+      "action": "confirm",
+      "revision": 4,
+      "previous": "unread",
+      "current": "read",
+      "model": "v5",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "day": "2026-09-07",
+      "origin": 72,
+      "target": 73,
+      "grid": "100_164",
+      "risk": "queue"
+    },
+    {
+      "id": 5,
+      "at": "2026-12-31T10:57:46.049+00:00",
+      "operator": "联调验收",
+      "action": "threshold",
+      "revision": 4,
+      "previous": "80%",
+      "current": "95%",
+      "model": null,
+      "release_id": null,
+      "day": null,
+      "origin": null,
+      "target": null,
+      "grid": null,
+      "risk": null
+    }
+  ],
+  "validation": "stale writes, invalid values, mismatched release, non-alert and foreign origin rejected",
+  "restored": 0.8,
+  "parallel_save": [
+    200,
+    409
+  ],
+  "full82_confirmation": "confirmed, isolated from v5, reopened"
+}

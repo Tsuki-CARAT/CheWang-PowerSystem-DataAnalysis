@@ -1,0 +1,320 @@
+{
+  "classifier": {
+    "model": "deepseek-v4-flash",
+    "success": true,
+    "metric": "energy_kwh",
+    "http_status": 200,
+    "total_tokens_this_request_only": 132
+  },
+  "multi-summary": {
+    "status": "ok",
+    "method": "deepseek-v4-flash",
+    "n": 3,
+    "elapsed_ms": 4156,
+    "question": "分别查询MySQL全市2026-09-07日充电量，Hive全市2026-09-07日充电量，HBase桃浦镇2026-09-07全天充电负荷曲线。",
+    "history_kwh": 2465487.45,
+    "hive_kwh": 2465487.45,
+    "hbase_points": 96,
+    "hbase_peak_kw": 5987.2,
+    "hbase_peak_slot": 33
+  },
+  "ui-multi": {
+    "time": "2026-12-31T10:38:47.597Z",
+    "q": "分别查询MySQL全市2026-09-07日充电量，Hive全市2026-09-07日充电量，HBase桃浦镇2026-09-07全天充电负荷曲线。",
+    "method": "deepseek-v4-flash",
+    "parts": [
+      {
+        "source": "hive",
+        "rows": 1,
+        "energy": 2465487.4500000007
+      },
+      {
+        "source": "hbase",
+        "rows": 96,
+        "peak": {
+          "slot": 33,
+          "kW": 5987.2
+        }
+      },
+      {
+        "source": "history",
+        "rows": 1,
+        "energy": 2465487.4500000007
+      }
+    ]
+  },
+  "history": [
+    {
+      "q": "2026-09-07 全市日充电量是多少？",
+      "answer_kwh": 2465487.4500000007,
+      "source": [
+        "cpw_app.ads_kpi"
+      ]
+    },
+    {
+      "q": "那9月6日呢？",
+      "result": "clarify",
+      "answer": "要在什么范围内查询？"
+    },
+    {
+      "q": "2026-09-06 全市日充电量是多少？",
+      "answer_kwh": 2089761.4500000002,
+      "source": [
+        "cpw_app.ads_kpi"
+      ]
+    },
+    {
+      "source": "Hive",
+      "points": 96,
+      "peak": {
+        "slot": 33,
+        "kW": 5987.2
+      }
+    },
+    {
+      "source": "HBase",
+      "points": 96,
+      "peak": {
+        "slot": 33,
+        "kW": 5987.2
+      }
+    }
+  ],
+  "realtime": [
+    {
+      "checked": "2026-12-31T18:39:20+08:00",
+      "sequence_no": 177,
+      "slot": 71,
+      "window_start": "2026-09-07T17:30:00.000+08:00",
+      "window_updated_at": "2026-12-31T18:39:18.636+08:00",
+      "source": "cpw_speed90.rt_window",
+      "answer_kw": 196728.4,
+      "dashboard_kw": 196728.4,
+      "offline_kw": 196728.4,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    {
+      "checked": "2026-12-31T18:39:26+08:00",
+      "sequence_no": 178,
+      "slot": 72,
+      "window_start": "2026-09-07T17:45:00.000+08:00",
+      "window_updated_at": "2026-12-31T18:39:25.100+08:00",
+      "source": "cpw_speed90.rt_window",
+      "answer_kw": 204550.6,
+      "dashboard_kw": 204550.6,
+      "offline_kw": 204550.6,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    {
+      "checked": "2026-12-31T18:39:32+08:00",
+      "sequence_no": 179,
+      "slot": 73,
+      "window_start": "2026-09-07T18:00:00.000+08:00",
+      "window_updated_at": "2026-12-31T18:39:31.651+08:00",
+      "source": "cpw_speed90.rt_window",
+      "answer_kw": 170906.0,
+      "dashboard_kw": 170906.0,
+      "offline_kw": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    }
+  ],
+  "models": [
+    {
+      "model": "v5",
+      "version": "cpw-swin-v5",
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "checked": "2026-12-31T18:39:49+08:00",
+      "slot73_kW": 24.424406051635742,
+      "metrics": {
+        "WAPE(%)": 39.90056620863196,
+        "MAE(kW)": 8.319816934560855,
+        "RMSE(kW)": 19.760244233096007
+      },
+      "score_count": 451070,
+      "default_80": 934,
+      "trial_95": 571,
+      "after_trial": 934
+    },
+    {
+      "model": "full82",
+      "version": "cpw-swin-full82-v1",
+      "release": "full82-20260907-acbc10f102c153c4",
+      "checked": "2026-12-31T18:39:51+08:00",
+      "slot73_kW": 22.642240524291992,
+      "metrics": {
+        "WAPE(%)": 39.88988571177208,
+        "MAE(kW)": 8.30462836754818,
+        "RMSE(kW)": 19.77942801393397
+      },
+      "score_count": 436371,
+      "default_80": 700,
+      "trial_95": 402,
+      "after_trial": 700,
+      "100_134": "empty"
+    },
+    {
+      "model": "v5",
+      "version": "cpw-swin-v5",
+      "release": "cpw-dws-v5-20260907-63dc369943ed",
+      "checked": "2026-12-31T18:39:53+08:00",
+      "slot73_kW": 24.424406051635742
+    }
+  ],
+  "ui-switch": {
+    "checks": [
+      {
+        "model": "v5",
+        "version": "cpw-swin-v5",
+        "release": "cpw-dws-v5-20260907-63dc369943ed",
+        "grid": "100_119",
+        "slot": 73,
+        "kW": 24.424406051635742
+      },
+      {
+        "model": "full82",
+        "version": "cpw-swin-full82-v1",
+        "release": "full82-20260907-acbc10f102c153c4",
+        "grid": "100_119",
+        "slot": 73,
+        "kW": 22.642240524291992
+      },
+      {
+        "model": "v5",
+        "version": "cpw-swin-v5",
+        "release": "cpw-dws-v5-20260907-63dc369943ed",
+        "grid": "100_119",
+        "slot": 73,
+        "kW": 24.424406051635742
+      }
+    ],
+    "errors": 0
+  },
+  "offline": {
+    "checked": "2026-12-31T18:40:37+08:00",
+    "local_verify": true,
+    "path": "规则 → 受控数据源子智能体 → 口径核验",
+    "method": "规则",
+    "same_counts_energy_peak": true
+  },
+  "local-sql": {
+    "checked": "2026-12-31T18:41:41+08:00",
+    "external_model": false,
+    "question": "2026-09-07 全市全天充电负荷的最大值、最小值和均值",
+    "path": "规则 → 参数化 SQL → MySQL",
+    "row": {
+      "最大值(kW)": 204550.60000000006,
+      "最小值(kW)": 22687.299999999996,
+      "有效时段均值(kW)": 102728.64375000005,
+      "有效时段数": 96
+    },
+    "tables": [
+      "cpw_app.ads_region_series"
+    ],
+    "read_only": true,
+    "matched_points": 96
+  },
+  "edge": [
+    {
+      "q": "2026-09-07 正式模型 v5，网格 100_119，slot72 未来四个时段预测充电车辆数是多少？",
+      "model": "v5",
+      "status": "ok",
+      "answer": "2026-09-07 网格 100_119，正式 v5，以第72时段（17:45–18:00）为输入。过载阈值为额定容量的 90%，排队阈值为桩数的 80%。第73时段（18:00–18:15） 正常，负荷 24.42 ≤ 1,314.9 kW，充电车数 1.77 ≤ 7.2 辆。第74时段（18:15–18:30） 正常，负荷 18.69 ≤ 1,314.9 kW，充电车数 1.28 ≤ 7.2 辆。第75时段（18:30–18:45） 正常，负荷 18.05 ≤ 1,314.9 kW，充电车数 1.19 ≤ 7.2 辆。第76时段（18:45–19:00） 正常，负荷 23.56 ≤ 1,314.9 kW，充电车数 1.61 ≤ 7.2 辆。",
+      "row_count": 4
+    },
+    {
+      "q": "网格 103_132 同一时段为什么预警？",
+      "model": "v5",
+      "status": "ok",
+      "answer": "2026-09-07 网格 103_132，正式 v5，以第72时段（17:45–18:00）为输入。过载阈值为额定容量的 90%，排队阈值为桩数的 80%。第73时段（18:00–18:15） 过载，负荷 90.75 > 81.9 kW，充电车数 6.13 ≤ 10.4 辆。第74时段（18:15–18:30） 过载，负荷 141.38 > 81.9 kW，充电车数 8.37 ≤ 10.4 辆。第75时段（18:30–18:45） 过载，负荷 132.33 > 81.9 kW，充电车数 7.93 ≤ 10.4 辆。第76时段（18:45–19:00） 过载，负荷 166.09 > 81.9 kW，充电车数 9.79 ≤ 10.4 辆。",
+      "row_count": 4
+    },
+    {
+      "q": "2026-09-07 网格 100_132，slot72 的下一时段会排队吗？把阈值改为 95% 试算呢？",
+      "model": "v5",
+      "status": "ok",
+      "answer": "2026-09-07 网格 100_132，正式 v5，以第72时段（17:45–18:00）为输入。排队阈值由 80% 试算至 95%，未保存。过载阈值为额定容量的 90%，排队阈值为桩数的 95%。第73时段（18:00–18:15） 正式 排队 → 试算 正常，负荷 120.22 ≤ 3,317.4 kW，充电车数 11.99 ≤ 12.35 辆。",
+      "row_count": 1
+    },
+    {
+      "q": "全市最新实时告警前5条",
+      "model": "v5",
+      "status": "ok",
+      "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:15–17:30，上海全市共有 1044 条告警，本次列出 5 条。",
+      "row_count": 5
+    },
+    {
+      "q": "2026-09-07 网格100_119 slot96下一时段预测负荷",
+      "model": "v5",
+      "status": "empty",
+      "answer": "所有预测目标均超出当日回放范围，没有次日预测。",
+      "row_count": 0
+    },
+    {
+      "q": "2026-09-07 v5 网格100_119 slot72下一时段预测负荷",
+      "model": "full82",
+      "status": "unsupported",
+      "answer": "当前大屏选择实验 full82，请在预测页切换后再查询其他模型。",
+      "row_count": 0
+    }
+  ],
+  "regression": {
+    "files": [
+      "test_sql_guard.py",
+      "test_outlook_query.py",
+      "test_source_policy.py",
+      "test_source_version.py"
+    ],
+    "local_verify": true,
+    "result": "58 passed, 41 subtests passed in 13.30s"
+  },
+  "integrity": {
+    "checked": "2026-12-31T18:42:41+08:00",
+    "backup_files": 50,
+    "changed": [],
+    "env_ignored": true,
+    "env_tracked": false,
+    "sql_ready": true,
+    "deepseek_configured": true,
+    "gateway": {
+      "8197": {
+        "status": "stale",
+        "source_mode": "ods_replay",
+        "slot": 73,
+        "charge_load": 170906.0,
+        "sequence_no": null
+      },
+      "18472": {
+        "status": "running",
+        "source_mode": "continuous_demo",
+        "slot": 72,
+        "charge_load": 204550.6,
+        "sequence_no": 2668
+      },
+      "18572": {
+        "status": "running",
+        "source_mode": "continuous_demo",
+        "slot": 72,
+        "charge_load": 204550.6,
+        "sequence_no": 208
+      }
+    }
+  },
+  "scope": {
+    "checked": "2026-12-31T18:43:07+08:00",
+    "entry": "http://127.0.0.1:18572/chat",
+    "branch": "local/final-integration",
+    "online_sql": "自动审批拒绝外发 SQL 片段及字段字典，未执行线上 SQL 生成。仅验证本地模板与分时曲线。"
+  }
+}

@@ -232,7 +232,7 @@ const examples = [
   {
     type: "三源联合",
     question:
-      "9月7日找实时 slot73 负载率最高的3格。分别查同格同段历史和 v5 预测，按预测减实测列偏差，指出绝对偏差最大的格。",
+      "9月7日找实时 slot73 负载率最高的3格。分别查同格同段历史和预测，按预测减实测列偏差，指出绝对偏差最大的格。",
   },
   {
     type: "条件分支",
@@ -306,7 +306,7 @@ const sourceName = (name) =>
     hbase: "HBase",
     history: "MySQL 历史",
     realtime: "实时回放",
-    forecast: "v5 预测",
+    forecast: "模型预测",
   })[name] || name || "数据源";
 const sourceState = (item) => {
   const status = item?.meta?.status || "ok";
@@ -336,6 +336,7 @@ const pendingClarification = computed(() => {
   if (
     !t ||
     t.pending ||
+    (t.trace?.forecast_model && t.trace.forecast_model !== p.context.forecast_model) ||
     t.status !== "clarify" ||
     t.clarificationState !== "pending"
   )
@@ -526,6 +527,8 @@ async function ask(text, displayText = text) {
       {},
       { question: backendQuestion, message: backendQuestion, stream: false, context },
     );
+    if(res.status==="ok" && context.forecast_model && res.trace?.forecast_model!==context.forecast_model)
+      throw Error("Agent 版本未同步，请检查服务");
     Object.assign(item, res, {
       q,
       request: backendQuestion,
@@ -593,6 +596,7 @@ onMounted(() => {
       <button class="back" @click="emit('back')"><ArrowLeft />返回大屏</button>
       <div class="chatBrand">上海<span>市车桩网</span><i></i>智能问数</div>
       <span class="spacer"></span>
+      <small class="chatDate chat-model" title="跟随预测预警页的选择，已完成的历史回答保留原模型">新问题 · {{p.context.forecast_model==='full82'?'实验 full82':'正式 v5'}}</small>
       <small class="chatDate"
         ><CalendarDays />{{ scope.date_range?.join(" 至 ") || scope.dates?.join("、") || scope.dt || "日期待确认" }}
         <span>{{ scope.grid || scope.street || scope.district || "范围待确认" }}</span></small
@@ -892,6 +896,7 @@ onMounted(() => {
                   </div>
                 </div>
               </div>
+              <small v-if="t.trace?.model_version" class="answer-origin">预测来源 · {{ t.trace.model_version }} · {{ t.trace.release_id }}</small>
               <AnswerTable
                 v-if="t === selected && t.rows?.length && !t.pending"
                 :turn="t"

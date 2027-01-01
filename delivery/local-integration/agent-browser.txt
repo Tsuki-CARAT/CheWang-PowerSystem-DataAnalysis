@@ -1,0 +1,5 @@
+
+> test:chat-stage6
+> node tests/chat-stage6.mjs
+
+PASS stage-6 multi-source cards, events, provenance and locate link

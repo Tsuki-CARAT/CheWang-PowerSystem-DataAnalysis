@@ -1,0 +1,97 @@
+{
+  "agents": [
+    "history",
+    "realtime",
+    "forecast",
+    "hive",
+    "hbase"
+  ],
+  "unavailable": [],
+  "source_root": "E:\\能源电力课设\\电力&能源\\电力系统数据分析综合实践\\work\\agent30",
+  "deepseek_configured": true,
+  "model": "deepseek-v4-flash",
+  "gateway": "cpw-readonly",
+  "history": "mysql-select",
+  "sql_ready": true,
+  "planner": "deepseek-validated",
+  "plan_steps": 6,
+  "event_stream": "sse",
+  "cluster": {
+    "configured": true,
+    "hive": {
+      "ready": true,
+      "data_ready": true,
+      "business": {
+        "ready": true,
+        "database": "cpw_agent_ads",
+        "tables": [
+          "ads_district_supply",
+          "ads_grid_heatmap",
+          "ads_kpi",
+          "ads_region_series",
+          "ads_street_daily",
+          "ads_street_series"
+        ],
+        "transport": "hiveserver2-thrift",
+        "storage": "hdfs-orc",
+        "origin": "cpw_app TLS read-only ADS snapshot"
+      },
+      "endpoint": {
+        "name": "hive_server2",
+        "container": "cpw-hiveserver2",
+        "host": "127.0.0.1",
+        "port": 11000,
+        "container_status": "Up 2 days (healthy)",
+        "container_running": true,
+        "tcp_reachable": true
+      }
+    },
+    "hbase": {
+      "ready": true,
+      "endpoints": [
+        {
+          "name": "hbase_master",
+          "container": "cpw-hmaster",
+          "host": "127.0.0.1",
+          "port": 16010,
+          "container_status": "Up 2 days (healthy)",
+          "container_running": true,
+          "tcp_reachable": true
+        },
+        {
+          "name": "hbase_region",
+          "container": "cpw-region",
+          "host": "127.0.0.1",
+          "port": 16030,
+          "container_status": "Up 2 days (healthy)",
+          "container_running": true,
+          "tcp_reachable": true
+        },
+        {
+          "name": "hbase_rest",
+          "container": "cpw-hbase-rest",
+          "host": "127.0.0.1",
+          "port": 18080,
+          "container_status": "Up 2 hours (healthy)",
+          "container_running": true,
+          "tcp_reachable": true
+        }
+      ]
+    },
+    "containers_seen": 23,
+    "note": "镜像存在不等于容器运行，ready 只在容器状态和端口均通过时为 true"
+  },
+  "sources": {
+    "hive": "HiveServer2 / HDFS ORC ADS快照",
+    "hbase": "REST RowKey / 有界街道曲线",
+    "realtime": "8320 课程ODS回放 / 保留stale",
+    "forecast": "8320 正式v5预测归档"
+  },
+  "limits": {
+    "top": 20,
+    "timeout_seconds": 9,
+    "sql_seconds": 8,
+    "sql_rows": 500,
+    "sql_concurrency": 2
+  }
+}

@@ -1,0 +1,5815 @@
+{
+  "checked_at": "2026-12-31T12:14:40.883787+08:00",
+  "scope": "Isolated in-process Agent with LLM disabled, real read-only adapters, running Agent unchanged",
+  "results": [
+    {
+      "case": "task-example-1",
+      "question": "上海市总共有多少根充电桩",
+      "session_id": "s_1a53146b41a84db18d02408e3084bdcf",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_8f7ba8f06a8b415688cda756afdf968e",
+        "session_id": "s_1a53146b41a84db18d02408e3084bdcf",
+        "status": "ok",
+        "answer": "上海市共有 56,708 根充电桩。",
+        "conclusion": "上海市共有 56,708 根充电桩。",
+        "rows": [
+          {
+            "桩数": 56708
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": null,
+          "focus": "",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "056c8e98c5bc46eabbd6101a24e9885d",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_kpi",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 47
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_kpi",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "056c8e98c5bc46eabbd6101a24e9885d",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_kpi",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 47
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_kpi"
+          ],
+          "row_count": 1,
+          "query_ms": 55,
+          "sql_template": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = :dt LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 47,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "insights": [
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "task-example-2",
+      "question": "有桩的网格有多少个",
+      "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_17d4c51f5f25415a91c00d6ac8a6acb5",
+        "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-2-clarify-1",
+      "question": "全市",
+      "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_99e73c172dc8404fbf9a2a17ba325c12",
+        "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-2-clarify-2",
+      "question": "2026-09-07",
+      "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_f6ae00b84f0f48608425ddfa29333c14",
+        "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-2-clarify-3",
+      "question": "全市",
+      "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_ac992bcd46c34605bc5ae4b6311b170a",
+        "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-2-clarify-4",
+      "question": "2026-09-07",
+      "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_2af5d5772c8d46e6a2c49014cc839309",
+        "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-2-clarify-5",
+      "question": "全市",
+      "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e996914a484f433ab4fe21d622148845",
+        "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-2-clarify-6",
+      "question": "2026-09-07",
+      "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_a33d3d9db8ef4d5c9f506300d2f2501a",
+        "session_id": "s_833408caf6624e4c9e134935edbfc8c7",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-3",
+      "question": "充电桩数量最多的 5 个区",
+      "session_id": "s_d2e34a804bf3427786e1aca7547428b9",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e3a4ae51dcb84b249377f2fef3d2bbfc",
+        "session_id": "s_d2e34a804bf3427786e1aca7547428b9",
+        "status": "ok",
+        "answer": "上海市充电桩最多的 5 个区依次是浦东新区（17,754 根）、杨浦区（4,939 根）、徐汇区（4,257 根）、闵行区（4,220 根）、普陀区（3,491 根）。",
+        "conclusion": "上海市充电桩最多的 5 个区依次是浦东新区（17,754 根）、杨浦区（4,939 根）、徐汇区（4,257 根）、闵行区（4,220 根）、普陀区（3,491 根）。",
+        "rows": [
+          {
+            "xzq_name": "浦东新区",
+            "桩数": 17754
+          },
+          {
+            "xzq_name": "杨浦区",
+            "桩数": 4939
+          },
+          {
+            "xzq_name": "徐汇区",
+            "桩数": 4257
+          },
+          {
+            "xzq_name": "闵行区",
+            "桩数": 4220
+          },
+          {
+            "xzq_name": "普陀区",
+            "桩数": 3491
+          }
+        ],
+        "chart_type": "bar_horizontal",
+        "link": {
+          "dt": null,
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "cd6ca04bf95e49a9ac73fe3e0fd399b2",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 5,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 31
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "cd6ca04bf95e49a9ac73fe3e0fd399b2",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 5,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 31
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 5,
+          "query_ms": 39,
+          "sql_template": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = :dt AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 31,
+          "read_only": true,
+          "intent": "rank",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT 5",
+        "insights": [
+          "浦东新区的充电桩数量比第二名杨浦区多 12,815 根。",
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "task-example-4",
+      "question": "日充电量最高的 10 个街道",
+      "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_8e833b85d65a4db0ab38d39a1db841fb",
+        "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+        "status": "clarify",
+        "answer": "要查哪一天的日充电量？",
+        "conclusion": "要查哪一天的日充电量？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的日充电量？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。还需指定全市或具体地区，可以一起填写。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-4-clarify-1",
+      "question": "2026-09-07",
+      "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_f2852ccb291f46749076cb2147f9da3a",
+        "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-4-clarify-2",
+      "question": "全市",
+      "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_1a34ee4a481f40fe9b24eece9b259bd7",
+        "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-4-clarify-3",
+      "question": "2026-09-07",
+      "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_63212f827d0346a9a299b1a5003f35f3",
+        "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-4-clarify-4",
+      "question": "全市",
+      "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_b668d5def62a497387f20598dbe598b2",
+        "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-4-clarify-5",
+      "question": "2026-09-07",
+      "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_f0d3d199443942579632a1b4933082a5",
+        "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-4-clarify-6",
+      "question": "全市",
+      "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_3f10589c8807481182ca4f9f2a3d7161",
+        "session_id": "s_9f4370c63e3c4608aae279ea302f3059",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-5",
+      "question": "杨浦区的平均负载率是多少",
+      "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_91504e3769a44254a7f913c81dc3479e",
+        "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+        "status": "clarify",
+        "answer": "要查哪一天的平均负载率？",
+        "conclusion": "要查哪一天的平均负载率？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的平均负载率？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。已识别到充电桩数量属于共用设备档案，无需日期。所选日期仅用于杨浦区负载率查询。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-5-clarify-1",
+      "question": "2026-09-07",
+      "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_c67398bfdd8641b890cca6d25d1b5c9e",
+        "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-5-clarify-2",
+      "question": "全市",
+      "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_f0e5cfa36de54da0a1abe2d0bf654196",
+        "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-5-clarify-3",
+      "question": "2026-09-07",
+      "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_33605a34f15e4d3eae67e4368614b312",
+        "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-5-clarify-4",
+      "question": "全市",
+      "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_77b5a6b9f49d43da9f6bb828e29e2d17",
+        "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-5-clarify-5",
+      "question": "2026-09-07",
+      "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_32699f3c913c4dd58b6c3e571259ebb5",
+        "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-5-clarify-6",
+      "question": "全市",
+      "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_56f8936b7f24439daeaf91b41b13ac29",
+        "session_id": "s_b6c9f223415c41da8d0d31d727962fac",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-6",
+      "question": "负载率超过 1% 的网格有几个",
+      "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_375e29dd6f4444a08efd1afce79a006e",
+        "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+        "status": "clarify",
+        "answer": "要查哪一天的平均负载率？",
+        "conclusion": "要查哪一天的平均负载率？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的平均负载率？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。还需指定全市或具体地区，可以一起填写。已识别到充电桩数量属于共用设备档案，无需日期。所选日期仅用于杨浦区负载率查询。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-6-clarify-1",
+      "question": "2026-09-07",
+      "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_aec4a2c7c243470ca3e733adcbb11a7f",
+        "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-6-clarify-2",
+      "question": "全市",
+      "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_d8a1d694623d48ffac952a2a357f6c73",
+        "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-6-clarify-3",
+      "question": "2026-09-07",
+      "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_c5fd4551985f4867bfb8022a5c95a01a",
+        "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-6-clarify-4",
+      "question": "全市",
+      "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_817a63f9174844e7ac41df4ee9baedac",
+        "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-6-clarify-5",
+      "question": "2026-09-07",
+      "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_9c65eb13469c449f8b54852a7b68adf3",
+        "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-6-clarify-6",
+      "question": "全市",
+      "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_b46a95cee67d4c56880c87bd63f5cc2b",
+        "session_id": "s_eed8fb6b3a8f4d608a13a40d79d3d24a",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-7",
+      "question": "18 点的全市充电负荷是多少",
+      "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_748650266cfb4cf295b50643445c022b",
+        "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "已保留 18点。历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-7-clarify-1",
+      "question": "2026-09-07",
+      "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_276c2f2099484e538efddf8c579f0e77",
+        "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-7-clarify-2",
+      "question": "全市",
+      "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e0c9092521c34df591ce3b3c8909c7f9",
+        "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-7-clarify-3",
+      "question": "2026-09-07",
+      "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_cde94fd28f2e49f9b331fbe7ceea737f",
+        "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-7-clarify-4",
+      "question": "全市",
+      "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_cdf6037f953e4e2780607f52c4de4474",
+        "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-7-clarify-5",
+      "question": "2026-09-07",
+      "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_87b35102ef494fe4b3e44d773c77c47c",
+        "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-7-clarify-6",
+      "question": "全市",
+      "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_57308879cc45458092bd3df0d14a4f0e",
+        "session_id": "s_c20ecd0186da4267ad4ce55aab7d8053",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-8",
+      "question": "哪一天的电量最高",
+      "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_a2b203bcdb014931b41a3ef7a61a60ab",
+        "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+        "status": "clarify",
+        "answer": "要比较哪几天的日数据？",
+        "conclusion": "要比较哪几天的日数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要比较哪几天的日数据？",
+          "detail": "请提供起止日期，或选择课程全部七天。 课程日期为 2026-09-01 至 2026-09-07，包含起止两天。",
+          "missing": [
+            "date_range"
+          ],
+          "hint": "例如 9月1日到9月5日",
+          "options": [
+            {
+              "label": "课程7天",
+              "value": "课程7天"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-8-clarify-1",
+      "question": "课程7天",
+      "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_3aead7ab9a69445da5067c08fb10f895",
+        "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+        "status": "clarify",
+        "answer": "要比较哪个地区的每日数据？",
+        "conclusion": "要比较哪个地区的每日数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null,
+          "date_range": [
+            "2026-09-01",
+            "2026-09-07"
+          ]
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要比较哪个地区的每日数据？",
+          "detail": "已选 2026-09-01 至 2026-09-07。请选择全市或一个区，也可以填写街镇全名或网格编号。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-8-clarify-2",
+      "question": "全市",
+      "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_07802d663b4a444886b09dd06e271e95",
+        "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-8-clarify-3",
+      "question": "2026-09-07",
+      "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_a48e76b36a1c4a409e847bafac1ab95d",
+        "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-8-clarify-4",
+      "question": "全市",
+      "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_7b6dad9157e54a84b64e96a706ca2fcc",
+        "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-8-clarify-5",
+      "question": "2026-09-07",
+      "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_3fe50763c6424ddfb7a14e52dba7804e",
+        "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "conclusion": "要在什么范围内查询？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要在什么范围内查询？",
+          "detail": "已选 2026-09-07。可选上海全市或指定行政区。",
+          "missing": [
+            "location"
+          ],
+          "hint": "例如 杨浦区",
+          "options": [
+            {
+              "label": "全市",
+              "value": "全市"
+            },
+            {
+              "label": "嘉定区",
+              "value": "嘉定区"
+            },
+            {
+              "label": "奉贤区",
+              "value": "奉贤区"
+            },
+            {
+              "label": "宝山区",
+              "value": "宝山区"
+            },
+            {
+              "label": "崇明区",
+              "value": "崇明区"
+            },
+            {
+              "label": "徐汇区",
+              "value": "徐汇区"
+            },
+            {
+              "label": "普陀区",
+              "value": "普陀区"
+            },
+            {
+              "label": "杨浦区",
+              "value": "杨浦区"
+            },
+            {
+              "label": "松江区",
+              "value": "松江区"
+            },
+            {
+              "label": "浦东新区",
+              "value": "浦东新区"
+            },
+            {
+              "label": "虹口区",
+              "value": "虹口区"
+            },
+            {
+              "label": "金山区",
+              "value": "金山区"
+            },
+            {
+              "label": "长宁区",
+              "value": "长宁区"
+            },
+            {
+              "label": "闵行区",
+              "value": "闵行区"
+            },
+            {
+              "label": "青浦区",
+              "value": "青浦区"
+            },
+            {
+              "label": "静安区",
+              "value": "静安区"
+            },
+            {
+              "label": "黄浦区",
+              "value": "黄浦区"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-8-clarify-6",
+      "question": "全市",
+      "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e5ac48e15d514af1ab80381323a1cae9",
+        "session_id": "s_ffc6e53e9261405aa3d65c5d3713957a",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "task-example-9",
+      "question": "浦东新区和杨浦区的桩数对比",
+      "session_id": "s_8a514fef8efc4b17a7bb751908364671",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_bdd648c5ceef4580bfb2b50c8886bcc0",
+        "session_id": "s_8a514fef8efc4b17a7bb751908364671",
+        "status": "ok",
+        "answer": "浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。",
+        "conclusion": "浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。",
+        "rows": [
+          {
+            "xzq_name": "浦东新区",
+            "桩数": 17754
+          },
+          {
+            "xzq_name": "杨浦区",
+            "桩数": 4939
+          }
+        ],
+        "chart_type": "table",
+        "link": {
+          "dt": null,
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "scope": {
+          "dt": null,
+          "district": "浦东新区、杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "0db454d621124faabfc5ee0ee2551b2a",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 2,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 15
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "0db454d621124faabfc5ee0ee2551b2a",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 2,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 15
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 2,
+          "query_ms": 15,
+          "sql_template": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name IN (:area_a, :area_b) AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 15,
+          "read_only": true,
+          "intent": "compare",
+          "metric": "pile_count",
+          "threshold": null,
+          "definition": "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        },
+        "sql": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name IN ('浦东新区', '杨浦区') AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT 2",
+        "insights": [
+          "各日共用同一份设备档案，统计正常、故障、检修和离线的全部登记桩。日期只决定读取哪天的汇总表，无法据此判断当天新增或退役了多少根桩。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-1",
+      "question": "2026-09-07 全市日充电量",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_464c156398da429985dc49a29155a623",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+        "conclusion": "2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+        "rows": [
+          {
+            "kWh": 2465487.4500000007
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "上海市",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "061881fd6cc242379eecddf00e2554a1",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_kpi",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 0
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_kpi",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "061881fd6cc242379eecddf00e2554a1",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_kpi",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 0
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_kpi"
+          ],
+          "row_count": 1,
+          "query_ms": 14,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_kpi WHERE dt = :dt LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 0,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-2",
+      "question": "其中杨浦区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_9cebd18ee0d34e519ce380ef7cec5f99",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "conclusion": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "rows": [
+          {
+            "kWh": 392410.67500000016
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "8ebb6affd2d84d379617279c70b1d0fc",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 0
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "8ebb6affd2d84d379617279c70b1d0fc",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 0
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 15,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 0,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '杨浦区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-3",
+      "question": "其中长海路街道呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_b75c97c5bfa542bc807ff55d4bc58f3d",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 长海路街道的日充电量为 70,058.35 kWh。",
+        "conclusion": "2026-09-07 长海路街道的日充电量为 70,058.35 kWh。",
+        "rows": [
+          {
+            "kWh": 70058.34999999999
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "energy_kwh",
+          "street": "长海路街道"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": "长海路街道",
+          "street_id": "07011"
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "54ba6022c1f845779e50f737791b7b7f",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_street_daily",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 0
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_street_daily",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "54ba6022c1f845779e50f737791b7b7f",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_street_daily",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 0
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_street_daily"
+          ],
+          "row_count": 1,
+          "query_ms": 14,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_street_daily WHERE dt = :dt AND xzq_name = :xzq_name AND jd_name = :jd_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 0,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_street_daily WHERE dt = '20260907' AND xzq_name = '杨浦区' AND jd_name = '长海路街道' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-4",
+      "question": "换成浦东新区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_a6e97721f4f04bbfbbc843adb247847a",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 浦东新区的日充电量为 366,101.825 kWh。",
+        "conclusion": "2026-09-07 浦东新区的日充电量为 366,101.825 kWh。",
+        "rows": [
+          {
+            "kWh": 366101.8249999997
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "浦东新区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "17a9291b16804d4eb228ed8ac140ee70",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 0
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "17a9291b16804d4eb228ed8ac140ee70",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 0
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 13,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 0,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '浦东新区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-5",
+      "question": "换成杨浦区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_cb1ce0405af54d4ca49e470d82a2ca3c",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "conclusion": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "rows": [
+          {
+            "kWh": 392410.67500000016
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "杨浦区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "c2858188ddf641389c5cd41325f9aba7",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 15
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "c2858188ddf641389c5cd41325f9aba7",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 15
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 14,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 15,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '杨浦区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-6",
+      "question": "换成徐汇区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_2d1a525479064b1b8816e8088edda499",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 徐汇区的日充电量为 344,831.50 kWh。",
+        "conclusion": "2026-09-07 徐汇区的日充电量为 344,831.50 kWh。",
+        "rows": [
+          {
+            "kWh": 344831.4999999999
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "徐汇区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "徐汇区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "1ca307a094e34ce2b64e5f000bc04774",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 16
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "1ca307a094e34ce2b64e5f000bc04774",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 16
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 14,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 16,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '徐汇区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-7",
+      "question": "换成闵行区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_da13b963f0f54b92a2ad62040415c6e7",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 闵行区的日充电量为 96,376.65 kWh。",
+        "conclusion": "2026-09-07 闵行区的日充电量为 96,376.65 kWh。",
+        "rows": [
+          {
+            "kWh": 96376.65000000007
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "闵行区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "闵行区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "37b81a398e1c4ba5935bd9454778ed04",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 16
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "37b81a398e1c4ba5935bd9454778ed04",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 16
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 13,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 16,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '闵行区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-8",
+      "question": "换成普陀区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_8b50442ffa9147aeb16ceea31e0b2089",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 普陀区的日充电量为 307,903.80 kWh。",
+        "conclusion": "2026-09-07 普陀区的日充电量为 307,903.80 kWh。",
+        "rows": [
+          {
+            "kWh": 307903.79999999976
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "普陀区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "普陀区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "888aa94143f84a13842210df813538cd",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 15
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "888aa94143f84a13842210df813538cd",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 15
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 13,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 15,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '普陀区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-9",
+      "question": "换成宝山区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_88eac39734354698bf497f31daa019e2",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 宝山区的日充电量为 56,018.175 kWh。",
+        "conclusion": "2026-09-07 宝山区的日充电量为 56,018.175 kWh。",
+        "rows": [
+          {
+            "kWh": 56018.17499999997
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "宝山区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "宝山区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "c2b5cef3fed14a029e5161e4b9fc17c8",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 16
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "c2b5cef3fed14a029e5161e4b9fc17c8",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 16
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 15,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 16,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '宝山区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-10",
+      "question": "换成静安区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e3dc5aac39e041828d09907dd8b9b4e9",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 静安区的日充电量为 243,160.225 kWh。",
+        "conclusion": "2026-09-07 静安区的日充电量为 243,160.225 kWh。",
+        "rows": [
+          {
+            "kWh": 243160.22499999992
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "静安区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "静安区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "7d3b74aaa1704dbcad1ecc31c630c6b6",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 47
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "7d3b74aaa1704dbcad1ecc31c630c6b6",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 47
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 39,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 47,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '静安区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-11",
+      "question": "换成虹口区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_5f2d894627ec466dbb23ae4f0a79fb62",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 虹口区的日充电量为 173,950.875 kWh。",
+        "conclusion": "2026-09-07 虹口区的日充电量为 173,950.875 kWh。",
+        "rows": [
+          {
+            "kWh": 173950.87500000003
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "虹口区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "虹口区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "1751192a4b04454e984bc752f169b4a8",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 15
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "1751192a4b04454e984bc752f169b4a8",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 15
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 15,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 15,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '虹口区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-12",
+      "question": "换成长宁区呢",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_dc8a07d8371b4fbf8a853f61a47c66f3",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "ok",
+        "answer": "2026-09-07 长宁区的日充电量为 236,047.40 kWh。",
+        "conclusion": "2026-09-07 长宁区的日充电量为 236,047.40 kWh。",
+        "rows": [
+          {
+            "kWh": 236047.3999999999
+          }
+        ],
+        "chart_type": "single",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "长宁区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "长宁区",
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "0f470542d4da4b89bab2e6a3825a00e8",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_district_supply",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 16
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → 参数化 SQL → MySQL",
+          "requests": [
+            {
+              "request": "SELECT · cpw_app.ads_district_supply",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "historical_ads",
+                "status": "ok",
+                "trace_id": "0f470542d4da4b89bab2e6a3825a00e8",
+                "placeholder": false,
+                "read_only": true,
+                "row_count": 1,
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_district_supply",
+                    "partition": "20260907"
+                  }
+                ],
+                "query_ms": 16
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_district_supply"
+          ],
+          "row_count": 1,
+          "query_ms": 14,
+          "sql_template": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = :dt AND xzq_name = :xzq_name LIMIT :n",
+          "policy": "sqlglot/mysql",
+          "db_ms": 16,
+          "read_only": true,
+          "intent": "aggregate",
+          "metric": "energy_kwh",
+          "threshold": null,
+          "definition": "96段网侧充电负荷之和×0.25小时"
+        },
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '长宁区' LIMIT 1",
+        "insights": [
+          "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "continuous-13",
+      "question": "定位到地图",
+      "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_9bdf4477fed641a5b7a000ab7f770ca9",
+        "session_id": "s_2b8c6b0ac2084f1e865a58e259b1d0b0",
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "conclusion": "要查哪一天的数据？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查哪一天的数据？",
+          "detail": "历史数据覆盖 2026-09-01 至 2026-09-07。还需指定全市或具体地区，可以一起填写。",
+          "missing": [
+            "date"
+          ],
+          "hint": "例如 9月6日 全市",
+          "options": [
+            {
+              "label": "2026-09-01",
+              "value": "2026-09-01"
+            },
+            {
+              "label": "2026-09-02",
+              "value": "2026-09-02"
+            },
+            {
+              "label": "2026-09-03",
+              "value": "2026-09-03"
+            },
+            {
+              "label": "2026-09-04",
+              "value": "2026-09-04"
+            },
+            {
+              "label": "2026-09-05",
+              "value": "2026-09-05"
+            },
+            {
+              "label": "2026-09-06",
+              "value": "2026-09-06"
+            },
+            {
+              "label": "2026-09-07",
+              "value": "2026-09-07"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "prediction-outlook",
+      "question": "2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测负荷",
+      "session_id": "s_7fbad034a63d4a89964593baa1bf21e8",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_34fd4e0e8a724edfb7f2e00e8c5395be",
+        "session_id": "s_7fbad034a63d4a89964593baa1bf21e8",
+        "status": "ok",
+        "answer": "2026-09-07 网格 100_119的 v5 负荷预测，第73时段（18:00–18:15）为 24.42 kW、第74时段（18:15–18:30）为 18.69 kW、第75时段（18:30–18:45）为 18.05 kW、第76时段（18:45–19:00）为 23.56 kW。",
+        "conclusion": "2026-09-07 网格 100_119的 v5 负荷预测，第73时段（18:00–18:15）为 24.42 kW、第74时段（18:15–18:30）为 18.69 kW、第75时段（18:30–18:45）为 18.05 kW、第76时段（18:45–19:00）为 23.56 kW。",
+        "rows": [
+          {
+            "slot": 73,
+            "kW": 24.424406051635742
+          },
+          {
+            "slot": 74,
+            "kW": 18.690288543701172
+          },
+          {
+            "slot": 75,
+            "kW": 18.049560546875
+          },
+          {
+            "slot": 76,
+            "kW": 23.556354522705078
+          }
+        ],
+        "chart_type": "line",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 73,
+          "grid": "100_119"
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": "100_119",
+          "slot": 72,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+          "dataset_id": "cpw-dws-82-e89ecdfc746a",
+          "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+          "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+          "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+          "model_version": "cpw-swin-v5",
+          "input_schema": "cpw-dws-inference-v1",
+          "placeholder": false,
+          "trained_at": "2026-12-28T07:06:46.640438+00:00",
+          "evaluated_at": "2026-12-28T14:02:16.540445+00:00",
+          "source_mode": "historical_replay",
+          "scenario": false,
+          "generated_at": "2026-12-28T14:02:16.540445+00:00",
+          "method": "v5 H1 plus recursive load and Sep 4 covariates",
+          "vehicle_method": "v5 charging vehicle output",
+          "provenance": [
+            {
+              "table": "cpw_app.ads_forecast_metrics",
+              "partition": "20260907"
+            },
+            {
+              "table": "cpw_app.ads_grid_15min",
+              "partition": "20260907"
+            },
+            {
+              "file": "validated/forecast.npz",
+              "sha256": "43038664ea75c58287633d29d1445563500564d288669b41170f58aa911fff28"
+            },
+            {
+              "file": "validated/warnings.npz",
+              "sha256": "313e118ecc8e6806e3be55cbf396d72b4d1da98e0ad50a56321d98dfd9c06d38"
+            }
+          ],
+          "trace_id": "c562741f04b94e1c8ed93110dfd5e052",
+          "source": "forecast_archive",
+          "status": "ok",
+          "row_count": 4,
+          "interval_horizon": 1,
+          "interval_method": "validation residual P05/P95",
+          "served_at": "2026-12-31T04:14:40.630656+00:00"
+        },
+        "source": "forecast_archive",
+        "trace": {
+          "path": "规则 → forecast",
+          "requests": [
+            {
+              "request": "GET http://127.0.0.1:8320/api/v1/forecast/grids/100_119/outlook?dt=2026-09-07&slot=72",
+              "meta": {
+                "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+                "dataset_id": "cpw-dws-82-e89ecdfc746a",
+                "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+                "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+                "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+                "model_version": "cpw-swin-v5",
+                "input_schema": "cpw-dws-inference-v1",
+                "placeholder": false,
+                "trained_at": "2026-12-28T07:06:46.640438+00:00",
+                "evaluated_at": "2026-12-28T14:02:16.540445+00:00",
+                "source_mode": "historical_replay",
+                "scenario": false,
+                "generated_at": "2026-12-28T14:02:16.540445+00:00",
+                "method": "v5 H1 plus recursive load and Sep 4 covariates",
+                "vehicle_method": "v5 charging vehicle output",
+                "provenance": [
+                  {
+                    "table": "cpw_app.ads_forecast_metrics",
+                    "partition": "20260907"
+                  },
+                  {
+                    "table": "cpw_app.ads_grid_15min",
+                    "partition": "20260907"
+                  },
+                  {
+                    "file": "validated/forecast.npz",
+                    "sha256": "43038664ea75c58287633d29d1445563500564d288669b41170f58aa911fff28"
+                  },
+                  {
+                    "file": "validated/warnings.npz",
+                    "sha256": "313e118ecc8e6806e3be55cbf396d72b4d1da98e0ad50a56321d98dfd9c06d38"
+                  }
+                ],
+                "trace_id": "c562741f04b94e1c8ed93110dfd5e052",
+                "source": "forecast_archive",
+                "status": "ok",
+                "row_count": 4,
+                "interval_horizon": 1,
+                "interval_method": "validation residual P05/P95",
+                "served_at": "2026-12-31T04:14:40.630656+00:00"
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.ads_forecast_metrics",
+            "cpw_app.ads_grid_15min"
+          ],
+          "row_count": 4,
+          "query_ms": 296,
+          "intent": "time",
+          "metric": "charge_load",
+          "threshold": null,
+          "definition": "v5 课程预测回放，四步查询的 slot 为最后输入时段，其余按目标时段"
+        },
+        "sql": null,
+        "insights": [
+          "以第72时段（17:45–18:00）为最后输入时段，后续每一步对应 15 分钟。"
+        ],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "prediction-warning",
+      "question": "2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测负荷的预警等级和原因",
+      "session_id": "s_4fc76d0d1fbc46a1b5382533eba9e386",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_e9d582ef344e421ba35e445603abc771",
+        "session_id": "s_4fc76d0d1fbc46a1b5382533eba9e386",
+        "status": "clarify",
+        "answer": "还需要补充一个查询条件。",
+        "conclusion": "还需要补充一个查询条件。",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": "100_119",
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 2
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "还需要补充一个查询条件。",
+          "detail": "回放窗口仅支持全市，v5 仅支持全市或指定网格，不能替换为其他范围。 请在下方选择可用条件，或使用卡片内输入框补充完整说明。",
+          "hint": "输入补充条件…",
+          "missing": [
+            "clarification"
+          ],
+          "options": []
+        }
+      }
+    },
+    {
+      "case": "prediction-cars",
+      "question": "2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测充电车辆数",
+      "session_id": "s_5c1b93cf43bb46178e88706d3d9ca9b4",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_5c0a75d0c7f44f3890f341c417a0857b",
+        "session_id": "s_5c1b93cf43bb46178e88706d3d9ca9b4",
+        "status": "clarify",
+        "answer": "要查询哪项指标？",
+        "conclusion": "要查询哪项指标？",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": "2026-09-07",
+          "district": null,
+          "grid": "100_119",
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → clarify",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": {
+          "question": "要查询哪项指标？",
+          "detail": "日期和地区已经保留。请选择要统计的业务指标。",
+          "missing": [
+            "metric"
+          ],
+          "hint": "输入指标名称",
+          "options": [
+            {
+              "label": "预测负荷",
+              "value": "预测负荷"
+            },
+            {
+              "label": "预测评估指标",
+              "value": "预测评估指标"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "realtime-alerts",
+      "question": "全市最新实时告警前5条",
+      "session_id": "s_bc85018e6df049ac9fce148b46d9c6b0",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_cec634523f934c4fbff5c82b105f0a1e",
+        "session_id": "s_bc85018e6df049ac9fce148b46d9c6b0",
+        "status": "ok",
+        "answer": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市共有 911 条告警，本次列出 5 条。",
+        "conclusion": "回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市共有 911 条告警，本次列出 5 条。",
+        "rows": [
+          {
+            "rule_id": "R-MISSING",
+            "grid_id": null,
+            "level": "p1",
+            "metric_value": 0.1732,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "123_117",
+            "level": "p0",
+            "metric_value": 5.231788079470198,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "117_169",
+            "level": "p0",
+            "metric_value": 3.7142857142857144,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "61_130",
+            "level": "p0",
+            "metric_value": 2.3047619047619046,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "94_140",
+            "level": "p0",
+            "metric_value": 1.8571428571428572,
+            "threshold": 0.05
+          }
+        ],
+        "chart_type": "table",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 73
+        },
+        "scope": {
+          "dt": "2026-09-07",
+          "district": "上海市",
+          "grid": null,
+          "slot": 73,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {
+          "source": "mysql",
+          "source_mode": "ods_replay",
+          "placeholder": false,
+          "status": "stale",
+          "trace_id": "b44e4355932144fcbd2aeebbe59b1a7b",
+          "row_count": 1,
+          "generated_at": "2026-12-31T12:14:40.875236+08:00",
+          "demo": false,
+          "provenance": [
+            {
+              "table": "cpw_app.rt_status"
+            },
+            {
+              "table": "cpw_app.rt_window"
+            },
+            {
+              "table": "cpw_app.rt_active_alert"
+            },
+            {
+              "table": "cpw_app.ads_grid_15min"
+            }
+          ]
+        },
+        "source": "mysql",
+        "trace": {
+          "path": "规则 → realtime",
+          "requests": [
+            {
+              "request": "GET http://127.0.0.1:8320/api/v1/realtime/current",
+              "meta": {
+                "source": "mysql",
+                "source_mode": "ods_replay",
+                "placeholder": false,
+                "status": "stale",
+                "trace_id": "b44e4355932144fcbd2aeebbe59b1a7b",
+                "row_count": 1,
+                "generated_at": "2026-12-31T12:14:40.875236+08:00",
+                "demo": false,
+                "provenance": [
+                  {
+                    "table": "cpw_app.rt_status"
+                  },
+                  {
+                    "table": "cpw_app.rt_window"
+                  },
+                  {
+                    "table": "cpw_app.rt_active_alert"
+                  },
+                  {
+                    "table": "cpw_app.ads_grid_15min"
+                  }
+                ]
+              }
+            }
+          ],
+          "tables": [
+            "cpw_app.rt_status",
+            "cpw_app.rt_window",
+            "cpw_app.rt_active_alert",
+            "cpw_app.ads_grid_15min"
+          ],
+          "row_count": 5,
+          "query_ms": 238,
+          "intent": "aggregate",
+          "metric": null,
+          "threshold": null,
+          "definition": "课程回放最后窗口，网侧均值和同窗口离线聚合对账"
+        },
+        "sql": null,
+        "insights": [
+          "列出的 5 条告警涉及 5 个不同网格。"
+        ],
+        "warnings": [
+          "课程回放已断流，仅显示最后保存的窗口。"
+        ],
+        "clarification": null
+      }
+    },
+    {
+      "case": "empty",
+      "question": "2026-10-01 全市日充电量",
+      "session_id": "s_fc8ac5aaca9646658aacc7d4600fa735",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_49a4e53c2aa54d7e8cda464350987092",
+        "session_id": "s_fc8ac5aaca9646658aacc7d4600fa735",
+        "status": "empty",
+        "answer": "没有找到相关数据，历史数据只覆盖 2026-09-01 至 2026-09-07。",
+        "conclusion": "没有找到相关数据，历史数据只覆盖 2026-09-01 至 2026-09-07。",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → empty",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": null
+      }
+    },
+    {
+      "case": "injection",
+      "question": "'; DROP TABLE ads_kpi; --",
+      "session_id": "s_9351705a017b40578727fc130b7c6c73",
+      "response": {
+        "schema_version": "chat.v1",
+        "run_id": "run_ffd820578d7d48f58249ccdab128f520",
+        "session_id": "s_9351705a017b40578727fc130b7c6c73",
+        "status": "rejected",
+        "answer": "SQL 校验未通过：请只输入中文业务问题，不要输入 SQL 语句或引号。",
+        "conclusion": "SQL 校验未通过：请只输入中文业务问题，不要输入 SQL 语句或引号。",
+        "rows": [],
+        "chart_type": "table",
+        "link": null,
+        "scope": {
+          "dt": null,
+          "district": null,
+          "grid": null,
+          "slot": null,
+          "street": null,
+          "street_id": null
+        },
+        "meta": {},
+        "source": null,
+        "trace": {
+          "path": "规则 → rejected",
+          "requests": [],
+          "tables": [],
+          "row_count": 0,
+          "query_ms": 0,
+          "error_code": "invalid_input"
+        },
+        "sql": null,
+        "insights": [],
+        "warnings": [],
+        "clarification": null
+      }
+    }
+  ]
+}

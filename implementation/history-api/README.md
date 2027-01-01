@@ -4,13 +4,19 @@
 
 > [第 17.8 步四步预测与预警交接](17.8-四步预测与预警交接.md)已补齐单网格四步只读接口，默认正式 v5。full82 实验版仅显式查询，不替换正式 ADS。下文保留此前的阶段记录。
 
-## 第 17.6 步当前状态
+## 当前联调版本
+
+[运行说明](../../本机联调.md) · [请求去向与数据库恢复](../../delivery/FINAL-DELIVERY.md) · [网关 OpenAPI](../../delivery/requirements-audit/openapi-8320.json)
+
+本机通过 `work/agent30` 的 `启动课设.cmd` 启动。8320 与 8319 均使用 `preparation/agent/.venv`。8197 为正式入口，8198 的实时请求使用 8322 隔离网关。正式库保留至 slot73，8319 已接通 MySQL、Hive、HBase、正式实时和预测查询。单格四步用 `GET /api/v1/forecast/grids/{grid_id}/outlook`。正式数据 GET 走归档，推理 POST 调用 8014。
+
+## 第 17.6 步历史记录
 
 [统一接口与负责人交接](17.6-统一预测接口与负责人交接.md) · [你负责部分的待办](../../outputs/你负责部分的完成与待办-17.6.md)
 
 8014 已切换到隔离 GPU 的正式 DWS 服务，8320 /api/v1/forecast 提供统一入口，release_id=cpw-dws-v5-20260907-63dc369943ed。44 项接口测试、实际模型停服与恢复、三条预测追溯、生产构建、11 项前端测试以及生产构建 P4 浏览器测试均已通过。
 
-独立前端 worktree 的 Forecast.vue 已有本地修改，补丁在 evidence/frontend-17.6.patch，尚未提交推送。GPU 环境新增接口依赖，未改训练库和权重。当前 chat 仍为预览，真实四源 Agent 尚未完成。下文为 17.2–17.4 的阶段记录，其中未修改前端源码和 GPU 环境的描述仅限当时。
+独立前端 worktree 的 Forecast.vue 已有本地修改，补丁在 evidence/frontend-17.6.patch，尚未提交推送。GPU 环境新增接口依赖，未改训练库和权重。当时 chat 使用预览服务，后续联调见[正式来源验收](../../delivery/智能问数数据来源核验.md)。下文为 17.2–17.4 的阶段记录，其中未修改前端源码和 GPU 环境的描述仅限当时。
 
 # 第 17.2–17.4 步 · 历史、实时与 Swin-MoE v5 预测联调
 

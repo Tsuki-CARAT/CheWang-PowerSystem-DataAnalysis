@@ -1,0 +1,147 @@
+{
+  "reason": "Windows connected standby. Excluded from continuous acceptance.",
+  "enter": {
+    "event_id": 506,
+    "local": "2026-12-31 22:33:33"
+  },
+  "exit": {
+    "event_id": 507,
+    "local": "2026-12-31 23:05:23"
+  },
+  "before": {
+    "time": "2026-12-31T22:33:33.462+08:00",
+    "seconds": 994.203,
+    "18572": {
+      "seq": 1133,
+      "slot": 69,
+      "state": "running",
+      "update": "2026-12-31T22:33:28.946+08:00",
+      "kw": 174246.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "ticks": 90.0
+    },
+    "18672": {
+      "seq": 1133,
+      "slot": 69,
+      "state": "running",
+      "update": "2026-12-31T22:33:28.946+08:00",
+      "kw": 174246.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "ticks": 90.0
+    }
+  },
+  "after": {
+    "time": "2026-12-31T23:05:23.007+08:00",
+    "seconds": 2903.75,
+    "18572": {
+      "seq": 1133,
+      "slot": 69,
+      "state": "stale",
+      "update": "2026-12-31T22:33:28.946+08:00",
+      "kw": 174246.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "ticks": 90.0
+    },
+    "18672": {
+      "seq": 1133,
+      "slot": 69,
+      "state": "running",
+      "update": "2026-12-31T22:33:28.946+08:00",
+      "kw": 174246.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "ticks": 90.0
+    },
+    "machine": {
+      "cpu": 0.31,
+      "ram_pct": 89,
+      "available_mib": 3310,
+      "free_gib": {
+        "C": 28.88,
+        "E": 1721.95
+      }
+    },
+    "flink": "RUNNING",
+    "kafka": {
+      "KafkaSourceReader.topic.cpw-speed90-pile.partition.0.currentOffset": "103109",
+      "KafkaSourceReader.topic.cpw-speed90-vehicle.partition.0.currentOffset": "103109",
+      "pendingRecords": "0",
+      "KafkaSourceReader.KafkaConsumer.records-lag-max": "0.0",
+      "KafkaSourceReader.topic.cpw-speed90-power.partition.0.currentOffset": "103109"
+    },
+    "checkpoints": {
+      "completed": 73,
+      "failed": 0
+    }
+  },
+  "gap_seconds": 1909.547,
+  "commits": [
+    {
+      "slot": 69,
+      "seq": 1133,
+      "logical": 1789802100000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5211360,
+      "received": 5211360,
+      "commit": "2026-12-31T22:33:28.959000",
+      "ack_uncertain": false,
+      "elapsed": 6.485
+    },
+    {
+      "slot": 70,
+      "seq": 1134,
+      "logical": 1789803000000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5222880,
+      "received": 5222880,
+      "commit": "2026-12-31T23:03:18.975000",
+      "ack_uncertain": false,
+      "elapsed": 1915.156
+    },
+    {
+      "slot": 71,
+      "seq": 1135,
+      "logical": 1789803900000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5230350,
+      "received": 5230350,
+      "commit": "2026-12-31T23:05:30.502000",
+      "ack_uncertain": false,
+      "elapsed": 6.375
+    },
+    {
+      "slot": 72,
+      "seq": 1136,
+      "logical": 1789804800000,
+      "ticks": 90,
+      "data_batches": 270,
+      "watermarks": 3,
+      "expected": 5216850,
+      "received": 5216850,
+      "commit": "2026-12-31T23:05:36.915000",
+      "ack_uncertain": false,
+      "elapsed": 6.296
+    }
+  ]
+}

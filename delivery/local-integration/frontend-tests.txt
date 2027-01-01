@@ -1,0 +1,23 @@
+
+> test
+> node --test tests/api.test.mjs tests/answerData.test.mjs
+
+✔ daily values include peak, lead and average without changing the source (13.6039ms)
+✔ load series exclude missing data and preserve zero and chronological order (0.4941ms)
+✔ tied rankings, grid counts and unrecognized agent fields (0.5033ms)
+✔ summaries distinguish ties, incomplete readings and percentage points (0.5393ms)
+✔ local single values reflect the actual time and threshold (0.3854ms)
+✔ slot and outage boundaries (1.5131ms)
+✔ zero and missing have different labels (11.2371ms)
+✔ 8 s stream boundary and recovery (0.7847ms)
+✔ strict overload and queue rules (0.1707ms)
+✔ day scenes ignore missing readings and do not turn null into a minimum (0.2537ms)
+✔ clockwise perimeter maps all 96 bins into the correct slot (2.422ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.0959

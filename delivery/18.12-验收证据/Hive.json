@@ -1,0 +1,33 @@
+{
+  "checked": "2027-01-01T14:23:27+08:00",
+  "query": "SELECT dt,grid_cnt,pile_cnt,capacity_kw,energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt='20260907' LIMIT 1",
+  "rows": [
+    [
+      "20260907",
+      "28110",
+      "56708",
+      "7176144",
+      "2465487.4500000007"
+    ]
+  ],
+  "tables": [
+    "ads_district_supply",
+    "ads_forecast",
+    "ads_forecast_metrics",
+    "ads_forecast_series",
+    "ads_grid_15min",
+    "ads_grid_gap",
+    "ads_grid_heatmap",
+    "ads_kpi",
+    "ads_pile_structure",
+    "ads_quality",
+    "ads_region_series",
+    "ads_street_daily",
+    "ads_street_series",
+    "rt_alert",
+    "rt_grid_15min",
+    "rt_progress",
+    "rt_rule_config",
+    "rt_window"
+  ]
+}

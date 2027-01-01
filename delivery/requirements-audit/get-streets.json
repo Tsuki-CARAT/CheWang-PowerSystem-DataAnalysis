@@ -1,0 +1,74 @@
+{
+  "data": {
+    "items": [
+      {
+        "xzq_name": "普陀区",
+        "jd_name": "桃浦镇",
+        "value": 70192.02500000002
+      },
+      {
+        "xzq_name": "杨浦区",
+        "jd_name": "长海路街道",
+        "value": 70058.34999999999
+      },
+      {
+        "xzq_name": "长宁区",
+        "jd_name": "新泾镇",
+        "value": 62874.400000000016
+      },
+      {
+        "xzq_name": "杨浦区",
+        "jd_name": "殷行街道",
+        "value": 58089.97499999999
+      },
+      {
+        "xzq_name": "杨浦区",
+        "jd_name": "定海路街道",
+        "value": 55026.60000000001
+      },
+      {
+        "xzq_name": "徐汇区",
+        "jd_name": "龙华街道",
+        "value": 48545.75
+      },
+      {
+        "xzq_name": "静安区",
+        "jd_name": "大宁路街道",
+        "value": 45784.47500000001
+      },
+      {
+        "xzq_name": "长宁区",
+        "jd_name": "程家桥街道",
+        "value": 45050.375
+      },
+      {
+        "xzq_name": "普陀区",
+        "jd_name": "长风新村街道",
+        "value": 43063.42500000001
+      },
+      {
+        "xzq_name": "杨浦区",
+        "jd_name": "五角场街道",
+        "value": 41887.375
+      }
+    ],
+    "metric": "energy_kwh"
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "historical_ads",
+    "status": "ok",
+    "placeholder": false,
+    "generated_at": "2026-12-31T04:01:04.220185+00:00",
+    "trace_id": "4fbdada2eaf0497c9edc4a8fa7500075",
+    "row_count": 10,
+    "freshness_seconds": null,
+    "provenance": [
+      {
+        "table": "cpw_app.ads_street_daily",
+        "partition": "20260907",
+        "formula": null
+      }
+    ]
+  }
+}

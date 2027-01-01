@@ -1,0 +1,40 @@
+{
+  "original_files_unchanged": [
+    "tools/integrated.py",
+    "tools/switch_demo.py",
+    "tools/realtime_demo.py",
+    "tools/prepare_demo_sources.py",
+    "tools/demo_pacing.py",
+    "\u542f\u52a8\u8054\u52a8\u7248.cmd",
+    "implementation/history-api/database.py",
+    "implementation/history-api/realtime.py",
+    "implementation/history-api/app.py",
+    "preparation/dashboard/web/src/Realtime.vue",
+    "preparation/dashboard/web/src/App.vue",
+    "preparation/agent/agent_service.py",
+    "realtime/gen_10s_stream.py",
+    "implementation/data-platform/flink/CpwJob.java"
+  ],
+  "original_jobs_unchanged": true,
+  "formal_realtime_checksum_unchanged": true,
+  "checks": {
+    "18472": [
+      "running",
+      2663,
+      {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    ],
+    "18572": [
+      "running",
+      73,
+      {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    ]
+  }
+}

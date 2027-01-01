@@ -1,0 +1,469 @@
+{
+  "passed": false,
+  "issues": {
+    "no_browser_errors": 1,
+    "map_continuity": 1,
+    "draw_continuity": 1,
+    "transaction_gap": 1,
+    "end_to_end_budget": 2
+  },
+  "examples": {
+    "no_browser_errors": null,
+    "map_continuity": null,
+    "draw_continuity": null,
+    "transaction_gap": null,
+    "end_to_end_budget": 642
+  },
+  "start": "2027-01-01T15:41:46.302+08:00",
+  "end": "2027-01-01T16:11:46.304+08:00",
+  "browser": "159.0.4402.78",
+  "wall_ms": 1800002,
+  "monotonic_ms": 1800003,
+  "events": {
+    "poll": 5443,
+    "map": 588,
+    "draw": 588,
+    "heartbeat": 360,
+    "http": 2,
+    "failure": 1
+  },
+  "outside_errors": {
+    "before": 0,
+    "after": 1
+  },
+  "boundary_ms": {
+    "poll": [
+      14,
+      239
+    ],
+    "map": [
+      465,
+      1097
+    ],
+    "draw": [
+      448,
+      1112
+    ],
+    "heartbeat": [
+      5015,
+      0
+    ]
+  },
+  "seq": [
+    60,
+    647
+  ],
+  "slot_counts": {
+    "73": 118,
+    "69": 118,
+    "70": 118,
+    "71": 117,
+    "72": 117
+  },
+  "stale": 0,
+  "unmatched_boundary_maps": [],
+  "draw_gap_over_5s": [
+    {
+      "from": 641,
+      "to": 642,
+      "ms": 6634
+    },
+    {
+      "from": 642,
+      "to": 643,
+      "ms": 5454
+    }
+  ],
+  "negative_deltas": {
+    "commit_to_receipt": [
+      {
+        "seq": 70,
+        "signed_ms": -35
+      },
+      {
+        "seq": 229,
+        "signed_ms": -49
+      },
+      {
+        "seq": 232,
+        "signed_ms": -85
+      },
+      {
+        "seq": 297,
+        "signed_ms": -495
+      },
+      {
+        "seq": 313,
+        "signed_ms": -8
+      },
+      {
+        "seq": 339,
+        "signed_ms": -98
+      },
+      {
+        "seq": 350,
+        "signed_ms": -37
+      },
+      {
+        "seq": 366,
+        "signed_ms": -33
+      },
+      {
+        "seq": 405,
+        "signed_ms": -31
+      },
+      {
+        "seq": 428,
+        "signed_ms": -10
+      },
+      {
+        "seq": 438,
+        "signed_ms": -3
+      },
+      {
+        "seq": 439,
+        "signed_ms": -26
+      },
+      {
+        "seq": 517,
+        "signed_ms": -9
+      },
+      {
+        "seq": 641,
+        "signed_ms": -34
+      },
+      {
+        "seq": 642,
+        "signed_ms": -35
+      }
+    ],
+    "commit_to_draw": [
+      {
+        "seq": 297,
+        "signed_ms": -110
+      }
+    ],
+    "commit_to_first_poll": [
+      {
+        "seq": 297,
+        "signed_ms": -171
+      }
+    ]
+  },
+  "start_to_draw_over_5s": [
+    642,
+    643
+  ],
+  "commits": 588,
+  "timers": 588,
+  "records": 3067473060,
+  "worst": {
+    "poll": {
+      "start": "2027-01-01T15:59:09.212+08:00",
+      "end": "2027-01-01T15:59:10.680+08:00",
+      "to_seq": 405,
+      "to_slot": 73
+    },
+    "map": {
+      "start": "2027-01-01T16:11:19.763+08:00",
+      "end": "2027-01-01T16:11:26.396+08:00",
+      "to_seq": null,
+      "to_slot": 70
+    },
+    "draw": {
+      "start": "2027-01-01T16:11:19.743+08:00",
+      "end": "2027-01-01T16:11:26.377+08:00",
+      "to_seq": 642,
+      "to_slot": 70
+    },
+    "heartbeat": {
+      "start": "2027-01-01T15:56:52.827+08:00",
+      "end": "2027-01-01T15:56:57.892+08:00",
+      "to_seq": null,
+      "to_slot": null
+    }
+  },
+  "timing_ms": {
+    "poll_gap": {
+      "n": 5442,
+      "min": 68,
+      "mean": 330.715,
+      "p95": 451,
+      "p99": 580,
+      "max": 1468,
+      "over5000": 0
+    },
+    "map_gap": {
+      "n": 587,
+      "min": 2305,
+      "mean": 3063.782,
+      "p95": 3531,
+      "p99": 3901,
+      "max": 6633,
+      "over5000": 2
+    },
+    "draw_gap": {
+      "n": 587,
+      "min": 2345,
+      "mean": 3063.785,
+      "p95": 3505,
+      "p99": 3882,
+      "max": 6634,
+      "over5000": 2
+    },
+    "heartbeat_gap": {
+      "n": 359,
+      "min": 1850,
+      "mean": 4999.964,
+      "p95": 5016,
+      "p99": 5031,
+      "max": 5065,
+      "over5000": 350
+    },
+    "poll_request": {
+      "n": 5443,
+      "min": 19,
+      "mean": 139.063,
+      "p95": 365,
+      "p99": 534,
+      "max": 1033,
+      "over5000": 0
+    },
+    "map_request": {
+      "n": 588,
+      "min": 86,
+      "mean": 280.602,
+      "p95": 684,
+      "p99": 849,
+      "max": 922,
+      "over5000": 0
+    },
+    "receipt_gap": {
+      "n": 587,
+      "min": 2852,
+      "mean": 3064.405,
+      "p95": 3326,
+      "p99": 3649,
+      "max": 6369,
+      "over5000": 2
+    },
+    "transaction_gap": {
+      "n": 587,
+      "min": 2348,
+      "mean": 3064.397,
+      "p95": 3324,
+      "p99": 3653,
+      "max": 6307,
+      "over5000": 2
+    },
+    "map_probe_distance": {
+      "n": 588,
+      "min": 10,
+      "mean": 40.995,
+      "p95": 109,
+      "p99": 139,
+      "max": 180,
+      "over5000": 0
+    },
+    "send": {
+      "n": 588,
+      "min": 2435,
+      "mean": 2451.359,
+      "p95": 2461,
+      "p99": 2465,
+      "max": 2480,
+      "over5000": 0
+    },
+    "flush": {
+      "n": 588,
+      "min": 1,
+      "mean": 13.143,
+      "p95": 16,
+      "p99": 111,
+      "max": 2278,
+      "over5000": 0
+    },
+    "end_to_timer": {
+      "n": 588,
+      "min": 6,
+      "mean": 99.303,
+      "p95": 147,
+      "p99": 284,
+      "max": 2702,
+      "over5000": 0
+    },
+    "aggregate_publish": {
+      "n": 588,
+      "min": 205,
+      "mean": 296.332,
+      "p95": 418,
+      "p99": 588,
+      "max": 1086,
+      "over5000": 0
+    },
+    "jdbc_commit": {
+      "n": 588,
+      "min": 118,
+      "mean": 197.872,
+      "p95": 361,
+      "p99": 647,
+      "max": 1266,
+      "over5000": 0
+    },
+    "commit_to_receipt": {
+      "n": 588,
+      "min": -495,
+      "mean": 17.869,
+      "p95": 38,
+      "p99": 43,
+      "max": 71,
+      "over5000": 0
+    },
+    "start_to_receipt": {
+      "n": 588,
+      "min": 2851,
+      "mean": 3062.735,
+      "p95": 3325,
+      "p99": 3646,
+      "max": 6369,
+      "over5000": 2
+    },
+    "loaded_to_draw": {
+      "n": 588,
+      "min": 1.7,
+      "mean": 5.335,
+      "p95": 12.6,
+      "p99": 13.8,
+      "max": 30.7,
+      "over5000": 0
+    },
+    "js_draw": {
+      "n": 588,
+      "min": 6.5,
+      "mean": 22.638,
+      "p95": 65.2,
+      "p99": 74.1,
+      "max": 84.4,
+      "over5000": 0
+    },
+    "double_raf": {
+      "n": 588,
+      "min": 11.3,
+      "mean": 33.011,
+      "p95": 74.1,
+      "p99": 84.7,
+      "max": 107.3,
+      "over5000": 0
+    },
+    "commit_to_draw": {
+      "n": 588,
+      "min": -110,
+      "mean": 481.063,
+      "p95": 940,
+      "p99": 1192,
+      "max": 1332,
+      "over5000": 0
+    },
+    "end_send_to_draw": {
+      "n": 588,
+      "min": 542,
+      "mean": 1074.57,
+      "p95": 1695,
+      "p99": 1971,
+      "max": 4593,
+      "over5000": 0
+    },
+    "start_to_draw": {
+      "n": 588,
+      "min": 2993,
+      "mean": 3525.929,
+      "p95": 4142,
+      "p99": 4421,
+      "max": 7048,
+      "over5000": 2
+    },
+    "commit_to_first_poll": {
+      "n": 588,
+      "min": -171,
+      "mean": 314.602,
+      "p95": 607,
+      "p99": 709,
+      "max": 842,
+      "over5000": 0
+    },
+    "before_commit_to_draw": {
+      "n": 588,
+      "min": 238,
+      "mean": 678.935,
+      "p95": 1214,
+      "p99": 1523,
+      "max": 2471,
+      "over5000": 0
+    },
+    "prior_map_gap": {
+      "n": 6,
+      "min": 5999,
+      "mean": 6498.5,
+      "p95": 7026,
+      "p99": 7026,
+      "max": 7026,
+      "over5000": 6
+    }
+  },
+  "health": {
+    "samples": 179,
+    "healthy": 179,
+    "checkpoints": [
+      {
+        "completed": 14,
+        "failed": 0
+      },
+      {
+        "completed": 133,
+        "failed": 0
+      }
+    ],
+    "pretest": {
+      "completed": 13,
+      "failed": 0
+    },
+    "new_failures": 0,
+    "topic_offsets": {
+      "power": [
+        5595.0,
+        58772.0
+      ],
+      "pile": [
+        5593.0,
+        58773.0
+      ],
+      "vehicle": [
+        5595.0,
+        58773.0
+      ]
+    },
+    "repeated_offsets": {
+      "power": [
+        "2027-01-01T15:42:20.524+08:00"
+      ],
+      "pile": [
+        "2027-01-01T15:42:20.524+08:00"
+      ],
+      "vehicle": [
+        "2027-01-01T15:42:20.524+08:00"
+      ]
+    },
+    "lag_max": 74.0,
+    "pending_max": 4.0,
+    "min_available_mib": 2234,
+    "cpu_pct": {
+      "n": 179,
+      "min": 43.55,
+      "mean": 57.756,
+      "p95": 65.47,
+      "p99": 70.36,
+      "max": 70.58,
+      "over5000": 0
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"ms":1798805603586,"n":0,"areas":16,"full82":{"kw":"22.64","release":"full82-20260907-acbc10f102c153c4","alerts":700},"v5":{"kw":"24.42","release":"cpw-dws-v5-20260907-63dc369943ed","alerts":934},"live":{"seq":2658,"slot":70,"kw":194712.4},"done":1798805611569}
+{"ms":1798805695906,"n":1,"areas":16,"full82":{"kw":"22.64","release":"full82-20260907-acbc10f102c153c4","alerts":700},"v5":{"kw":"24.42","release":"cpw-dws-v5-20260907-63dc369943ed","alerts":934},"live":{"seq":2690,"slot":72,"kw":204550.6},"done":1798805698963}
+{"ms":1798805789333,"n":2,"areas":16,"full82":{"kw":"22.64","release":"full82-20260907-acbc10f102c153c4","alerts":700},"v5":{"kw":"24.42","release":"cpw-dws-v5-20260907-63dc369943ed","alerts":934},"live":{"seq":2724,"slot":71,"kw":196728.4},"done":1798805792622}
+{"ms":1798805881056,"n":3,"areas":16,"full82":{"kw":"22.64","release":"full82-20260907-acbc10f102c153c4","alerts":700},"v5":{"kw":"24.42","release":"cpw-dws-v5-20260907-63dc369943ed","alerts":934},"live":{"seq":2758,"slot":70,"kw":194712.4},"done":1798805885940}
+{"error":"AssertionError","ms":1798805982494,"errors":[["/api/v1/heatmap",404]]}

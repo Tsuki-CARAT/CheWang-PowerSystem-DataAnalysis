@@ -155,12 +155,11 @@ def point(a,i,slot,h,queue):
             responses={404:{"description":"日期或网格无覆盖"},503:{"description":"该版本不可用，无自动回退"}})
 def outlook(grid_id:str,response:Response,slot:int=Query(...,ge=0,le=96,description="最后已完成的输入时段，0 为前日 23:45"),
             dt:str=fc.DAY,date:str|None=None,model:Literal["v5","full82"]="v5",
-            mode:Literal["official","trial"]="official",queue:float=Query(.8,gt=0,le=1),
+            mode:Literal["official","trial"]="official",queue:float|None=Query(None,gt=0,le=1),
             overload:float=Query(.9,ge=.9,le=.9),release_id:str|None=None):
     """只读历史回放。默认正式 v5，full82 为实验。四条结果含正常与缺失，误差带仅首步有效。"""
     fc.date_check(dt,date)
-    if mode=="official" and queue!=.8:
-        raise HTTPException(422,"调整排队阈值须指定 mode=trial")
+    queue,cfg=fc.policy.resolve(mode,queue)
     try:
         ids,a,meta=source(model)
     except (OSError,ValueError,KeyError,EOFError,zipfile.BadZipFile,pymysql.MySQLError) as exc:
@@ -182,5 +181,5 @@ def outlook(grid_id:str,response:Response,slot:int=Query(...,ge=0,le=96,descript
                 served_at=datetime.now(timezone.utc).isoformat())
     return dict(data=dict(grid_id=grid_id,date=fc.DAY,slot=slot,input_at=(t-timedelta(minutes=15)).isoformat(),
         issued_at=t.isoformat(),input_time_idx=575+slot,capacity_kw=cap,pile_cnt=piles,
-        thresholds=dict(overload=overload,queue=queue,mode=mode,trial=mode=="trial",operator=">",
+        thresholds=dict(overload=overload,queue=queue,mode=mode,trial=mode=="trial",operator=">",**cfg,
                         overload_kw=.9*cap,queue_vehicles=queue*piles),points=points),meta=meta)

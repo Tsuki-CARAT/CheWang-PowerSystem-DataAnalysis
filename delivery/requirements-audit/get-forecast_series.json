@@ -1,0 +1,1019 @@
+{
+  "data": {
+    "date": "2026-09-07",
+    "model_version": "cpw-swin-v5",
+    "placeholder": false,
+    "horizon": 1,
+    "metrics": {
+      "wape": 0.39900566208631955,
+      "mae_kw": 8.319816934560855,
+      "rmse_kw": 19.760244233096007,
+      "city_wape": 0.018540052211059588,
+      "n": 451070
+    },
+    "baseline": {
+      "wape": 0.460837978330371,
+      "mae_kw": 9.609105786003495,
+      "rmse_kw": 22.151232973029217,
+      "city_wape": 0.020980152826470096,
+      "n": 451070
+    },
+    "baseline_name": "grid_slot_mean",
+    "coverage": 0.8874830957501053,
+    "city_coverage": 0.96875,
+    "relative_gain": 0.13417365571316775,
+    "points": [
+      {
+        "slot": 1,
+        "pred_kw": 25948.10028505465,
+        "actual_kw": 25996.999970436096,
+        "lower_kw": 19330.34816349973,
+        "upper_kw": 31808.63895165082,
+        "n_scored": 4802,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 2,
+        "pred_kw": 25915.11697485391,
+        "actual_kw": 26125.199989557266,
+        "lower_kw": 19297.36485329899,
+        "upper_kw": 31775.65564145008,
+        "n_scored": 4795,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 3,
+        "pred_kw": 26288.314892313443,
+        "actual_kw": 26715.599971294403,
+        "lower_kw": 19670.562770758523,
+        "upper_kw": 32148.853558909614,
+        "n_scored": 4782,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 4,
+        "pred_kw": 26201.124408698175,
+        "actual_kw": 26126.600007772446,
+        "lower_kw": 19583.372287143255,
+        "upper_kw": 32061.663075294346,
+        "n_scored": 4789,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 5,
+        "pred_kw": 25690.9128534263,
+        "actual_kw": 25721.699991703033,
+        "lower_kw": 19073.16073187138,
+        "upper_kw": 31551.45152002247,
+        "n_scored": 4800,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 6,
+        "pred_kw": 25056.815997733735,
+        "actual_kw": 24969.699983119965,
+        "lower_kw": 18439.063876178814,
+        "upper_kw": 30917.354664329905,
+        "n_scored": 4800,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 7,
+        "pred_kw": 24669.44338219147,
+        "actual_kw": 25073.40002512932,
+        "lower_kw": 18051.69126063655,
+        "upper_kw": 30529.982048787642,
+        "n_scored": 4790,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 8,
+        "pred_kw": 24312.653041703627,
+        "actual_kw": 24165.199979305267,
+        "lower_kw": 17694.900920148706,
+        "upper_kw": 30173.191708299797,
+        "n_scored": 4788,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 9,
+        "pred_kw": 24485.369044258725,
+        "actual_kw": 25224.599980592728,
+        "lower_kw": 17867.616922703804,
+        "upper_kw": 30345.907710854895,
+        "n_scored": 4804,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 10,
+        "pred_kw": 24317.882523114793,
+        "actual_kw": 24660.90000486374,
+        "lower_kw": 17700.130401559873,
+        "upper_kw": 30178.421189710964,
+        "n_scored": 4795,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 11,
+        "pred_kw": 24609.926335758064,
+        "actual_kw": 23876.400012731552,
+        "lower_kw": 17992.174214203143,
+        "upper_kw": 30470.465002354234,
+        "n_scored": 4789,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 12,
+        "pred_kw": 24702.628200915176,
+        "actual_kw": 25108.200001239777,
+        "lower_kw": 18084.876079360256,
+        "upper_kw": 30563.166867511347,
+        "n_scored": 4804,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 13,
+        "pred_kw": 24836.129542664625,
+        "actual_kw": 24946.299974918365,
+        "lower_kw": 18218.377421109704,
+        "upper_kw": 30696.668209260795,
+        "n_scored": 4812,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 14,
+        "pred_kw": 25009.0113530783,
+        "actual_kw": 24112.300018548965,
+        "lower_kw": 18391.259231523378,
+        "upper_kw": 30869.55001967447,
+        "n_scored": 4801,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 15,
+        "pred_kw": 24953.99984472245,
+        "actual_kw": 24483.599974155426,
+        "lower_kw": 18336.24772316753,
+        "upper_kw": 30814.53851131862,
+        "n_scored": 4790,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 16,
+        "pred_kw": 24583.662452511024,
+        "actual_kw": 25294.699985980988,
+        "lower_kw": 17965.910330956103,
+        "upper_kw": 30444.201119107194,
+        "n_scored": 4807,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 17,
+        "pred_kw": 24965.98921577353,
+        "actual_kw": 24741.600004911423,
+        "lower_kw": 18348.23709421861,
+        "upper_kw": 30826.5278823697,
+        "n_scored": 4799,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 18,
+        "pred_kw": 25065.8932599565,
+        "actual_kw": 25373.200004577637,
+        "lower_kw": 18448.14113840158,
+        "upper_kw": 30926.431926552672,
+        "n_scored": 4797,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 19,
+        "pred_kw": 26121.336641889997,
+        "actual_kw": 25134.300006866455,
+        "lower_kw": 19503.584520335076,
+        "upper_kw": 31981.875308486167,
+        "n_scored": 4798,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 20,
+        "pred_kw": 26989.882589208893,
+        "actual_kw": 26601.099979400635,
+        "lower_kw": 20372.130467653973,
+        "upper_kw": 32850.421255805064,
+        "n_scored": 4787,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 21,
+        "pred_kw": 29070.34938358981,
+        "actual_kw": 29216.999970436096,
+        "lower_kw": 22452.59726203489,
+        "upper_kw": 34930.88805018598,
+        "n_scored": 4810,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 22,
+        "pred_kw": 30941.548533328343,
+        "actual_kw": 21875.999981880188,
+        "lower_kw": 24323.796411773423,
+        "upper_kw": 36802.087199924514,
+        "n_scored": 4794,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 23,
+        "pred_kw": 35204.24646648532,
+        "actual_kw": 35569.699986457825,
+        "lower_kw": 28586.494344930397,
+        "upper_kw": 41064.78513308149,
+        "n_scored": 4787,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 24,
+        "pred_kw": 37961.6730125607,
+        "actual_kw": 38398.10003018379,
+        "lower_kw": 31343.92089100578,
+        "upper_kw": 43822.21167915687,
+        "n_scored": 4801,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 25,
+        "pred_kw": 85886.14473081846,
+        "actual_kw": 86556.09995174408,
+        "lower_kw": 79268.39260926354,
+        "upper_kw": 91746.68339741463,
+        "n_scored": 4757,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 26,
+        "pred_kw": 100175.10912259668,
+        "actual_kw": 102729.29999828339,
+        "lower_kw": 93557.35700104176,
+        "upper_kw": 106035.64778919285,
+        "n_scored": 4784,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 27,
+        "pred_kw": 116757.97266866546,
+        "actual_kw": 117224.19994163513,
+        "lower_kw": 110140.22054711054,
+        "upper_kw": 122618.51133526163,
+        "n_scored": 4789,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 28,
+        "pred_kw": 132393.51158044906,
+        "actual_kw": 132683.0000052452,
+        "lower_kw": 125775.75945889414,
+        "upper_kw": 138254.05024704523,
+        "n_scored": 4805,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 29,
+        "pred_kw": 148799.04067431996,
+        "actual_kw": 150544.09997081757,
+        "lower_kw": 142181.28855276504,
+        "upper_kw": 154659.57934091613,
+        "n_scored": 4789,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 30,
+        "pred_kw": 163050.36756971572,
+        "actual_kw": 163341.30029916763,
+        "lower_kw": 156432.6154481608,
+        "upper_kw": 168910.9062363119,
+        "n_scored": 4776,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 31,
+        "pred_kw": 172542.1101892055,
+        "actual_kw": 173571.69992017746,
+        "lower_kw": 165924.35806765058,
+        "upper_kw": 178402.64885580167,
+        "n_scored": 4800,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 32,
+        "pred_kw": 182538.00462782104,
+        "actual_kw": 187570.2998766899,
+        "lower_kw": 175920.25250626612,
+        "upper_kw": 188398.5432944172,
+        "n_scored": 4799,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 33,
+        "pred_kw": 190111.21485605184,
+        "actual_kw": 193067.00020217896,
+        "lower_kw": 183493.46273449692,
+        "upper_kw": 195971.753522648,
+        "n_scored": 4802,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 34,
+        "pred_kw": 193130.4799300963,
+        "actual_kw": 193307.69977378845,
+        "lower_kw": 186512.7278085414,
+        "upper_kw": 198991.01859669248,
+        "n_scored": 4781,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 35,
+        "pred_kw": 183515.56955687562,
+        "actual_kw": 187141.0000152588,
+        "lower_kw": 176897.8174353207,
+        "upper_kw": 189376.1082234718,
+        "n_scored": 4801,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 36,
+        "pred_kw": 185124.3336882149,
+        "actual_kw": 185388.3000254631,
+        "lower_kw": 178506.58156665997,
+        "upper_kw": 190984.87235481106,
+        "n_scored": 4799,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 37,
+        "pred_kw": 174202.09202931076,
+        "actual_kw": 177415.09998989105,
+        "lower_kw": 167584.33990775584,
+        "upper_kw": 180062.63069590693,
+        "n_scored": 4790,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 38,
+        "pred_kw": 164869.0992210568,
+        "actual_kw": 170170.19998264313,
+        "lower_kw": 158251.34709950187,
+        "upper_kw": 170729.63788765296,
+        "n_scored": 4795,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 39,
+        "pred_kw": 151799.739475111,
+        "actual_kw": 147913.80013227463,
+        "lower_kw": 145181.9873535561,
+        "upper_kw": 157660.27814170718,
+        "n_scored": 4774,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 40,
+        "pred_kw": 142179.94070094544,
+        "actual_kw": 141129.2000670433,
+        "lower_kw": 135562.18857939052,
+        "upper_kw": 148040.47936754161,
+        "n_scored": 4804,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 41,
+        "pred_kw": 127050.90416818438,
+        "actual_kw": 129430.90000724792,
+        "lower_kw": 120433.15204662946,
+        "upper_kw": 132911.44283478055,
+        "n_scored": 4800,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 42,
+        "pred_kw": 114773.18087724829,
+        "actual_kw": 113944.30012559891,
+        "lower_kw": 108155.42875569337,
+        "upper_kw": 120633.71954384446,
+        "n_scored": 4800,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 43,
+        "pred_kw": 104971.79460713919,
+        "actual_kw": 106374.30014562607,
+        "lower_kw": 98354.04248558427,
+        "upper_kw": 110832.33327373536,
+        "n_scored": 4797,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 44,
+        "pred_kw": 97090.59842328168,
+        "actual_kw": 97579.00005817413,
+        "lower_kw": 90472.84630172676,
+        "upper_kw": 102951.13708987786,
+        "n_scored": 4791,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 45,
+        "pred_kw": 89579.88424491137,
+        "actual_kw": 90387.69998979568,
+        "lower_kw": 82962.13212335645,
+        "upper_kw": 95440.42291150754,
+        "n_scored": 4799,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 46,
+        "pred_kw": 83173.97574676946,
+        "actual_kw": 84688.20001268387,
+        "lower_kw": 76556.22362521454,
+        "upper_kw": 89034.51441336563,
+        "n_scored": 4795,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 47,
+        "pred_kw": 76269.16453934088,
+        "actual_kw": 74276.2999920845,
+        "lower_kw": 69651.41241778596,
+        "upper_kw": 82129.70320593705,
+        "n_scored": 4791,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 48,
+        "pred_kw": 71355.38208206836,
+        "actual_kw": 73691.29995298386,
+        "lower_kw": 64737.62996051344,
+        "upper_kw": 77215.92074866453,
+        "n_scored": 4792,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 49,
+        "pred_kw": 70736.15707451478,
+        "actual_kw": 70142.40011405945,
+        "lower_kw": 64118.404952959856,
+        "upper_kw": 76596.69574111095,
+        "n_scored": 4790,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 50,
+        "pred_kw": 68034.0826046355,
+        "actual_kw": 66650.59996461868,
+        "lower_kw": 61416.33048308059,
+        "upper_kw": 73894.62127123168,
+        "n_scored": 4793,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 51,
+        "pred_kw": 59297.79824589286,
+        "actual_kw": 65175.699921131134,
+        "lower_kw": 52680.04612433794,
+        "upper_kw": 65158.33691248903,
+        "n_scored": 4796,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 52,
+        "pred_kw": 64552.92679497972,
+        "actual_kw": 65111.700003147125,
+        "lower_kw": 57935.1746734248,
+        "upper_kw": 70413.46546157589,
+        "n_scored": 4784,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 53,
+        "pred_kw": 63369.646849169396,
+        "actual_kw": 64167.60000705719,
+        "lower_kw": 56751.894727614475,
+        "upper_kw": 69230.18551576557,
+        "n_scored": 4798,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 54,
+        "pred_kw": 63741.299916796386,
+        "actual_kw": 63274.89998674393,
+        "lower_kw": 57123.547795241466,
+        "upper_kw": 69601.83858339256,
+        "n_scored": 4805,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 55,
+        "pred_kw": 62475.18958732393,
+        "actual_kw": 63692.80001115799,
+        "lower_kw": 55857.437465769006,
+        "upper_kw": 68335.7282539201,
+        "n_scored": 4796,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 56,
+        "pred_kw": 67013.64360613935,
+        "actual_kw": 66669.79994869232,
+        "lower_kw": 60395.89148458443,
+        "upper_kw": 72874.18227273552,
+        "n_scored": 4814,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 57,
+        "pred_kw": 69454.10818952229,
+        "actual_kw": 68847.69999408722,
+        "lower_kw": 62836.35606796737,
+        "upper_kw": 75314.64685611846,
+        "n_scored": 4789,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 58,
+        "pred_kw": 71270.97425961122,
+        "actual_kw": 74001.60002756119,
+        "lower_kw": 64653.2221380563,
+        "upper_kw": 77131.51292620739,
+        "n_scored": 4782,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 59,
+        "pred_kw": 78558.29224847723,
+        "actual_kw": 78522.99995613098,
+        "lower_kw": 71940.54012692231,
+        "upper_kw": 84418.8309150734,
+        "n_scored": 4808,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 60,
+        "pred_kw": 84090.89957955945,
+        "actual_kw": 82562.49998903275,
+        "lower_kw": 77473.14745800453,
+        "upper_kw": 89951.43824615562,
+        "n_scored": 4783,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 61,
+        "pred_kw": 93835.64414199023,
+        "actual_kw": 94043.60008144379,
+        "lower_kw": 87217.8920204353,
+        "upper_kw": 99696.1828085864,
+        "n_scored": 4799,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 62,
+        "pred_kw": 101631.07099092985,
+        "actual_kw": 103068.50015926361,
+        "lower_kw": 95013.31886937493,
+        "upper_kw": 107491.60965752602,
+        "n_scored": 4802,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 63,
+        "pred_kw": 114991.99073841004,
+        "actual_kw": 117776.60001802444,
+        "lower_kw": 108374.23861685512,
+        "upper_kw": 120852.52940500621,
+        "n_scored": 4785,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 64,
+        "pred_kw": 127394.49964435026,
+        "actual_kw": 128573.19999694824,
+        "lower_kw": 120776.74752279534,
+        "upper_kw": 133255.03831094643,
+        "n_scored": 4805,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 65,
+        "pred_kw": 145588.51115552755,
+        "actual_kw": 142853.09985113144,
+        "lower_kw": 138970.75903397263,
+        "upper_kw": 151449.04982212372,
+        "n_scored": 4799,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 66,
+        "pred_kw": 159160.22045167815,
+        "actual_kw": 156620.90022945404,
+        "lower_kw": 152542.46833012323,
+        "upper_kw": 165020.75911827432,
+        "n_scored": 4807,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 67,
+        "pred_kw": 170984.81152025098,
+        "actual_kw": 172031.10031938553,
+        "lower_kw": 164367.05939869606,
+        "upper_kw": 176845.35018684715,
+        "n_scored": 4825,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 68,
+        "pred_kw": 185304.73536115885,
+        "actual_kw": 187434.10026407242,
+        "lower_kw": 178686.98323960393,
+        "upper_kw": 191165.27402775502,
+        "n_scored": 4798,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 69,
+        "pred_kw": 168933.501860857,
+        "actual_kw": 167690.80000066757,
+        "lower_kw": 162315.7497393021,
+        "upper_kw": 174794.04052745318,
+        "n_scored": 3992,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 70,
+        "pred_kw": 179137.44547401415,
+        "actual_kw": 181585.30001831055,
+        "lower_kw": 172519.69335245923,
+        "upper_kw": 184997.98414061032,
+        "n_scored": 4014,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 71,
+        "pred_kw": 186880.38625782356,
+        "actual_kw": 185807.00013542175,
+        "lower_kw": 180262.63413626864,
+        "upper_kw": 192740.92492441973,
+        "n_scored": 4006,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 72,
+        "pred_kw": 193377.8143622717,
+        "actual_kw": 195181.99983024597,
+        "lower_kw": 186760.06224071677,
+        "upper_kw": 199238.35302886786,
+        "n_scored": 4000,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 73,
+        "pred_kw": 193834.78982577007,
+        "actual_kw": 159797.90027618408,
+        "lower_kw": 187217.03770421515,
+        "upper_kw": 199695.32849236624,
+        "n_scored": 4022,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 74,
+        "pred_kw": 194213.61214324925,
+        "actual_kw": 190957.19999217987,
+        "lower_kw": 187595.86002169433,
+        "upper_kw": 200074.15080984542,
+        "n_scored": 4021,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 75,
+        "pred_kw": 194922.62850418594,
+        "actual_kw": 190752.5997991562,
+        "lower_kw": 188304.87638263102,
+        "upper_kw": 200783.1671707821,
+        "n_scored": 4023,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 76,
+        "pred_kw": 187011.13343012705,
+        "actual_kw": 186069.70035982132,
+        "lower_kw": 180393.38130857213,
+        "upper_kw": 192871.67209672322,
+        "n_scored": 4018,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 77,
+        "pred_kw": 176907.41332004126,
+        "actual_kw": 172048.39981889725,
+        "lower_kw": 170289.66119848634,
+        "upper_kw": 182767.95198663743,
+        "n_scored": 4016,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 78,
+        "pred_kw": 168514.62656627875,
+        "actual_kw": 169192.1002612114,
+        "lower_kw": 161896.87444472383,
+        "upper_kw": 174375.16523287492,
+        "n_scored": 4018,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 79,
+        "pred_kw": 160173.59109465452,
+        "actual_kw": 157341.5998530388,
+        "lower_kw": 153555.8389730996,
+        "upper_kw": 166034.1297612507,
+        "n_scored": 4000,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 80,
+        "pred_kw": 144605.18379089376,
+        "actual_kw": 147805.9998407364,
+        "lower_kw": 137987.43166933884,
+        "upper_kw": 150465.72245748993,
+        "n_scored": 4020,
+        "n_predicted": 5000,
+        "fault": true
+      },
+      {
+        "slot": 81,
+        "pred_kw": 165176.33423462184,
+        "actual_kw": 162513.59990501404,
+        "lower_kw": 158558.58211306692,
+        "upper_kw": 171036.872901218,
+        "n_scored": 4796,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 82,
+        "pred_kw": 149916.89166134596,
+        "actual_kw": 148957.79981327057,
+        "lower_kw": 143299.13953979104,
+        "upper_kw": 155777.43032794213,
+        "n_scored": 4783,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 83,
+        "pred_kw": 137849.66084111994,
+        "actual_kw": 138677.09996700287,
+        "lower_kw": 131231.90871956502,
+        "upper_kw": 143710.1995077161,
+        "n_scored": 4790,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 84,
+        "pred_kw": 127658.74804705614,
+        "actual_kw": 127459.60004138947,
+        "lower_kw": 121040.99592550122,
+        "upper_kw": 133519.2867136523,
+        "n_scored": 4811,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 85,
+        "pred_kw": 117179.27138514305,
+        "actual_kw": 119897.99997520447,
+        "lower_kw": 110561.51926358812,
+        "upper_kw": 123039.81005173922,
+        "n_scored": 4795,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 86,
+        "pred_kw": 111900.84373986907,
+        "actual_kw": 112494.89993953705,
+        "lower_kw": 105283.09161831415,
+        "upper_kw": 117761.38240646524,
+        "n_scored": 4815,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 87,
+        "pred_kw": 105377.04265525984,
+        "actual_kw": 107341.70001983643,
+        "lower_kw": 98759.29053370492,
+        "upper_kw": 111237.581321856,
+        "n_scored": 4821,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 88,
+        "pred_kw": 95750.67673027422,
+        "actual_kw": 99782.89993238449,
+        "lower_kw": 89132.9246087193,
+        "upper_kw": 101611.2153968704,
+        "n_scored": 4788,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 89,
+        "pred_kw": 92679.40046684071,
+        "actual_kw": 90703.99995470047,
+        "lower_kw": 86061.6483452858,
+        "upper_kw": 98539.93913343688,
+        "n_scored": 4802,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 90,
+        "pred_kw": 87992.83062470425,
+        "actual_kw": 84559.90003490448,
+        "lower_kw": 81375.07850314933,
+        "upper_kw": 93853.36929130042,
+        "n_scored": 4794,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 91,
+        "pred_kw": 82150.41487431526,
+        "actual_kw": 81323.79997015,
+        "lower_kw": 75532.66275276034,
+        "upper_kw": 88010.95354091143,
+        "n_scored": 4787,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 92,
+        "pred_kw": 78442.16723025404,
+        "actual_kw": 78461.5000038147,
+        "lower_kw": 71824.41510869912,
+        "upper_kw": 84302.70589685021,
+        "n_scored": 4813,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 93,
+        "pred_kw": 28082.795624277554,
+        "actual_kw": 28144.699964761734,
+        "lower_kw": 21465.043502722634,
+        "upper_kw": 33943.334290873725,
+        "n_scored": 4813,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 94,
+        "pred_kw": 27176.242511572316,
+        "actual_kw": 26666.299998521805,
+        "lower_kw": 20558.490390017396,
+        "upper_kw": 33036.78117816849,
+        "n_scored": 4820,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 95,
+        "pred_kw": 26870.265214978717,
+        "actual_kw": 26246.900008678436,
+        "lower_kw": 20252.513093423797,
+        "upper_kw": 32730.803881574888,
+        "n_scored": 4796,
+        "n_predicted": 5000,
+        "fault": false
+      },
+      {
+        "slot": 96,
+        "pred_kw": 26943.620914489962,
+        "actual_kw": 27108.599960803986,
+        "lower_kw": 20325.86879293504,
+        "upper_kw": 32804.15958108613,
+        "n_scored": 4807,
+        "n_predicted": 5000,
+        "fault": false
+      }
+    ]
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "historical_replay",
+    "status": "ok",
+    "model": "Swin-MoE v5",
+    "row_count": 96,
+    "generated_at": "2026-12-28T14:02:16.540445+00:00",
+    "served_at": "2026-12-31T04:01:04.392990+00:00",
+    "trace_id": "2c59adf02f8349ee8d6495c866d230dd",
+    "provenance": [
+      {
+        "table": "cpw_app.ads_forecast_series",
+        "partition": "20260907"
+      },
+      {
+        "table": "cpw_app.ads_forecast_metrics",
+        "partition": "20260907"
+      }
+    ],
+    "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+    "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+    "dataset_id": "cpw-dws-82-e89ecdfc746a",
+    "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+    "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+    "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+    "model_version": "cpw-swin-v5",
+    "input_schema": "cpw-dws-inference-v1",
+    "placeholder": false,
+    "trained_at": "2026-12-28T07:06:46.640438+00:00",
+    "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "passed": true,
+  "run": {
+    "passed": true,
+    "issues": {},
+    "examples": {},
+    "start": "2027-01-01T19:26:35.253+08:00",
+    "end": "2027-01-01T19:56:35.263+08:00",
+    "browser": "159.0.4402.78",
+    "wall_ms": 1800010,
+    "monotonic_ms": 1800009,
+    "events": {
+      "poll": 3598,
+      "map": 654,
+      "draw": 654,
+      "heartbeat": 360
+    },
+    "outside_errors": {
+      "before": 0,
+      "after": 0
+    },
+    "boundary_ms": {
+      "poll": [
+        5,
+        166
+      ],
+      "map": [
+        1915,
+        2082
+      ],
+      "draw": [
+        1904,
+        2092
+      ],
+      "heartbeat": [
+        5003,
+        0
+      ]
+    },
+    "seq": [
+      1879,
+      2532
+    ],
+    "slot_counts": {
+      "73": 131,
+      "69": 131,
+      "70": 131,
+      "71": 131,
+      "72": 130
+    },
+    "stale": 0,
+    "unmatched_boundary_maps": [],
+    "draw_gap_over_5s": [],
+    "negative_deltas": {
+      "commit_to_receipt": [
+        {
+          "seq": 1947,
+          "signed_ms": -105
+        },
+        {
+          "seq": 1949,
+          "signed_ms": -1
+        },
+        {
+          "seq": 2092,
+          "signed_ms": -28
+        },
+        {
+          "seq": 2213,
+          "signed_ms": -36
+        },
+        {
+          "seq": 2225,
+          "signed_ms": -15
+        },
+        {
+          "seq": 2289,
+          "signed_ms": -11
+        },
+        {
+          "seq": 2375,
+          "signed_ms": -84
+        },
+        {
+          "seq": 2489,
+          "signed_ms": -15
+        }
+      ]
+    },
+    "start_to_draw_over_5s": [],
+    "commits": 654,
+    "timers": 654,
+    "records": 3411796320,
+    "worst": {
+      "poll": {
+        "start": "2027-01-01T19:46:28.106+08:00",
+        "end": "2027-01-01T19:46:29.198+08:00",
+        "to_seq": 2312,
+        "to_slot": 71
+      },
+      "map": {
+        "start": "2027-01-01T19:52:33.727+08:00",
+        "end": "2027-01-01T19:52:37.661+08:00",
+        "to_seq": null,
+        "to_slot": 70
+      },
+      "draw": {
+        "start": "2027-01-01T19:52:33.715+08:00",
+        "end": "2027-01-01T19:52:37.651+08:00",
+        "to_seq": 2446,
+        "to_slot": 70
+      },
+      "heartbeat": {
+        "start": "2027-01-01T19:27:30.346+08:00",
+        "end": "2027-01-01T19:27:35.363+08:00",
+        "to_seq": null,
+        "to_slot": null
+      }
+    },
+    "timing_ms": {
+      "poll_gap": {
+        "n": 3597,
+        "min": 342,
+        "mean": 500.372,
+        "p95": 527,
+        "p99": 541,
+        "max": 1092,
+        "over5000": 0
+      },
+      "map_gap": {
+        "n": 653,
+        "min": 1518,
+        "mean": 2750.403,
+        "p95": 3036,
+        "p99": 3496,
+        "max": 3934,
+        "over5000": 0
+      },
+      "draw_gap": {
+        "n": 653,
+        "min": 1518,
+        "mean": 2750.404,
+        "p95": 3035,
+        "p99": 3500,
+        "max": 3936,
+        "over5000": 0
+      },
+      "heartbeat_gap": {
+        "n": 359,
+        "min": 2370,
+        "mean": 5000.019,
+        "p95": 5015,
+        "p99": 5016,
+        "max": 5017,
+        "over5000": 346
+      },
+      "poll_request": {
+        "n": 3598,
+        "min": 10,
+        "mean": 53.697,
+        "p95": 73,
+        "p99": 90,
+        "max": 150,
+        "over5000": 0
+      },
+      "map_request": {
+        "n": 654,
+        "min": 60,
+        "mean": 90.685,
+        "p95": 118,
+        "p99": 136,
+        "max": 165,
+        "over5000": 0
+      },
+      "receipt_gap": {
+        "n": 653,
+        "min": 1696,
+        "mean": 2750.409,
+        "p95": 2941,
+        "p99": 3315,
+        "max": 3742,
+        "over5000": 0
+      },
+      "transaction_gap": {
+        "n": 653,
+        "min": 1695,
+        "mean": 2750.351,
+        "p95": 2947,
+        "p99": 3336,
+        "max": 3770,
+        "over5000": 0
+      },
+      "map_probe_distance": {
+        "n": 654,
+        "min": 8,
+        "mean": 11.405,
+        "p95": 15,
+        "p99": 17,
+        "max": 25,
+        "over5000": 0
+      },
+      "send": {
+        "n": 654,
+        "min": 1135,
+        "mean": 1151.08,
+        "p95": 1161,
+        "p99": 1164,
+        "max": 1165,
+        "over5000": 0
+      },
+      "flush": {
+        "n": 654,
+        "min": 0,
+        "mean": 1.893,
+        "p95": 3,
+        "p99": 8,
+        "max": 15,
+        "over5000": 0
+      },
+      "end_to_timer": {
+        "n": 654,
+        "min": 15,
+        "mean": 87.765,
+        "p95": 140,
+        "p99": 155,
+        "max": 297,
+        "over5000": 0
+      },
+      "aggregate_publish": {
+        "n": 654,
+        "min": 171,
+        "mean": 211.138,
+        "p95": 280,
+        "p99": 362,
+        "max": 435,
+        "over5000": 0
+      },
+      "jdbc_commit": {
+        "n": 654,
+        "min": 115,
+        "mean": 197.557,
+        "p95": 296,
+        "p99": 710,
+        "max": 1128,
+        "over5000": 0
+      },
+      "commit_to_receipt": {
+        "n": 654,
+        "min": -105,
+        "mean": 17.887,
+        "p95": 36,
+        "p99": 38,
+        "max": 39,
+        "over5000": 0
+      },
+      "start_to_receipt": {
+        "n": 654,
+        "min": 1514,
+        "mean": 1665.425,
+        "p95": 1822,
+        "p99": 2193,
+        "max": 2647,
+        "over5000": 0
+      },
+      "loaded_to_draw": {
+        "n": 654,
+        "min": 1.4,
+        "mean": 1.912,
+        "p95": 2.4,
+        "p99": 2.9,
+        "max": 4.9,
+        "over5000": 0
+      },
+      "js_draw": {
+        "n": 654,
+        "min": 5.3,
+        "mean": 7.065,
+        "p95": 9.1,
+        "p99": 11.8,
+        "max": 16.9,
+        "over5000": 0
+      },
+      "double_raf": {
+        "n": 654,
+        "min": 9.5,
+        "mean": 11.478,
+        "p95": 13.8,
+        "p99": 15.4,
+        "max": 16.6,
+        "over5000": 0
+      },
+      "commit_to_draw": {
+        "n": 654,
+        "min": 87,
+        "mean": 366.602,
+        "p95": 578,
+        "p99": 609,
+        "max": 804,
+        "over5000": 0
+      },
+      "end_send_to_draw": {
+        "n": 654,
+        "min": 489,
+        "mean": 863.061,
+        "p95": 1109,
+        "p99": 1555,
+        "max": 1914,
+        "over5000": 0
+      },
+      "start_to_draw": {
+        "n": 654,
+        "min": 1647,
+        "mean": 2014.141,
+        "p95": 2266,
+        "p99": 2693,
+        "max": 3074,
+        "over5000": 0
+      },
+      "commit_to_first_poll": {
+        "n": 654,
+        "min": 35,
+        "mean": 309.095,
+        "p95": 522,
+        "p99": 544,
+        "max": 761,
+        "over5000": 0
+      },
+      "before_commit_to_draw": {
+        "n": 654,
+        "min": 243,
+        "mean": 564.159,
+        "p95": 773,
+        "p99": 1174,
+        "max": 1565,
+        "over5000": 0
+      },
+      "prior_map_gap": {
+        "n": 6,
+        "min": 5999,
+        "mean": 6498.5,
+        "p95": 7026,
+        "p99": 7026,
+        "max": 7026,
+        "over5000": 6
+      }
+    },
+    "health": {
+      "samples": 179,
+      "healthy": 179,
+      "checkpoints": [
+        {
+          "completed": 2,
+          "failed": 0
+        },
+        {
+          "completed": 121,
+          "failed": 0
+        }
+      ],
+      "pretest": {
+        "completed": 1,
+        "failed": 0
+      },
+      "new_failures": 0,
+      "topic_offsets": {
+        "power": [
+          1000.0,
+          60150.0
+        ],
+        "pile": [
+          1000.0,
+          60150.0
+        ],
+        "vehicle": [
+          1000.0,
+          60150.0
+        ]
+      },
+      "repeated_offsets": {
+        "power": [
+          "2027-01-01T19:27:49.883+08:00",
+          "2027-01-01T19:34:21.762+08:00"
+        ],
+        "pile": [
+          "2027-01-01T19:27:49.883+08:00",
+          "2027-01-01T19:34:21.762+08:00"
+        ],
+        "vehicle": [
+          "2027-01-01T19:27:49.883+08:00",
+          "2027-01-01T19:34:21.762+08:00"
+        ]
+      },
+      "lag_max": 0.0,
+      "pending_max": 0.0,
+      "min_available_mib": 6142,
+      "cpu_pct": {
+        "n": 179,
+        "min": 24.47,
+        "mean": 30.148,
+        "p95": 35.81,
+        "p99": 41.59,
+        "max": 48.49,
+        "over5000": 0
+      }
+    }
+  },
+  "browser": {
+    "first": 1879,
+    "last": 2532,
+    "draws": 654,
+    "left_ms": 1904,
+    "right_ms": 2092,
+    "gap_ms": {
+      "n": 653,
+      "min": 1518,
+      "mean": 2750.404,
+      "p95": 3035,
+      "p99": 3500,
+      "max": 3936,
+      "over5000": 0
+    },
+    "start_to_draw_ms": {
+      "n": 654,
+      "min": 1647,
+      "mean": 2014.141,
+      "p95": 2266,
+      "p99": 2693,
+      "max": 3074,
+      "over5000": 0
+    },
+    "skips": 0
+  },
+  "wire_checked": 1365,
+  "emitted_bytes": 186412411,
+  "prior_format_bytes": 16125552486,
+  "reduced_percent": 98.844,
+  "stages_ms": {
+    "preparation_and_clear": {
+      "n": 654,
+      "min": 24,
+      "mean": 32.847,
+      "p95": 53,
+      "p99": 104,
+      "max": 173,
+      "over5000": 0
+    },
+    "compute_writes_and_publish": {
+      "n": 654,
+      "min": 146,
+      "mean": 176.514,
+      "p95": 225,
+      "p99": 309,
+      "max": 389,
+      "over5000": 0
+    },
+    "producer_flush": {
+      "n": 654,
+      "min": 0,
+      "mean": 0.177,
+      "p95": 0,
+      "p99": 1,
+      "max": 100,
+      "over5000": 0
+    },
+    "final_updates": {
+      "n": 654,
+      "min": 0,
+      "mean": 1.599,
+      "p95": 1,
+      "p99": 17,
+      "max": 178,
+      "over5000": 0
+    }
+  },
+  "resources": {
+    "samples": 28,
+    "errors": 0,
+    "start": "2027-01-01T19:27:37+08:00",
+    "end": "2027-01-01T19:55:39+08:00",
+    "mysql_global_changes": {
+      "Innodb_buffer_pool_wait_free": 0,
+      "Innodb_data_fsyncs": 202479,
+      "Innodb_data_written": 7640540160,
+      "Innodb_log_waits": 0,
+      "Innodb_os_log_written": 3894605824,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0
+    },
+    "container_cpu_percent": {
+      "cpw-kafka": {
+        "n": 28,
+        "min": 3.88,
+        "mean": 8.67,
+        "p95": 13.94,
+        "p99": 14.1,
+        "max": 14.1,
+        "over5000": 0
+      },
+      "cpw-mysql": {
+        "n": 28,
+        "min": 3.5,
+        "mean": 15.911,
+        "p95": 25.54,
+        "p99": 58.29,
+        "max": 58.29,
+        "over5000": 0
+      },
+      "cpw-speed90": {
+        "n": 28,
+        "min": 7.78,
+        "mean": 12.335,
+        "p95": 21.5,
+        "p99": 22.99,
+        "max": 22.99,
+        "over5000": 0
+      },
+      "cpw-s5lab": {
+        "n": 28,
+        "min": 0.64,
+        "mean": 12.428,
+        "p95": 22.22,
+        "p99": 27.29,
+        "max": 27.29,
+        "over5000": 0
+      }
+    }
+  },
+  "freeze": {
+    "test": "browser snapshot held locally; real broker uninterrupted",
+    "seq": 2541,
+    "kw": 194712.4,
+    "start": "2027-01-01T19:56:59.049+08:00",
+    "ageAtStale": 8949,
+    "next": 2546,
+    "delay": 827,
+    "errors": []
+  }
+}

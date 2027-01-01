@@ -1,0 +1,32 @@
+{
+  "modified": {
+    "implementation/history-api/app.py": "1782395e5f63ca1d5731aa2f113068f91d169e34fc21f1311e4dcf47fe970e73",
+    "implementation/history-api/database.py": "d3db44dce8b67a215b133e95e92822ee170bfd209fc9a9687333034a19bf0d83",
+    "implementation/history-api/forecast.py": "085e1c80ce3697baba119aa1f72f14067eef70b70c933ebf711ca31f855b955e",
+    "preparation/agent/agent_service.py": "b6affabd905fc597b4cf2e840bae44f8bea70abcc54bf20c8697d0466a3b9da1",
+    "preparation/agent/cpw_agent.py": "1f4328790dc076e96ef9f51f3c53024c5ab093bf761c4da0d8483f41c922fdff",
+    "preparation/agent/cpw_agent_api.py": "c231a5c2b90a4428eef15c20c7133ee4d16a4d72f021479b1add31b7fc2e15d2",
+    "preparation/agent/outlook_query.py": "8bec6d7be2972a126e1f2fbd9a7f1fb06ea11c1360fd529dff593679bbdaa161",
+    "preparation/agent/query_requirements.py": "befc19243cbc92995ddf4625b7cc4a30a26a9f607debc1c4189effab64b819d6",
+    "preparation/agent/sql_schema.py": "69721171f59e18a829704ca1e9571dda2323fe62f332f557128b64f5df66aaf8",
+    "preparation/dashboard/web/src/App.vue": "af4e46a2b5e5f9fb04febf2d89c6e3d5654d03e12cd407da6814a58fa925e3b9",
+    "preparation/dashboard/web/src/Chat.vue": "45c4ebab49136b88bb2517efa999ab89dbd773253e2d8e6d9b0204e0549289e3",
+    "preparation/dashboard/web/src/Forecast.vue": "56b597a60c763a705e3c172f7d4e173f1269e7d91a7a57d9c3cb8fbcfd475979",
+    "preparation/dashboard/web/src/GridOutlook.vue": "7b858116b13b8ed8a60b206f3db9e021083d959d7f0e53acdd35d062748ba442",
+    "preparation/dashboard/web/src/api.js": "863b42d2f23b18ad3a1ded38bf221fe63f0af41fc47ba63685d33547dc92ba08",
+    "preparation/dashboard/web/src/chat.css": "4b181d97aa7643d3961ec58b13ba9321a84528478f5dc8ea2eba080521d8aebf",
+    "preparation/dashboard/web/src/showcase.css": "bb13827b3745e38507ec5979ca28fc9210f80fe9fbc379b08288d573298fcedc",
+    "preparation/dashboard/web/tests/board-integration.mjs": "9b7a73338d82ff6b825825bee8108f44a362d69d622466a4153c81fd656e0ccb",
+    "tools/demo_pacing.py": "33d50197616dde9e5d27a98158ffb19c78d6113b690ca78ce1241e338108ca80",
+    "tools/realtime_demo.py": "2c0339a3cdd006623b837d8abecc40fdd7b4b755522a7dbd8251df138a14e587"
+  },
+  "added": {
+    "implementation/history-api/full82.py": "3ea268839c2488350588d524bbefe6e875f0237639c592125f7355c762ed9200",
+    "preparation/agent/selection.py": "75d5b5eec4ab52feed0451b2b6b18129f14f67de22ea9dfe26fd016959feb30a",
+    "preparation/dashboard/web/src/forecastSelection.js": "db407868e522fafe0fa58365a4952e69620eb3cea5a3ad11c8a6b77dd0b1b8e7",
+    "tools/integrated.py": "4813dc027f91754fb48a6de51fe41bb58217da213fa7830fcffe83045aaa9c21",
+    "preparation/dashboard/web/tests/model-sync.mjs": "d0ebd2cd805de3693ab770d206ed1b620f1ca495682903a614bd5e5fb8980cac",
+    "启动联动版.cmd": "65ee3c5054188ba59d550c4c924b9442d05cd99800224170f83dba6b4373532d",
+    "tools/verify_integrated.py": "78ec2a469200f75ca6e585b533098642a32f7e87cbf9b6a2aa91a6787a113e31"
+  }
+}

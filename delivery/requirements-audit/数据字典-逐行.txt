@@ -1,0 +1,70 @@
+0001 # 数据字典（01-数据/）
+0002 
+0003 ## dim/sh_grid_500m.csv — 网格主数据（28,110 行 × 18 列）
+0004 
+0005 | 列 | 类型 | 说明 |
+0006 | --- | --- | --- |
+0007 | jd_name | STRING | 街道/镇名（OSM 真实边界，226 个） |
+0008 | xzq_name | STRING | 行政区（16 个） |
+0009 | centroid_x / centroid_y | DOUBLE | 网格中心经/纬度（GCJ-02） |
+0010 | x_row | INT | 列号 0~213，自西向东（跨度 214） |
+0011 | y_row | INT | 行号 0~263，自北向南（跨度 264） |
+0012 | grid_id | STRING | "行_列"，如 `76_4`；**全库空间主键** |
+0013 | ln1..ln5 / la1..la5 | DOUBLE | 边界闭合环：西南→东南→东北→西北→西南 |
+0014 | big_grid_id | STRING | 所属 10×10 大网格 `x//10_y//10`（357 个） |
+0015 
+0016 ## dim/station_info.csv — 充电站（11,401 行）
+0017 
+0018 station_id, station_name, grid_id, xzq_name, operator（6 家）, pile_cnt, total_power_kw, build_year, v2g_capable(0/1)
+0019 
+0020 ## dim/pile_info.csv — 充电桩（56,708 行）
+0021 
+0022 pile_id, station_id, grid_id, pile_type（12 种，见下）, rated_power_kw, operator, build_year, status（正常 97%/检修/离线/故障）
+0023 
+0024 **12 桩型**：`v2g_30 v2g_60 v2g_120 v2g_inf ac dc_30 dc_60 dc_120 dc_250 dc_480 dc_1k dc_inf`
+0025 （ac=7kW 交流；dc_NN=N kW 直流；v2g_NN=支持车网互动；*_inf=不限功率档）
+0026 
+0027 ## dim/grid_pile_profile.csv — 网格桩型画像（21,709 行）
+0028 
+0029 grid_id, pile_type, pile_cnt, swap_station(0/1)。桩侧时序表的静态来源。
+0030 
+0031 ## ods/vehicle/dt=YYYYMMDD/vehicle_15min.csv — 车侧宽表（8 列，3,615 万行）
+0032 
+0033 | 列 | 说明 |
+0034 | --- | --- |
+0035 | start_time_15min | `YYYY-MM-DD HH:MM`，15 分钟时段起始 |
+0036 | grid_id | 500m 网格（含约 14,457 行故意注入的坏 id，见"教学陷阱"） |
+0037 | vehicle_type | 出租车/网约车/私家车/重型卡车/轻重型卡车/公交车 |
+0038 | num_vehicle | 该车型该时段车辆总数 |
+0039 | num_vehicle_d / _p / _c | 行驶中 / 停放 / 充电中（d+p+c ≤ num） |
+0040 | avg_soc | 平均 SOC(%)，空值不计入加权 |
+0041 
+0042 ## ods/pile/dt=YYYYMMDD/charge_15min.csv — 桩侧 55 列（约 45.9 万行/天）
+0043 
+0044 `grid_id, d, p96, slot(1~96), time_idx(全局步), horizon(恒=1)` + 12 桩型 × `_t/_o/_f/_p` + `swap_orders`
+0045 
+0046 - `_t` 总桩数、`_o` 占用、`_f` 空闲、`_p` 充电功率 kW；**t = o + f 恒成立**
+0047 - 网格无该桩型时该组为 0；每时刻约 4,948/5,000 网格有行（缺测=整行缺失）
+0048 
+0049 ## ods/power/dt=YYYYMMDD/power_15min.csv — 网侧 9 列（约 45.9 万行/天）
+0050 
+0051 `grid_id, data_date, p96, slot, time_idx, horizon, charge_load, pv_gen, station_load`（kW）
+0052 
+0053 - **charge_load = 当刻桩侧 48 个 `_p` 之和**（中位差 0.000 kW，差异>1kW 的刻即脏数据）
+0054 - station_load = 台区基础负荷 + charge_load；pv_gen 白天>0、夜间=0，阴天（09-06）折减 45%
+0055 
+0056 ## 教学陷阱（教师专用）
+0057 
+0058 负功率 232 行 ｜ 功率×10 异常约 0.15% ｜ 坏 grid_id 14,457 行 ｜ 车侧重复行约 0.04% ｜
+0059 第 7 天（09-07）17:00–20:00 平台故障：15% 网格在桩侧与网侧**同时**缺测 ｜ 桩/网缺测率约 1~2%
+0060 
+0061 ## 03-hbase/ — 街道级导出（HBase 实训专用）
+0062 
+0063 | 文件 | 行数 | 说明 |
+0064 | --- | --- | --- |
+0065 | street_dim.csv | 226 | street_id, 区, 街道, grid_cnt, pile_cnt（**HBase 区码 = 行政区编号 01~16，按本文件中区首次出现顺序**） |
+0066 | street_15min.csv | 151,872 | 区/街道 × 日 × 96 时刻：车(veh/num_charging)、网(charge_load/station_load/pv_gen)、桩(pile_cnt/pile_occupied) |
+0067 | street_daily.csv | 1,582 | 街道×日：veh_day/chg_day/energy_kwh/load_peak/load_avg/piles |
+0068 | grid_latest.csv | 28,110 | 每网格最后一天汇总快照（大屏点查） |
+0069 
+0070 HBase RowKey 约定见 `03-HBase实训/脚本代码/README.md`；`occupied` 为按 30kW/桩 折算的近似值，精确占用请用桩侧 55 列表。

@@ -8,7 +8,7 @@ RELEASE,DATASET,WEIGHT_SHA=dws_release.RELEASE,dws_release.DATASET,dws_release.W
 
 BASE="http://127.0.0.1:8320/api/v1/forecast"
 WORKER="http://127.0.0.1:8014"
-E=Path("evidence")
+E=Path(__file__).resolve().parent / "evidence"
 
 
 def test_release_identity_and_city_metrics():

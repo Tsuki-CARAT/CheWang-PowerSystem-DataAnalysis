@@ -1,0 +1,48 @@
+{
+  "data": {
+    "grid_id": "92_131",
+    "xzq_name": "普陀区",
+    "jd_name": "桃浦镇",
+    "lon": 121.342904,
+    "lat": 31.274736,
+    "station_cnt": 2,
+    "pile_cnt": 4,
+    "normal_pile_cnt": 4,
+    "capacity_kw": 28,
+    "normal_capacity_kw": 28,
+    "charge_load": 1318.6,
+    "energy_kwh": 329.65,
+    "avg_load_kw": 13.735416666666666,
+    "load_ratio": 0.4905505952380952,
+    "veh_avg": 90.75,
+    "chg_avg": 4.5625,
+    "veh_pile_ratio": 22.6875,
+    "avg_free": 1.1204819277108433,
+    "vehicle_slots": 96,
+    "missing_power": 14,
+    "missing_pile": 13,
+    "missing_vehicle": 0,
+    "missing_15min": 15,
+    "dirty": 1,
+    "dt": "20260907",
+    "slot": 0,
+    "missing": false
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "historical_ads",
+    "status": "ok",
+    "placeholder": false,
+    "generated_at": "2026-12-31T04:01:04.282450+00:00",
+    "trace_id": "3febcc7c64e649f183d832be4e47b098",
+    "row_count": 1,
+    "freshness_seconds": null,
+    "provenance": [
+      {
+        "table": "cpw_app.ads_grid_heatmap",
+        "partition": "20260907",
+        "formula": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "source": "mysql",
+  "read_only": true,
+  "read_only_scope": "GET",
+  "realtime_writes": [
+    "p1",
+    "ack"
+  ],
+  "days": 7
+}

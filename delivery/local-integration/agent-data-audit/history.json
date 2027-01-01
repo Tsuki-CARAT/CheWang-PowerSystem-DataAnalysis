@@ -1,0 +1,88 @@
+{
+  "schema_version": "chat.v1",
+  "run_id": "run_f9ef7acf6ec946e68ea7f05bf5e99df9",
+  "session_id": "s_d29d10aa78bf442fbf496193ff989266",
+  "status": "ok",
+  "answer": "2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+  "conclusion": "2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+  "rows": [
+    {
+      "kWh": 2465487.4500000007
+    }
+  ],
+  "chart_type": "single",
+  "link": {
+    "dt": "2026-09-07",
+    "focus": "",
+    "slot": 0,
+    "metric": "energy_kwh"
+  },
+  "scope": {
+    "dt": "2026-09-07",
+    "district": "上海市",
+    "grid": null,
+    "slot": null,
+    "street": null,
+    "street_id": null
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "historical_ads",
+    "status": "ok",
+    "trace_id": "73ef4f0b0be04efd967bb2494a9629f3",
+    "placeholder": false,
+    "read_only": true,
+    "row_count": 1,
+    "provenance": [
+      {
+        "table": "cpw_app.ads_kpi",
+        "partition": "20260907"
+      }
+    ],
+    "query_ms": 62
+  },
+  "source": "mysql",
+  "trace": {
+    "path": "规则 → 参数化 SQL → MySQL",
+    "requests": [
+      {
+        "request": "SELECT · cpw_app.ads_kpi",
+        "meta": {
+          "source": "mysql",
+          "source_mode": "historical_ads",
+          "status": "ok",
+          "trace_id": "73ef4f0b0be04efd967bb2494a9629f3",
+          "placeholder": false,
+          "read_only": true,
+          "row_count": 1,
+          "provenance": [
+            {
+              "table": "cpw_app.ads_kpi",
+              "partition": "20260907"
+            }
+          ],
+          "query_ms": 62
+        }
+      }
+    ],
+    "tables": [
+      "cpw_app.ads_kpi"
+    ],
+    "row_count": 1,
+    "query_ms": 65,
+    "sql_template": "SELECT energy_kwh FROM cpw_app.ads_kpi WHERE dt = :dt LIMIT :n",
+    "policy": "sqlglot/mysql",
+    "db_ms": 62,
+    "read_only": true,
+    "intent": "aggregate",
+    "metric": "energy_kwh",
+    "threshold": null,
+    "definition": "96段网侧充电负荷之和×0.25小时"
+  },
+  "sql": "SELECT energy_kwh FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+  "insights": [
+    "日充电量由全天各 15 分钟时段的网侧充电负荷乘以 0.25 小时后累加得到。"
+  ],
+  "warnings": [],
+  "clarification": null
+}

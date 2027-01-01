@@ -25,6 +25,7 @@ import {
   peakLeader,
 } from "./night";
 import { fmt, pct } from "./api";
+import GridOutlook from "./GridOutlook.vue";
 const p = defineProps([
   "tourTop",
   "tour",
@@ -40,6 +41,8 @@ const p = defineProps([
   "street",
   "grid",
   "detail",
+  "forecastPage",
+  "outlookContext",
   "expanded",
   "source",
   "error",
@@ -54,6 +57,14 @@ const emit = defineEmits([
   "grid",
   "clear",
 ]);
+const predicting = ref(false);
+watch(
+  () => [p.grid, p.forecastPage],
+  () => {
+    predicting.value = !!p.forecastPage;
+  },
+  { immediate: true },
+);
 const homeTilt = p.showcase ? 0.552 : 0.72;
 const horizontal = p.showcase ? 0.521 : 0.5;
 const peak = ref(null);
@@ -800,11 +811,28 @@ onBeforeUnmount(() => {
         hover.v == null ? "缺测或无定义" : fmt(hover.v, 2) + " " + title[1]
       }}</b>
     </div>
-    <article v-if="grid" class="detail">
+    <article v-if="grid" class="detail" :class="{ predicting }">
       <h2>
-        <MapPin />{{ grid }}<button @click="emit('grid', '')"><X /></button>
+        <MapPin />{{ grid
+        }}<button aria-label="关闭网格详情" @click="emit('grid', '')">
+          <X />
+        </button>
       </h2>
-      <template v-if="detail?.grid_id"
+      <section v-if="outlookContext" class="grid-tabs" aria-label="网格数据">
+        <button :aria-pressed="!predicting" @click="predicting = false">
+          全天快照
+        </button>
+        <button :aria-pressed="predicting" @click="predicting = true">
+          四步预测
+        </button>
+      </section>
+      <GridOutlook
+        v-if="predicting && outlookContext"
+        :key="grid"
+        :grid="grid"
+        :context="outlookContext"
+      />
+      <template v-else-if="detail?.grid_id"
         ><p>{{ detail.xzq_name }}　{{ detail.jd_name }}　·　全天</p>
         <div
           v-for="[key, label, unit] in [
@@ -824,9 +852,11 @@ onBeforeUnmount(() => {
               : fmt(detail[key], unit === "根" ? 0 : 2) + " " + unit
           }}</b>
         </div>
-        <button class="link" @click="locate">聚焦此网格 <LocateFixed /></button
-      ></template>
+      </template>
       <p v-else>{{ detail?.error || "读取中…" }}</p>
+      <button v-if="detail?.grid_id" class="link" @click="locate">
+        聚焦此网格 <LocateFixed />
+      </button>
     </article>
   </section>
 </template>

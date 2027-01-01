@@ -1,0 +1,19 @@
+{
+  "old_jar": "65bfa7aefff560752d481a04b33407595406a6645b259dd17680455ac9a186b5",
+  "deployed_jar": "b8a880651f1d3bcadc02befa9eb52167009d0fcf8aee877de5d6b49021eca8a1",
+  "source": "5659389bfba24bcaec6b026f098231806c083d650509ab3fe1ae87f587ed42af",
+  "running": "RUNNING",
+  "at": "2026-12-31T22:19:18.334993+08:00",
+  "monitor_start": {
+    "status": "running",
+    "slot": 73,
+    "seq": 1002,
+    "time": "2026-12-31T22:19:18.195+08:00",
+    "load": 170906.0,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    }
+  }
+}

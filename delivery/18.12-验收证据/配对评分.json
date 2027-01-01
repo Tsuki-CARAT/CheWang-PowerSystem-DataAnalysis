@@ -1,0 +1,205 @@
+{
+  "metrics": {
+    "public": {
+      "v5": {
+        "n": 451070,
+        "WAPE_pct": 39.90056620863196,
+        "MAE": 8.319816934560855,
+        "RMSE": 19.760244233096007
+      },
+      "full82": {
+        "n": 436371,
+        "WAPE_pct": 39.88988571177208,
+        "MAE": 8.304628367548181,
+        "RMSE": 19.77942801393397
+      },
+      "grid_slot_mean": {
+        "n": 451070,
+        "WAPE_pct": 46.08379783303711,
+        "MAE": 9.609105786003498,
+        "RMSE": 22.151232973029213
+      }
+    },
+    "common": {
+      "v5": {
+        "n": 436371,
+        "WAPE_pct": 39.904772878654846,
+        "MAE": 8.307727709303641,
+        "RMSE": 19.738448477319846
+      },
+      "full82": {
+        "n": 436371,
+        "WAPE_pct": 39.88988571177208,
+        "MAE": 8.304628367548181,
+        "RMSE": 19.77942801393397
+      },
+      "grid_slot_mean": {
+        "n": 436371,
+        "WAPE_pct": 46.11466595402122,
+        "MAE": 9.600558041427389,
+        "RMSE": 22.14686071156361
+      }
+    },
+    "common_except_fault": {
+      "v5": {
+        "n": 389746,
+        "WAPE_pct": 41.17711081008853,
+        "MAE": 7.4470284974023695,
+        "RMSE": 17.78874803773617
+      },
+      "full82": {
+        "n": 389746,
+        "WAPE_pct": 41.12074418207175,
+        "MAE": 7.436834390120793,
+        "RMSE": 17.790783956109443
+      },
+      "grid_slot_mean": {
+        "n": 389746,
+        "WAPE_pct": 47.61363865646325,
+        "MAE": 8.61109769393601,
+        "RMSE": 19.902154735473434
+      }
+    }
+  },
+  "channels": [
+    "power__charge_load",
+    "power__pv_gen",
+    "power__station_load",
+    "pile__v2g_30_t",
+    "pile__v2g_30_o",
+    "pile__v2g_30_f",
+    "pile__v2g_30_p",
+    "pile__v2g_60_t",
+    "pile__v2g_60_o",
+    "pile__v2g_60_f",
+    "pile__v2g_60_p",
+    "pile__v2g_120_t",
+    "pile__v2g_120_o",
+    "pile__v2g_120_f",
+    "pile__v2g_120_p",
+    "pile__v2g_inf_t",
+    "pile__v2g_inf_o",
+    "pile__v2g_inf_f",
+    "pile__v2g_inf_p",
+    "pile__ac_t",
+    "pile__ac_o",
+    "pile__ac_f",
+    "pile__ac_p",
+    "pile__dc_30_t",
+    "pile__dc_30_o",
+    "pile__dc_30_f",
+    "pile__dc_30_p",
+    "pile__dc_60_t",
+    "pile__dc_60_o",
+    "pile__dc_60_f",
+    "pile__dc_60_p",
+    "pile__dc_120_t",
+    "pile__dc_120_o",
+    "pile__dc_120_f",
+    "pile__dc_120_p",
+    "pile__dc_250_t",
+    "pile__dc_250_o",
+    "pile__dc_250_f",
+    "pile__dc_250_p",
+    "pile__dc_480_t",
+    "pile__dc_480_o",
+    "pile__dc_480_f",
+    "pile__dc_480_p",
+    "pile__dc_1k_t",
+    "pile__dc_1k_o",
+    "pile__dc_1k_f",
+    "pile__dc_1k_p",
+    "pile__dc_inf_t",
+    "pile__dc_inf_o",
+    "pile__dc_inf_f",
+    "pile__dc_inf_p",
+    "pile__swap_orders",
+    "vehicle__出租车__num_vehicle",
+    "vehicle__出租车__num_vehicle_d",
+    "vehicle__出租车__num_vehicle_p",
+    "vehicle__出租车__num_vehicle_c",
+    "vehicle__出租车__avg_soc",
+    "vehicle__网约车__num_vehicle",
+    "vehicle__网约车__num_vehicle_d",
+    "vehicle__网约车__num_vehicle_p",
+    "vehicle__网约车__num_vehicle_c",
+    "vehicle__网约车__avg_soc",
+    "vehicle__私家车__num_vehicle",
+    "vehicle__私家车__num_vehicle_d",
+    "vehicle__私家车__num_vehicle_p",
+    "vehicle__私家车__num_vehicle_c",
+    "vehicle__私家车__avg_soc",
+    "vehicle__重型卡车__num_vehicle",
+    "vehicle__重型卡车__num_vehicle_d",
+    "vehicle__重型卡车__num_vehicle_p",
+    "vehicle__重型卡车__num_vehicle_c",
+    "vehicle__重型卡车__avg_soc",
+    "vehicle__轻重型卡车__num_vehicle",
+    "vehicle__轻重型卡车__num_vehicle_d",
+    "vehicle__轻重型卡车__num_vehicle_p",
+    "vehicle__轻重型卡车__num_vehicle_c",
+    "vehicle__轻重型卡车__avg_soc",
+    "vehicle__公交车__num_vehicle",
+    "vehicle__公交车__num_vehicle_d",
+    "vehicle__公交车__num_vehicle_p",
+    "vehicle__公交车__num_vehicle_c",
+    "vehicle__公交车__avg_soc"
+  ],
+  "storage_order_matches": true,
+  "forecast_shape": [
+    96,
+    5000,
+    82
+  ],
+  "full82_finite": 451055,
+  "v5_finite": 480000,
+  "clean_scored": true,
+  "time_shift": [
+    true,
+    true
+  ],
+  "split": [
+    [
+      "20260901",
+      "warmup"
+    ],
+    [
+      "20260902",
+      "train"
+    ],
+    [
+      "20260903",
+      "train"
+    ],
+    [
+      "20260904",
+      "train"
+    ],
+    [
+      "20260905",
+      "validation"
+    ],
+    [
+      "20260906",
+      "validation"
+    ],
+    [
+      "20260907",
+      "test"
+    ]
+  ],
+  "weights": {
+    "preparation/model/runs/swin-full82-v1/best.pt": {
+      "sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+      "match": true
+    },
+    "preparation/model/runs/swin-full82-v1/course/best.pt": {
+      "sha256": "eb491411fa837b4f9ccedc22102dffabdc745f6f303d7e24df67f15ddd4b11df",
+      "match": true
+    },
+    "preparation/model/runs/swin-v5/best.pt": {
+      "sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+      "match": true
+    }
+  }
+}

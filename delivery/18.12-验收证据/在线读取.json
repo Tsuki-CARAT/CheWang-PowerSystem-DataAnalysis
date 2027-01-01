@@ -1,0 +1,2093 @@
+{
+  "runtime": {
+    "url": "http://127.0.0.1:18672/api/v1/runtime",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 6,
+    "data": {
+      "source_root": "E:\\能源电力课设\\电力&能源\\电力系统数据分析综合实践\\work\\final-integration",
+      "integration": "agent30-continuous-demo-v1",
+      "service": "history-api"
+    }
+  },
+  "health": {
+    "url": "http://127.0.0.1:18672/api/v1/health",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 46,
+    "data": {
+      "status": "ok",
+      "source": "mysql",
+      "read_only": true,
+      "read_only_scope": "GET",
+      "realtime_writes": [
+        "p1",
+        "ack"
+      ],
+      "days": 7
+    }
+  },
+  "overview": {
+    "url": "http://127.0.0.1:18672/api/v1/meta/overview",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 52,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_ads",
+      "status": "ok",
+      "placeholder": false,
+      "generated_at": "2027-01-01T06:20:21.729996+00:00",
+      "row_count": 1,
+      "freshness_seconds": null,
+      "provenance": [
+        {
+          "table": "cpw_app.ads_kpi",
+          "partition": "20260907",
+          "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+        },
+        {
+          "table": "cpw_app.ads_pile_structure",
+          "partition": "20260907",
+          "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+        },
+        {
+          "table": "cpw_app.ads_quality",
+          "partition": "20260907",
+          "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+        }
+      ]
+    },
+    "data": {
+      "grid_cnt": 28110,
+      "piled_grid_cnt": 5000,
+      "station_cnt": 11401,
+      "pile_cnt": 56708,
+      "normal_pile_cnt": 54987,
+      "capacity_kw": 7176144,
+      "normal_capacity_kw": 6972965,
+      "energy_kwh": 2465487.4500000007,
+      "avg_load_kw": 102728.64375000003,
+      "load_ratio": 0.014315298543340273,
+      "peak_kw": 204550.60000000006,
+      "peak_load_ratio": 0.02850424963601623,
+      "peak_slot": 72,
+      "capacity_diff_ratio": 0.028313116347721004,
+      "fault_slots": 12,
+      "fault_missing": 10519,
+      "fault_rate_all": 0.031184038894817977,
+      "fault_rate_piled": 0.17531666666666668,
+      "missing_power": 16791,
+      "missing_pile": 21600,
+      "missing_vehicle": 7163,
+      "missing_15min": 35275,
+      "dirty": 481,
+      "dt": "20260907",
+      "grid_count": 28110,
+      "grid_with_pile_count": 5000,
+      "pile_count": 56708,
+      "normal_pile_count": 54987,
+      "peak_load_kw": 204550.60000000006,
+      "slot": 0,
+      "mode": "history",
+      "week": [
+        {
+          "dt": "2026-09-01",
+          "kwh": 2566769.0749999993
+        },
+        {
+          "dt": "2026-09-02",
+          "kwh": 2569595.9749999996
+        },
+        {
+          "dt": "2026-09-03",
+          "kwh": 2545088.1250000005
+        },
+        {
+          "dt": "2026-09-04",
+          "kwh": 2565085.6
+        },
+        {
+          "dt": "2026-09-05",
+          "kwh": 2100236.150000001
+        },
+        {
+          "dt": "2026-09-06",
+          "kwh": 2089761.4500000002
+        },
+        {
+          "dt": "2026-09-07",
+          "kwh": 2465487.4500000007
+        }
+      ],
+      "structure": [
+        {
+          "pile_group": "dc",
+          "n": 29141,
+          "kw": 6348930,
+          "kind": "直流"
+        },
+        {
+          "pile_group": "ac",
+          "n": 23772,
+          "kw": 166404,
+          "kind": "交流"
+        },
+        {
+          "pile_group": "v2g",
+          "n": 2624,
+          "kw": 199410,
+          "kind": "V2G"
+        },
+        {
+          "pile_group": "inf",
+          "n": 1171,
+          "kw": 461400,
+          "kind": "不限档"
+        }
+      ],
+      "missing": 10519
+    }
+  },
+  "kpi": {
+    "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 60,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_ads",
+      "status": "ok",
+      "placeholder": false,
+      "generated_at": "2027-01-01T06:20:21.790503+00:00",
+      "row_count": 1,
+      "freshness_seconds": null,
+      "provenance": [
+        {
+          "table": "cpw_app.ads_kpi",
+          "partition": "20260907",
+          "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+        },
+        {
+          "table": "cpw_app.ads_pile_structure",
+          "partition": "20260907",
+          "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+        },
+        {
+          "table": "cpw_app.ads_quality",
+          "partition": "20260907",
+          "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+        }
+      ]
+    },
+    "data": {
+      "grid_cnt": 28110,
+      "piled_grid_cnt": 5000,
+      "station_cnt": 11401,
+      "pile_cnt": 56708,
+      "normal_pile_cnt": 54987,
+      "capacity_kw": 7176144,
+      "normal_capacity_kw": 6972965,
+      "energy_kwh": 2465487.4500000007,
+      "avg_load_kw": 102728.64375000003,
+      "load_ratio": 0.014315298543340273,
+      "peak_kw": 204550.60000000006,
+      "peak_load_ratio": 0.02850424963601623,
+      "peak_slot": 72,
+      "capacity_diff_ratio": 0.028313116347721004,
+      "fault_slots": 12,
+      "fault_missing": 10519,
+      "fault_rate_all": 0.031184038894817977,
+      "fault_rate_piled": 0.17531666666666668,
+      "missing_power": 16791,
+      "missing_pile": 21600,
+      "missing_vehicle": 7163,
+      "missing_15min": 35275,
+      "dirty": 481,
+      "dt": "20260907",
+      "grid_count": 28110,
+      "grid_with_pile_count": 5000,
+      "pile_count": 56708,
+      "normal_pile_count": 54987,
+      "peak_load_kw": 204550.60000000006,
+      "slot": 0,
+      "mode": "history",
+      "week": [
+        {
+          "dt": "2026-09-01",
+          "kwh": 2566769.0749999993
+        },
+        {
+          "dt": "2026-09-02",
+          "kwh": 2569595.9749999996
+        },
+        {
+          "dt": "2026-09-03",
+          "kwh": 2545088.1250000005
+        },
+        {
+          "dt": "2026-09-04",
+          "kwh": 2565085.6
+        },
+        {
+          "dt": "2026-09-05",
+          "kwh": 2100236.150000001
+        },
+        {
+          "dt": "2026-09-06",
+          "kwh": 2089761.4500000002
+        },
+        {
+          "dt": "2026-09-07",
+          "kwh": 2465487.4500000007
+        }
+      ],
+      "structure": [
+        {
+          "pile_group": "dc",
+          "n": 29141,
+          "kw": 6348930,
+          "kind": "直流"
+        },
+        {
+          "pile_group": "ac",
+          "n": 23772,
+          "kw": 166404,
+          "kind": "交流"
+        },
+        {
+          "pile_group": "v2g",
+          "n": 2624,
+          "kw": 199410,
+          "kind": "V2G"
+        },
+        {
+          "pile_group": "inf",
+          "n": 1171,
+          "kw": 461400,
+          "kind": "不限档"
+        }
+      ],
+      "missing": 10519
+    }
+  },
+  "quality": {
+    "url": "http://127.0.0.1:18672/api/v1/quality?dt=2026-09-07",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 20,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_ads",
+      "status": "ok",
+      "placeholder": false,
+      "generated_at": "2027-01-01T06:20:21.811117+00:00",
+      "row_count": 96,
+      "freshness_seconds": null,
+      "provenance": [
+        {
+          "table": "cpw_app.ads_quality",
+          "partition": "20260907",
+          "formula": null
+        }
+      ]
+    },
+    "data": {
+      "points": {
+        "n": 96,
+        "first": [
+          {
+            "slot": 1,
+            "p96": "00:00",
+            "missing_power": 87,
+            "missing_pile": 107,
+            "missing_vehicle": 107,
+            "missing_15min": 286,
+            "dirty": 9,
+            "fault_window": 0,
+            "missing_rate_all": 0.0030949839914621133,
+            "missing_rate_piled": 0.0174,
+            "dt": "20260907"
+          }
+        ]
+      }
+    }
+  },
+  "districts": {
+    "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 23,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_ads",
+      "status": "ok",
+      "placeholder": false,
+      "generated_at": "2027-01-01T06:20:21.834875+00:00",
+      "row_count": 16,
+      "freshness_seconds": null,
+      "provenance": [
+        {
+          "table": "cpw_app.ads_district_supply",
+          "partition": "20260907",
+          "formula": null
+        }
+      ]
+    },
+    "data": {
+      "items": {
+        "n": 16,
+        "first": [
+          {
+            "xzq_name": "杨浦区",
+            "value": 392410.67500000016
+          }
+        ]
+      },
+      "metric": "energy_kwh"
+    }
+  },
+  "streets": {
+    "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 44,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_ads",
+      "status": "ok",
+      "placeholder": false,
+      "generated_at": "2027-01-01T06:20:21.879234+00:00",
+      "row_count": 10,
+      "freshness_seconds": null,
+      "provenance": [
+        {
+          "table": "cpw_app.ads_street_daily",
+          "partition": "20260907",
+          "formula": null
+        }
+      ]
+    },
+    "data": {
+      "items": {
+        "n": 10,
+        "first": [
+          {
+            "xzq_name": "普陀区",
+            "jd_name": "桃浦镇",
+            "value": 70192.02500000002
+          }
+        ]
+      },
+      "metric": "energy_kwh"
+    }
+  },
+  "curve": {
+    "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 36,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_ads",
+      "status": "ok",
+      "placeholder": false,
+      "generated_at": "2027-01-01T06:20:21.914708+00:00",
+      "row_count": 96,
+      "freshness_seconds": null,
+      "provenance": [
+        {
+          "table": "cpw_app.ads_region_series",
+          "partition": "20260907",
+          "formula": null
+        }
+      ]
+    },
+    "data": {
+      "points": {
+        "n": 96,
+        "first": [
+          {
+            "slot": 1,
+            "p96": "00:00",
+            "charge_load": 27999.600000000017,
+            "veh": 271454.0,
+            "chg_veh": 10340.0,
+            "load_ratio": 0.003901761168672203,
+            "missing_count": 87,
+            "missing_15min": 286,
+            "dirty": 9,
+            "fault_window": 0
+          }
+        ]
+      },
+      "scope": "city",
+      "id": "",
+      "metrics": "charge_load,veh"
+    }
+  },
+  "grid": {
+    "url": "http://127.0.0.1:18672/api/v1/grids/92_131?dt=2026-09-07",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 40,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_ads",
+      "status": "ok",
+      "placeholder": false,
+      "generated_at": "2027-01-01T06:20:21.955544+00:00",
+      "row_count": 1,
+      "freshness_seconds": null,
+      "provenance": [
+        {
+          "table": "cpw_app.ads_grid_heatmap",
+          "partition": "20260907",
+          "formula": null
+        }
+      ]
+    },
+    "data": {
+      "grid_id": "92_131",
+      "xzq_name": "普陀区",
+      "jd_name": "桃浦镇",
+      "lon": 121.342904,
+      "lat": 31.274736,
+      "station_cnt": 2,
+      "pile_cnt": 4,
+      "normal_pile_cnt": 4,
+      "capacity_kw": 28,
+      "normal_capacity_kw": 28,
+      "charge_load": 1318.6,
+      "energy_kwh": 329.65,
+      "avg_load_kw": 13.735416666666666,
+      "load_ratio": 0.4905505952380952,
+      "veh_avg": 90.75,
+      "chg_avg": 4.5625,
+      "veh_pile_ratio": 22.6875,
+      "avg_free": 1.1204819277108433,
+      "vehicle_slots": 96,
+      "missing_power": 14,
+      "missing_pile": 13,
+      "missing_vehicle": 0,
+      "missing_15min": 15,
+      "dirty": 1,
+      "dt": "20260907",
+      "slot": 0,
+      "missing": false
+    }
+  },
+  "gaps": {
+    "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 42,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_ads",
+      "status": "ok",
+      "placeholder": false,
+      "generated_at": "2027-01-01T06:20:21.996314+00:00",
+      "row_count": 100,
+      "freshness_seconds": null,
+      "provenance": [
+        {
+          "table": "cpw_app.ads_grid_gap",
+          "partition": "20260907",
+          "formula": "Hive gap_rank / idle_rank"
+        }
+      ]
+    },
+    "data": {
+      "items": {
+        "n": 50,
+        "first": [
+          {
+            "grid_id": "92_131",
+            "xzq_name": "普陀区",
+            "jd_name": "桃浦镇",
+            "pile_cnt": 4,
+            "veh_avg": 90.75,
+            "chg_avg": 4.5625,
+            "load_ratio": 0.4905505952380952,
+            "avg_free": 1.1204819277108433,
+            "veh_p99": 127.6541666666667,
+            "pile_p50": 9.0,
+            "demand_score": 71.09051147305544,
+            "supply_score": 44.44444444444444,
+            "pressure_score": 49.05505952380952,
+            "gap_score": 60.59613690890669,
+            "gap_rank": 1,
+            "idle_rank": null,
+            "dt": "20260907"
+          }
+        ]
+      },
+      "idle": {
+        "n": 50,
+        "first": [
+          {
+            "grid_id": "116_139",
+            "xzq_name": "黄浦区",
+            "jd_name": "南京东路街道",
+            "pile_cnt": 46,
+            "veh_avg": 126.47916666666667,
+            "chg_avg": 6.041666666666667,
+            "load_ratio": 0.008603746159530199,
+            "avg_free": 37.329787234042556,
+            "veh_p99": 127.6541666666667,
+            "pile_p50": 9.0,
+            "demand_score": 99.0795443418089,
+            "supply_score": 100.0,
+            "pressure_score": 0.8603746159530199,
+            "gap_score": 44.843907338599905,
+            "gap_rank": 418,
+            "idle_rank": 1,
+            "dt": "20260907"
+          }
+        ]
+      }
+    }
+  },
+  "forecast_metrics": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/metrics?dt=2026-09-07",
+    "at": "2027-01-01T14:20:21+08:00",
+    "status": 200,
+    "ms": 43,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_replay",
+      "status": "ok",
+      "model": "Swin-MoE v5",
+      "row_count": 1,
+      "generated_at": "2026-12-28T14:02:16.540445+00:00",
+      "served_at": "2027-01-01T06:20:22.040528+00:00",
+      "provenance": [
+        {
+          "table": "cpw_app.ads_forecast_metrics",
+          "partition": "20260907"
+        }
+      ],
+      "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+      "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+      "model_version": "cpw-swin-v5",
+      "input_schema": "cpw-dws-inference-v1",
+      "placeholder": false,
+      "trained_at": "2026-12-28T07:06:46.640438+00:00",
+      "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+    },
+    "data": {
+      "date": "2026-09-07",
+      "model_version": "cpw-swin-v5",
+      "placeholder": false,
+      "horizon": 1,
+      "metrics": {
+        "wape": 0.39900566208631955,
+        "mae_kw": 8.319816934560855,
+        "rmse_kw": 19.760244233096007,
+        "city_wape": 0.018540052211059588,
+        "n": 451070
+      },
+      "baseline": {
+        "wape": 0.460837978330371,
+        "mae_kw": 9.609105786003495,
+        "rmse_kw": 22.151232973029217,
+        "city_wape": 0.020980152826470096,
+        "n": 451070
+      },
+      "baseline_name": "grid_slot_mean",
+      "coverage": 0.8874830957501053,
+      "city_coverage": 0.96875,
+      "relative_gain": 0.13417365571316775,
+      "wape": 0.39900566208631955,
+      "mae_kw": 8.319816934560855,
+      "rmse_kw": 19.760244233096007,
+      "city_wape": 0.018540052211059588,
+      "n": 451070
+    }
+  },
+  "forecast_series": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-07",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 46,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_replay",
+      "status": "ok",
+      "model": "Swin-MoE v5",
+      "row_count": 96,
+      "generated_at": "2026-12-28T14:02:16.540445+00:00",
+      "served_at": "2027-01-01T06:20:22.086960+00:00",
+      "provenance": [
+        {
+          "table": "cpw_app.ads_forecast_series",
+          "partition": "20260907"
+        },
+        {
+          "table": "cpw_app.ads_forecast_metrics",
+          "partition": "20260907"
+        }
+      ],
+      "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+      "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+      "model_version": "cpw-swin-v5",
+      "input_schema": "cpw-dws-inference-v1",
+      "placeholder": false,
+      "trained_at": "2026-12-28T07:06:46.640438+00:00",
+      "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+    },
+    "data": {
+      "date": "2026-09-07",
+      "model_version": "cpw-swin-v5",
+      "placeholder": false,
+      "horizon": 1,
+      "metrics": {
+        "wape": 0.39900566208631955,
+        "mae_kw": 8.319816934560855,
+        "rmse_kw": 19.760244233096007,
+        "city_wape": 0.018540052211059588,
+        "n": 451070
+      },
+      "baseline": {
+        "wape": 0.460837978330371,
+        "mae_kw": 9.609105786003495,
+        "rmse_kw": 22.151232973029217,
+        "city_wape": 0.020980152826470096,
+        "n": 451070
+      },
+      "baseline_name": "grid_slot_mean",
+      "coverage": 0.8874830957501053,
+      "city_coverage": 0.96875,
+      "relative_gain": 0.13417365571316775,
+      "points": {
+        "n": 96,
+        "first": [
+          {
+            "slot": 1,
+            "pred_kw": 25948.10028505465,
+            "actual_kw": 25996.999970436096,
+            "lower_kw": 19330.34816349973,
+            "upper_kw": 31808.63895165082,
+            "n_scored": 4802,
+            "n_predicted": 5000,
+            "fault": false
+          }
+        ]
+      }
+    }
+  },
+  "outlook_v5": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/grids/100_119/outlook?dt=2026-09-07&slot=72",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 58,
+    "meta": {
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+      "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+      "model_version": "cpw-swin-v5",
+      "input_schema": "cpw-dws-inference-v1",
+      "placeholder": false,
+      "trained_at": "2026-12-28T07:06:46.640438+00:00",
+      "evaluated_at": "2026-12-28T14:02:16.540445+00:00",
+      "source_mode": "historical_replay",
+      "scenario": false,
+      "generated_at": "2026-12-28T14:02:16.540445+00:00",
+      "method": "v5 H1 plus recursive load and Sep 4 covariates",
+      "vehicle_method": "v5 charging vehicle output",
+      "provenance": [
+        {
+          "table": "cpw_app.ads_forecast_metrics",
+          "partition": "20260907"
+        },
+        {
+          "table": "cpw_app.ads_grid_15min",
+          "partition": "20260907"
+        },
+        {
+          "file": "validated/forecast.npz",
+          "sha256": "43038664ea75c58287633d29d1445563500564d288669b41170f58aa911fff28"
+        },
+        {
+          "file": "validated/warnings.npz",
+          "sha256": "313e118ecc8e6806e3be55cbf396d72b4d1da98e0ad50a56321d98dfd9c06d38"
+        }
+      ],
+      "source": "forecast_archive",
+      "status": "ok",
+      "row_count": 4,
+      "interval_horizon": 1,
+      "interval_method": "validation residual P05/P95",
+      "served_at": "2027-01-01T06:20:22.144991+00:00"
+    },
+    "data": {
+      "grid_id": "100_119",
+      "date": "2026-09-07",
+      "slot": 72,
+      "input_at": "2026-09-07T17:45:00+08:00",
+      "issued_at": "2026-09-07T18:00:00+08:00",
+      "input_time_idx": 647,
+      "capacity_kw": 1461.0,
+      "pile_cnt": 9,
+      "thresholds": {
+        "overload": 0.9,
+        "queue": 0.8,
+        "mode": "official",
+        "trial": false,
+        "operator": ">",
+        "official_queue": 0.8,
+        "revision": 1,
+        "overload_kw": 1314.9,
+        "queue_vehicles": 7.2
+      },
+      "points": [
+        {
+          "horizon": 1,
+          "minutes": 15,
+          "slot": 73,
+          "target_time_idx": 648,
+          "target_at": "2026-09-07T18:00:00+08:00",
+          "pred_kw": 24.424406051635742,
+          "pred_veh": 1.77227783203125,
+          "reported_types": null,
+          "lower_kw": 4.231828689575199,
+          "upper_kw": 44.49273433685299,
+          "overload": false,
+          "queue": false,
+          "level": "normal",
+          "risk_level": "normal",
+          "status": "ok",
+          "missing_reason": null
+        },
+        {
+          "horizon": 2,
+          "minutes": 30,
+          "slot": 74,
+          "target_time_idx": 649,
+          "target_at": "2026-09-07T18:15:00+08:00",
+          "pred_kw": 18.690288543701172,
+          "pred_veh": 1.2790194749832153,
+          "reported_types": null,
+          "lower_kw": null,
+          "upper_kw": null,
+          "overload": false,
+          "queue": false,
+          "level": "normal",
+          "risk_level": "normal",
+          "status": "ok",
+          "missing_reason": null
+        },
+        {
+          "horizon": 3,
+          "minutes": 45,
+          "slot": 75,
+          "target_time_idx": 650,
+          "target_at": "2026-09-07T18:30:00+08:00",
+          "pred_kw": 18.049560546875,
+          "pred_veh": 1.187529444694519,
+          "reported_types": null,
+          "lower_kw": null,
+          "upper_kw": null,
+          "overload": false,
+          "queue": false,
+          "level": "normal",
+          "risk_level": "normal",
+          "status": "ok",
+          "missing_reason": null
+        },
+        {
+          "horizon": 4,
+          "minutes": 60,
+          "slot": 76,
+          "target_time_idx": 651,
+          "target_at": "2026-09-07T18:45:00+08:00",
+          "pred_kw": 23.556354522705078,
+          "pred_veh": 1.6105287075042725,
+          "reported_types": null,
+          "lower_kw": null,
+          "upper_kw": null,
+          "overload": false,
+          "queue": false,
+          "level": "normal",
+          "risk_level": "normal",
+          "status": "ok",
+          "missing_reason": null
+        }
+      ]
+    }
+  },
+  "outlook_full82": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/grids/100_119/outlook?dt=2026-09-07&slot=72&model=full82",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 16,
+    "meta": {
+      "model_version": "cpw-swin-full82-v1",
+      "release_id": "full82-20260907-acbc10f102c153c4",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "input_schema": "cpw-dws-inference-v1",
+      "weight_sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+      "generated_at": "2026-12-29T02:58:16.023750+00:00",
+      "trained_at": "2026-12-29T02:36:45.517935+00:00",
+      "method": "H1 frozen masked full82; H2-H4 recursive 82 channels with original input mask and prior days only",
+      "source_mode": "experimental_replay",
+      "scenario": true,
+      "release_manifest_sha256": "0a22b07433bf1d61660bdaa91d3adb9668215396d0591431ca3b7b215d3d6575",
+      "provenance": [
+        {
+          "file": "rollout-17.8/four_steps.npz",
+          "sha256": "acbc10f102c153c437e1d26ac5e264a94f57142fd7d4de7101c47ad1269f264e"
+        },
+        {
+          "table": "cpw_dws.dws_model_82",
+          "partition": "20260907"
+        }
+      ],
+      "vehicle_method": "sum of available predicted charging counts across six types; all absent means unavailable",
+      "source": "forecast_archive",
+      "placeholder": false,
+      "status": "ok",
+      "row_count": 4,
+      "interval_horizon": 1,
+      "interval_method": "validation residual P05/P95",
+      "served_at": "2027-01-01T06:20:22.161546+00:00"
+    },
+    "data": {
+      "grid_id": "100_119",
+      "date": "2026-09-07",
+      "slot": 72,
+      "input_at": "2026-09-07T17:45:00+08:00",
+      "issued_at": "2026-09-07T18:00:00+08:00",
+      "input_time_idx": 647,
+      "capacity_kw": 1461.0,
+      "pile_cnt": 9,
+      "thresholds": {
+        "overload": 0.9,
+        "queue": 0.8,
+        "mode": "official",
+        "trial": false,
+        "operator": ">",
+        "official_queue": 0.8,
+        "revision": 1,
+        "overload_kw": 1314.9,
+        "queue_vehicles": 7.2
+      },
+      "points": [
+        {
+          "horizon": 1,
+          "minutes": 15,
+          "slot": 73,
+          "target_time_idx": 648,
+          "target_at": "2026-09-07T18:00:00+08:00",
+          "pred_kw": 22.642240524291992,
+          "pred_veh": 2.0520846843719482,
+          "reported_types": 5,
+          "lower_kw": 2.6515274047851562,
+          "upper_kw": 43.077457427978516,
+          "overload": false,
+          "queue": false,
+          "level": "normal",
+          "risk_level": "normal",
+          "status": "ok",
+          "missing_reason": null
+        },
+        {
+          "horizon": 2,
+          "minutes": 30,
+          "slot": 74,
+          "target_time_idx": 649,
+          "target_at": "2026-09-07T18:15:00+08:00",
+          "pred_kw": 17.362239837646484,
+          "pred_veh": 1.488371729850769,
+          "reported_types": 5,
+          "lower_kw": null,
+          "upper_kw": null,
+          "overload": false,
+          "queue": false,
+          "level": "normal",
+          "risk_level": "normal",
+          "status": "ok",
+          "missing_reason": null
+        },
+        {
+          "horizon": 3,
+          "minutes": 45,
+          "slot": 75,
+          "target_time_idx": 650,
+          "target_at": "2026-09-07T18:30:00+08:00",
+          "pred_kw": 17.094980239868164,
+          "pred_veh": 1.4223220348358154,
+          "reported_types": 5,
+          "lower_kw": null,
+          "upper_kw": null,
+          "overload": false,
+          "queue": false,
+          "level": "normal",
+          "risk_level": "normal",
+          "status": "ok",
+          "missing_reason": null
+        },
+        {
+          "horizon": 4,
+          "minutes": 60,
+          "slot": 76,
+          "target_time_idx": 651,
+          "target_at": "2026-09-07T18:45:00+08:00",
+          "pred_kw": 21.380413055419922,
+          "pred_veh": 1.8513070344924927,
+          "reported_types": 5,
+          "lower_kw": null,
+          "upper_kw": null,
+          "overload": false,
+          "queue": false,
+          "level": "normal",
+          "risk_level": "normal",
+          "status": "ok",
+          "missing_reason": null
+        }
+      ]
+    }
+  },
+  "alerts_80": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?dt=2026-09-07&slot=72",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 53,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_replay",
+      "status": "ok",
+      "model": "Swin-MoE v5",
+      "row_count": 934,
+      "generated_at": "2026-12-28T14:02:16.540445+00:00",
+      "served_at": "2027-01-01T06:20:22.211866+00:00",
+      "provenance": [
+        {
+          "table": "cpw_app.ads_forecast_metrics",
+          "partition": "20260907"
+        },
+        {
+          "table": "cpw_app.ads_grid_15min",
+          "partition": "20260907"
+        },
+        {
+          "file": "validated/warnings.npz",
+          "sha256": "313e118ecc8e6806e3be55cbf396d72b4d1da98e0ad50a56321d98dfd9c06d38"
+        }
+      ],
+      "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+      "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+      "model_version": "cpw-swin-v5",
+      "input_schema": "cpw-dws-inference-v1",
+      "placeholder": false,
+      "trained_at": "2026-12-28T07:06:46.640438+00:00",
+      "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+    },
+    "data": {
+      "date": "2026-09-07",
+      "slot": 72,
+      "horizon": 4,
+      "items": {
+        "n": 934,
+        "first": [
+          {
+            "grid_id": "100_132",
+            "jd_name": "桃浦镇",
+            "xzq_name": "普陀区",
+            "input_time_idx": 647,
+            "target_time_idx": 648,
+            "slot": 73,
+            "horizon": 1,
+            "pred_kw": 120.22112274169922,
+            "pred_veh": 11.993621826171875,
+            "capacity_kw": 3686,
+            "pile_cnt": 13,
+            "overload": false,
+            "queue": true,
+            "level": "queue",
+            "risk_level": "warning",
+            "status": "ok"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "slot": 73,
+          "horizon": 1,
+          "level": "overload",
+          "count": 255,
+          "overload": 15,
+          "queue": 245,
+          "both": 5,
+          "risk_level": "critical",
+          "status": "ok"
+        },
+        {
+          "slot": 74,
+          "horizon": 2,
+          "level": "overload",
+          "count": 230,
+          "overload": 14,
+          "queue": 221,
+          "both": 5,
+          "risk_level": "critical",
+          "status": "ok"
+        },
+        {
+          "slot": 75,
+          "horizon": 3,
+          "level": "overload",
+          "count": 239,
+          "overload": 17,
+          "queue": 228,
+          "both": 6,
+          "risk_level": "critical",
+          "status": "ok"
+        },
+        {
+          "slot": 76,
+          "horizon": 4,
+          "level": "overload",
+          "count": 210,
+          "overload": 11,
+          "queue": 202,
+          "both": 3,
+          "risk_level": "critical",
+          "status": "ok"
+        }
+      ],
+      "thresholds": {
+        "overload": 0.9,
+        "queue": 0.8,
+        "trial": false,
+        "mode": "official",
+        "official_overload": 0.9,
+        "official_queue": 0.8,
+        "revision": 1
+      },
+      "total": 934,
+      "placeholder": false
+    }
+  },
+  "alerts_95_trial": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?dt=2026-09-07&slot=72&queue=0.95&mode=trial",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 43,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "historical_replay",
+      "status": "ok",
+      "model": "Swin-MoE v5",
+      "row_count": 571,
+      "generated_at": "2026-12-28T14:02:16.540445+00:00",
+      "served_at": "2027-01-01T06:20:22.259858+00:00",
+      "provenance": [
+        {
+          "table": "cpw_app.ads_forecast_metrics",
+          "partition": "20260907"
+        },
+        {
+          "table": "cpw_app.ads_grid_15min",
+          "partition": "20260907"
+        },
+        {
+          "file": "validated/warnings.npz",
+          "sha256": "313e118ecc8e6806e3be55cbf396d72b4d1da98e0ad50a56321d98dfd9c06d38"
+        }
+      ],
+      "interval_method": "验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算",
+      "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "release_manifest_sha256": "63dc369943ed2ba5e04f98a44f6cefbd212656c2242d3271fe9fc9c0e8263cad",
+      "weight_sha256": "9a4d05f17139429e7f86bf4934c2e89dcebaaed76d779c61a4094af28028501d",
+      "model_version": "cpw-swin-v5",
+      "input_schema": "cpw-dws-inference-v1",
+      "placeholder": false,
+      "trained_at": "2026-12-28T07:06:46.640438+00:00",
+      "evaluated_at": "2026-12-28T14:02:16.540445+00:00"
+    },
+    "data": {
+      "date": "2026-09-07",
+      "slot": 72,
+      "horizon": 4,
+      "items": {
+        "n": 571,
+        "first": [
+          {
+            "grid_id": "100_164",
+            "jd_name": "莘庄镇",
+            "xzq_name": "闵行区",
+            "input_time_idx": 647,
+            "target_time_idx": 648,
+            "slot": 73,
+            "horizon": 1,
+            "pred_kw": 11.537271499633789,
+            "pred_veh": 2.1128692626953125,
+            "capacity_kw": 14,
+            "pile_cnt": 2,
+            "overload": false,
+            "queue": true,
+            "level": "queue",
+            "risk_level": "warning",
+            "status": "ok"
+          }
+        ]
+      },
+      "windows": [
+        {
+          "slot": 73,
+          "horizon": 1,
+          "level": "overload",
+          "count": 159,
+          "overload": 15,
+          "queue": 148,
+          "both": 4,
+          "risk_level": "critical",
+          "status": "ok"
+        },
+        {
+          "slot": 74,
+          "horizon": 2,
+          "level": "overload",
+          "count": 147,
+          "overload": 14,
+          "queue": 136,
+          "both": 3,
+          "risk_level": "critical",
+          "status": "ok"
+        },
+        {
+          "slot": 75,
+          "horizon": 3,
+          "level": "overload",
+          "count": 149,
+          "overload": 17,
+          "queue": 134,
+          "both": 2,
+          "risk_level": "critical",
+          "status": "ok"
+        },
+        {
+          "slot": 76,
+          "horizon": 4,
+          "level": "overload",
+          "count": 116,
+          "overload": 11,
+          "queue": 105,
+          "both": 0,
+          "risk_level": "critical",
+          "status": "ok"
+        }
+      ],
+      "thresholds": {
+        "overload": 0.9,
+        "queue": 0.95,
+        "trial": true,
+        "mode": "trial",
+        "official_overload": 0.9,
+        "official_queue": 0.8,
+        "revision": 1
+      },
+      "total": 571,
+      "placeholder": false
+    }
+  },
+  "realtime_official": {
+    "url": "http://127.0.0.1:8197/api/v1/realtime/current",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 127,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "ods_replay",
+      "placeholder": false,
+      "status": "stale",
+      "row_count": 1,
+      "generated_at": "2027-01-01T14:20:22.382461+08:00",
+      "demo": false,
+      "provenance": [
+        {
+          "table": "cpw_app.rt_status"
+        },
+        {
+          "table": "cpw_app.rt_window"
+        },
+        {
+          "table": "cpw_app.rt_active_alert"
+        },
+        {
+          "table": "cpw_app.ads_grid_15min"
+        }
+      ]
+    },
+    "data": {
+      "slot": 73,
+      "window_start": "2026-09-07T18:00:00.000+08:00",
+      "window_end": "2026-09-07T18:15:00.000+08:00",
+      "last_update": "2026-12-30T00:17:06.013+08:00",
+      "window_updated_at": "2026-12-30T00:17:05.991+08:00",
+      "event_ts": 1788776090000,
+      "late_events": 2,
+      "source_mode": "ods_replay",
+      "realtime": {
+        "charge_load": 170906.0,
+        "veh": 333959.0,
+        "chg_veh": 13862.0,
+        "online_piles": 45652.0,
+        "missing_grids": 866,
+        "missing_ratio": 0.1732,
+        "alert_count": 911
+      },
+      "offline": {
+        "grids": 5000,
+        "charge_load": 170906.0,
+        "veh": 333959.0,
+        "chg_veh": 13862.0
+      },
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "alerts": {
+        "n": 911,
+        "first": [
+          {
+            "alert_id": "R-MISSING|202609071800|CITY",
+            "rule_id": "R-MISSING",
+            "level": "p1",
+            "grid_id": null,
+            "metric_value": 0.1732,
+            "threshold": 0.05,
+            "ack_by": null,
+            "ack_at": null,
+            "slot": 73,
+            "status": "active"
+          }
+        ]
+      }
+    }
+  },
+  "realtime_demo": {
+    "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 66,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "continuous_demo",
+      "placeholder": false,
+      "status": "running",
+      "row_count": 1,
+      "generated_at": "2027-01-01T14:20:22.457479+08:00",
+      "demo": true,
+      "provenance": [
+        {
+          "table": "cpw_speed90.rt_status"
+        },
+        {
+          "table": "cpw_speed90.rt_window"
+        },
+        {
+          "table": "cpw_speed90.rt_active_alert"
+        },
+        {
+          "table": "cpw_app.ads_grid_15min"
+        }
+      ]
+    },
+    "data": {
+      "slot": 73,
+      "window_start": "2026-09-07T18:00:00.000+08:00",
+      "window_end": "2026-09-07T18:15:00.000+08:00",
+      "last_update": "2027-01-01T14:20:22.121+08:00",
+      "window_updated_at": "2027-01-01T14:20:17.324+08:00",
+      "event_ts": 1790347280000,
+      "late_events": 0,
+      "source_mode": "continuous_demo",
+      "realtime": {
+        "charge_load": 170906.0,
+        "veh": 333959.0,
+        "chg_veh": 13862.0,
+        "online_piles": 45652.0,
+        "missing_grids": 866,
+        "missing_ratio": 0.1732,
+        "alert_count": 911
+      },
+      "offline": {
+        "grids": 5000,
+        "charge_load": 170906.0,
+        "veh": 333959.0,
+        "chg_veh": 13862.0
+      },
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "alerts": {
+        "n": 911,
+        "first": [
+          {
+            "alert_id": "R-MISSING|202609071800|CITY",
+            "rule_id": "R-MISSING",
+            "level": "p1",
+            "grid_id": null,
+            "metric_value": 0.1732,
+            "threshold": 0.05,
+            "ack_by": null,
+            "ack_at": null,
+            "slot": 73,
+            "status": "active"
+          }
+        ]
+      },
+      "demo": {
+        "sequence_no": 1730,
+        "logical_window": 1790345700000,
+        "source_window": "2026-09-07T18:00:00.000+08:00",
+        "cycle": 349,
+        "ingest": {
+          "id": 1,
+          "logical_window": 1790346600000,
+          "source_slot": 69,
+          "expected_records": 5211360,
+          "received_records": 3995376,
+          "started_at": "2027-01-01T14:20:17.509+08:00",
+          "last_consumed_at": "2027-01-01T14:20:22.126+08:00",
+          "completed_at": null,
+          "phase": "consuming",
+          "sample_interval": 10,
+          "target_seconds": 0.0,
+          "percent": 76.7
+        },
+        "source_slots": [
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "note": "隔离循环演示，逻辑事件时间递增，原始业务时段循环"
+      }
+    }
+  },
+  "rules": {
+    "url": "http://127.0.0.1:18672/api/v1/rules",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 37,
+    "meta": {
+      "source": "mysql",
+      "source_mode": "continuous_demo",
+      "placeholder": false,
+      "status": "ok",
+      "row_count": 3,
+      "generated_at": "2027-01-01T14:20:22.498558+08:00",
+      "demo": true,
+      "provenance": [
+        {
+          "table": "cpw_speed90.rt_rule_config"
+        }
+      ]
+    },
+    "data": {
+      "rules": [
+        {
+          "id": "R-OVERLOAD",
+          "priority": "p0",
+          "threshold": 0.05,
+          "adjustable": false
+        },
+        {
+          "id": "R-CITY-PEAK",
+          "priority": "p1",
+          "threshold": 230000.0,
+          "adjustable": true
+        },
+        {
+          "id": "R-MISSING",
+          "priority": "p1",
+          "threshold": 0.05,
+          "adjustable": true
+        }
+      ]
+    }
+  },
+  "agent_tools": {
+    "url": "http://127.0.0.1:18672/api/v1/agent/tools",
+    "at": "2027-01-01T14:20:22+08:00",
+    "status": 200,
+    "ms": 847,
+    "data": {
+      "agents": [
+        "history",
+        "realtime",
+        "forecast",
+        "hive",
+        "hbase"
+      ],
+      "deepseek_configured": true,
+      "model": "deepseek-v4-flash",
+      "gateway": "cpw-readonly",
+      "sql_ready": true,
+      "planner": "deepseek-validated",
+      "limits": {
+        "top": 20,
+        "timeout_seconds": 9,
+        "sql_seconds": 8,
+        "sql_rows": 500,
+        "sql_concurrency": 2
+      },
+      "sources": {
+        "hive": "HiveServer2 / HDFS ORC ADS快照",
+        "hbase": "REST RowKey / 有界街道曲线",
+        "realtime": "continuous_demo",
+        "forecast": "v5 / full82 跟随预测页"
+      },
+      "cluster": {
+        "configured": true,
+        "hive": {
+          "ready": true,
+          "data_ready": true,
+          "business": {
+            "ready": true,
+            "database": "cpw_agent_ads",
+            "tables": [
+              "ads_district_supply",
+              "ads_grid_heatmap",
+              "ads_kpi",
+              "ads_region_series",
+              "ads_street_daily",
+              "ads_street_series"
+            ],
+            "transport": "hiveserver2-thrift",
+            "storage": "hdfs-orc",
+            "origin": "cpw_app TLS read-only ADS snapshot"
+          },
+          "endpoint": {
+            "name": "hive_server2",
+            "container": "cpw-hiveserver2",
+            "host": "127.0.0.1",
+            "port": 11000,
+            "container_status": "Up 3 days (healthy)",
+            "container_running": true,
+            "tcp_reachable": true
+          }
+        },
+        "hbase": {
+          "ready": true,
+          "endpoints": [
+            {
+              "name": "hbase_master",
+              "container": "cpw-hmaster",
+              "host": "127.0.0.1",
+              "port": 16010,
+              "container_status": "Up 3 days (healthy)",
+              "container_running": true,
+              "tcp_reachable": true
+            },
+            {
+              "name": "hbase_region",
+              "container": "cpw-region",
+              "host": "127.0.0.1",
+              "port": 16030,
+              "container_status": "Up 3 days (healthy)",
+              "container_running": true,
+              "tcp_reachable": true
+            },
+            {
+              "name": "hbase_rest",
+              "container": "cpw-hbase-rest",
+              "host": "127.0.0.1",
+              "port": 18080,
+              "container_status": "Up 28 hours (healthy)",
+              "container_running": true,
+              "tcp_reachable": true
+            }
+          ]
+        },
+        "containers_seen": 24,
+        "note": "镜像存在不等于容器运行，ready 只在容器状态和端口均通过时为 true"
+      }
+    }
+  },
+  "gpu_health": {
+    "url": "http://127.0.0.1:8014/health",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 115,
+    "data": {
+      "status": "ok",
+      "device": "cuda",
+      "model_version": "cpw-swin-v5",
+      "placeholder": false
+    }
+  },
+  "flink_jobs": {
+    "url": "http://127.0.0.1:18081/jobs/overview",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 3,
+    "data": [
+      {
+        "name": "CPW-DEMO-15min",
+        "start-time": 1798710328670,
+        "state": "RUNNING"
+      },
+      {
+        "name": "CPW-P3-15min",
+        "start-time": 1798464331307,
+        "state": "RUNNING"
+      }
+    ]
+  },
+  "full82": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/metrics?model=full82",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 3,
+    "meta": {
+      "model_version": "cpw-swin-full82-v1",
+      "release_id": "full82-20260907-acbc10f102c153c4",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "input_schema": "cpw-dws-inference-v1",
+      "weight_sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+      "generated_at": "2026-12-29T02:58:16.023750+00:00",
+      "trained_at": "2026-12-29T02:36:45.517935+00:00",
+      "method": "H1 frozen masked full82; H2-H4 recursive 82 channels with original input mask and prior days only",
+      "source_mode": "experimental_replay",
+      "scenario": true,
+      "release_manifest_sha256": "0a22b07433bf1d61660bdaa91d3adb9668215396d0591431ca3b7b215d3d6575",
+      "provenance": [
+        {
+          "file": "rollout-17.8/four_steps.npz",
+          "sha256": "acbc10f102c153c437e1d26ac5e264a94f57142fd7d4de7101c47ad1269f264e"
+        },
+        {
+          "table": "cpw_dws.dws_model_82",
+          "partition": "20260907"
+        },
+        {
+          "file": "validated/forecast.npz",
+          "sha256": "43038664ea75c58287633d29d1445563500564d288669b41170f58aa911fff28",
+          "fields": [
+            "actual",
+            "scored",
+            "baseline",
+            "grid_id"
+          ]
+        }
+      ],
+      "vehicle_method": "sum of available predicted charging counts across six types; all absent means unavailable",
+      "source": "forecast_archive",
+      "model": "Swin-MoE full82",
+      "placeholder": false,
+      "status": "ok",
+      "row_count": 1,
+      "served_at": "2027-01-01T06:20:23.469027+00:00",
+      "interval_method": "网格 P05–P95 上下界分别加总 · 同样本"
+    },
+    "data": {
+      "date": "2026-09-07",
+      "model_version": "cpw-swin-full82-v1",
+      "placeholder": false,
+      "horizon": 1,
+      "metrics": {
+        "n": 436371,
+        "wape": 0.3988988571177208,
+        "mae_kw": 8.30462836754818,
+        "rmse_kw": 19.77942801393397,
+        "city_wape": 0.019068627351361667
+      },
+      "baseline": {
+        "n": 436371,
+        "wape": 0.4611466595402122,
+        "mae_kw": 9.600558041427389,
+        "rmse_kw": 22.14686071156361,
+        "city_wape": 0.02144754212475909
+      },
+      "baseline_name": "grid_slot_mean",
+      "coverage": 0.90910625,
+      "scoring": "available_prediction_and_scored_target",
+      "n": 436371,
+      "wape": 0.3988988571177208,
+      "mae_kw": 8.30462836754818,
+      "rmse_kw": 19.77942801393397,
+      "city_wape": 0.019068627351361667
+    }
+  },
+  "series82": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/series?model=full82",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 3,
+    "meta": {
+      "model_version": "cpw-swin-full82-v1",
+      "release_id": "full82-20260907-acbc10f102c153c4",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "input_schema": "cpw-dws-inference-v1",
+      "weight_sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+      "generated_at": "2026-12-29T02:58:16.023750+00:00",
+      "trained_at": "2026-12-29T02:36:45.517935+00:00",
+      "method": "H1 frozen masked full82; H2-H4 recursive 82 channels with original input mask and prior days only",
+      "source_mode": "experimental_replay",
+      "scenario": true,
+      "release_manifest_sha256": "0a22b07433bf1d61660bdaa91d3adb9668215396d0591431ca3b7b215d3d6575",
+      "provenance": [
+        {
+          "file": "rollout-17.8/four_steps.npz",
+          "sha256": "acbc10f102c153c437e1d26ac5e264a94f57142fd7d4de7101c47ad1269f264e"
+        },
+        {
+          "table": "cpw_dws.dws_model_82",
+          "partition": "20260907"
+        },
+        {
+          "file": "validated/forecast.npz",
+          "sha256": "43038664ea75c58287633d29d1445563500564d288669b41170f58aa911fff28",
+          "fields": [
+            "actual",
+            "scored",
+            "baseline",
+            "grid_id"
+          ]
+        }
+      ],
+      "vehicle_method": "sum of available predicted charging counts across six types; all absent means unavailable",
+      "source": "forecast_archive",
+      "model": "Swin-MoE full82",
+      "placeholder": false,
+      "status": "ok",
+      "row_count": 96,
+      "served_at": "2027-01-01T06:20:23.472553+00:00",
+      "interval_method": "网格 P05–P95 上下界分别加总 · 同样本"
+    },
+    "data": {
+      "date": "2026-09-07",
+      "model_version": "cpw-swin-full82-v1",
+      "placeholder": false,
+      "horizon": 1,
+      "metrics": {
+        "n": 436371,
+        "wape": 0.3988988571177208,
+        "mae_kw": 8.30462836754818,
+        "rmse_kw": 19.77942801393397,
+        "city_wape": 0.019068627351361667
+      },
+      "baseline": {
+        "n": 436371,
+        "wape": 0.4611466595402122,
+        "mae_kw": 9.600558041427389,
+        "rmse_kw": 22.14686071156361,
+        "city_wape": 0.02144754212475909
+      },
+      "baseline_name": "grid_slot_mean",
+      "coverage": 0.90910625,
+      "scoring": "available_prediction_and_scored_target",
+      "points": {
+        "n": 96,
+        "first": [
+          {
+            "slot": 1,
+            "actual_kw": 24848.899975538254,
+            "pred_kw": 24796.840821938822,
+            "lower_kw": 1533.6866474151611,
+            "upper_kw": 118798.83857917786,
+            "n_scored": 4600,
+            "n_predicted": 4792,
+            "fault": false
+          }
+        ]
+      },
+      "grid_id": null
+    }
+  },
+  "alerts82": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?slot=72&model=full82",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 14,
+    "meta": {
+      "model_version": "cpw-swin-full82-v1",
+      "release_id": "full82-20260907-acbc10f102c153c4",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "input_schema": "cpw-dws-inference-v1",
+      "weight_sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+      "generated_at": "2026-12-29T02:58:16.023750+00:00",
+      "trained_at": "2026-12-29T02:36:45.517935+00:00",
+      "method": "H1 frozen masked full82; H2-H4 recursive 82 channels with original input mask and prior days only",
+      "source_mode": "experimental_replay",
+      "scenario": true,
+      "release_manifest_sha256": "0a22b07433bf1d61660bdaa91d3adb9668215396d0591431ca3b7b215d3d6575",
+      "provenance": [
+        {
+          "file": "rollout-17.8/four_steps.npz",
+          "sha256": "acbc10f102c153c437e1d26ac5e264a94f57142fd7d4de7101c47ad1269f264e"
+        },
+        {
+          "table": "cpw_dws.dws_model_82",
+          "partition": "20260907"
+        }
+      ],
+      "vehicle_method": "sum of available predicted charging counts across six types; all absent means unavailable",
+      "source": "forecast_archive",
+      "model": "Swin-MoE full82",
+      "placeholder": false,
+      "status": "ok",
+      "row_count": 700,
+      "served_at": "2027-01-01T06:20:23.483375+00:00",
+      "interval_method": "网格 P05–P95 上下界分别加总 · 同样本"
+    },
+    "data": {
+      "date": "2026-09-07",
+      "slot": 72,
+      "horizon": 4,
+      "items": {
+        "n": 700,
+        "first": [
+          {
+            "horizon": 1,
+            "minutes": 15,
+            "slot": 73,
+            "target_time_idx": 648,
+            "target_at": "2026-09-07T18:00:00+08:00",
+            "pred_kw": 124.70629119873047,
+            "pred_veh": 13.01636791229248,
+            "reported_types": 4,
+            "lower_kw": 104.715576171875,
+            "upper_kw": 145.14151000976562,
+            "missing_reason": null,
+            "overload": false,
+            "queue": true,
+            "level": "queue",
+            "status": "ok",
+            "risk_level": "warning",
+            "grid_id": "100_132",
+            "jd_name": "桃浦镇",
+            "xzq_name": "普陀区",
+            "input_time_idx": 647,
+            "capacity_kw": 3686.0,
+            "pile_cnt": 13
+          }
+        ]
+      },
+      "windows": [
+        {
+          "slot": 73,
+          "horizon": 1,
+          "level": "overload",
+          "count": 197,
+          "overload": 12,
+          "queue": 191,
+          "both": 6,
+          "incomplete": 1021,
+          "status": "partial",
+          "risk_level": "critical"
+        },
+        {
+          "slot": 74,
+          "horizon": 2,
+          "level": "overload",
+          "count": 180,
+          "overload": 7,
+          "queue": 175,
+          "both": 2,
+          "incomplete": 1021,
+          "status": "partial",
+          "risk_level": "critical"
+        },
+        {
+          "slot": 75,
+          "horizon": 3,
+          "level": "overload",
+          "count": 169,
+          "overload": 7,
+          "queue": 164,
+          "both": 2,
+          "incomplete": 1021,
+          "status": "partial",
+          "risk_level": "critical"
+        },
+        {
+          "slot": 76,
+          "horizon": 4,
+          "level": "overload",
+          "count": 154,
+          "overload": 8,
+          "queue": 148,
+          "both": 2,
+          "incomplete": 1021,
+          "status": "partial",
+          "risk_level": "critical"
+        }
+      ],
+      "thresholds": {
+        "overload": 0.9,
+        "queue": 0.8,
+        "trial": false,
+        "mode": "official",
+        "official_overload": 0.9,
+        "official_queue": 0.8,
+        "revision": 1
+      },
+      "total": 700,
+      "placeholder": false
+    }
+  },
+  "trial82": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?slot=72&model=full82&queue=0.95&mode=trial",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 24,
+    "meta": {
+      "model_version": "cpw-swin-full82-v1",
+      "release_id": "full82-20260907-acbc10f102c153c4",
+      "dataset_id": "cpw-dws-82-e89ecdfc746a",
+      "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+      "input_schema": "cpw-dws-inference-v1",
+      "weight_sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+      "generated_at": "2026-12-29T02:58:16.023750+00:00",
+      "trained_at": "2026-12-29T02:36:45.517935+00:00",
+      "method": "H1 frozen masked full82; H2-H4 recursive 82 channels with original input mask and prior days only",
+      "source_mode": "experimental_replay",
+      "scenario": true,
+      "release_manifest_sha256": "0a22b07433bf1d61660bdaa91d3adb9668215396d0591431ca3b7b215d3d6575",
+      "provenance": [
+        {
+          "file": "rollout-17.8/four_steps.npz",
+          "sha256": "acbc10f102c153c437e1d26ac5e264a94f57142fd7d4de7101c47ad1269f264e"
+        },
+        {
+          "table": "cpw_dws.dws_model_82",
+          "partition": "20260907"
+        }
+      ],
+      "vehicle_method": "sum of available predicted charging counts across six types; all absent means unavailable",
+      "source": "forecast_archive",
+      "model": "Swin-MoE full82",
+      "placeholder": false,
+      "status": "ok",
+      "row_count": 402,
+      "served_at": "2027-01-01T06:20:23.512895+00:00",
+      "interval_method": "网格 P05–P95 上下界分别加总 · 同样本"
+    },
+    "data": {
+      "date": "2026-09-07",
+      "slot": 72,
+      "horizon": 4,
+      "items": {
+        "n": 402,
+        "first": [
+          {
+            "horizon": 1,
+            "minutes": 15,
+            "slot": 73,
+            "target_time_idx": 648,
+            "target_at": "2026-09-07T18:00:00+08:00",
+            "pred_kw": 124.70629119873047,
+            "pred_veh": 13.01636791229248,
+            "reported_types": 4,
+            "lower_kw": 104.715576171875,
+            "upper_kw": 145.14151000976562,
+            "missing_reason": null,
+            "overload": false,
+            "queue": true,
+            "level": "queue",
+            "status": "ok",
+            "risk_level": "warning",
+            "grid_id": "100_132",
+            "jd_name": "桃浦镇",
+            "xzq_name": "普陀区",
+            "input_time_idx": 647,
+            "capacity_kw": 3686.0,
+            "pile_cnt": 13
+          }
+        ]
+      },
+      "windows": [
+        {
+          "slot": 73,
+          "horizon": 1,
+          "level": "overload",
+          "count": 118,
+          "overload": 12,
+          "queue": 109,
+          "both": 3,
+          "incomplete": 1021,
+          "status": "partial",
+          "risk_level": "critical"
+        },
+        {
+          "slot": 74,
+          "horizon": 2,
+          "level": "overload",
+          "count": 104,
+          "overload": 7,
+          "queue": 98,
+          "both": 1,
+          "incomplete": 1021,
+          "status": "partial",
+          "risk_level": "critical"
+        },
+        {
+          "slot": 75,
+          "horizon": 3,
+          "level": "overload",
+          "count": 100,
+          "overload": 7,
+          "queue": 93,
+          "both": 0,
+          "incomplete": 1021,
+          "status": "partial",
+          "risk_level": "critical"
+        },
+        {
+          "slot": 76,
+          "horizon": 4,
+          "level": "overload",
+          "count": 80,
+          "overload": 8,
+          "queue": 72,
+          "both": 0,
+          "incomplete": 1021,
+          "status": "partial",
+          "risk_level": "critical"
+        }
+      ],
+      "thresholds": {
+        "overload": 0.9,
+        "queue": 0.95,
+        "trial": true,
+        "mode": "trial",
+        "official_overload": 0.9,
+        "official_queue": 0.8,
+        "revision": 1
+      },
+      "total": 402,
+      "placeholder": false
+    }
+  },
+  "audit": {
+    "url": "http://127.0.0.1:18672/api/v1/forecast/audit",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 3,
+    "data": {
+      "official_queue": 0.8,
+      "revision": 1,
+      "items": [],
+      "more": false
+    }
+  },
+  "flink_speed": {
+    "url": "http://127.0.0.1:18581/jobs/overview",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 8,
+    "data": [
+      {
+        "name": "CPW-SPEED90-15min",
+        "start-time": 1798783110506,
+        "state": "RUNNING"
+      }
+    ]
+  },
+  "hbase_grid": {
+    "url": "http://127.0.0.1:18080/cpw:grid_latest/92_131",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 433,
+    "data": {
+      "d:avg_free": "1.1204819277108433",
+      "d:avg_load_kw": "13.735416666666666",
+      "d:capacity_kw": "28",
+      "d:charge_load": "1318.6",
+      "d:chg": "438",
+      "d:chg_avg": "4.5625",
+      "d:data_date": "2026-09-07",
+      "d:dirty": "1",
+      "d:district_code": "06",
+      "d:dt": "20260907",
+      "d:energy_kwh": "329.65",
+      "d:grid_id": "92_131",
+      "d:jd_name": "桃浦镇",
+      "d:lat": "31.274736",
+      "d:load_ratio": "0.4905505952380952",
+      "d:lon": "121.342904",
+      "d:missing_15min": "15",
+      "d:missing_pile": "13",
+      "d:missing_power": "14",
+      "d:missing_vehicle": "0",
+      "d:normal_capacity_kw": "28",
+      "d:normal_pile_cnt": "4",
+      "d:pile_cnt": "4",
+      "d:pv_gen": "0.0",
+      "d:station_cnt": "2",
+      "d:station_load": "268577.32",
+      "d:street_id": "06004",
+      "d:veh": "8712",
+      "d:veh_avg": "90.75",
+      "d:veh_pile_ratio": "22.6875",
+      "d:vehicle_slots": "96",
+      "d:xzq_name": "普陀区"
+    }
+  },
+  "hbase_street": {
+    "url": "http://127.0.0.1:18080/cpw:street_15min/06004%7C20260907%7C72",
+    "at": "2027-01-01T14:20:23+08:00",
+    "status": 200,
+    "ms": 78,
+    "data": {
+      "d:capacity_kw": "79522",
+      "d:charge_load": "4866.1",
+      "d:charge_load_kw": "4866.1",
+      "d:chg_veh": "543.0",
+      "d:data_date": "2026-09-07",
+      "d:dirty": "0",
+      "d:district_code": "06",
+      "d:dt": "20260907",
+      "d:fault_window": "1",
+      "d:jd_name": "桃浦镇",
+      "d:load_ratio": "0.06119187143180504",
+      "d:missing_15min": "19",
+      "d:missing_pile": "17",
+      "d:missing_power": "18",
+      "d:missing_vehicle": "0",
+      "d:num_charging": "543.0",
+      "d:num_vehicle": "12034.0",
+      "d:p96": "17:45",
+      "d:pile_cnt": "709",
+      "d:pile_free": "195.0",
+      "d:pile_occupied": "334.0",
+      "d:pv_gen": "266.92999999999995",
+      "d:slot": "72",
+      "d:station_load": "179022.10000000003",
+      "d:street_id": "06004",
+      "d:veh": "12034.0",
+      "d:vehicle_count": "12034.0",
+      "d:xzq_name": "普陀区"
+    }
+  }
+}

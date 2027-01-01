@@ -1,0 +1,27 @@
+[
+  {
+    "file": "任务书.md",
+    "bytes": 29194,
+    "sha256": "c3d77ae0797be9e77d24f1b19052b0e87abbc17f59a80cebb4b5b71b2b14d00f"
+  },
+  {
+    "file": "01-可视化大屏实践课程-扩展要求.txt",
+    "bytes": 480,
+    "sha256": "e13386a8e95f7746c378f9a8a0476ba8b86fd8c3b7796fe962cae4144939d4f0"
+  },
+  {
+    "file": "车桩网充电服务运行监测大屏-P1~P4系统讲解.pptx",
+    "bytes": 47445961,
+    "sha256": "bce0aa91042167bd4b84e1537176c3f6f04c538ea72ca380665c2f76990b2650"
+  },
+  {
+    "file": "01-数据/00-数据部分.md",
+    "bytes": 23031,
+    "sha256": "a202e2622c01af70840d4eb5b257bea09ff57e88bb7857e9fa8826dba354adb1"
+  },
+  {
+    "file": "01-数据/数据字典.md",
+    "bytes": 3851,
+    "sha256": "fd4f80c06d2acb0916576a8f23e49cc1319a92719ddbe39a429bedaa20f7c2c9"
+  }
+]

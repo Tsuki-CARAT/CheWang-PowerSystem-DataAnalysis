@@ -1,0 +1,38 @@
+['node', 'node_modules/prettier/bin/prettier.cjs', '--check', 'src', 'tests']
+1
+Checking formatting...
+[warn] src/answerData.js
+[warn] src/AnswerParts.vue
+[warn] src/AnswerTable.vue
+[warn] src/chat.css
+[warn] src/Chat.vue
+[warn] src/conversations.js
+[warn] src/main.js
+[warn] src/MetricArt.vue
+[warn] src/night.js
+[warn] src/Plot.vue
+[warn] src/Scenes.vue
+[warn] src/style.css
+[warn] tests/answerData.test.mjs
+[warn] tests/capture.mjs
+[warn] tests/chat-c03.mjs
+[warn] tests/chat-compound-clarifications.mjs
+[warn] tests/chat-conditional-branches.mjs
+[warn] tests/chat-date-range.mjs
+[warn] tests/chat-examples.mjs
+[warn] tests/chat-explicit-scope.mjs
+[warn] tests/chat-followup.mjs
+[warn] tests/chat-grounded-answers.mjs
+[warn] tests/chat-m01.mjs
+[warn] tests/chat-m04-variants.mjs
+[warn] tests/chat-m05-variants.mjs
+[warn] tests/chat-m05.mjs
+[warn] tests/chat-m17-variants.mjs
+[warn] tests/chat-m22.mjs
+[warn] tests/chat-multi-intent.mjs
+[warn] tests/chat-plan-report.mjs
+[warn] tests/chat-sql.mjs
+[warn] tests/chat-stage6.mjs
+[warn] tests/chat.mjs
+[warn] tests/smoke.mjs
+[warn] Code style issues found in 34 files. Run Prettier with --write to fix.

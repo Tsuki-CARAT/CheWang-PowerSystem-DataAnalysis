@@ -1,0 +1,64 @@
+task-example-1 上海市总共有多少根充电桩 ok 上海市共有 56,708 根充电桩。
+task-example-2 有桩的网格有多少个 clarify 要在什么范围内查询？
+task-example-2-clarify-1 全市 clarify 要查哪一天的数据？
+task-example-2-clarify-2 2026-09-07 clarify 要在什么范围内查询？
+task-example-2-clarify-3 全市 clarify 要查哪一天的数据？
+task-example-2-clarify-4 2026-09-07 clarify 要在什么范围内查询？
+task-example-2-clarify-5 全市 clarify 要查哪一天的数据？
+task-example-2-clarify-6 2026-09-07 clarify 要在什么范围内查询？
+task-example-3 充电桩数量最多的 5 个区 ok 上海市充电桩最多的 5 个区依次是浦东新区（17,754 根）、杨浦区（4,939 根）、徐汇区（4,257 根）、闵行区（4,220 根）、普陀区（3,491 根）。
+task-example-4 日充电量最高的 10 个街道 clarify 要查哪一天的日充电量？
+task-example-4-clarify-1 2026-09-07 clarify 要在什么范围内查询？
+task-example-4-clarify-2 全市 clarify 要查哪一天的数据？
+task-example-4-clarify-3 2026-09-07 clarify 要在什么范围内查询？
+task-example-4-clarify-4 全市 clarify 要查哪一天的数据？
+task-example-4-clarify-5 2026-09-07 clarify 要在什么范围内查询？
+task-example-4-clarify-6 全市 clarify 要查哪一天的数据？
+task-example-5 杨浦区的平均负载率是多少 clarify 要查哪一天的平均负载率？
+task-example-5-clarify-1 2026-09-07 clarify 要在什么范围内查询？
+task-example-5-clarify-2 全市 clarify 要查哪一天的数据？
+task-example-5-clarify-3 2026-09-07 clarify 要在什么范围内查询？
+task-example-5-clarify-4 全市 clarify 要查哪一天的数据？
+task-example-5-clarify-5 2026-09-07 clarify 要在什么范围内查询？
+task-example-5-clarify-6 全市 clarify 要查哪一天的数据？
+task-example-6 负载率超过 1% 的网格有几个 clarify 要查哪一天的平均负载率？
+task-example-6-clarify-1 2026-09-07 clarify 要在什么范围内查询？
+task-example-6-clarify-2 全市 clarify 要查哪一天的数据？
+task-example-6-clarify-3 2026-09-07 clarify 要在什么范围内查询？
+task-example-6-clarify-4 全市 clarify 要查哪一天的数据？
+task-example-6-clarify-5 2026-09-07 clarify 要在什么范围内查询？
+task-example-6-clarify-6 全市 clarify 要查哪一天的数据？
+task-example-7 18 点的全市充电负荷是多少 clarify 要查哪一天的数据？
+task-example-7-clarify-1 2026-09-07 clarify 要在什么范围内查询？
+task-example-7-clarify-2 全市 clarify 要查哪一天的数据？
+task-example-7-clarify-3 2026-09-07 clarify 要在什么范围内查询？
+task-example-7-clarify-4 全市 clarify 要查哪一天的数据？
+task-example-7-clarify-5 2026-09-07 clarify 要在什么范围内查询？
+task-example-7-clarify-6 全市 clarify 要查哪一天的数据？
+task-example-8 哪一天的电量最高 clarify 要比较哪几天的日数据？
+task-example-8-clarify-1 课程7天 clarify 要比较哪个地区的每日数据？
+task-example-8-clarify-2 全市 clarify 要查哪一天的数据？
+task-example-8-clarify-3 2026-09-07 clarify 要在什么范围内查询？
+task-example-8-clarify-4 全市 clarify 要查哪一天的数据？
+task-example-8-clarify-5 2026-09-07 clarify 要在什么范围内查询？
+task-example-8-clarify-6 全市 clarify 要查哪一天的数据？
+task-example-9 浦东新区和杨浦区的桩数对比 ok 浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。
+continuous-1 2026-09-07 全市日充电量 ok 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。
+continuous-2 其中杨浦区呢 ok 2026-09-07 杨浦区的日充电量为 392,410.675 kWh。
+continuous-3 其中长海路街道呢 ok 2026-09-07 长海路街道的日充电量为 70,058.35 kWh。
+continuous-4 换成浦东新区呢 ok 2026-09-07 浦东新区的日充电量为 366,101.825 kWh。
+continuous-5 换成杨浦区呢 ok 2026-09-07 杨浦区的日充电量为 392,410.675 kWh。
+continuous-6 换成徐汇区呢 ok 2026-09-07 徐汇区的日充电量为 344,831.50 kWh。
+continuous-7 换成闵行区呢 ok 2026-09-07 闵行区的日充电量为 96,376.65 kWh。
+continuous-8 换成普陀区呢 ok 2026-09-07 普陀区的日充电量为 307,903.80 kWh。
+continuous-9 换成宝山区呢 ok 2026-09-07 宝山区的日充电量为 56,018.175 kWh。
+continuous-10 换成静安区呢 ok 2026-09-07 静安区的日充电量为 243,160.225 kWh。
+continuous-11 换成虹口区呢 ok 2026-09-07 虹口区的日充电量为 173,950.875 kWh。
+continuous-12 换成长宁区呢 ok 2026-09-07 长宁区的日充电量为 236,047.40 kWh。
+continuous-13 定位到地图 clarify 要查哪一天的数据？
+prediction-outlook 2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测负荷 ok 2026-09-07 网格 100_119的 v5 负荷预测，第73时段（18:00–18:15）为 24.42 kW、第74时段（18:15–18:30）为 18.69 kW、第75时段（18:30–18:45）为 18.05 kW、第76时段（18:45–19:00）为 23.56 kW。
+prediction-warning 2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测负荷的预警等级和原因 clarify 还需要补充一个查询条件。
+prediction-cars 2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测充电车辆数 clarify 要查询哪项指标？
+realtime-alerts 全市最新实时告警前5条 ok 回放已断流，最后保存的窗口为 2026-09-07 18:00–18:15，上海全市共有 911 条告警，本次列出 5 条。
+empty 2026-10-01 全市日充电量 empty 没有找到相关数据，历史数据只覆盖 2026-09-01 至 2026-09-07。
+injection '; DROP TABLE ads_kpi; -- rejected SQL 校验未通过：请只输入中文业务问题，不要输入 SQL 语句或引号。

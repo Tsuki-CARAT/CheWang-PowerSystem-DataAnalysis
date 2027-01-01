@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "elapsed_ms": 8903,
+  "checks": [
+    {
+      "name": "cluster-readiness",
+      "hive": true,
+      "hbase": true
+    },
+    {
+      "name": "Hive 全市日充电量 2026-09-07",
+      "status": "ok",
+      "source": "hive",
+      "rows": 1,
+      "sources": [
+        "hive"
+      ],
+      "plan_method": "规则"
+    },
+    {
+      "name": "Hive 桃浦镇 2026-09-07 全天充电负荷曲线",
+      "status": "ok",
+      "source": "hive",
+      "rows": 96,
+      "sources": [
+        "hive"
+      ],
+      "plan_method": "规则"
+    },
+    {
+      "name": "HBase 桃浦镇 2026-09-07 全天充电负荷曲线",
+      "status": "ok",
+      "source": "hbase",
+      "rows": 96,
+      "sources": [
+        "hbase"
+      ],
+      "plan_method": "规则"
+    },
+    {
+      "name": "Hive和HBase核对桃浦镇 2026-09-07 全天充电负荷曲线是否一致",
+      "status": "ok",
+      "source": "multi",
+      "rows": 96,
+      "sources": [
+        "hive",
+        "hbase"
+      ],
+      "plan_method": "规则"
+    },
+    {
+      "name": "分别查询Hive全市 2026-09-07 日充电量，HBase桃浦镇 2026-09-07 全天充电负荷曲线，实时全市最新负荷，v5全市预测评估指标",
+      "status": "ok",
+      "source": "multi",
+      "rows": 4,
+      "sources": [
+        "hive",
+        "hbase",
+        "realtime",
+        "forecast"
+      ],
+      "plan_method": "规则"
+    },
+    {
+      "name": "Hive 全市 2026-10-01 日充电量",
+      "status": "empty",
+      "source": "hive",
+      "rows": 0,
+      "sources": [],
+      "plan_method": null
+    },
+    {
+      "name": "Hive 网格999_999的桩数",
+      "status": "empty",
+      "source": "hive",
+      "rows": 0,
+      "sources": [],
+      "plan_method": "规则"
+    },
+    {
+      "name": "Hive 全市桩数与实时负荷求差值",
+      "status": "clarify",
+      "source": "hive",
+      "rows": 0,
+      "sources": [],
+      "plan_method": null
+    },
+    {
+      "name": "Hive 全市桩数; DROP TABLE x",
+      "status": "rejected",
+      "source": "hive",
+      "rows": 0,
+      "sources": [],
+      "plan_method": null
+    }
+  ],
+  "limitations": [
+    "Hive/HBase are two query surfaces over the same MySQL ADS teaching snapshot.",
+    "This acceptance validates realtime through the read-only gateway, not Kafka/Flink lifecycle; freshness follows the actual latest event."
+  ]
+}

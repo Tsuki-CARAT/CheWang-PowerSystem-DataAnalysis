@@ -1,0 +1,42 @@
+import {chromium} from "playwright-core";
+import assert from "node:assert/strict";
+const browser=await chromium.launch({channel:"msedge",headless:true});
+const page=await browser.newPage({viewport:{width:1920,height:1080}});
+page.setDefaultTimeout(12000);
+page.on("dialog",d=>d.accept());
+let errors=[];
+page.on("pageerror",e=>errors.push(e.message));
+const L=s=>page.locator(s);
+const panel=L(".forecast:not(.mini)");
+const btn=(name)=>panel.getByRole("button",{name,exact:true}).first();
+const count=async n=>{await panel.locator("h3").filter({hasText:n+" 条预警"}).waitFor();console.log("显示",n)};
+const snap=async file=>{await page.waitForTimeout(450);await page.screenshot({path:".runtime/p4-preview/"+file+".png"})};
+const rules=async()=>{await btn("规则").click();await page.getByLabel("排队阈值",{exact:true}).waitFor()};
+const flag=panel.locator(".alertrow button").first();
+const expectFlag=async value=>{await flag.filter({hasText:value}).waitFor()};
+try{
+ await page.goto("http://127.0.0.1:18672/forecast?slot=72&grid=100_119");
+ await count(934);
+ await rules();
+ await page.getByLabel("操作人",{exact:true}).fill("联调验收");
+ const input=page.getByLabel("排队阈值",{exact:true});
+ await input.fill("95");await input.press("Tab");
+ await count(571);assert.ok(await flag.isDisabled());
+ await snap("trial");
+ await btn("保存规则").click();
+ await panel.getByText(/已保存 95%/).waitFor();
+ await count(571);await expectFlag("确认");await flag.click();
+ await expectFlag("已读");await snap("saved");
+ await page.reload();await count(571);await expectFlag("已读");
+ await panel.locator("input[type=checkbox]").check();
+ await expectFlag("确认");
+ await panel.locator("input[type=checkbox]").uncheck();
+ await L(".trajectory .thresholds").filter({hasText:"95"}).waitFor();
+ await L(".forecast-pick").selectOption("full82");await count(402);await expectFlag("确认");
+ await L(".forecast-pick").selectOption("v5");await count(571);await expectFlag("已读");
+ await rules();await btn("操作记录").click();
+ await L(".p4-log[open]").getByText(/确认已读/).first().waitFor();
+ await snap("audit");
+ assert.deepEqual(errors,[]);
+} catch(e){console.log("errors",errors,"panel",(await panel.innerText().catch(()=>"")).slice(0,400));await snap("failure");throw e}
+finally{await browser.close()}

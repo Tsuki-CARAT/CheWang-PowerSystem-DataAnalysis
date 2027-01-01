@@ -10,9 +10,16 @@ from datetime import date, timedelta
 import httpx
 
 if __package__:
+    from .selection import selected, choice, label, versions
+else:
+    from selection import selected, choice, label, versions
+
+if __package__:
     from .query_requirements import require_scope, explicit_followup, Missing
+    from .outlook_query import resolve_outlook
 else:
     from query_requirements import require_scope, explicit_followup, Missing
+    from outlook_query import resolve_outlook
 if __package__:
     from . import deepseek
     from .agent_service import Gateway, HistoryAgent, RealtimeAgent, ForecastAgent
@@ -735,7 +742,7 @@ class SupervisorAgent:
                      requests=api.calls, tables=list(dict.fromkeys(p["table"] for p in provenance)),
                      row_count=sum(int(c.get("meta", {}).get("row_count", 0)) for c in api.calls),
                      result_row_count=len(rows), read_only=True)
-        meta = dict(source="realtime", source_mode="ods_replay", status=status_meta.get("status", "ok"),
+        meta = dict(source="realtime", source_mode=status_meta.get("source_mode", "ods_replay"), status=status_meta.get("status", "ok"),
                     placeholder=False, provenance=provenance)
         grid_ids = [row["网格"] for row in rows]
         slots = dict(dt=day, explicit_dt=True, areas=[], confirmed_city=True, metric="load_ratio",
@@ -754,6 +761,64 @@ class SupervisorAgent:
 
     async def turn(self, session_id, text, *, scope=None):
         state = self.session(session_id)
+        requested = (scope or {}).get("forecast_model")
+        if requested is not None and (not isinstance(requested, str) or requested not in versions):
+            return dict(status="unsupported", answer="预测版本无效，请重新选择。", rows=[], trace={}, meta={})
+        if state.get("forecast_model", "v5") != (requested or "v5"):
+            state.update(slots={}, last_intent=None)
+            for key in ("last_location", "source_preference", "pending"):
+                state.pop(key, None)
+        state["forecast_model"] = requested or "v5"
+        token = selected.set(requested)
+        try:
+            result = await self._answer(session_id, text, state, scope=scope)
+            if requested:
+                trace = result.setdefault("trace", {})
+                trace["forecast_model"] = requested
+                calls = [c.get("meta", {}) for c in trace.get("requests", []) if isinstance(c, dict)]
+                forecasts = [m for m in calls if m.get("model_version") in versions.values()]
+                if forecasts:
+                    trace["release_id"] = forecasts[-1].get("release_id")
+                    trace["model_version"] = versions[requested]
+                    if result["status"] == "ok":
+                        result.setdefault("insights", []).append(
+                            f"预测来源 · {label()} · {trace['release_id']} · 课程回放")
+                        if requested == "full82":
+                            result["insights"].append("仅使用可用预测，指标按有预测且实测可评分的共同样本计算。")
+                if any(m.get("source_mode") == "continuous_demo" for m in calls):
+                    trace["realtime_source"] = "continuous_demo"
+                    if result["status"] == "ok" and "隔离演示" not in result.get("answer",""):
+                        result["answer"] = result["conclusion"] = "隔离演示 · " + result["answer"]
+        finally:
+            selected.reset(token)
+        # Only links issued by a successful turn in this session can be reused.
+        if result["status"] == "ok" and (result.get("trace") or {}).get("intent") != "map_followup":
+            state.pop("last_location", None)
+            link = result.get("link")
+            if result.get("run_id") and isinstance(link, dict) and any(link.get(k) for k in ("focus", "street", "grid", "region", "dt")):
+                state["last_location"] = dict(link=dict(link), run_id=result["run_id"])
+        return result
+
+    def _direct_answer(self, state, run_id, q, start, api, answer, link, rows, scope, intent, **details):
+        meta = api.calls[-1]["meta"] if api.calls else {}
+        tables = list(dict.fromkeys(p["table"] for p in meta.get("provenance", []) if p.get("table")))
+        if intent == "map_followup":
+            meta = dict(source="session", source_mode="session_link", placeholder=False, status="ok",
+                        provenance=[{"run_id": details["referenced_run_id"]}])
+        trace = dict(intent=intent, path="会话定位" if intent == "map_followup" else f"{label()} → 预测归档",
+                     definition=api.definition, requests=api.calls, tables=tables, read_only=True,
+                     row_count=len(rows), query_ms=round(1000 * (time.perf_counter()-start)), **details)
+        state["turns"] = (state["turns"] + [dict(run_id=run_id, question=q, status="ok", chart_type="table")])[-20:]
+        state["provenance"] = (state["provenance"] + tables)[-20:]
+        self.runs[run_id] = "completed"
+        if len(self.runs) > 512:
+            self.runs.popitem(last=False)
+        return dict(schema_version="chat.v1", run_id=run_id, session_id=state["session_id"], status="ok",
+                    answer=answer, conclusion=answer, rows=rows, chart_type="table", link=link, scope=scope,
+                    meta=meta, source=meta.get("source", "session"), trace=trace, sql=None,
+                    insights=api.insights, warnings=[], clarification=None)
+
+    async def _answer(self, session_id, text, state, *, scope=None):
         start = time.perf_counter()
         run_id = "run_" + uuid.uuid4().hex
         api = Gateway()
@@ -774,7 +839,50 @@ class SupervisorAgent:
                 # Semicolons are valid prose separators for conditional branches.
                 if re.search(r"""['"]|(?<![a-z_])(?:select|drop|delete|insert|update|alter|truncate|union|grant)(?![a-z_])""", q, re.I):
                     raise SQLPolicyError("invalid_input", "请只输入中文业务问题，不要输入 SQL 语句或引号。")
-                q = explicit_followup(apply_supplements(q), state["slots"])
+                q = apply_supplements(q)
+                if selected.get():
+                    asks82 = re.search(r"full\s*82|course82|82\s*通道|实验版", q, re.I)
+                    asks5 = re.search(r"\bv5\b|v5(?!\d)|正式模型|正式版", q, re.I)
+                    if (asks82 and choice() != "full82") or (asks5 and choice() != "v5"):
+                        raise QueryError(f"当前大屏选择{label()}，请在预测页切换后再查询其他模型。", "unsupported")
+                    if asks82:
+                        q = re.sub(r"full\s*82|course82|82\s*通道|实验版", "预测", q, flags=re.I)
+                    if (re.search(r"模型版本|预测版本|版本号|预测.{0,6}(哪个|什么|哪一).{0,2}模型",q)
+                            and not re.search(r"负荷|车辆|电量|误差|预警|指标|曲线|实测|实时|历史|Hive|HBase|SQL", q, re.I)):
+                        contract = await api.read("forecast/release")
+                        if contract.get("model_version") != versions[choice()]:
+                            raise QueryError("预测发布版本不一致，已停止查询。","unavailable")
+                        release = api.calls[-1]["meta"]["release_id"]
+                        return self._direct_answer(state, run_id, q, start, api,
+                            f"当前预测与问数使用 Swin-MoE {label()}，版本 {versions[choice()]}，发布号 {release}。",
+                            None, [{"模型版本": versions[choice()], "发布号": release}], {}, "forecast_version")
+                    if choice() == "full82" and re.search(r"实时|最新窗口|历史|Hive|HBase|MySQL", q, re.I) and re.search(r"预测|未来|四步|模型|WAPE|RMSE|MAE", q, re.I):
+                        raise QueryError("实验 full82 暂不支持跨来源联合预测，请单独查询预测数据。", "unsupported")
+                if re.fullmatch(r"(?:请|帮我|请帮我)?(?:把上(?:一轮|个)结果)?(?:定位|跳转|标注)(?:到|在)?地图(?:上)?[。!?？]*", q):
+                    last = state.get("last_location")
+                    if not last:
+                        raise Missing("location", "要定位到哪里？", "当前会话还没有可定位的查询结果，请先查询一个地区或网格。")
+                    link = dict(last["link"])
+                    area = link.get("focus") or link.get("region")
+                    location = " ".join(x for x in (area, link.get("street"), link.get("grid")) if x) or "上海全市"
+                    answer = f"已保留最近一次成功查询的范围，点击定位按钮可在地图查看{location}。"
+                    target = dict(dt=link.get("dt"), district=area, grid=link.get("grid"),
+                                  street=link.get("street"), slot=link.get("slot"))
+                    return self._direct_answer(state, run_id, q, start, api, answer, link,
+                                               [{"定位范围": location}], target, "map_followup",
+                                               referenced_run_id=last["run_id"])
+                request = resolve_outlook(q, state["slots"])
+                if request:
+                    known = dict(dt=request["dt"], grid=request["grid"], slot=request["slot"],
+                                 district="上海市" if request["confirmed_city"] else None)
+                    slots = request
+                    rows, _, answer, link = await self.agents["forecast"].query(api, q, request)
+                    state.update(slots=dict(request, _last_rows=rows), last_intent=request["intent"])
+                    state.pop("source_preference", None)
+                    return self._direct_answer(state, run_id, q, start, api, answer, link, rows, known,
+                                               request["intent"], tool=request["tool"], input_slot=request["slot"],
+                                               trial_queue=request["trial_queue"], release_id=api.calls[-1]["meta"]["release_id"])
+                q = explicit_followup(q, state["slots"])
                 conditional = parse_conditional_request(q)
                 if conditional:
                     day, explicit_day = parse_date(q, None)
@@ -1141,7 +1249,7 @@ class SupervisorAgent:
             trace["metric"] = slots["metric"]
             trace["threshold"] = slots["threshold"]
             if slots["route"] == "forecast":
-                trace["definition"] = "v5 课程预测回放，四步查询的 slot 为最后输入时段，其余按目标时段"
+                trace["definition"] = f"{label()} 课程预测回放，四步查询的 slot 为最后输入时段，其余按目标时段"
             elif slots["route"] == "realtime":
                 trace["definition"] = "课程回放最后窗口，网侧均值和同窗口离线聚合对账"
             elif slots["metric"] in METRICS:

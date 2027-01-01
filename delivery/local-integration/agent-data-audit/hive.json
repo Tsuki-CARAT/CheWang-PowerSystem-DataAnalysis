@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "meta": {
+    "source": "hive",
+    "source_mode": "mysql_ads_snapshot",
+    "placeholder": false,
+    "status": "ok",
+    "read_only": true,
+    "provenance": [
+      {
+        "table": "cpw_agent_ads.ads_kpi",
+        "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+        "partition": "20260907"
+      }
+    ],
+    "sources": [
+      {
+        "source": "hive",
+        "status": "ok",
+        "source_mode": "mysql_ads_snapshot"
+      }
+    ],
+    "trace_id": "eb34d14b6f804664904a8fcf4ff41744",
+    "query_ms": 174,
+    "row_count": 1,
+    "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建"
+  },
+  "source": "hive",
+  "trace": {
+    "path": "规则 → 受控数据源子智能体 → 口径核验",
+    "plan": {
+      "method": "规则",
+      "steps": [
+        {
+          "id": "s1",
+          "agent": "hive",
+          "tool": "read",
+          "depends_on": [],
+          "status": "completed"
+        }
+      ]
+    },
+    "events": [
+      {
+        "type": "plan.step.started",
+        "step_id": "s1",
+        "agent": "hive",
+        "tool": "read"
+      },
+      {
+        "type": "plan.step.completed",
+        "step_id": "s1",
+        "rows": 1
+      }
+    ],
+    "requests": [
+      {
+        "request": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+        "meta": {
+          "source": "hive",
+          "source_mode": "mysql_ads_snapshot",
+          "status": "ok",
+          "placeholder": false,
+          "trace_id": "eb34d14b6f804664904a8fcf4ff41744",
+          "query_ms": 174,
+          "read_only": true,
+          "row_count": 1,
+          "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+          "provenance": [
+            {
+              "table": "cpw_agent_ads.ads_kpi",
+              "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+              "partition": "20260907"
+            }
+          ]
+        }
+      }
+    ],
+    "sqls": [
+      "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500"
+    ],
+    "read_only": true,
+    "tables": [
+      "cpw_agent_ads.ads_kpi"
+    ],
+    "query_ms": 175,
+    "row_count": 1
+  },
+  "sql": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+  "sqls": [
+    "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500"
+  ],
+  "warnings": [
+    "Hive/HBase 为现有 ADS 导出的真实课程快照，未执行 ODS/DWD/DWS 全量重建。"
+  ],
+  "source_results": [
+    {
+      "source": "hive",
+      "rows": [
+        {
+          "kWh": 2465487.4500000007
+        }
+      ],
+      "chart_type": "single",
+      "answer": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+      "link": {
+        "dt": "2026-09-07",
+        "focus": "",
+        "slot": 0,
+        "metric": "energy_kwh"
+      },
+      "meta": {
+        "source": "hive",
+        "source_mode": "mysql_ads_snapshot",
+        "status": "ok",
+        "placeholder": false,
+        "trace_id": "eb34d14b6f804664904a8fcf4ff41744",
+        "query_ms": 174,
+        "read_only": true,
+        "row_count": 1,
+        "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+        "provenance": [
+          {
+            "table": "cpw_agent_ads.ads_kpi",
+            "origin": "cpw_app TLS 只读 ADS 课程快照，未执行全量数仓重建",
+            "partition": "20260907"
+          }
+        ]
+      },
+      "insights": [],
+      "sql": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500"
+    }
+  ],
+  "insights": [],
+  "answer": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+  "conclusion": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+  "rows": [
+    {
+      "kWh": 2465487.4500000007
+    }
+  ],
+  "chart_type": "single",
+  "link": {
+    "dt": "2026-09-07",
+    "focus": "",
+    "slot": 0,
+    "metric": "energy_kwh"
+  },
+  "scope": {
+    "dt": "2026-09-07",
+    "district": "上海市",
+    "street": null,
+    "street_id": null,
+    "grid": null,
+    "slot": 0
+  },
+  "schema_version": "chat.v1",
+  "run_id": "run_5ee399a8960741f7b2c54db06c125a06",
+  "session_id": "s_88cae18f5bfd4bedaa07c6a6eaeac0c4"
+}

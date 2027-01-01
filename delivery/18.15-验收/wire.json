@@ -1,0 +1,167 @@
+[
+  {
+    "seq": 2613,
+    "slot": 70,
+    "topic": "cpw-s5lab-v2-power",
+    "first_offset": 67613,
+    "last_offset": 67703,
+    "data": 90,
+    "controls": 1,
+    "digest": "64e993131d613b0f25a5520ff54cd4b15fc8859dff256a60e3733380a7cd8a1e",
+    "bytes": 35942
+  },
+  {
+    "seq": 2613,
+    "slot": 70,
+    "topic": "cpw-s5lab-v2-vehicle",
+    "first_offset": 67613,
+    "last_offset": 67703,
+    "data": 90,
+    "controls": 1,
+    "digest": "b36f0f4c30d23e491035d055b3778430d34af857502430568bddddc774ccd5d7",
+    "bytes": 59303
+  },
+  {
+    "seq": 2613,
+    "slot": 70,
+    "topic": "cpw-s5lab-v2-pile",
+    "first_offset": 67613,
+    "last_offset": 67703,
+    "data": 90,
+    "controls": 1,
+    "digest": "0b775d07b9a541097fa2cabe283ac2e90d53bca5a4304e09ba0f9ab681a1373f",
+    "bytes": 191373
+  },
+  {
+    "seq": 2614,
+    "slot": 71,
+    "topic": "cpw-s5lab-v2-power",
+    "first_offset": 67704,
+    "last_offset": 67794,
+    "data": 90,
+    "controls": 1,
+    "digest": "f24bb8a20d95eeb28e7094947766d2d063d098baa9009755d42fe771f91e8f0c",
+    "bytes": 35296
+  },
+  {
+    "seq": 2614,
+    "slot": 71,
+    "topic": "cpw-s5lab-v2-vehicle",
+    "first_offset": 67704,
+    "last_offset": 67794,
+    "data": 90,
+    "controls": 1,
+    "digest": "2dd4949e4b92ed486ea3fc2249159e11d12c3e61331a7eeeab22be73d8a14211",
+    "bytes": 59212
+  },
+  {
+    "seq": 2614,
+    "slot": 71,
+    "topic": "cpw-s5lab-v2-pile",
+    "first_offset": 67704,
+    "last_offset": 67794,
+    "data": 90,
+    "controls": 1,
+    "digest": "b5c65c5c012056de70d4d95ceac8eaec772372bc53fa1491432e2c1da7c41ec9",
+    "bytes": 192017
+  },
+  {
+    "seq": 2615,
+    "slot": 72,
+    "topic": "cpw-s5lab-v2-power",
+    "first_offset": 67795,
+    "last_offset": 67885,
+    "data": 90,
+    "controls": 1,
+    "digest": "d74787e08d43a3e7d2687cc920c87ac4c586c3b20a6a544401f241c12862f912",
+    "bytes": 35606
+  },
+  {
+    "seq": 2615,
+    "slot": 72,
+    "topic": "cpw-s5lab-v2-vehicle",
+    "first_offset": 67795,
+    "last_offset": 67885,
+    "data": 90,
+    "controls": 1,
+    "digest": "596540e2ba9a50c20ae598e6e772dcff1e1d08a02a900e7f736f5d26e55cf12d",
+    "bytes": 59624
+  },
+  {
+    "seq": 2615,
+    "slot": 72,
+    "topic": "cpw-s5lab-v2-pile",
+    "first_offset": 67795,
+    "last_offset": 67885,
+    "data": 90,
+    "controls": 1,
+    "digest": "ecc51d4385ecc0dfbaa386efbcc36c6117c59743899d38884c87adec75207aff",
+    "bytes": 191856
+  },
+  {
+    "seq": 2616,
+    "slot": 73,
+    "topic": "cpw-s5lab-v2-power",
+    "first_offset": 67886,
+    "last_offset": 67976,
+    "data": 90,
+    "controls": 1,
+    "digest": "1636162324c4e335b002bab47a4f8fb48e946df4dab02a45807f503596483bae",
+    "bytes": 35296
+  },
+  {
+    "seq": 2616,
+    "slot": 73,
+    "topic": "cpw-s5lab-v2-vehicle",
+    "first_offset": 67886,
+    "last_offset": 67976,
+    "data": 90,
+    "controls": 1,
+    "digest": "87600276410f710ff4639e6f4df4d0142f1addccbc4ff9966571c65ba041964b",
+    "bytes": 55886
+  },
+  {
+    "seq": 2616,
+    "slot": 73,
+    "topic": "cpw-s5lab-v2-pile",
+    "first_offset": 67886,
+    "last_offset": 67976,
+    "data": 90,
+    "controls": 1,
+    "digest": "e63f522f6bb32b7921996a776a3fd322e622ffee78f3787178bf835f3812b699",
+    "bytes": 189707
+  },
+  {
+    "seq": 2617,
+    "slot": 69,
+    "topic": "cpw-s5lab-v2-power",
+    "first_offset": 67977,
+    "last_offset": 68067,
+    "data": 90,
+    "controls": 1,
+    "digest": "d9fc3e9c56a798fd9f74ad96aca7beb93d6c0246b5922a76351c9cde15dc5309",
+    "bytes": 34932
+  },
+  {
+    "seq": 2617,
+    "slot": 69,
+    "topic": "cpw-s5lab-v2-vehicle",
+    "first_offset": 67977,
+    "last_offset": 68067,
+    "data": 90,
+    "controls": 1,
+    "digest": "a1aa9169a74691f32c3f9150a51f212fa0e33e62cbab424922a383383bfde180",
+    "bytes": 58697
+  },
+  {
+    "seq": 2617,
+    "slot": 69,
+    "topic": "cpw-s5lab-v2-pile",
+    "first_offset": 67977,
+    "last_offset": 68067,
+    "data": 90,
+    "controls": 1,
+    "digest": "c5e371d4f029b62ff57caf856ac34d93fa0b0f93840871ea8087c1f3a7687d2f",
+    "bytes": 190440
+  }
+]

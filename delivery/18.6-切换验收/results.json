@@ -1,0 +1,387 @@
+{
+  "first": {
+    "mode": "complete",
+    "flink_id": "564c6639551ada19d89d800bc78735d3",
+    "flink_state": "RUNNING",
+    "sequence": 2641,
+    "start_sequence": 2640,
+    "slot": 69,
+    "window_start": "2026-09-07T17:00:00.000+08:00",
+    "realtime": {
+      "charge_load": 174246.0,
+      "veh": 362296.0,
+      "chg_veh": 14495.0,
+      "online_piles": 45481.0,
+      "missing_grids": 892,
+      "missing_ratio": 0.1784,
+      "alert_count": 995
+    },
+    "offline": {
+      "grids": 5000,
+      "charge_load": 174246.0,
+      "veh": 362296.0,
+      "chg_veh": 14495.0
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:00–17:15，上海全市充电负荷为 174,246 kW。",
+    "source": "continuous_demo",
+    "counts": [
+      [
+        "1791165600000",
+        "69",
+        "90",
+        "5211360",
+        "5211360"
+      ]
+    ],
+    "ingest": {
+      "id": 1,
+      "logical_window": 1791166500000,
+      "source_slot": 70,
+      "expected_records": 5222880,
+      "received_records": 388296,
+      "started_at": "2026-12-31T17:42:23.376+08:00",
+      "last_consumed_at": "2026-12-31T17:42:36.401+08:00",
+      "completed_at": null,
+      "phase": "consuming",
+      "sample_interval": 10,
+      "target_seconds": 0.0,
+      "percent": 7.4
+    },
+    "formal_unchanged": true
+  },
+  "fast": [
+    {
+      "mode": "fast",
+      "flink_id": "d876d52a4d973b07103a1f0ec12c22d4",
+      "flink_state": "RUNNING",
+      "sequence": 2642,
+      "start_sequence": 2641,
+      "slot": 69,
+      "window_start": "2026-09-07T17:00:00.000+08:00",
+      "realtime": {
+        "charge_load": 174246.0,
+        "veh": 362296.0,
+        "chg_veh": 14495.0,
+        "online_piles": 45481.0,
+        "missing_grids": 892,
+        "missing_ratio": 0.1784,
+        "alert_count": 995
+      },
+      "offline": {
+        "grids": 5000,
+        "charge_load": 174246.0,
+        "veh": 362296.0,
+        "chg_veh": 14495.0
+      },
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:00–17:15，上海全市充电负荷为 174,246 kW。",
+      "source": "continuous_demo",
+      "counts": [
+        [
+          "1791170100000",
+          "69",
+          "1",
+          "57904",
+          "57904"
+        ]
+      ],
+      "ingest": {
+        "id": 1,
+        "logical_window": 1791170100000,
+        "source_slot": 69,
+        "expected_records": 57904,
+        "received_records": 57904,
+        "started_at": "2026-12-31T17:44:33.181+08:00",
+        "last_consumed_at": "2026-12-31T17:44:35.167+08:00",
+        "completed_at": "2026-12-31T17:44:35.421+08:00",
+        "phase": "complete",
+        "sample_interval": 900,
+        "target_seconds": 5.0,
+        "percent": 100
+      },
+      "formal_unchanged": true
+    },
+    {
+      "mode": "fast",
+      "flink_id": "d876d52a4d973b07103a1f0ec12c22d4",
+      "flink_state": "RUNNING",
+      "sequence": 2643,
+      "start_sequence": 2641,
+      "slot": 70,
+      "window_start": "2026-09-07T17:15:00.000+08:00",
+      "realtime": {
+        "charge_load": 194712.4,
+        "veh": 386919.0,
+        "chg_veh": 15792.0,
+        "online_piles": 45564.0,
+        "missing_grids": 871,
+        "missing_ratio": 0.1742,
+        "alert_count": 1044
+      },
+      "offline": {
+        "grids": 5000,
+        "charge_load": 194712.4,
+        "veh": 386919.0,
+        "chg_veh": 15792.0
+      },
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:15–17:30，上海全市充电负荷为 194,712.4 kW。",
+      "source": "continuous_demo",
+      "counts": [
+        [
+          "1791171000000",
+          "70",
+          "1",
+          "58032",
+          "58032"
+        ]
+      ],
+      "ingest": {
+        "id": 1,
+        "logical_window": 1791171000000,
+        "source_slot": 70,
+        "expected_records": 58032,
+        "received_records": 58032,
+        "started_at": "2026-12-31T17:44:38.178+08:00",
+        "last_consumed_at": "2026-12-31T17:44:40.172+08:00",
+        "completed_at": "2026-12-31T17:44:40.374+08:00",
+        "phase": "complete",
+        "sample_interval": 900,
+        "target_seconds": 5.0,
+        "percent": 100
+      },
+      "formal_unchanged": true
+    }
+  ],
+  "final": {
+    "mode": "complete",
+    "flink_id": "7eebabf393b5fea11658995eb4145718",
+    "flink_state": "RUNNING",
+    "sequence": 2650,
+    "start_sequence": 2649,
+    "slot": 69,
+    "window_start": "2026-09-07T17:00:00.000+08:00",
+    "realtime": {
+      "charge_load": 174246.0,
+      "veh": 362296.0,
+      "chg_veh": 14495.0,
+      "online_piles": 45481.0,
+      "missing_grids": 892,
+      "missing_ratio": 0.1784,
+      "alert_count": 995
+    },
+    "offline": {
+      "grids": 5000,
+      "charge_load": 174246.0,
+      "veh": 362296.0,
+      "chg_veh": 14495.0
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:00–17:15，上海全市充电负荷为 174,246 kW。",
+    "source": "continuous_demo",
+    "counts": [
+      [
+        "1791179100000",
+        "69",
+        "90",
+        "5211360",
+        "5211360"
+      ]
+    ],
+    "ingest": {
+      "id": 1,
+      "logical_window": 1791180000000,
+      "source_slot": 70,
+      "expected_records": 5222880,
+      "received_records": 40196,
+      "started_at": "2026-12-31T17:48:41.846+08:00",
+      "last_consumed_at": "2026-12-31T17:48:43.712+08:00",
+      "completed_at": null,
+      "phase": "consuming",
+      "sample_interval": 10,
+      "target_seconds": 0.0,
+      "percent": 0.8
+    },
+    "formal_unchanged": true
+  },
+  "kafka-in": {
+    "job": "7eebabf393b5fea11658995eb4145718",
+    "vertices": [
+      [
+        "Source: Kafka 3 inputs",
+        "RUNNING"
+      ],
+      [
+        "15 min event-time + MySQL + Kafka -> Sink: Writer",
+        "RUNNING"
+      ]
+    ],
+    "offsets": {
+      "cpw-demo-alert": 2738677,
+      "cpw-demo-pile": 206972253,
+      "cpw-demo-power": 17457248,
+      "cpw-demo-vehicle": 20912468,
+      "cpw-demo-window-agg": 13245000
+    },
+    "demo": {
+      "sequence_no": 2649,
+      "logical_window": 1791176400000,
+      "source_window": "2026-09-07T17:30:00.000+08:00",
+      "cycle": 534,
+      "ingest": {
+        "id": 1,
+        "logical_window": 1791179100000,
+        "source_slot": 69,
+        "expected_records": 5211360,
+        "received_records": 4179462,
+        "started_at": "2026-12-31T17:45:47.606+08:00",
+        "last_consumed_at": "2026-12-31T17:48:07.448+08:00",
+        "completed_at": null,
+        "phase": "consuming",
+        "sample_interval": 10,
+        "target_seconds": 0.0,
+        "percent": 80.2
+      },
+      "source_slots": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "note": "隔离循环演示，逻辑事件时间递增，原始业务时段循环"
+    }
+  },
+  "kafka-out": {
+    "job": "7eebabf393b5fea11658995eb4145718",
+    "vertices": [
+      [
+        "Source: Kafka 3 inputs",
+        "RUNNING"
+      ],
+      [
+        "15 min event-time + MySQL + Kafka -> Sink: Writer",
+        "RUNNING"
+      ]
+    ],
+    "offsets": {
+      "cpw-demo-alert": 2739672,
+      "cpw-demo-pile": 209751458,
+      "cpw-demo-power": 17691389,
+      "cpw-demo-vehicle": 21195605,
+      "cpw-demo-window-agg": 13250000
+    },
+    "demo": {
+      "sequence_no": 2650,
+      "logical_window": 1791179100000,
+      "source_window": "2026-09-07T17:00:00.000+08:00",
+      "cycle": 535,
+      "ingest": {
+        "id": 1,
+        "logical_window": 1791180000000,
+        "source_slot": 70,
+        "expected_records": 5222880,
+        "received_records": 2245531,
+        "started_at": "2026-12-31T17:48:41.846+08:00",
+        "last_consumed_at": "2026-12-31T17:49:56.810+08:00",
+        "completed_at": null,
+        "phase": "consuming",
+        "sample_interval": 10,
+        "target_seconds": 0.0,
+        "percent": 43.0
+      },
+      "source_slots": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "note": "隔离循环演示，逻辑事件时间递增，原始业务时段循环"
+    }
+  },
+  "ui": {
+    "seq": 2650,
+    "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:00–17:15，上海全市充电负荷为 174,246 kW。",
+    "previous": "完整采样回放 · 每窗 90 次采样\nFlink 正在消费 · slot 70\n实际消费 1,607,685 / 5,222,880 条 · 30.8%\n完成序号 2650 · 进度来自消费者计数",
+    "view": "完整采样回放 · 每窗 90 次采样\nFlink 正在消费 · slot 70\n实际消费 1,722,510 / 5,222,880 条 · 33%\n完成序号 2650 · 进度来自消费者计数",
+    "err": []
+  },
+  "latest": {
+    "mode": "complete",
+    "flink_id": "7eebabf393b5fea11658995eb4145718",
+    "flink_state": "RUNNING",
+    "sequence": 2651,
+    "start_sequence": 2649,
+    "slot": 70,
+    "window_start": "2026-09-07T17:15:00.000+08:00",
+    "realtime": {
+      "charge_load": 194712.4,
+      "veh": 386919.0,
+      "chg_veh": 15792.0,
+      "online_piles": 45564.0,
+      "missing_grids": 871,
+      "missing_ratio": 0.1742,
+      "alert_count": 1044
+    },
+    "offline": {
+      "grids": 5000,
+      "charge_load": 194712.4,
+      "veh": 386919.0,
+      "chg_veh": 15792.0
+    },
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:15–17:30，上海全市充电负荷为 194,712.4 kW。",
+    "source": "continuous_demo",
+    "counts": [
+      [
+        "1791180000000",
+        "70",
+        "90",
+        "5222880",
+        "5222880"
+      ]
+    ],
+    "ingest": {
+      "id": 1,
+      "logical_window": 1791180900000,
+      "source_slot": 71,
+      "expected_records": 5230350,
+      "received_records": 1027421,
+      "started_at": "2026-12-31T17:51:36.420+08:00",
+      "last_consumed_at": "2026-12-31T17:52:11.207+08:00",
+      "completed_at": null,
+      "phase": "consuming",
+      "sample_interval": 10,
+      "target_seconds": 0.0,
+      "percent": 19.6
+    },
+    "formal_unchanged": true
+  },
+  "formal_checksum": "6a22ca9e0df7f80ddfe9d446a7a633a422ea1517abf901366881be8721cd5442",
+  "mysql_slot69": {
+    "grid_count": 5000,
+    "load_kw": 174246.0
+  }
+}

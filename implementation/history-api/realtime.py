@@ -3,16 +3,19 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Annotated
 from uuid import uuid4
+import os
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 import orjson
 from pydantic import BaseModel, ConfigDict, Field
 
-from database import reader, realtime_transaction
+from database import realtime_reader as reader, realtime_transaction
 
 router = APIRouter(prefix="/api/v1")
 SH = timezone(timedelta(hours=8))
 FIELDS = ("charge_load", "veh", "chg_veh")
+DEMO = os.environ.get("CPW_REALTIME_DB") == "cpw_demo"
+SOURCE_MODE = "continuous_demo" if DEMO else "ods_replay"
 
 
 def stamp(t):
@@ -20,10 +23,11 @@ def stamp(t):
 
 
 def output(data, status, tables, n=1):
-    meta = dict(source="mysql", source_mode="ods_replay", placeholder=False,
+    meta = dict(source="mysql", source_mode=SOURCE_MODE, placeholder=False,
                 status=status, trace_id=uuid4().hex, row_count=n,
                 generated_at=datetime.now(SH).isoformat(),
-                provenance=[dict(table="cpw_app."+name) for name in tables])
+                demo=DEMO,
+                provenance=[dict(table=("cpw_app." if name.startswith("ads_") or not DEMO else "cpw_demo.")+name) for name in tables])
     return Response(orjson.dumps(dict(data=data, meta=meta)), media_type="application/json",
                     headers={"Cache-Control": "no-store"})
 
@@ -34,7 +38,7 @@ def window(q):
         return None
     w = rows[0]
     start = w["window_start"]
-    if w["source_mode"] != "ods_replay" or w["window_end"] != start+timedelta(minutes=15):
+    if w["source_mode"] != SOURCE_MODE or w["window_end"] != start+timedelta(minutes=15):
         raise HTTPException(503, "实时窗口来源或边界异常")
     w["slot"] = 1 + start.hour*4 + start.minute//15
     w["dt"] = start.strftime("%Y%m%d")
@@ -71,6 +75,8 @@ def current():
                        SUM(veh) AS veh,SUM(chg_veh) AS chg_veh FROM ads_grid_15min
                        WHERE dt=%s AND slot=%s""", w["dt"], w["slot"])[0]
         events = alerts(q, w)
+        demo_state = q("SELECT sequence_no,logical_window,source_window,cycle FROM demo_state WHERE id=1")[0] if DEMO else None
+        ingest = q("SELECT * FROM demo_ingest WHERE id=1")[0] if DEMO else None
     if offline["grids"] != 5000:
         offline = None
     # Flink sums 90 fractional vehicle samples. Remove sub-micro-unit noise for display.
@@ -86,7 +92,41 @@ def current():
                 last_update=stamp(state["last_update"]), window_updated_at=stamp(w["last_update"]),
                 event_ts=state["event_ts"], late_events=state["late_events"], source_mode=w["source_mode"],
                 realtime=live, offline=offline, delta=delta, alerts=events)
+    if DEMO:
+        for key in ("started_at", "last_consumed_at", "completed_at"):
+            ingest[key] = stamp(ingest[key])
+        ingest["percent"] = round(min(100,100*ingest["received_records"]/ingest["expected_records"]),1) if ingest["expected_records"] else 0
+        data["demo"] = {**demo_state, "source_window": stamp(demo_state["source_window"]),
+                        "ingest": ingest,
+                        "source_slots": [69,70,71,72,73], "note": "隔离循环演示，逻辑事件时间递增，原始业务时段循环"}
     return output(data, state["freshness"], tables)
+
+
+def district_points(rows, metric):
+    """Use the registered capacity of every piled grid, including silent ones (ADS scope)."""
+    areas = {}
+    for row in rows:
+        key = row["xzq_name"]
+        area = areas.setdefault(key, dict(id=key, charge_load=None, capacity_kw=0,
+                                         grid_count=0, missing_count=0))
+        area["grid_count"] += 1
+        cap = row["capacity_kw"]
+        if cap is None or cap < 0:
+            raise HTTPException(503, "额定容量维表异常")
+        area["capacity_kw"] += cap
+        if row["charge_load"] is None:
+            area["missing_count"] += 1
+        else:
+            area["charge_load"] = (area["charge_load"] or 0) + row["charge_load"]
+    for area in areas.values():
+        area["observed_count"] = area["grid_count"] - area["missing_count"]
+        area["coverage"] = area["observed_count"] / area["grid_count"]
+        value = area["charge_load"]
+        if metric == "load_ratio":
+            value = value / area["capacity_kw"] if value is not None and area["capacity_kw"] else None
+        area["value"] = value
+        area["missing"] = value is None
+    return list(areas.values())
 
 
 def realtime_map(dt, slot, metric, mode):
@@ -97,31 +137,25 @@ def realtime_map(dt, slot, metric, mode):
         if not w or (slot and (w["slot"] != slot or w["dt"] != dt)):
             raise HTTPException(404, "请求时段与最新已完成窗口不一致")
         state = progress(q)
-        # Only coordinates and names come from ADS. Retain NULL observations.
-        value_expr = ("r.charge_load" if metric == "charge_load" else
-                      "r.charge_load/NULLIF(a.capacity_kw,0)")
-        rows = q(f"""SELECT r.grid_id AS id,a.lon,a.lat,a.xzq_name,a.jd_name,{value_expr} AS value
+        rows = q("""SELECT r.grid_id AS id,a.lon,a.lat,a.xzq_name,a.jd_name,
+                           r.charge_load,a.capacity_kw
                     FROM rt_grid_15min r JOIN ads_grid_15min a ON a.grid_id=r.grid_id
                     AND a.dt=%s AND a.slot=%s WHERE r.window_start=%s AND r.source_mode=%s
                     ORDER BY r.grid_id""", w["dt"], w["slot"], w["window_start"], w["source_mode"])
-    if len(rows) != 5000 or sum(r["value"] is None for r in rows) != w["missing_grids"]:
+    if (len(rows) != 5000 or len({r["id"] for r in rows}) != 5000 or
+            sum(r["charge_load"] is None for r in rows) != w["missing_grids"]):
         raise HTTPException(503, "实时地图网格或缺测计数异常")
-    for row in rows:
-        row["missing"] = row["value"] is None
     if mode == "district":
-        areas = {}
-        for row in rows:
-            key = row["xzq_name"]
-            a = areas.setdefault(key,dict(id=key, value=None, grid_count=0, missing=True, missing_count=0))
-            a["grid_count"] += 1
-            if row["missing"]:
-                a["missing_count"] += 1
-            else:
-                a["value"] = (a["value"] or 0) + row["value"]
-                a["missing"] = False
-        rows = list(areas.values())
+        rows = district_points(rows, metric)
         if len(rows) != 16:
             raise HTTPException(503, "实时地图行政区不全")
+    else:
+        for row in rows:
+            power = row.pop("charge_load")
+            cap = row.pop("capacity_kw")
+            row["value"] = power if metric == "charge_load" else (
+                power / cap if power is not None and cap is not None and cap > 0 else None)
+            row["missing"] = row["value"] is None
     return output(dict(points=rows, source="realtime", slot=w["slot"], metric=metric, mode=mode,
                        window_start=stamp(w["window_start"]), last_update=stamp(state["last_update"])),
                   state["freshness"], ["rt_grid_15min","ads_grid_15min","rt_status","rt_window"], len(rows))
@@ -147,11 +181,12 @@ def latest_alerts():
 def local_write(request: Request):
     # Allow only loopback integration hosts. Vite proxies browser requests with the upstream Host.
     host = request.headers.get("host")
-    if host not in {"127.0.0.1:8197", "127.0.0.1:8320", "localhost:8197", "localhost:8320"}:
+    web_port, api_port = (8198, 8322) if DEMO else (8197, 8320)
+    if host not in {f"127.0.0.1:{web_port}", f"127.0.0.1:{api_port}", f"localhost:{web_port}", f"localhost:{api_port}"}:
         raise HTTPException(403, "仅本机联调服务允许写入")
     origins = {None, "http://"+host}
-    if host == "127.0.0.1:8320":
-        origins.update({"http://127.0.0.1:8197", "http://localhost:8197"})
+    if host == f"127.0.0.1:{api_port}":
+        origins.update({f"http://127.0.0.1:{web_port}", f"http://localhost:{web_port}"})
     if request.headers.get("origin") not in origins:
         raise HTTPException(403, "禁止跨站写入")
     if request.headers.get("content-type","").split(";")[0].lower() != "application/json":

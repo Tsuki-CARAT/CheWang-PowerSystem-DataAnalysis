@@ -3,6 +3,11 @@ import re
 from datetime import date, timedelta
 
 if __package__:
+    from .selection import selected
+else:
+    from selection import selected
+
+if __package__:
     from .resolver import DATE, STREET, DISTRICT, normalize, parse_date, QueryError, split_range, DAILY_WORDS, WEEK, RELATIVE, PER_DAY
     from .domain import FIRST, LAST, DISTRICTS, METRICS, DAILY_METRICS, PILE_METRICS, STATIC_ARCHIVE_METRICS
     from .planning import SLOT, terms, hierarchy, street_population
@@ -203,7 +208,7 @@ def require_scope(text, source="", prefix=""):
             ask("rank_period","要分别列出每天的排名吗？","已保留起止日期。逐日排名会每天重新排序。",["按天排名"])
         if re.search(r"哪(?:一|1)?[天日]",q) and not re.search("最高|最低|最大|最小|最多|最少",q):
             ask("direction",f"要找{METRICS[metrics[0]].title}最高还是最低的一天？","已保留日期范围、地区和指标。",["最高","最低"])
-    score = pred and re.search(SCORE,q,re.I)
+    score = pred and re.search(SCORE + (r"|误差" if selected.get() else ""),q,re.I)
     alert = live and re.search("告警", q)
     if not version_only and not metrics and not score and not alert and not (source=="hbase" and "快照" in q):
         choices = ["日充电量","充电负荷","充电桩数量","负载率","网格数","额定容量"]
@@ -233,7 +238,7 @@ def require_scope(text, source="", prefix=""):
         ask("window","要查看哪一个回放窗口？","可以选择最新完整窗口，或输入时段编号。",["最新完整窗口"],"例如 第73时段")
     if alert and not latest and not re.search("数量|几条|多少|总数|前\\d|条数",q):
         ask("alert_kind","要查告警总数还是明细？","明细请指明条数。",["告警数量","前5条告警","前10条告警"])
-    if pred and not version_only and not re.search("v5|正式模型|正式版|full82|course82",q,re.I):
+    if pred and not selected.get() and not version_only and not re.search("v5|正式模型|正式版|full82|course82",q,re.I):
         ask("model","要使用哪个预测模型？","当前问数支持正式版 v5。",["正式模型v5"])
     if not live and not score and "avg_load_kw" in metrics and not re.search("日均|日平均|全天", q):
         ask("slot","平均功率要按哪个时间范围计算？","请选择全天日均或指定一个 15 分钟窗口。",["全天"],"例如 17:45")
@@ -248,4 +253,3 @@ def require_scope(text, source="", prefix=""):
     if "网格等权" in q:
         raise QueryError("当前尚未提供网格等权计算，未用容量加权值代替。","unavailable")
     return known
-

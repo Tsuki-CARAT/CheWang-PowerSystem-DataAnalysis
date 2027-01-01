@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-12-31T11:26:46.431641+08:00",
+  "formal_unchanged": true,
+  "formal_digest": {
+    "sha256": "6a22ca9e0df7f80ddfe9d446a7a633a422ea1517abf901366881be8721cd5442",
+    "rows": "windows\t5\t459693302\ngrids\t25000\t1286842223\nalerts\t5173\t3965102702\nprogress\t1\t2026-12-30 00:17:06.013\t1788776090000\tods_replay\t2\nrules\tR-CITY-PEAK\tp1\t230000.00000000\t2026-12-29 00:57:33.257\nrules\tR-MISSING\tp1\t0.05000000\t2026-12-29 00:57:32.930\nrules\tR-OVERLOAD\tp0\t0.05000000\t2026-12-28 20:09:05.660"
+  },
+  "active_jobs": [
+    {
+      "jid": "157da398cb1cc08c260d75a02c2de689",
+      "name": "CPW-P3-15min",
+      "start-time": 1798464331307,
+      "end-time": -1,
+      "duration": 223275123,
+      "state": "RUNNING",
+      "last-modification": 1798560921087,
+      "tasks": {
+        "running": 2,
+        "canceling": 0,
+        "canceled": 0,
+        "total": 2,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    },
+    {
+      "jid": "47d105b7fcc6f329d0dbec5fa7c80a86",
+      "name": "CPW-DEMO-15min",
+      "start-time": 1798687121821,
+      "end-time": -1,
+      "duration": 484609,
+      "state": "RUNNING",
+      "last-modification": 1798687121943,
+      "tasks": {
+        "running": 2,
+        "canceling": 0,
+        "canceled": 0,
+        "total": 2,
+        "created": 0,
+        "scheduled": 0,
+        "deploying": 0,
+        "reconciling": 0,
+        "finished": 0,
+        "initializing": 0,
+        "failed": 0
+      }
+    }
+  ],
+  "demo": {
+    "interval": 900,
+    "rate": 30000,
+    "window_seconds": 5,
+    "phase": "running",
+    "producer_alive": true,
+    "slot": 70,
+    "status": "running",
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    },
+    "mode": "continuous_demo"
+  }
+}

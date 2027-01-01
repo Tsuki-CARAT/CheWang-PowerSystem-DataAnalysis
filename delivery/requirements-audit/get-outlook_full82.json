@@ -1,0 +1,128 @@
+{
+  "data": {
+    "grid_id": "100_119",
+    "date": "2026-09-07",
+    "slot": 72,
+    "input_at": "2026-09-07T17:45:00+08:00",
+    "issued_at": "2026-09-07T18:00:00+08:00",
+    "input_time_idx": 647,
+    "capacity_kw": 1461.0,
+    "pile_cnt": 9,
+    "thresholds": {
+      "overload": 0.9,
+      "queue": 0.8,
+      "mode": "official",
+      "trial": false,
+      "operator": ">",
+      "overload_kw": 1314.9,
+      "queue_vehicles": 7.2
+    },
+    "points": [
+      {
+        "horizon": 1,
+        "minutes": 15,
+        "slot": 73,
+        "target_time_idx": 648,
+        "target_at": "2026-09-07T18:00:00+08:00",
+        "pred_kw": 22.642240524291992,
+        "pred_veh": 2.0520846843719482,
+        "reported_types": 5,
+        "lower_kw": 2.6515274047851562,
+        "upper_kw": 43.077457427978516,
+        "overload": false,
+        "queue": false,
+        "level": "normal",
+        "risk_level": "normal",
+        "status": "ok",
+        "missing_reason": null
+      },
+      {
+        "horizon": 2,
+        "minutes": 30,
+        "slot": 74,
+        "target_time_idx": 649,
+        "target_at": "2026-09-07T18:15:00+08:00",
+        "pred_kw": 17.362239837646484,
+        "pred_veh": 1.488371729850769,
+        "reported_types": 5,
+        "lower_kw": null,
+        "upper_kw": null,
+        "overload": false,
+        "queue": false,
+        "level": "normal",
+        "risk_level": "normal",
+        "status": "ok",
+        "missing_reason": null
+      },
+      {
+        "horizon": 3,
+        "minutes": 45,
+        "slot": 75,
+        "target_time_idx": 650,
+        "target_at": "2026-09-07T18:30:00+08:00",
+        "pred_kw": 17.094980239868164,
+        "pred_veh": 1.4223220348358154,
+        "reported_types": 5,
+        "lower_kw": null,
+        "upper_kw": null,
+        "overload": false,
+        "queue": false,
+        "level": "normal",
+        "risk_level": "normal",
+        "status": "ok",
+        "missing_reason": null
+      },
+      {
+        "horizon": 4,
+        "minutes": 60,
+        "slot": 76,
+        "target_time_idx": 651,
+        "target_at": "2026-09-07T18:45:00+08:00",
+        "pred_kw": 21.380413055419922,
+        "pred_veh": 1.8513070344924927,
+        "reported_types": 5,
+        "lower_kw": null,
+        "upper_kw": null,
+        "overload": false,
+        "queue": false,
+        "level": "normal",
+        "risk_level": "normal",
+        "status": "ok",
+        "missing_reason": null
+      }
+    ]
+  },
+  "meta": {
+    "model_version": "cpw-swin-full82-v1",
+    "release_id": "full82-20260907-acbc10f102c153c4",
+    "dataset_id": "cpw-dws-82-e89ecdfc746a",
+    "dataset_sha256": "e89ecdfc746a838a2cbfeda47face943305427aa10cb8984a35d11da9496f048",
+    "input_schema": "cpw-dws-inference-v1",
+    "weight_sha256": "f7e2bb9b5c85215e4a6c38b29589241ba3419671d52ab7ab6d705a269dc6480d",
+    "generated_at": "2026-12-29T02:58:16.023750+00:00",
+    "trained_at": "2026-12-29T02:36:45.517935+00:00",
+    "method": "H1 frozen masked full82; H2-H4 recursive 82 channels with original input mask and prior days only",
+    "source_mode": "experimental_replay",
+    "scenario": true,
+    "release_manifest_sha256": "0a22b07433bf1d61660bdaa91d3adb9668215396d0591431ca3b7b215d3d6575",
+    "provenance": [
+      {
+        "file": "rollout-17.8/four_steps.npz",
+        "sha256": "acbc10f102c153c437e1d26ac5e264a94f57142fd7d4de7101c47ad1269f264e"
+      },
+      {
+        "table": "cpw_dws.dws_model_82",
+        "partition": "20260907"
+      }
+    ],
+    "vehicle_method": "sum of available predicted charging counts across six types; all absent means unavailable",
+    "trace_id": "c3f02507eec54ce2ba21cbca018071a6",
+    "source": "forecast_archive",
+    "placeholder": false,
+    "status": "ok",
+    "row_count": 4,
+    "interval_horizon": 1,
+    "interval_method": "validation residual P05/P95",
+    "served_at": "2026-12-31T04:01:04.566422+00:00"
+  }
+}

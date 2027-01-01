@@ -1,0 +1,11 @@
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+..................................... [ 87%]
+...........................     [100%]
+============================== warnings summary ===============================
+preparation\agent\.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\能源电力课设\电力&能源\电力系统数据分析综合实践\work\agent30\preparation\agent\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+208 passed, 1 warning, 292 subtests passed in 18.11s

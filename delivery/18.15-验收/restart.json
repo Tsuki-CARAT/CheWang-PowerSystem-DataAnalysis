@@ -1,0 +1,139 @@
+{
+  "restarted": "2027-01-01T20:10:17+08:00",
+  "policy": {
+    "official_queue": 0.95,
+    "revision": 2,
+    "items": [
+      {
+        "id": 2,
+        "at": "2027-01-01T12:07:35.359+00:00",
+        "operator": "联调验收",
+        "action": "confirm",
+        "revision": 2,
+        "previous": "unread",
+        "current": "read",
+        "model": "v5",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "day": "2026-09-07",
+        "origin": 72,
+        "target": 73,
+        "grid": "100_164",
+        "risk": "queue"
+      },
+      {
+        "id": 1,
+        "at": "2027-01-01T12:07:35.093+00:00",
+        "operator": "联调验收",
+        "action": "threshold",
+        "revision": 2,
+        "previous": "80%",
+        "current": "95%",
+        "model": null,
+        "release_id": null,
+        "day": null,
+        "origin": null,
+        "target": null,
+        "grid": null,
+        "risk": null
+      }
+    ],
+    "more": false
+  },
+  "saved": {
+    "v5": [
+      571,
+      1
+    ],
+    "full82": [
+      402,
+      0
+    ]
+  },
+  "local_agent": {
+    "v5": "2026-09-07 上海全市，正式 v5，以第72时段（17:45–18:00）为输入。当前排队阈值为 95%。共 571 条预警。第73时段 159 条。第74时段 147 条。第75时段 149 条。第76时段 116 条。",
+    "full82": "2026-09-07 上海全市，实验 full82，以第72时段（17:45–18:00）为输入。当前排队阈值为 95%。存在缺测，仅统计已命中的预警。共 402 条预警。第73时段 118 条。第74时段 104 条。第75时段 100 条。第76时段 80 条。"
+  },
+  "stream": {
+    "status": "running",
+    "slot": 70,
+    "seq": 2588,
+    "time": "2027-01-01T20:10:17.299+08:00",
+    "load": 194712.4,
+    "delta": {
+      "charge_load": 0.0,
+      "veh": 0.0,
+      "chg_veh": 0.0
+    }
+  },
+  "restored": {
+    "official_queue": 0.8,
+    "revision": 3,
+    "items": [
+      {
+        "id": 4,
+        "at": "2027-01-01T12:10:18.728+00:00",
+        "operator": "联调验收",
+        "action": "threshold",
+        "revision": 3,
+        "previous": "95%",
+        "current": "80%",
+        "model": null,
+        "release_id": null,
+        "day": null,
+        "origin": null,
+        "target": null,
+        "grid": null,
+        "risk": null
+      },
+      {
+        "id": 3,
+        "at": "2027-01-01T12:10:18.719+00:00",
+        "operator": "联调验收",
+        "action": "reopen",
+        "revision": 2,
+        "previous": "read",
+        "current": "unread",
+        "model": "v5",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "day": "2026-09-07",
+        "origin": 72,
+        "target": 73,
+        "grid": "100_164",
+        "risk": "queue"
+      },
+      {
+        "id": 2,
+        "at": "2027-01-01T12:07:35.359+00:00",
+        "operator": "联调验收",
+        "action": "confirm",
+        "revision": 2,
+        "previous": "unread",
+        "current": "read",
+        "model": "v5",
+        "release_id": "cpw-dws-v5-20260907-63dc369943ed",
+        "day": "2026-09-07",
+        "origin": 72,
+        "target": 73,
+        "grid": "100_164",
+        "risk": "queue"
+      },
+      {
+        "id": 1,
+        "at": "2027-01-01T12:07:35.093+00:00",
+        "operator": "联调验收",
+        "action": "threshold",
+        "revision": 2,
+        "previous": "80%",
+        "current": "95%",
+        "model": null,
+        "release_id": null,
+        "day": null,
+        "origin": null,
+        "target": null,
+        "grid": null,
+        "risk": null
+      }
+    ],
+    "more": false
+  }
+}

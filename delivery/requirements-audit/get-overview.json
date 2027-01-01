@@ -1,0 +1,119 @@
+{
+  "data": {
+    "grid_cnt": 28110,
+    "piled_grid_cnt": 5000,
+    "station_cnt": 11401,
+    "pile_cnt": 56708,
+    "normal_pile_cnt": 54987,
+    "capacity_kw": 7176144,
+    "normal_capacity_kw": 6972965,
+    "energy_kwh": 2465487.4500000007,
+    "avg_load_kw": 102728.64375000003,
+    "load_ratio": 0.014315298543340273,
+    "peak_kw": 204550.60000000006,
+    "peak_load_ratio": 0.02850424963601623,
+    "peak_slot": 72,
+    "capacity_diff_ratio": 0.028313116347721004,
+    "fault_slots": 12,
+    "fault_missing": 10519,
+    "fault_rate_all": 0.031184038894817977,
+    "fault_rate_piled": 0.17531666666666668,
+    "missing_power": 16791,
+    "missing_pile": 21600,
+    "missing_vehicle": 7163,
+    "missing_15min": 35275,
+    "dirty": 481,
+    "dt": "20260907",
+    "grid_count": 28110,
+    "grid_with_pile_count": 5000,
+    "pile_count": 56708,
+    "normal_pile_count": 54987,
+    "peak_load_kw": 204550.60000000006,
+    "slot": 0,
+    "mode": "history",
+    "week": [
+      {
+        "dt": "2026-09-01",
+        "kwh": 2566769.0749999993
+      },
+      {
+        "dt": "2026-09-02",
+        "kwh": 2569595.9749999996
+      },
+      {
+        "dt": "2026-09-03",
+        "kwh": 2545088.1250000005
+      },
+      {
+        "dt": "2026-09-04",
+        "kwh": 2565085.6
+      },
+      {
+        "dt": "2026-09-05",
+        "kwh": 2100236.150000001
+      },
+      {
+        "dt": "2026-09-06",
+        "kwh": 2089761.4500000002
+      },
+      {
+        "dt": "2026-09-07",
+        "kwh": 2465487.4500000007
+      }
+    ],
+    "structure": [
+      {
+        "pile_group": "dc",
+        "n": 29141,
+        "kw": 6348930,
+        "kind": "直流"
+      },
+      {
+        "pile_group": "ac",
+        "n": 23772,
+        "kw": 166404,
+        "kind": "交流"
+      },
+      {
+        "pile_group": "v2g",
+        "n": 2624,
+        "kw": 199410,
+        "kind": "V2G"
+      },
+      {
+        "pile_group": "inf",
+        "n": 1171,
+        "kw": 461400,
+        "kind": "不限档"
+      }
+    ],
+    "missing": 10519
+  },
+  "meta": {
+    "source": "mysql",
+    "source_mode": "historical_ads",
+    "status": "ok",
+    "placeholder": false,
+    "generated_at": "2026-12-31T04:01:04.102073+00:00",
+    "trace_id": "0f0f99d442354be681f4dffb3e525610",
+    "row_count": 1,
+    "freshness_seconds": null,
+    "provenance": [
+      {
+        "table": "cpw_app.ads_kpi",
+        "partition": "20260907",
+        "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+      },
+      {
+        "table": "cpw_app.ads_pile_structure",
+        "partition": "20260907",
+        "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+      },
+      {
+        "table": "cpw_app.ads_quality",
+        "partition": "20260907",
+        "formula": "日充电量=各时段负荷之和×0.25；missing=时段69–80网侧缺测数"
+      }
+    ]
+  }
+}

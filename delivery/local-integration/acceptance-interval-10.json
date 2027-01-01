@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "windows": [
+    {
+      "sequence": 31,
+      "logical_window": 1788804000000,
+      "cycle": 7,
+      "source_slot": 70,
+      "source_window": "2026-09-07T17:15:00.000+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "status": "running",
+      "charge_load": 194712.4,
+      "late_events": 0
+    },
+    {
+      "sequence": 32,
+      "logical_window": 1788804900000,
+      "cycle": 7,
+      "source_slot": 71,
+      "source_window": "2026-09-07T17:30:00.000+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "status": "running",
+      "charge_load": 196728.4,
+      "late_events": 0
+    }
+  ],
+  "formal_unchanged": true,
+  "map_grid_count": 5000,
+  "baseline": {
+    "sha256": "6a22ca9e0df7f80ddfe9d446a7a633a422ea1517abf901366881be8721cd5442",
+    "rows": "windows\t5\t459693302\ngrids\t25000\t1286842223\nalerts\t5173\t3965102702\nprogress\t1\t2026-12-30 00:17:06.013\t1788776090000\tods_replay\t2\nrules\tR-CITY-PEAK\tp1\t230000.00000000\t2026-12-29 00:57:33.257\nrules\tR-MISSING\tp1\t0.05000000\t2026-12-29 00:57:32.930\nrules\tR-OVERLOAD\tp0\t0.05000000\t2026-12-28 20:09:05.660"
+  },
+  "after": {
+    "sha256": "6a22ca9e0df7f80ddfe9d446a7a633a422ea1517abf901366881be8721cd5442",
+    "rows": "windows\t5\t459693302\ngrids\t25000\t1286842223\nalerts\t5173\t3965102702\nprogress\t1\t2026-12-30 00:17:06.013\t1788776090000\tods_replay\t2\nrules\tR-CITY-PEAK\tp1\t230000.00000000\t2026-12-29 00:57:33.257\nrules\tR-MISSING\tp1\t0.05000000\t2026-12-29 00:57:32.930\nrules\tR-OVERLOAD\tp0\t0.05000000\t2026-12-28 20:09:05.660"
+  },
+  "interval": 10,
+  "rate": 30000.0,
+  "elapsed_seconds": 138.1
+}

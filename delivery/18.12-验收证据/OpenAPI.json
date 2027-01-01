@@ -1,0 +1,230 @@
+{
+  "18671": {
+    "paths": {
+      "/api/v1/chat/sessions": [
+        "post"
+      ],
+      "/api/v1/chat/sessions/{session_id}/ask": [
+        "post"
+      ],
+      "/api/v1/chat/turn": [
+        "post"
+      ],
+      "/api/v1/chat/sessions/{session_id}": [
+        "get"
+      ],
+      "/api/v1/chat/runs/{run_id}/events": [
+        "get"
+      ],
+      "/api/v1/agent/tools": [
+        "get"
+      ]
+    },
+    "version": "0.5.0"
+  },
+  "8014": {
+    "paths": {
+      "/health": [
+        "get"
+      ],
+      "/api/v1/forecast/release": [
+        "get"
+      ],
+      "/api/forecast/predict": [
+        "post"
+      ],
+      "/api/v1/forecast/predict": [
+        "post"
+      ],
+      "/api/v1/forecast/grids/{grid_id}": [
+        "get"
+      ],
+      "/api/v1/forecast/alerts": [
+        "get"
+      ],
+      "/api/v1/forecast/series": [
+        "get"
+      ],
+      "/api/v1/forecast/metrics": [
+        "get"
+      ],
+      "/api/forecast/city": [
+        "get"
+      ],
+      "/api/forecast/series": [
+        "get"
+      ],
+      "/api/forecast/alerts": [
+        "get"
+      ]
+    },
+    "version": "17.6",
+    "request": {
+      "properties": {
+        "data_date": {
+          "type": "string",
+          "format": "date",
+          "title": "Data Date"
+        },
+        "slot": {
+          "type": "integer",
+          "maximum": 96.0,
+          "minimum": 1.0,
+          "title": "Slot"
+        },
+        "horizon": {
+          "type": "integer",
+          "const": 1,
+          "title": "Horizon",
+          "default": 1
+        },
+        "model_version": {
+          "type": "string",
+          "const": "cpw-swin-v5",
+          "title": "Model Version",
+          "default": "cpw-swin-v5"
+        },
+        "release_id": {
+          "type": "string",
+          "const": "cpw-dws-v5-20260907-63dc369943ed",
+          "title": "Release Id",
+          "default": "cpw-dws-v5-20260907-63dc369943ed"
+        },
+        "grid_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 5000,
+          "minItems": 1,
+          "title": "Grid Ids"
+        },
+        "features": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "type": "array",
+          "maxItems": 5000,
+          "minItems": 1,
+          "title": "Features"
+        },
+        "dirty": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "boolean"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dirty"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "data_date",
+        "slot",
+        "grid_ids",
+        "features"
+      ],
+      "title": "PredictRequest"
+    }
+  },
+  "18670": {
+    "paths": {
+      "/api/v1/forecast/metrics": [
+        "get"
+      ],
+      "/api/v1/forecast/series": [
+        "get"
+      ],
+      "/api/v1/forecast/grids/{grid_id}": [
+        "get"
+      ],
+      "/api/v1/forecast/alerts": [
+        "get"
+      ],
+      "/api/v1/forecast/release": [
+        "get"
+      ],
+      "/api/v1/forecast/predict": [
+        "post"
+      ],
+      "/api/v1/forecast/grids/{grid_id}/outlook": [
+        "get"
+      ],
+      "/api/v1/forecast/policy": [
+        "patch"
+      ],
+      "/api/v1/forecast/confirmations": [
+        "patch"
+      ],
+      "/api/v1/forecast/audit": [
+        "get"
+      ],
+      "/api/v1/realtime/current": [
+        "get"
+      ],
+      "/api/v1/rules": [
+        "get"
+      ],
+      "/api/v1/alerts": [
+        "get"
+      ],
+      "/api/v1/rules/{rule_id}": [
+        "patch"
+      ],
+      "/api/v1/alerts/{alert_id}/ack": [
+        "patch"
+      ],
+      "/api/v1/runtime": [
+        "get"
+      ],
+      "/api/v1/health": [
+        "get"
+      ],
+      "/api/v1/meta/overview": [
+        "get"
+      ],
+      "/api/v1/kpi": [
+        "get"
+      ],
+      "/api/v1/quality": [
+        "get"
+      ],
+      "/api/v1/heatmap": [
+        "get"
+      ],
+      "/api/v1/grids/{grid_id}": [
+        "get"
+      ],
+      "/api/v1/timeseries": [
+        "get"
+      ],
+      "/api/v1/rankings/districts": [
+        "get"
+      ],
+      "/api/v1/rankings/streets": [
+        "get"
+      ],
+      "/api/v1/supply-demand/gaps": [
+        "get"
+      ]
+    },
+    "version": "1.2"
+  }
+}

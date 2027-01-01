@@ -1,0 +1,890 @@
+{
+  "checked_at": "2027-01-01T06:17:30.042Z",
+  "base": "http://127.0.0.1:18672",
+  "browser": "159.0.4402.78",
+  "scope": "Read-only API plus local browser state, no PATCH or service stops",
+  "results": [
+    {
+      "name": "P1 initial actual API, six KPI, 16 districts, ten streets",
+      "status": "passed",
+      "ms": 825,
+      "detail": {
+        "load_ms": 825,
+        "kpi": "陆域网格\n28,110 格\n有桩网格　5,000\n充电桩总数\n56,708 根\n正常桩　54,987\n额定容量\n7,176,144 kW\n正常容量　6,972,965\n日充电量\n2,465,487 kWh\n峰值　204,551 kW　17:45\n日均负载率\n1.43%\n峰值负载率　2.85%\n故障窗口缺测率\n3.12%\n有桩口径　17.53%"
+      }
+    },
+    {
+      "name": "P1 size 1920x1080",
+      "status": "passed",
+      "ms": 2487,
+      "detail": {
+        "scrollHeight": 1080,
+        "innerHeight": 1080,
+        "innerWidth": 1920,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "canvases": [
+          {
+            "width": 1722,
+            "height": 872
+          },
+          {
+            "width": 1722,
+            "height": 872
+          }
+        ]
+      }
+    },
+    {
+      "name": "P1 size 1366x768",
+      "status": "passed",
+      "ms": 2356,
+      "detail": {
+        "scrollHeight": 768,
+        "innerHeight": 768,
+        "innerWidth": 1366,
+        "rect": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.33349609375,
+          "height": 768
+        },
+        "canvases": [
+          {
+            "width": 1722,
+            "height": 872
+          },
+          {
+            "width": 1722,
+            "height": 872
+          }
+        ]
+      }
+    },
+    {
+      "name": "P1 size 2560x1440",
+      "status": "passed",
+      "ms": 2691,
+      "detail": {
+        "scrollHeight": 1440,
+        "innerHeight": 1440,
+        "innerWidth": 2560,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        },
+        "canvases": [
+          {
+            "width": 1722,
+            "height": 872
+          },
+          {
+            "width": 1722,
+            "height": 872
+          }
+        ]
+      }
+    },
+    {
+      "name": "KPI formulas and provenance tooltips",
+      "status": "passed",
+      "ms": 468,
+      "detail": [
+        "陆域网格 · 计算口径\n\nsh_grid_500m · 按 grid_id 计数，有桩指 pile_cnt > 0。\n\nMySQL 结果表\ncpw_app.ads_kpi\nHive 上游\ndim_grid_capacity → ads_grid_heatmap → ads_district_supply\ndt=20260907",
+        "充电桩总数 · 计算口径\n\npile_info · 按 pile_id 计数，正常桩按 status 筛选。\n\nMySQL 结果表\ncpw_app.ads_kpi\nHive 上游\ndim_grid_capacity → ads_grid_heatmap → ads_district_supply\ndt=20260907",
+        "额定容量 · 计算口径\n\npile_info · Σ rated_power_kw，全量与正常口径相差 2.83%。\n\nMySQL 结果表\ncpw_app.ads_kpi\nHive 上游\ndim_grid_capacity → ads_grid_heatmap → ads_district_supply\ndt=20260907",
+        "日充电量 · 计算口径\n\npower_15min · 分时功率按网格求和，日电量为 96 段功率之和 × 0.25 h。\n\nMySQL 结果表\ncpw_app.ads_kpi\nHive 上游\ndws_source → ads_grid_15min → ads_street_series → ads_region_series\ndt=20260907",
+        "日均负载率 · 计算口径\n\npower_15min / pile_info · 当前或日均功率 ÷ 总额定容量，日均功率按 96 段折算。\n\nMySQL 结果表\ncpw_app.ads_kpi\nHive 上游\nads_street_series → ads_region_series · 按容量加权\ndt=20260907",
+        "故障窗口缺测率 · 计算口径\n\npower_15min · 有桩缺测格次 ÷ 全量或有桩应报格次。17:00–19:45，共 12 个时段。\n\nMySQL 结果表\ncpw_app.ads_quality\nHive 上游\ndws_panel → ads_grid_15min → ads_street_series → ads_region_series\ndt=20260907"
+      ]
+    },
+    {
+      "name": "district and street drill-down",
+      "status": "passed",
+      "ms": 254,
+      "detail": {
+        "focus": "杨浦区",
+        "street": "长海路街道"
+      }
+    },
+    {
+      "name": "supply row grid detail with eight metrics",
+      "status": "passed",
+      "ms": 312,
+      "detail": {
+        "grid": "92_131",
+        "detail": "92_131\n全天快照\n四步预测\n\n普陀区　桃浦镇　·　全天\n\n日充电量\n329.65 kWh\n日均功率\n13.74 kW\n装机容量\n28.00 kW\n平均负载率\n49.06%\n充电桩数\n4 根\n日均车流\n90.75 辆\n日均充电车\n4.56 辆\n车桩比\n22.69 辆/根\n聚焦此网格"
+      }
+    },
+    {
+      "name": "grid/district mode, metric switch, zoom and Canvas retained",
+      "status": "passed",
+      "ms": 1240,
+      "detail": {
+        "zoom": "1.24"
+      }
+    },
+    {
+      "name": "fault-window link, slot frame, controlled playback",
+      "status": "passed",
+      "ms": 2455,
+      "detail": {
+        "slot": 71
+      }
+    },
+    {
+      "name": "P1/P2 return retains selected district, street, slot and metric",
+      "status": "passed",
+      "ms": 484,
+      "detail": {
+        "dt": "2026-09-07",
+        "focus": "杨浦区",
+        "street": "长海路街道",
+        "metric": "veh",
+        "mode": "grid",
+        "slot": "72"
+      }
+    },
+    {
+      "name": "direct and reload /history",
+      "status": "passed",
+      "ms": 2289,
+      "detail": {
+        "url": "http://127.0.0.1:18672/history",
+        "text": "上海车桩网\n充电服务运行监测\n运行总览\n历史分析\n实时监测\n预测预警\n智能问数\nmysql · 实时运行中\n2026-09-01\n2026-09-02\n2026-09-03\n2026-09-04\n2026-09-05\n2026-09-06\n2026-09-07\n全天\n陆域网格\n28,110 格\n有桩网格　5,000\n充电桩总数\n56,708 根\n正常桩　54,987\n额定容量\n7,176,144 kW\n正常容量　6,972,965\n日充电量\n2,465,487 kWh\n峰值　204,551 kW　17:45\n日均负载率\n1.43%\n峰值负载率　2.85%\n故障窗口缺测率\n3.12%\n有桩口径　17.53%\n上海充电地图\n网格\n区划\n日充电量\n日均功率\n日均负载率\n额定容量\n充电桩数\n日均车流\n路网\n28,110 网格　·　日充电量\n全市最高值网格\n徐家汇街道\n3,937.05 kWh\n N\n日充电量 kWh\n√ P99\n0\n1,928.5+\n灰色为缺测或无定义\n拖动平移　右键旋转 / 倾斜　滚轮缩放\n 10 km\n© OpenStreetMap 贡献者\n七日充电量\nkWh\n全市\n杨浦区\n浦东新区\n徐汇区\n普陀区\n静安区\n长宁区\n虹口区\n黄浦区\n闵行区\n嘉定区\n宝山区\n青浦区\n松江区\n奉贤区\n金山区\n崇明区\n全部街道\n桃浦镇\n长海路街道\n新泾镇\n殷行街道\n定海路街道\n龙华街道\n大宁路街道\n程家桥街道\n长风新村街道\n五角场街道\n北外滩街道\n张江镇\n新江湾城街道\n斜土路街道\n长寿路街道\n长征镇\n虹桥街道\n大桥街道\n长桥街道\n高桥镇\n彭浦镇\n真如镇街道\n漕河泾街道\n华泾镇\n三林镇\n江湾镇街道\n曲阳路街道\n天平路街道\n徐家汇街道\n康桥镇\n高东镇\n嘉兴路街道\n小东门街道\n半淞园路街道\n五里桥街道\n北蔡镇\n金桥镇\n北站街道\n长白新村街道\n枫林路街道\n新华路街道\n花木街道\n江桥镇\n安亭镇\n田林街道\n石泉路街道\n平凉路街道\n宜川路街道\n康健新村街道\n共和新路街道\n南京西路街道\n大场镇\n马陆镇\n新虹街道\n高行镇\n外滩街道\n南汇新城镇\n唐镇\n华漕镇\n虹梅路街道\n广中路街道\n七宝镇\n万里街道\n曹杨新村街道\n仙霞新村街道\n凌云路街道\n石门二路街道\n江苏路街道\n天山路街道\n江浦路街道\n宝山路街道\n凉城新村街道\n曹路镇\n芷江西路街道\n临汾路街道\n老西门街道\n控江路街道\n延吉新村街道\n欧阳路街道\n淮海中路街道\n甘泉路街道\n淞南镇\n虹桥镇\n梅陇镇\n彭浦新村街道\n静安寺街道\n南京东路街道\n江宁路街道\n豫园街道\n打浦桥街道\n华阳路街道\n北新泾街道\n四平路街道\n高境镇\n洋泾街道\n瑞金二路街道\n莘庄镇\n川沙新镇\n浦兴路街道\n上钢新村街道\n四川北路街道\n周家桥街道\n陆家嘴街道\n南翔镇\n曹家渡街道\n湖南路街道\n金杨新村街道\n真新街道\n周家渡街道\n天目西路街道\n古美街道\n庙行镇\n东明路街道\n吴淞街道\n南码头路街道\n潍坊新村街道\n沪东新村街道\n塘桥街道\n周浦镇\n新成路街道\n浦锦街道\n浦江镇\n张庙街道\n杨行镇\n顾村镇\n菊园街道\n徐泾镇\n南桥镇\n山阳镇\n嘉定镇街道\n颛桥镇\n九亭镇\n方松街道\n夏阳街道\n中山街道\n金海街道\n石化街道\n奉浦街道\n华新镇\n广富林街道\n赵巷镇\n九里亭街道\n吴泾镇\n金山卫镇\n泥城镇\n白鹤镇\n岳阳街道\n香花桥街道\n泗泾镇\n徐行镇\n长兴镇\n盈浦街道\n佘山镇\n洞泾镇\n青村镇\n金汇镇\n永丰街道\n柘林镇\n张堰镇\n庄行镇\n西渡街道\n城桥镇\n重固镇\n漕泾镇\n华亭镇\n外冈镇\n娄塘镇\n浏河镇\n花桥镇\n四团镇\n奉城镇\n海湾镇\n友谊路街道\n月浦镇\n罗店镇\n罗泾镇\n三星镇\n东平镇\n中兴镇\n向化镇\n堡镇\n寅阳镇\n庙镇\n建设镇\n新村乡\n新河镇\n新海镇\n横沙乡\n海永镇\n港沿镇\n港西镇\n竖新镇\n绿华镇\n陈家镇\n叶榭镇\n小昆山镇\n新桥镇\n新浜镇\n泖港镇\n石湖荡镇\n车墩镇\n万祥镇\n书院镇\n合庆镇\n大团镇\n宣桥镇\n惠南镇\n新场镇\n祝桥镇\n老港镇\n航头镇\n亭林镇\n吕巷镇\n广陈镇\n廊下镇\n惠民街道\n新仓镇\n新埭镇\n朱泾镇\n枫泾镇\n江川路街道\n马桥镇\n姚庄镇\n朱家角镇\n练塘镇\n金泽镇\n2,566,769\n09-01\n2,569,596\n09-02\n2,545,088\n09-03\n2,565,086\n09-04\n2,100,236\n09-05\n2,089,761\n09-06\n2,465,487\n09-07\n街道"
+      }
+    },
+    {
+      "name": "direct and reload /forecast",
+      "status": "passed",
+      "ms": 2263,
+      "detail": {
+        "url": "http://127.0.0.1:18672/forecast",
+        "text": "上海车桩网\n充电服务运行监测\n运行总览\n历史分析\n实时监测\n预测预警\n智能问数\nmysql · 实时运行中\n2026-09-01\n2026-09-02\n2026-09-03\n2026-09-04\n2026-09-05\n2026-09-06\n2026-09-07\n04:00\n上海充电地图\n网格\n区划\n路网\n5,000 网格　·　预测负荷\n全市最高值网格\n江浦路街道\n68.64 kW\n N\n预测负荷 kW\n√ P99\n0\n28.2+\n灰色为缺测或无定义\n拖动平移　右键旋转 / 倾斜　滚轮缩放\n 10 km\n© OpenStreetMap 贡献者\n预测负荷\n预测预警\n正式 v5\n实验 full82\nSwin-MoE v5　2026/12/28 22:02:16\n实际 kW\n预测 kW\n误差带\n全市负荷 · 提前 15 分钟\n0\n5万\n10万\n15万\n20万\n25万\n00:00\n03:00\n06:00\n09:00\n12:00\n15:00\n18:00\n21:00\nWAPE39.90%\n基线　46.08%\nMAE8.32 kW\n基线　9.61 kW\nRMSE19.76 kW\n基线　22.15 kW\n\n验证残差 P05–P95 · 曲线按有效网格合计，指标按网格计算 · 451,070 个可评分点 · 基线 grid_slot_mean\n\n未来一小时\n192 条预警\n 仅未读\n规则\n04:15\n排队\n30 条\n04:30\n排队\n42 条\n04:45\n排队\n60 条\n05:00\n排队\n60 条\n时段\n类型\n网格 ID\n街道\n预测值 / 90% 容量或 80% 桩数\n状态\n04:15\n● 排队\n100_128\n桃浦镇\n10.2 / 9.6 辆\n确认\n04:15\n● 排队\n103_137\n真如镇街道\n7.6 / 5.6 辆\n确认\n04:15\n● 排队\n103_156\n康健新村街道\n11.6 / 8.8 辆\n确认\n04:15\n● 排队\n106_134\n石泉路街道\n9.8 / 7.2 辆\n确认\n04:15\n● 排队\n106_167\n梅陇镇\n1.7 / 1.6 辆\n确认\n04:15\n● 排队\n111_162\n长桥街道\n7.7 / 5.6 辆\n确认\n04:15\n● 排队\n111_166\n华泾镇\n6.8 / 6.4 辆\n确认\n04:15\n● 排队\n112_157\n龙华街道\n7.8 / 7.2 辆\n确认\n04:15\n● 排队\n112_161\n长桥街道\n7.8 / 5.6 辆\n确认\n04:15\n● 排队\n112_169\n吴泾镇\n1.7 / 1.6 辆\n确认\n04:15\n● 排队\n114_169\n华泾镇\n7.2 / 4.0 辆\n确认\n04:15\n● 排队\n115_166\n华泾镇\n6.4 / 4.8 辆\n确认\n04:15\n● 排队\n144_160\n康桥镇\n2.0 / 1.6 辆\n确认\n04:15\n● 排队\n145_164\n康桥镇\n1.8 / 1.6 辆\n确认\n04:15\n● 排队\n153_124\n曹路镇\n1.8 / 1.6 辆\n确认\n04:15\n● 排队\n154_146\n唐镇\n2.8 / 2.4 辆\n确认\n04:15\n● 排队\n192_220\n南汇新城镇\n1.6 / 1.6 辆\n确认\n04:15\n● 排队\n199_215\n南汇新城镇\n2.0 / 1.6 辆\n确认\n04:15\n● 排队\n55_124\n安亭镇\n2.7 / 2.4 辆\n确认\n04:15\n● 排队\n57_123\n安亭镇\n2.4 / 1.6 辆\n确认\n04:15\n● 排队\n71_112\n马陆镇\n2.0 / 1.6 辆\n确认\n04:15\n● 排队\n83_120\n南翔镇\n1.9 / 1.6 辆\n确认\n04:15\n● 排队\n85_131\n江桥镇\n2.1 / 1.6 辆\n确认\n04:15\n● 排队\n89_128\n桃浦镇\n3.3 / 2.4 辆\n确认\n04:15\n● 排队\n93_129\n桃浦镇\n4.9 / 4.8 辆\n确认\n04:15\n● 排队\n93_161\n七宝镇\n1.6 / 1.6 辆\n确认\n04:15\n● 排队\n94_138\n真新街道\n1.6 / 1.6 辆\n确认\n04:15\n● 排队\n95_129\n桃浦镇\n7.0 / 5.6 辆\n确认\n04:15\n● 排队\n97_149\n程家桥街道\n7.0 / 6.4 辆\n确认\n04"
+      }
+    },
+    {
+      "name": "direct and reload /realtime",
+      "status": "passed",
+      "ms": 2275,
+      "detail": {
+        "url": "http://127.0.0.1:18672/realtime",
+        "text": "上海车桩网\n充电服务运行监测\n运行总览\n历史分析\n实时监测\n预测预警\n智能问数\n实时流 · 实时运行中\n2026-09-07T17:00\n上海充电地图\n网格\n区划\n路网\n5,000 网格　·　实时负荷\n全市最高值网格\n北站街道\n656.30 kW\n N\n实时负荷 kW\n√ P99\n0\n305.5+\n灰色为缺测或无定义\n拖动平移　右键旋转 / 倾斜　滚轮缩放\n 10 km\n© OpenStreetMap 贡献者\n实时运行中\n实时监测\n实时运行中\n隔离循环演示 · ODS 派生数据 · 非当前真实采集\n窗口　17:00:00 – 17:15:00\n最后更新　14:17:13\n循环轮次　345 · 原始 slot 69\n加速回放 · 每窗 90 次采样\nFlink 正在消费 · slot 70\n实际消费 4,178,304 / 5,222,880 条 · 80%\n完成序号 1701 · 进度来自消费者计数\n充电负荷\n174,246 kW\n在线桩\n45,481 根\n充电车辆\n14,495 辆\n告警\n995 条\n同窗口对比\n5,000 个有桩网格\n运行指标\n实时聚合\n离线统计\n差值\n充电负荷 / kW\n174,246.0\n174,246.0\n0\n车辆总数 / 辆\n362,296\n362,296\n0\n充电车辆 / 辆\n14,495\n14,495\n0\n告警规则\n单网格过载　R-OVERLOAD\n5.00%\n全市峰值　R-CITY-PEAK\nkW\n应用并重算\n窗口缺测　R-MISSING\n5.00%\n应用并重算\n窗口告警\n995 条\nR-MISSING\n全市\np1\n确认\nR-OVERLOAD\n122_164\np0\n确认\nR-OVERLOAD\n128_111\np0\n确认\nR-OVERLOAD\n117_169\np0\n确认\nR-OVERLOAD\n130_123\np0\n确认\nR-OVERLOAD\n103_132\np0\n确认\nR-OVERLOAD\n125_163\np0\n确认\nR-OVERLOAD\n97_131\np0\n确认\nR-OVERLOAD\n94_140\np0\n确认\nR-OVERLOAD\n76_110\np0\n确认\nR-OVERLOAD\n134_142\np0\n确认\nR-OVERLOAD\n149_157\np0\n确认\nR-OVERLOAD\n97_138\np0\n确认\nR-OVERLOAD\n135_164\np0\n确认\nR-OVERLOAD\n68_182\np0\n确认\nR-OVERLOAD\n83_120\np0\n确认\nR-OVERLOAD\n78_104\np0\n确认\nR-OVERLOAD\n114_121\np0\n确认\nR-OVERLOAD\n151_132\np0\n确认\nR-OVERLOAD\n91_135\np0\n确认\nR-OVERLOAD\n153_124\np0\n确认\nR-OVERLOAD\n95_167\np0\n确认\nR-OVERLOAD\n77_139\np0\n确认\nR-OVERLOAD\n198_215\np0\n确认\nR-OVERLOAD\n146_142\np0\n确认\nR-OVERLOAD\n94_157\np0\n确认\nR-OVERLOAD\n81_134\np0\n确认\nR-OVERLOAD\n93_129\np0\n确认\nR-OVERLOAD\n66_126\np0\n确认\nR-OVERLOAD\n149_133\np0\n确认\nR-OVERLOAD\n58_125\np0\n确认\nR-OVERLOAD\n80_115\np0\n确认\nR-OVERLOAD\n91_150\np0\n确认\nR-OVERLOAD\n92_156\np0\n确认\nR-OVERLOAD\n123_117\np0\n确认\nR-OVERLOAD\n97_145\np0\n确认\nR-OVERLOAD\n100_164\np0\n确认\nR-OVERLOAD\n76_126\np0\n确认\nR-OVERLOAD\n101_127\np0\n确认\nR-OVERLOAD\n101_128\np0\n确认\nR-OVERLOAD\n156_134\np0\n确认\nR-OVERLOAD\n85_121\np0\n确认\nR-OVERLOAD\n92_134\np0\n确认\nR-OVERLOAD\n107_156\np0\n确认\nR-OVERLOAD\n85_131\np0\n确认\nR-OVERLOAD\n95_142\np0\n确认\nR-OVERLOAD"
+      }
+    },
+    {
+      "name": "direct and reload /chat",
+      "status": "passed",
+      "ms": 1959,
+      "detail": {
+        "url": "http://127.0.0.1:18672/chat",
+        "text": "返回大屏\n上海\n市车桩网\n智能问数\n新问题 · 正式 v5\n日期待确认\n范围待确认\n历史对话\n新建对话\n全部对话\n我的收藏\n\n暂无历史对话\n\n发送问题后会自动保存\n对话保存在当前浏览器\n问数对话\n想了解哪些充电数据？\n\n可以按区域、时段或指标提问\n\n日期分析\n哪一天的电量最高\n街道排名\n日充电量最高的 10 个街道\n复合查询\n查上海市总共有多少根充电桩和充电桩数量最多的 5 个区\n复合查询\n查杨浦区的平均负载率是多少和杨浦区全天充电负荷曲线\n依赖查询\n查桩最多的区，再单独查这个区9月7号电量前三的街镇，最后单独查第一名街镇的96点负荷和峰值\n跨源查询\n用 Hive 先找9月7日电量第一的街镇，再用 HBase 查它当天96点负荷。用曲线反算日电量，跟 Hive 比差多少？\n三源联合\n9月7日找实时 slot73 负载率最高的3格。分别查同格同段历史和预测，按预测减实测列偏差，指出绝对偏差最大的格。\n条件分支\n先查9月7日实时slot73的缺网率。如果超过10%，再查同一窗口历史缺报格数和有桩格数；否则查预测负荷。\n联合问答\n9月7日同一问题里查 MySQL 桩总数、Hive 区榜前五、HBase 桃浦镇曲线、实时最新告警、预测模型版本。\n多轮对话\n浦东新区和杨浦区的桩数\n分析结果\n等待查询结果\n这里将显示结论、图表和数据"
+      }
+    },
+    {
+      "name": "history seven dates and street filter",
+      "status": "passed",
+      "ms": 533,
+      "detail": {
+        "filter": "http://127.0.0.1:18672/history?dt=2026-09-07&focus=%E6%9D%A8%E6%B5%A6%E5%8C%BA&street=%E9%95%BF%E6%B5%B7%E8%B7%AF%E8%A1%97%E9%81%93&metric=energy_kwh&mode=grid&slot=0"
+      }
+    },
+    {
+      "name": "forecast actual release, four cards, trial threshold GET",
+      "status": "failed",
+      "ms": 10787,
+      "error": "TimeoutError: page.waitForResponse: Timeout 8500ms exceeded while waiting for event \"response\""
+    },
+    {
+      "name": "forecast unavailable clears previous curve and metrics",
+      "status": "passed",
+      "ms": 70,
+      "detail": {
+        "text": "预测预警\n正式 v5\n实验 full82\n　\n该日暂无预测，回放仅覆盖 9 月 7 日"
+      }
+    },
+    {
+      "name": "API failure remains readable",
+      "status": "passed",
+      "ms": 1603,
+      "detail": {
+        "excerpt": "上海车桩网\n充电服务运行监测\n运行总览\n历史分析\n实时监测\n预测预警\n智能问数\n历史数据不可用 · 实时运行中\n2026-09-01\n2026-09-02\n2026-09-03\n2026-09-04\n2026-09-05\n2026-09-06\n2026-09-07\n全天\n陆域网格\n— 格\n有桩网格　—\n充电桩总数\n— 根\n正常桩　—\n额定容量\n— kW\n正常容量　—\n日充电量\n— kWh\n峰值　— kW　全天\n日均负载率\n—\n峰值负载率　—\n故障窗口缺测率\n—\n有桩口径　—\n上海充电地图\n网格\n区划\n日充电量\n日均功率\n日均负载率\n额定容量\n充电桩数\n日均车流\n路网\n28,110 网格　·　日充电量\n全市最高值网格\n徐家汇街道\n3,937.05 kWh\n N\n日充电量 kWh\n√ P99\n0\n1,928.5+\n灰色为缺测或无定义\n拖动平移　右键旋转 / 倾斜　滚轮缩放\n 10 km\n© OpenStreetMap 贡献者\n七日充电量\nkWh\n全市\n杨浦区\n浦东新区\n徐汇区\n普陀区\n静安区"
+      }
+    },
+    {
+      "name": "console pageerror empty",
+      "status": "passed",
+      "ms": 4,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-07&date=2026-09-07&scope=city&model=v5&horizon=1",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=0&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=energy_kwh&slot=0&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=0&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=district&id=%E6%9D%A8%E6%B5%A6%E5%8C%BA&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&district=%E6%9D%A8%E6%B5%A6%E5%8C%BA&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=street&id=%E9%95%BF%E6%B5%B7%E8%B7%AF%E8%A1%97%E9%81%93&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/grids/92_131?dt=2026-09-07&slot=0",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=district&id=%E6%99%AE%E9%99%80%E5%8C%BA&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&district=%E6%99%AE%E9%99%80%E5%8C%BA&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-07&date=2026-09-07&scope=city&model=v5&horizon=1",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=0&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=energy_kwh&slot=0&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=0&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=district&metric=energy_kwh&slot=0&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=capacity_kw&slot=0&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=charge_load&slot=69&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=69&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=charge_load&slot=70&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=charge_load&slot=71&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=70&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=charge_load&slot=72&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=71&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-07&date=2026-09-07&scope=city&model=v5&horizon=1",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=street&id=%E9%95%BF%E6%B5%B7%E8%B7%AF%E8%A1%97%E9%81%93&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=72&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&district=%E6%9D%A8%E6%B5%A6%E5%8C%BA&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=veh&slot=72&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=72&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-07&date=2026-09-07&scope=city&model=v5&horizon=1",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=street&id=%E9%95%BF%E6%B5%B7%E8%B7%AF%E8%A1%97%E9%81%93&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=72&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&district=%E6%9D%A8%E6%B5%A6%E5%8C%BA&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&limit=226",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=0&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=energy_kwh&slot=0&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&limit=226",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=0&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=energy_kwh&slot=0&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-07&date=2026-09-07&scope=city&model=v5&horizon=1",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=17&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=charge_load&slot=17&source=forecast&model=v5&release_id=cpw-dws-v5-20260907-63dc369943ed",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=17&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-07&date=2026-09-07&scope=city&model=v5&horizon=1",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=17&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=charge_load&slot=17&source=forecast&model=v5&release_id=cpw-dws-v5-20260907-63dc369943ed",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=17&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=0&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rules",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=0&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rules",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=charge_load&slot=69&source=realtime",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&limit=226",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=0&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=energy_kwh&slot=0&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=street&id=%E9%95%BF%E6%B5%B7%E8%B7%AF%E8%A1%97%E9%81%93&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&district=%E6%9D%A8%E6%B5%A6%E5%8C%BA&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&limit=226",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-07&date=2026-09-07&scope=city&model=v5&horizon=1",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=72&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=charge_load&slot=72&source=forecast&model=v5&release_id=cpw-dws-v5-20260907-63dc369943ed",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/alerts?date=2026-09-07&model=v5&dt=2026-09-07&slot=72&horizon=4&mode=official&overload=0.9",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/forecast/series?dt=2026-09-01&date=2026-09-01&scope=city&model=v5&horizon=1",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-01&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-01&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-01&metric=energy_kwh&slot=72&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-01&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-01&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&limit=226",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/kpi?dt=2026-09-07&slot=0&mode=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/timeseries?dt=2026-09-07&scope=city&metrics=charge_load%2Cveh",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/districts?dt=2026-09-07&metric=energy_kwh&slot=0&limit=16",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/rankings/streets?dt=2026-09-07&metric=energy_kwh&limit=10",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/supply-demand/gaps?dt=2026-09-07&limit=50",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/heatmap?dt=2026-09-07&mode=grid&metric=energy_kwh&slot=0&source=history",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:18672/api/v1/realtime/current",
+      "method": "GET"
+    }
+  ]
+}

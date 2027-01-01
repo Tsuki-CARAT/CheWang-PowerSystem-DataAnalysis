@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "windows": [
+    {
+      "sequence": 47,
+      "logical_window": 1788821100000,
+      "cycle": 11,
+      "source_slot": 69,
+      "source_window": "2026-09-07T17:00:00.000+08:00",
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      },
+      "status": "running",
+      "charge_load": 174246.0,
+      "late_events": 0
+    }
+  ],
+  "formal_unchanged": true,
+  "map_grid_count": 5000,
+  "baseline": {
+    "sha256": "6a22ca9e0df7f80ddfe9d446a7a633a422ea1517abf901366881be8721cd5442",
+    "rows": "windows\t5\t459693302\ngrids\t25000\t1286842223\nalerts\t5173\t3965102702\nprogress\t1\t2026-12-30 00:17:06.013\t1788776090000\tods_replay\t2\nrules\tR-CITY-PEAK\tp1\t230000.00000000\t2026-12-29 00:57:33.257\nrules\tR-MISSING\tp1\t0.05000000\t2026-12-29 00:57:32.930\nrules\tR-OVERLOAD\tp0\t0.05000000\t2026-12-28 20:09:05.660"
+  },
+  "after": {
+    "sha256": "6a22ca9e0df7f80ddfe9d446a7a633a422ea1517abf901366881be8721cd5442",
+    "rows": "windows\t5\t459693302\ngrids\t25000\t1286842223\nalerts\t5173\t3965102702\nprogress\t1\t2026-12-30 00:17:06.013\t1788776090000\tods_replay\t2\nrules\tR-CITY-PEAK\tp1\t230000.00000000\t2026-12-29 00:57:33.257\nrules\tR-MISSING\tp1\t0.05000000\t2026-12-29 00:57:32.930\nrules\tR-OVERLOAD\tp0\t0.05000000\t2026-12-28 20:09:05.660"
+  },
+  "interval": 10,
+  "rate": 30000,
+  "elapsed_seconds": 185.0
+}

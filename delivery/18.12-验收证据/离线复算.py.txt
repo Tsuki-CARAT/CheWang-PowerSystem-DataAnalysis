@@ -1,0 +1,82 @@
+from pathlib import Path as P
+import hashlib,json
+# 从 work/final-integration 执行。仅读取已有 CSV、DWD 清单与 numpy 预测归档，结果输出至控制台。
+course=P.cwd().parents[1]
+dp=P('implementation/data-platform')
+wh=dp/'warehouse'
+m=P('preparation/model')
+ev=P('.')
+def read(p):return p.read_text('utf-8-sig')
+def load(p):return json.loads(read(p))
+def dump(p,obj):print(p.name,json.dumps(obj,ensure_ascii=False))
+import csv
+data=course/'01-数据'
+with (data/'dim/sh_grid_500m.csv').open(encoding='utf-8-sig') as f:valid={r['grid_id'].encode()for r in csv.DictReader(f)}
+audit=list(csv.DictReader(read(wh/'dwd_audit.csv').splitlines()))
+results=[]
+for row in audit:
+ path=next((data/'ods/vehicle'/('dt='+row['dt'])).rglob('*.csv'))
+ ts={};vid={};g={};seen=bytearray(96*8*40000);bad=dup=n=0
+ with path.open('rb') as file:
+  header=next(file)
+  for line in file:
+   stamp,key,k,_=line.split(b',',3);n+=1
+   ix=ts.setdefault(stamp,len(ts));gx=g.setdefault(key,len(g));vx=vid.setdefault(k,len(vid))
+   idx=(ix*40000+gx)*8+vx
+   if seen[idx]:dup+=1
+   else:seen[idx]=1;bad+=key not in valid
+ assert len(ts)==96 and len(vid)==6 and len(g)<40000
+ z=dict(dt=row['dt'],n=n,dups=dup,bad=bad,clean=n-bad-dup,same_as_dwd=dup==int(row['vehicle_duplicate']) and bad==int(row['bad_after_dedup']) and n-bad-dup==int(row['vehicle_clean']))
+ print(z,flush=True);results.append(z)
+dump(ev/'车侧复算.json',results)
+import csv,decimal
+from collections import Counter
+from decimal import Decimal as D
+data=course/'01-数据'
+def reader(f):
+ with f.open(encoding="utf-8-sig", newline='') as file:yield from csv.DictReader(file)
+def raw(day,kind):return reader(next((data/'ods'/kind/('dt=2026090'+str(day))).glob("*.csv")))
+summary=[]
+for day in range(1,8):
+ power={};neg=0;n=0;tot=D(0);peak=Counter()
+ for row in raw(day,'power'):
+  n+=1;v=D(row['charge_load']);neg+=v<0;tot+=v;key=(row['grid_id'],int(row['slot']));power[key]=v;peak[key[1]]+=v
+ pile=set();negp=0;out=0;matched=0;duplicate=0;zero=0;bad=0;negrows=0
+ for row in raw(day,'pile'):
+  key=(row['grid_id'],int(row['slot']));duplicate+=key in pile;pile.add(key)
+  if len(pile)==1:
+   types=[k[:-2] for k in row if k.endswith('_p')];assert len(types)==12,list(row)
+  vals=[D(row[k+'_p']) for k in types];total=sum(vals)
+  negp+=sum(x<0 for x in vals);negrows+=min(vals)<0
+  bad+=sum(int(float(row[k+'_t']))!=int(float(row[k+'_o']))+int(float(row[k+'_f'])) for k in types)
+  if key in power:
+   matched+=1;err=abs(power[key]-total);out+=err>D('0.5');zero+=err==0
+ record=dict(day=day,power_n=n,power_keys=len(power),negative_load=neg,energy_kwh=str(tot/4),peak_kw=str(max(peak.values())),peak_slot=max(peak,key=peak.get),pile_keys=len(pile),dup=duplicate,negative_fields=negp,negative_keys=negrows,imbalanced=bad,matched=matched,missing_power_on_pile=len(pile)-matched,exceed=out,zero=zero)
+ print(record,flush=True);summary.append(record)
+dump(ev/'csv-recheck.json',summary)
+import numpy as np
+fr=m/'runs/swin-full82-v1'
+vr=m/'runs/p4-dws-v5/validated'
+v=np.load(vr/'forecast.npz')
+f=np.load(fr/'evaluation/public_82.npz')
+four=np.load(fr/'rollout-17.8/four_steps.npz')
+print(f['channels'][:5],v['input_time_idx'][:3],f['target_time_idx'][:3],four['load'].shape)
+ch=[x['channel']for x in load(wh/'dws_channels.json')]
+print(ch[:3],load(m/'feature_contract.json').keys())
+y=v['actual'].astype(float);x=v['pred'].astype(float);b=v['baseline'].astype(float);z=f['forecast'][:,:,0].astype(float)
+mask=v['scored'].astype(bool);both=mask & np.isfinite(z)
+assert np.array_equal(v['grid_id'],f['grid_id'])
+def score(x,mask):
+ s=mask&np.isfinite(x);dy=x[s]-y[s]
+ return dict(n=int(s.sum()),WAPE_pct=100*np.abs(dy).sum()/np.abs(y[s]).sum(),MAE=np.abs(dy).mean(),RMSE=np.sqrt((dy**2).mean()))
+print('mask',mask.sum(),both.sum(),np.isfinite(z).sum(),np.isnan(y[mask]).sum())
+print('comp',score(z,both),score(x,both))
+metrics={n:{k:score(q,ma) for k,q in [('v5',x),('full82',z),('grid_slot_mean',b)]}for n,ma in [('public',mask),('common',both),('common_except_fault',both & ~np.isin(np.arange(1,97)[:,None],np.arange(69,81)))]}
+weights={}
+for p in [fr/'best.pt',fr/'course/best.pt',m/'runs/swin-v5/best.pt']:
+ with p.open('rb') as fp:dg=hashlib.sha256(fp.read()).hexdigest()
+ cfg=p.parent/'selected.json'
+ weights[p.as_posix()]=dict(sha256=dg,match=load(cfg).get('sha256')==dg if cfg.exists() else None)
+print(weights)
+res=dict(metrics=metrics,channels=f['channels'].tolist(),storage_order_matches=ch==f['channels'].tolist(),forecast_shape=list(f['forecast'].shape),full82_finite=int(np.isfinite(z).sum()),v5_finite=int(np.isfinite(x).sum()),clean_scored=not bool((mask & v['dirty'].astype(bool)).any()),time_shift=[bool(np.all(q['target_time_idx']-q['input_time_idx']==1)) for q in (v,f)],split=[(x['date'],x['split']) for x in load(m/'runs/dws-h1/manifest.json')['daily']],weights=weights)
+print({k:v for k,v in res.items() if k not in ('weights','metrics','channels')});dump(ev/'配对评分.json',res)

@@ -1,0 +1,4 @@
+15:59:01 [vite] http proxy error: /api/v1/realtime/current
+Error: connect ETIMEDOUT 127.0.0.1:18770
+15:59:04 [vite] http proxy error: /api/v1/realtime/current
+Error: connect ETIMEDOUT 127.0.0.1:18770

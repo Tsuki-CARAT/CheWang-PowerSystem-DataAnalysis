@@ -1,0 +1,110 @@
+{
+  "before": {
+    "management": {
+      "official_queue": 0.8,
+      "revision": 1,
+      "audit_digest": "be647fbf85d97f654ebdd9feff0fa53cb155d33a9ff547a60abcc31435600c69",
+      "v5": {
+        "release": "cpw-dws-v5-20260907-63dc369943ed",
+        "total": 934,
+        "confirmed": 0
+      },
+      "full82": {
+        "release": "full82-20260907-acbc10f102c153c4",
+        "total": 700,
+        "confirmed": 0
+      }
+    },
+    "dashboard": {
+      "status": "stale",
+      "slot": 70,
+      "seq": 972,
+      "time": "2026-12-31T22:09:56.882+08:00",
+      "load": 194712.4,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "formal": {
+      "status": "stale",
+      "slot": 73,
+      "seq": null,
+      "time": "2026-12-30T00:17:06.013+08:00",
+      "load": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    }
+  },
+  "after": {
+    "management": {
+      "official_queue": 0.8,
+      "revision": 1,
+      "audit_digest": "be647fbf85d97f654ebdd9feff0fa53cb155d33a9ff547a60abcc31435600c69",
+      "v5": {
+        "release": "cpw-dws-v5-20260907-63dc369943ed",
+        "total": 934,
+        "confirmed": 0
+      },
+      "full82": {
+        "release": "full82-20260907-acbc10f102c153c4",
+        "total": 700,
+        "confirmed": 0
+      }
+    },
+    "formal": {
+      "status": "stale",
+      "slot": 73,
+      "seq": null,
+      "time": "2026-12-30T00:17:06.013+08:00",
+      "load": 170906.0,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "dashboard": {
+      "status": "running",
+      "slot": 71,
+      "seq": 1425,
+      "time": "2026-12-31T23:36:40.095+08:00",
+      "load": 196728.4,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    },
+    "accelerated": {
+      "status": "running",
+      "slot": 71,
+      "seq": 1425,
+      "time": "2026-12-31T23:36:40.095+08:00",
+      "load": 196728.4,
+      "delta": {
+        "charge_load": 0.0,
+        "veh": 0.0,
+        "chg_veh": 0.0
+      }
+    }
+  },
+  "main_flink": [
+    {
+      "name": "CPW-DEMO-15min",
+      "state": "RUNNING"
+    },
+    {
+      "name": "CPW-P3-15min",
+      "state": "RUNNING"
+    }
+  ],
+  "tests": {
+    "producer": 9,
+    "district": 5
+  }
+}

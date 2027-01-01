@@ -1,0 +1,10 @@
+{
+  "test": "browser snapshot held locally; real broker uninterrupted",
+  "seq": 1856,
+  "kw": 196728.4,
+  "start": "2027-01-01T17:16:44.130+08:00",
+  "ageAtStale": 8120,
+  "next": 1861,
+  "delay": 874,
+  "errors": []
+}

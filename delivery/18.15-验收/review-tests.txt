@@ -1,0 +1,10 @@
+test_original (__main__.JointReviewTests.test_original) ... ok
+test_slow_frame (__main__.JointReviewTests.test_slow_frame) ... ok
+test_wrong_grid_source (__main__.JointReviewTests.test_wrong_grid_source) ... ok
+test_wrong_model_prediction (__main__.JointReviewTests.test_wrong_model_prediction) ... ok
+test_wrong_output_quantity (__main__.JointReviewTests.test_wrong_output_quantity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.592s
+
+OK

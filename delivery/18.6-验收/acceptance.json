@@ -1,0 +1,68 @@
+{
+  "synthetic_checks": [
+    "complete 10s x 90",
+    "mode mismatch rejected",
+    "foreign job stop rejected"
+  ],
+  "v5": {
+    "version": "cpw-swin-v5",
+    "release": "cpw-dws-v5-20260907-63dc369943ed",
+    "grid": "100_119",
+    "input_slot": 72,
+    "first_kw": 24.42,
+    "alerts": 934,
+    "trial_95": 571,
+    "metrics": {
+      "wape": 0.39900566208631955,
+      "mae_kw": 8.319816934560855,
+      "rmse_kw": 19.760244233096007,
+      "city_wape": 0.018540052211059588,
+      "n": 451070
+    }
+  },
+  "full82": {
+    "version": "cpw-swin-full82-v1",
+    "release": "full82-20260907-acbc10f102c153c4",
+    "grid": "100_119",
+    "input_slot": 72,
+    "first_kw": 22.64,
+    "alerts": 700,
+    "trial_95": 402,
+    "metrics": {
+      "n": 436371,
+      "wape": 0.3988988571177208,
+      "mae_kw": 8.30462836754818,
+      "rmse_kw": 19.77942801393397,
+      "city_wape": 0.019068627351361667
+    }
+  },
+  "parallel_requests": 8,
+  "formal": [
+    {
+      "slot": 73,
+      "kw": 170906.0,
+      "mode": "ods_replay",
+      "status": "stale",
+      "sequence": null,
+      "updated": "2026-12-30T00:17:05.991+08:00"
+    }
+  ],
+  "fast": [
+    {
+      "slot": 70,
+      "kw": 194712.4,
+      "mode": "continuous_demo",
+      "status": "running",
+      "sequence": 2437,
+      "updated": "2026-12-31T17:21:57.329+08:00"
+    },
+    {
+      "slot": 71,
+      "kw": 196728.4,
+      "mode": "continuous_demo",
+      "status": "running",
+      "sequence": 2438,
+      "updated": "2026-12-31T17:22:02.309+08:00"
+    }
+  ]
+}

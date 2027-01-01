@@ -26,6 +26,12 @@ public class CpwJob {
   static final ZoneId Z=ZoneId.of("Asia/Shanghai");
   static final String[] TYPES={"v2g_30","v2g_60","v2g_120","v2g_inf","ac","dc_30","dc_60","dc_120","dc_250","dc_480","dc_1k","dc_inf"};
   static final List<String> PILES=Arrays.asList(TYPES);
+  // Fixed course dimension in TYPES order. verify_quality.py checks it against pile_info.csv.
+  static final double[] RATED_KW={30,60,120,150,7,30,60,120,250,480,1000,600};
+  static boolean abnormalPile(int type,double total,double occupied,double free,double kw){
+    // Same 0.5 kW tolerance as cpw_dwd.dwd_pile_long. Preserve the observed power.
+    return kw<0 || Math.abs(total-occupied-free)>0.00001 || kw>occupied*RATED_KW[type]+0.5;
+  }
   static final String[] COLUMNS=("grid_id window_start window_end charge_load station_load pv_gen veh chg_veh avg_soc "+
       "charge_ratio pile_cnt capacity_kw load_ratio online_piles pile_occupied pile_free pile_power power_ticks vehicle_ticks "+
       "missing_power missing_vehicle missing_pile dirty source_mode").split(" ");
@@ -61,7 +67,7 @@ public class CpwJob {
       } else {
         int j=(i-2)*4;
         double t=n.get("pile_total").doubleValue(),o=n.get("pile_occupied").doubleValue(),f=n.get("pile_free").doubleValue(),w=n.get("pile_power").doubleValue();
-        pile[j]+=t;pile[j+1]+=o;pile[j+2]+=f;pile[j+3]+=w;dirty|=w<0||Math.abs(t-o-f)>0.00001;
+        pile[j]+=t;pile[j+1]+=o;pile[j+2]+=f;pile[j+3]+=w;dirty|=abnormalPile(i-2,t,o,f,w);
       }
       return true;
     }

@@ -1,44 +1,42 @@
-# 上海车桩网 · 智能问数完整版本
+# 上海车桩网充电服务运行监测大屏
 
-**给项目同伴的更新**　2026 年 9 月 7 日的实时回放已补齐第 73 时段（18:00–18:15，上海时间）。请使用本分支的 [最新 MySQL 快照](delivery/results/cpw_app_20261230.sql.gz) 和 [校验清单](delivery/results-20261230.json)。原版 `cpw_app.sql.gz` 仅到 18:00，保留用于历史版本复现。
+**本机使用请从 `work/agent30` 启动。** 本目录 `work/final-integration` 是基于同一批文件建立的开发副本，尚未配置独立运行环境。它与运行版本的基线提交相同，本机新增的回放脚本和改动尚未发布。直接下载远端基线不会获得全部本机功能。
 
-| 数据 | 本次快照 |
-| --- | --- |
-| 课程历史数据 | 2026-09-01 至 2026-09-07 |
-| 实时回放 | 9 月 7 日 17:00–18:15，共 5 个窗口、25,000 条网格记录 |
-| 最新窗口 | 5,000 个网格，全市充电负荷 170,906 kW |
-| 数据库 | 18 张业务表，5,173 条告警记录 |
+| 想做的事 | 已启动时打开 | 未启动时在运行目录双击 |
+| --- | --- | --- |
+| 展示持续变化的实时窗口 | [8198 实时监测](http://127.0.0.1:8198/realtime) | `启动5秒快速演示.cmd` |
+| 展示每窗 90 个采样点的完整处理流程 | [8198 实时监测](http://127.0.0.1:8198/realtime) | `启动持续回放.cmd` |
+| 看正式结果 | [总览](http://127.0.0.1:8197/) · [历史](http://127.0.0.1:8197/history) · [预测](http://127.0.0.1:8197/forecast?slot=72) · [问数](http://127.0.0.1:8197/chat) | `启动课设.cmd` |
+| 核对最后保存的课程窗口 | [8197 正式回放](http://127.0.0.1:8197/realtime) | `启动课设.cmd` |
 
-回放结束后实时页可能显示 `stale`。这是有限回放的正常状态。第 73 时段的恢复过程见 [运行记录](preparation/agent/STAGE-07.md)，对应的 [分区清单](work/cpw-repair-20260907-73-e8da31b65e.json) 已一并保留。
+两种持续回放共用 8198，启动其中一种会替换当前演示。仅查看状态时直接打开页面。8197 显示 `stale` 时仍可查最后完成的窗口。8198 的智能问数目前同样查正式库，答案可能与循环演示不同步。统一入口和按模式同步问数属于后续计划。
 
-## 获取项目
+## 验收时可复核的数字
 
-先安装 Git 和 Git LFS。为取得原始数据、模型权重、数据库快照与部署依赖，请用 Git 克隆。
+课程资料覆盖上海 2026-09-01 至 09-07。历史数据来自清洗聚合后的 ADS。实时数据由课程 ODS 确定性展开，经过 Kafka、Flink 和 MySQL。预测来自已训练的 Swin-MoE。课程数据含人工构造与异常注入，演示不代表现场采集。
 
-```powershell
-git lfs install
+- 9 月 7 日全市日充电量为 2,465,487.45 kWh。问数可直接输入“2026-09-07 全市日充电量”。
+- 最新正式快照为 slot69–73，共 5 个窗口、25,000 行网格、5,173 行告警。slot73 覆盖 18:00–18:15，负荷 170,906 kW。
+- 正式 v5 全天回放有 451,070 个可评分样本，WAPE 39.9006%。full82 供完整三域输出对照，course82 保留课件参数实验。
+
+## 查阅顺序
+
+1. [本机联调](本机联调.md)说明启动、切换、暂停、断流排查和密钥配置。
+2. [交付指南](delivery/FINAL-DELIVERY.md)说明环境、数据处理、恢复、模型、接口用途和负责人交接。
+3. [资料索引](delivery/README.md)收录最新快照、模型文件、接口样例、验收证据及未完成项。
+
+## 获取远端基线
+
+在新目录使用已安装 Git LFS 的 Git。下列命令取得的是同学发布的 Agent 基线，提交 `26521fec6629bf5757910fff6aa08b66495934e3`。请核对实际提交，分支以后可能前移。
+
+~~~powershell
 git clone --single-branch --branch release/shanghai-cpw-agent-complete-20261230 https://github.com/Tsuki-CARAT/CheWang-PowerSystem-DataAnalysis.git
 Set-Location CheWang-PowerSystem-DataAnalysis
+git rev-parse HEAD
 git lfs pull
 git lfs fsck
 python verify-data.py
 python tools/verify_release.py
-```
+~~~
 
-## 使用最新数据
-
-在新机器上按 [数据平台说明](implementation/data-platform/README.md) 配置本地路径、数据库凭据和 Docker 服务。以下命令使用现有的恢复脚本，先验证新备份，导入时只允许目标为新建的空 `cpw_app`。已有数据的同伴请保留原库，在独立的空库环境恢复。切换代码分支不会自动更新本机数据库。
-
-```powershell
-python tools/restore_snapshot.py --latest
-# 确认指向新建的空库后执行
-python tools/restore_snapshot.py --latest --import-empty
-```
-
-默认不带 `--latest` 时仍然使用原版备份。Hive 与 HBase 的问数数据分别在 [Hive 快照](work/stage5-hive-snapshot/manifest.json) 和 [HBase 导出](work/stage4-hbase-export/manifest.json) 下。
-
-## 运行与问数
-
-- 按 [本机联调说明](本机联调.md) 和 [问数模块说明](preparation/agent/README.md) 配置环境和只读账号。前端依赖按 [大屏说明](preparation/dashboard/web/README.md) 安装。
-- DeepSeek 密钥需在本机 `preparation/agent/.env` 中自行设置。数据库密码、证书、个人环境、运行日志和 Docker 原始数据卷均不随仓库分发。
-- 环境就绪后启动 `启动课设.cmd`，访问 [大屏](http://127.0.0.1:8197/) 或 [问数页面](http://127.0.0.1:8197/chat)。可用“2026 年 9 月 7 日全市充电电量是多少”核对结果，预期为 2,465,487.45 kWh。
+`verify_release.py` 检查旧 SQL 摘要。最新 slot73 备份要另外按交付指南核验。切换代码分支不会更新数据库。个人密钥、数据库口令、虚拟环境和容器数据卷由使用者在本机配置。

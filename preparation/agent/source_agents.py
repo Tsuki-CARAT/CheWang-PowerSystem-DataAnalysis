@@ -5,14 +5,14 @@ from uuid import uuid4
 
 try:
     from . import hive_engine
-    from .domain import METRICS, STREETS, STATIC_ARCHIVE_METRICS
+    from .domain import METRICS, STREETS, STATIC_ARCHIVE_METRICS, LAST
     from .history import fmt, scalar, displayed, rank_answer
     from .reporting import compare_areas, rank_note, curve_note
     from .resolver import QueryError, need, window
     from .cluster_adapters import HBaseAdapter
 except ImportError:
     import hive_engine
-    from domain import METRICS, STREETS, STATIC_ARCHIVE_METRICS
+    from domain import METRICS, STREETS, STATIC_ARCHIVE_METRICS, LAST
     from history import fmt, scalar, displayed, rank_answer
     from reporting import compare_areas, rank_note, curve_note
     from resolver import QueryError, need, window
@@ -57,7 +57,10 @@ class HiveAgent:
             need("Hive 快照支持单日指标、区街道排名及96点负荷曲线，复杂统计请使用历史 MySQL。")
         slot, street, grid, areas = s["slot"] or 0, s.get("street"), s.get("grid"), s["areas"]
         item, link = METRICS[metric], scope_link(s)
-        filters = {"dt": s["dt"].replace("-", "")}
+        partition = s.get("dt") or (LAST if metric in STATIC_ARCHIVE_METRICS else None)
+        if partition is None:
+            need("请提供 Hive 业务快照日期。")
+        filters = {"dt": partition.replace("-", "")}
         series = metric == "charge_load" or bool(slot)
         if slot and metric not in ("charge_load", "load_ratio"):
             need("该 Hive 指标只有全天口径，请取消时段。")

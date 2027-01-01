@@ -1,187 +1,169 @@
-# 车桩网数据与模型交付指南
+# 车桩网系统交付指南
 
-**版本 2026-12-29 · 本机教学部署 · 数据/模型负责人交付**
+**第 18.2 步文档版 · 2026-12-31**。适用范围为 Windows 本机单节点教学系统。日常演示按[本机联调](../本机联调.md)操作。新电脑先读第 2、3 节。查数和讲解模型见第 4 至 6 节。还未验收的功能见第 7 节。
 
-## 1. 阅读与使用顺序
+## 1. 用哪一版
 
-1. 先阅读本指南及《接口数据字典与调用示例.md》。
-2. 原电脑已有环境时，只检查服务状态。不要重建数据库。
-3. 新电脑按第 4 节准备 Docker Desktop、Java 17、Node.js、主机数据路径和安全迁移的密钥。
-4. 前端或 Agent 联调先调用 GET。PATCH 会写库，POST 推理会占用 GPU，分别按负责人职责验证。
-5. 01 文档与工具包包含源码、Compose、API 契约、只读工具和正式模型文件。02 模型包包括权重和发布/评估存档。03 数据包包含 29 个 DIM/ODS 原始文件，未压缩约 3.71 GB。每包旁有 SHA-256 清单。
+| 对象 | 识别方式 | 使用范围 |
+| --- | --- | --- |
+| GitHub Agent 基线 | `release/shanghai-cpw-agent-complete-20261230`，提交 `26521fec6629bf5757910fff6aa08b66495934e3` | 获取同学发布的完整项目和 slot73 备份 |
+| 本机正在使用的版本 | 课程目录下 `work/agent30`，分支 `local/cpw-agent30` | 已配置依赖与凭据，正式 8197 和演示 8198 的启动位置 |
+| 后续修改版本 | `work/final-integration`，分支 `local/final-integration` | 已继承运行版本的业务文件和未提交内容，尚未单独部署，本步只更新文档 |
+| 本机保护材料 | `work/protection-18-1` | 初始快照、覆盖包、校验清单和恢复说明。大文件还依赖本机 Git LFS 对象，不能仅携带 ZIP 换机 |
 
-本 GitHub 分支直接保存可检出的源码、模型产物、数据和结果。文中 01/02/03 ZIP 名称对应本机 outputs/最终交付-数据与模型 下的可选压缩包，仓库不重复提交这些 ZIP。
+开发副本建立时核对了 960 个文件，其中 188 个 LFS 文件。两个工作树共享 Git 对象库，各有独立项目文件。本机改动尚未提交发布。不能只凭相同的 HEAD 判断两个目录都可运行。本文链接指向开发副本中的文件，执行命令时应选定已经准备好环境的运行目录。
 
-本包不是跨机器一键安装包。Docker 还依赖镜像、named volume、主机数据盘和安全凭据。本包排除密码、secret、虚拟环境、数据库物理文件和临时缓存。
+### 服务和请求去向
 
-## 2. 本机核验结果
+| 入口 | 读取范围及检查方法 |
+| --- | --- |
+| [8197](http://127.0.0.1:8197/) | 正式联调前端。历史、实时、预测走 8320，问数与 Agent 工具走 8319 |
+| [8198](http://127.0.0.1:8198/realtime) | 快速与完整演示共用。实时、实时规则与告警走 8322 的 `cpw_demo`。普通历史请求也走 8322，但读正式 `cpw_app`。预测走 8320，问数走 8319 |
+| [8320](http://127.0.0.1:8320/docs) / [8322](http://127.0.0.1:8322/docs) | 同一 FastAPI 实现。8322 通过演示环境变量单独选择实时连接，详见 [database.py](../implementation/history-api/database.py) |
+| [8319](http://127.0.0.1:8319/docs) | 正式 Agent。历史经 MySQL 只读账号，Hive/HBase 走已登记工具，实时及预测读取 8320 |
+| [8014](http://127.0.0.1:8014/health) | 独立 v5 推理服务。查看 `device`、`inference_ready`、`release_id`。归档查询可独立于 GPU 工作 |
+| 8196 / 8318 | 旧 DuckDB 预览及布局测试。不能用占位预测作为正式模型成绩 |
+| 13306 / 11000 / 18080 | MySQL / HiveServer2 / HBase REST。16010、16030 是 HBase 管理页 |
+| 19092 / [18081](http://127.0.0.1:18081/) | Kafka 宿主机入口 / Flink 控制台。分别检查正式及隔离作业 |
 
-交付制作时，14 个 cpw Docker 容器状态为 healthy，统一 API 8320 可读。对 19 个只读 GET 路径实测均返回 HTTP 200，包括历史、实时、v5 预测、full82 outlook。未触发 GPU POST 批量计算。
+这些端口使用本机回环地址。双击脚本会向 Vite 注入代理目标，直接运行 `npm run dev` 可能沿用 8196/8318 默认配置。构建产生的静态文件仍需要 API 反向代理和前端路由回退。当前运行依据为[正式启动器](../tools/start_local.py)、[演示管理器](../tools/realtime_demo.py)和[Vite 配置](../preparation/dashboard/web/vite.config.js)。
 
-- 历史数据日期范围 2026-09-01 至 09-07。
-- 正式模型为 cpw-swin-v5，release 为 cpw-dws-v5-20260907-63dc369943ed。
-- full82 保留为课件三域输出、研究和实验对照，没有替换默认 v5。
-- Kafka/Flink 使用课程 ODS 派生确定性回放，不是现场采集。最后窗口超过超时显示 stale 属于预期。
-- 数仓隔离重跑已验收。Hive/Spark 正式跨版本切换未执行。
-- API 有两个实时 PATCH 写接口，联调时健康检查只使用 GET。
-- 8197 联调 UI 连接 8320。智能问数仍连接预览服务 8318，#2 和 #3 还需各自完成交接事项。
+## 2. 环境配置与启动顺序
 
-## 3. 交付内容
+### 已部署的原电脑
 
-| 包 | 内容 |
-|---|---|
-| 01-文档与工具.zip | 说明、项目源码/配置、API、验收工具、契约和正式模型权重 |
-| 02-models.zip | v5 运行依赖、82 通道实验权重、指标、v4 对照、预测 ADS 和四步回放 |
-| 03-data.zip | 原始 DIM/ODS 输入数据 |
-| ZIP 旁 .sha256 | 包内文件逐一 SHA-256 |
+打开 Docker Desktop，检查当前运行目录，使用 `启动课设.cmd`。它复用现有容器，按依赖启动已停止的组件，复制 MySQL CA 至 `implementation/history-api/.runtime/mysql-ca.pem`，按需启动 API、Agent、前端和模型。它不会从零创建完整集群、恢复快照或自动生成新的正式实时消息。已有服务会检查工作树或发布号，端口冲突时先确认归属。选择回放方式和排查断流见[操作说明](../本机联调.md)。
 
-full82 的高容量可重建训练缓存没有打入模型包。保留了正式和 course82 权重、评估及四步回放存档，因此归档结果可检查。要从头重训 full82，需用数据和归档代码重新生成对应缓存。正式 v5 所需 dws-h1/panel 输入快照已放入模型包。
+### 新机器或新的独立运行目录
 
-## 4. 环境配置与启动
+本节是配置顺序。尚未完成全新电脑从空环境到运行的复验。仅做文件检查时无需部署集群。若同一台机器已运行本项目，避免重复创建同名容器、使用相同端口或把空数据目录挂到旧实例。
 
-### 4.1 原机器现有环境
+| 顺序 | 组件 | 准备工作与通过条件 |
+| --- | --- | --- |
+| 1 | 代码与数据 | 按[首页](../README.md)拉取 Git LFS。核对 `verify-data.py`、`tools/verify_release.py` 和第 3 节的新备份摘要。确认交付版本包含所需演示脚本 |
+| 2 | Docker Desktop | 使用 Linux 容器。核对 [Compose](../implementation/data-platform/docker-compose.yml) 和 [.env.example](../implementation/data-platform/.env.example)，设置 `CPW_DATA_ROOT`，示例为 `E:/CPW-Docker-Data`。准备 MySQL、HDFS、Hive JDBC 驱动及具名卷，先核实旧数据位置 |
+| 3 | Java 与镜像 | 让 `java`、`javac`、`jar` 指向支持 Java 17 的同一 JDK。按[平台说明](../implementation/data-platform/README.md)准备自建镜像、Hive 元数据库和 HBase。Compose 需包含 spark、hbase、kafka、flink 相关服务。启动器期望 15 个已配置容器 |
+| 4 | 应用库与权限 | 在 `implementation/data-platform/secrets/` 本地配置与集群匹配的 `root.txt`、`app.txt`、`hive.txt`。仅在新空库按第 3 节导入。按 [Agent 只读部署](../preparation/agent/STAGE-02.md)配置 `cpw_p2_reader` 与 `p2-reader.txt`。不要把应用写账号给问数 |
+| 5 | 数据来源 | 另行准备数仓分区、HBase 导出和 Hive 问数快照。核对 [HBase](../preparation/agent/STAGE-04.md)、[Hive](../preparation/agent/STAGE-05.md) 和 [Flink](../implementation/data-platform/flink/README.md) 的前提条件。导入 MySQL 不能代替这些组件 |
+| 6 | API 和 Agent | 本机 Python 3.12.8，两个服务均由 `preparation/agent/.venv/Scripts/python.exe` 启动。依赖见[本机版本清单](../preparation/agent/requirements-local-lock.txt)，含 FastAPI、PyHive、PyMySQL、Kafka 客户端 |
+| 7 | 前端 | 本机 Node.js 24.11.1、npm 11.6.2。新目录按 `package-lock.json` 安装。用 `npm test`、`npm run build` 检查，`npm run lint` 单独记录 |
+| 8 | GPU | 本机独立 Python 3.9.25、PyTorch 2.7.1+cu118、NumPy 2.0.2、Polars 1.36.1。启动器在运行目录及其父目录查找 `.venv-cpw-model`。新机应另配兼容显卡驱动、CUDA 版 PyTorch、推理模块及 FastAPI 依赖，健康检查应返回正式发布号 |
+| 9 | DeepSeek | 仅在运行目录 `preparation/agent/.env` 设置个人密钥和模型名。参见[配置示例](../preparation/agent/.env.example)和[保存后验证](../本机联调.md)。未配置时仅能使用可安全降级的路径 |
+| 10 | 联调 | 先确认正式入口及 `/api/v1/runtime` 的 `source_root`，再开演示。演示首次准备会创建或复用专用账号、`demo.txt` 和演示资源。遇到已有演示账号但本地凭据缺失时，先校对部署目录 |
 
-Windows 10/11、Docker Desktop Linux 容器模式。Compose 使用 E:/CPW-Docker-Data 持久路径。先检查 Docker Desktop 和原有数据目录、secret 是否存在，再进入 implementation/data-platform。现有容器健康时不需重复执行。需要恢复服务时执行：
+仅供新目录安装应用与前端依赖，先安装 Python 3.12 和 Node。下方命令会创建环境及安装包，不在正在服务的目录执行 `npm ci`。GPU 环境独立准备，不能将这里的依赖清单装入 GPU 环境。
 
-    docker compose --project-name cpw-data-platform --profile spark --profile hbase --profile kafka --profile flink up -d
-    docker ps --format "table {{.Names}}	{{.Status}}"
+~~~powershell
+py -3.12 -m venv .\preparation\agent\.venv
+& .\preparation\agent\.venv\Scripts\python.exe -m pip install -r .\preparation\agent\requirements-local-lock.txt
+& .\preparation\agent\.venv\Scripts\python.exe -m pip check
+Push-Location .\preparation\dashboard\web
+npm ci
+npm test
+Pop-Location
+~~~
 
-不要对已有 NameNode 数据运行格式化，不要删除 Docker volume，不要执行 down -v。不要把另一个空目录当作恢复数据。
+## 3. 数据库校验和恢复
 
-统一 API 进入 implementation/history-api，确认现存 .venv、同级前端 worktree 及 Node 依赖。API 未启动时查看 README 和 start.ps1，再运行：
+| 选择 | 备份 | 校验清单 | 数据截止 |
+| --- | --- | --- | --- |
+| 当前交付 | [cpw_app_20261230.sql.gz](results/cpw_app_20261230.sql.gz) | [results-20261230.json](results-20261230.json) | 9 月 7 日 18:15，slot73 |
+| 复现旧阶段 | [cpw_app.sql.gz](results/cpw_app.sql.gz) | [results.json](results.json) | 9 月 7 日 18:00，slot72 |
 
-    powershell.exe -NoProfile -File .\start.ps1
+**日常核对只需校验，已有库无需恢复。** 在工作树根目录可以离线校验新文件。SHA-256 应为 `d24e4fe36ab2138d0a0ef8f7dff5079eda4fcf29c4395a287283ab73d4f442a1`。
 
-GPU worker 由 preparation/model/start-dws-api.ps1 启动。仅在 8014 空闲，且 GPU venv 和 release 文件完整时启动。8320 报告正式 release 就绪时不要再启动第二份。
+~~~powershell
+$m = Get-Content -LiteralPath .\delivery\results-20261230.json -Raw | ConvertFrom-Json
+$actual = (Get-FileHash -LiteralPath $m.file -Algorithm SHA256).Hash
+if ($actual -ne $m.sha256) { throw '快照摘要不一致，请检查 Git LFS 和文件版本' }
+$actual
+~~~
 
-### 4.2 新环境依赖
+已配置本地 Docker 和数据库时可运行 `python tools/restore_snapshot.py --latest`。它还会读取目标库对象数，不写入数据。省略 `--latest` 会选旧备份。
 
-Docker Desktop 使用 Linux containers。自定义 HBase 镜像构建需 Java 17/JDK。Spark、Flink、Hive 的 Java 17 在容器中。Node/Vite 仅供前端源码联调。Python API、GPU 训练、Kafka 客户端用互相隔离的环境。
+**仅限另行确认的空库导入。** [恢复脚本](../tools/restore_snapshot.py)固定访问当前 Docker 上下文的 `cpw-mysql` 容器及 `cpw_app` 库。仅切换 Git 目录无法隔离目标。应先备份现有数据库，在独立的目标环境核实容器身份和对象数为 0，再执行 `python tools/restore_snapshot.py --latest --import-empty`。这一步写入数据、执行 Flink 的 schema.sql 和 rules.sql，并核对清单中的 18 张表。若中途失败，先排查已导入对象，不要清空原库或盲目重跑。
 
-| 环境 | 用途 | 现项目配置 |
-|---|---|---|
-| API | 8320 历史/实时/预测网关 | implementation/history-api/.venv，Python 3.12 |
-| GPU | 8014 Swin-MoE 推理与训练 | 项目根 .venv-cpw-model，Python 3.9、PyTorch 2.7.1+cu118、NumPy 2.0.2 |
-| Kafka CLI | 回放和消息验收 | implementation/data-platform/kafka/.venv |
-| Java | Hive/Hadoop/HBase/Flink | JDK 17 |
+核对结果应含 10 张历史 ADS、3 张预测 ADS 和 5 张实时表。`rt_window` 为 5 行，`rt_grid_15min` 为 25,000 行，`rt_alert` 为 5,173 行。最新窗口负荷为 170,906 kW。最后窗口页面的 911 条与全表历史记录数统计范围不同。该备份不包含 `cpw_demo`、Flink 检查点、Hive/HBase 数据、密钥或 GPU 环境。
 
-API 需要新建 venv 时：
+## 4. 数据如何得到和复核
 
-    cd implementation/history-api
-    uv venv --python 3.12 .venv
-    uv pip install --python .venv/Scripts/python.exe -r requirements.txt
+课程时间统一使用上海时间，日期为 2026-09-01 至 09-07，每天 96 个 15 分钟窗口。源资料含构造与异常注入。实时展示是对课程数据的确定性回放。
 
-首次联网安装需有软件源和下载授权。不要把 API 依赖装进 GPU 环境。
+| 层或链路 | 加工与用途 | 检查依据 |
+| --- | --- | --- |
+| ODS / DIM | 车、桩、网共 21 个日分区，4 个原始维度文件。28,110 个中心点、16 区、226 街镇、11,401 站、56,708 桩 | [分层验收](../implementation/data-platform/warehouse/17.10-离线数仓分层重跑与一致性验收.md) |
+| DWD | 车侧去重、过滤坏网格，桩宽表转 12 类，异常保留原值并标记。桩主键左连接，未匹配值留空。课程 CSV 已按 15 分钟汇总 | [质量差异与复算](../implementation/data-platform/warehouse/DWD核验报告.md) |
+| DWS | `dws_panel` 补全 5,000 × 96 × 7 共 3,360,000 个键，模型来自 `dws_model_82`。独立上报侧与对齐后样本各有用途 | [DWS 核验](../implementation/data-platform/warehouse/DWS核验报告.md) |
+| ADS | Hive 预聚合，Spark JDBC 幂等写入 MySQL，街道曲线和网格快照另导出 HBase。大屏主要由 `cpw_app` 提供结果 | [ADS 表粒度和公式](../implementation/data-platform/warehouse/ADS核验报告.md) |
+| P2 问数 | 正式 MySQL 历史、Hive `cpw_agent_ads` 六表 ORC 快照、HBase REST 有界读取、8320 实时与预测。Hive 与 HBase 对应同一 MySQL 教学快照 | [数据来源与 110 项对账](智能问数数据来源核验.md) |
+| P3 回放 | `cpw-power` / `cpw-vehicle` / `cpw-pile` → Flink 事件时间、30 秒水位线、15 分钟不重叠窗口 → MySQL。演示用独立 `cpw-demo-*` 主题和 `cpw_demo` | [循环演示与采样](Agent对齐与一键持续回放说明.md) |
+| P4 回放 | 已训练的冻结权重在 DWS 上推理，结果写入预测 ADS。预警和四步查询还读取已校验归档 | [预测 ADS](../implementation/data-platform/warehouse/Forecast-ADS.md) |
 
-首次部署和恢复已有数据必须分开。初次部署前备份源数据，按项目配置准备 E 盘数据目录和三个 secret 文件。应用/Hive 初始化脚本要求 48 位小写十六进制随机口令。数据库 init 脚本只会在空 MySQL 数据目录执行。绝不能对已有库执行重置/删除。密钥由管理员安全注入，不能写进 Git、交付包、聊天、命令行历史或截图。本包不携带密钥。
+**常用换算与差异。** 功率和容量单位为 kW，时段电量为平均功率乘 0.25 小时。全天日均功率按 96 段折算。负载率为比例，展示时乘 100%。全量容量 7,176,144 kW，正常容量 6,972,965 kW。网侧功率按采样均值聚合，车辆按数量求和，SOC 按有效车流加权。无桩网格的负荷按定义为零。NULL 表示缺测或不可用，dirty 用于异常标记，二者均不能自动当作实测零值。
 
-### 4.3 本机端口
+故障窗口按起点 slot69–80 统计，最后一个起点为 19:45。网侧缺测 10,519 格次，分别除以 28,110×12 和 5,000×12，得到 3.12% 和 17.53%。三侧缺测并集另计。P1 的全市峰值 204,550.6 kW 取独立上报全市口径，P4 同样本实测曲线仅纳入可评分网格。
 
-| 端口 | 服务 | 用途 |
-|---:|---|---|
-| 8320 | FastAPI | 统一 API、/docs |
-| 8014 | GPU worker | 网关内部调用 |
-| 8197 | Vite UI | 前端联调 |
-| 8318 | Agent 预览 | 当前仍是预览 |
-| 13306 | MySQL | 本机客户端 |
-| 11000 | HiveServer2 | 映射容器 10000 |
-| 19092 | Kafka | 本机客户端 |
-| 18081 | Flink UI | 作业状态 |
-| 16010/16030 | HBase UI | 管理页 |
-| 19870/18088 | HDFS/YARN UI | 状态页 |
+下列 SQL 可在已授权的只读 MySQL 客户端中核对日充电量和两项容量统计所依赖的日汇总。先选 `cpw_app`。
 
-服务绑定本机回环地址，不等于可被其他电脑访问。HBase 当前没有宿主机业务 Thrift/REST 接口。
+~~~sql
+SELECT dt, energy_kwh, capacity_kw, normal_capacity_kw, peak_slot, peak_kw
+FROM cpw_app.ads_kpi WHERE dt='20260907';
+SELECT SUM(charge_load)*0.25 AS energy_kwh
+FROM cpw_app.ads_grid_15min WHERE dt='20260907';
+~~~
 
-## 5. 数据流和数据怎么用
+## 5. 模型和成绩怎样引用
 
-### 5.1 离线层
+正式服务使用 `cpw-swin-v5`，发布号 `cpw-dws-v5-20260907-63dc369943ed`。9 月 1 日预热，2–4 日训练，5–6 日验证，7 日历史回放。训练拟合标准化和格时均值基线。H1 提前 15 分钟，区间基于验证残差 P05/P95。H2–H4 使用同一起点向前递推，首步区间不能直接复用。历史实验多次查看过 9 月 7 日，成绩只支持这次课程回放的结论。
 
-原始 DIM/ODS 数据覆盖 2026-09-01 至 09-07，上海本地时间，每天 96 个 15 分钟槽。ODS 含 vehicle、pile、power 三侧事实流；DIM 提供网格、行政区、街道、容量、站点和桩型画像。
+| 版本 | 输入、输出与用途 | 可引用结果 |
+| --- | --- | --- |
+| v5 | 单份 Swin-MoE 权重，原面板训练，正式 DWS 冻结复评。三域 3+49+30 输入，内部加入派生特征。输出三个业务目标，大屏展示负荷、车数相关风险和指标 | 全天 451,070 个有效实测，WAPE 39.9006%，MAE 8.3198 kW，RMSE 19.7602 kW。同样本训练集基线 WAPE 46.0838% |
+| full82 | 三域完整 82 通道输出，独立实验回放。`model=full82` 只在支持该参数的 outlook 查询显式选用 | 相同 451,070 个样本的内部稠密预测 WAPE 39.8906%，MAE 8.3177 kW，RMSE 19.8045 kW。车数和排队召回不支持直接切换正式版 |
+| course82 | 按课件超参数另训，Adam 0.001、batch 2、梯度累积 2。保存单独权重和验证结果 | 验证集 WAPE 45.1959%，优化版 full82 验证 WAPE 42.3691%。course82 未被选为本次全天测试回放版本 |
 
-- ODS 原样落地、核文件摘要、分区、行数。
-- DIM 对齐标识和静态画像。当前源站点/单桩容量资料存在差异，保留差异记录。
-- DWD 完成多源按网格和时间对齐，保留质量及缺报线索。
-- DWS 固定模型输入三域 82 通道，网侧 3、桩侧 49、车侧 30。
-- ADS 为大屏预聚合，包括网格事实、热图、街道/区排名、供需缺口、质量和 KPI。
-- Hive 保存离线数仓，Spark 执行加工，MySQL ADS 是历史和预测 API 的主要读取源。
+**选对样本。** v5 全天 480,000 个键均保留预测，其中 28,930 个无有效目标，实测留空并排除评分。严格切分排除午夜跨界首帧后为 446,268 对，v5 WAPE 39.8915%。旧面板 39.9566% 只用于旧实验追溯。full82 对外按输入可用性遮蔽输出，负荷有值 451,055 个。两版公开可用且实测有效的 436,371 对上，v5/full82 的 WAPE 分别是 39.9048% 和 39.8899%。全市合计曲线与网格逐点的 WAPE 也不能互换。
 
-总体规模约 28,110 个全量网格、5,000 个有桩网格、56,708 根桩、11,401 个站和 226 条街道。有桩网格日明细 480,000 行，七日 3,360,000 行。精确原列和每个通道顺序参见数据字典与 feature_contract.json。
+查阅[正式 v5 结果](../preparation/model/P4-DWS-v5.md)、[三域训练验收](../preparation/model/Swin-MoE-82通道对齐与验收.md)、[两版结果对比](v5-full82-comparison.md)和[四步样例](../implementation/history-api/17.8-四步预测与预警交接.md)。实验结果不混入正式 ADS。v4 集成保留为历史对照。
 
-### 5.2 单位、时间和缺失
+## 6. 如何使用接口
 
-| 字段 | 含义 |
-|---|---|
-| charge_load、station_load、pv_gen、capacity_kw | kW 功率/容量 |
-| energy_kwh | kWh 时段电量 |
-| load_ratio | 无量纲比例，0.9 是 90% |
-| veh、chg_veh | 车辆流量和充电车辆数 |
-| slot | 业务 1–96；历史聚合接口 slot=0 常代表全天 |
-| time_idx | 连续 15 分钟索引，不等于 slot |
+正式网关基础地址为 `http://127.0.0.1:8320/api/v1`。按 `meta.source_mode`、`status`、`trace_id`、`provenance` 检查数据来源，相关接口另查 `release_id`、`placeholder`。服务生成时间、模型评估时间、业务窗口和最近接收数据时间各自独立。
 
-0 表示真实零，NULL 表示缺测，dirty 表示异常整行遮蔽。不能将缺报填成零。无桩网格负荷按业务定义为零。H1 首步有验证误差区间，后续步和跨日缺测没有区间时按无区间展示。公开推理将输入缺失映射到对应输出 NULL；dirty=true 将整个网格遮蔽。
+| 请求 | 用途和限制 |
+| --- | --- |
+| GET `/kpi`、`/quality`、`/rankings/districts`、`/rankings/streets` | 日期传 `dt=2026-09-07`。查询六 KPI、故障质量、区街排名 |
+| GET `/heatmap`、`/grids/{grid_id}`、`/timeseries`、`/supply-demand/gaps` | 查询快照/分时地图、网格详情、96 点及供需榜单。地图 slot0 表全天，1–96 为窗口起点 |
+| GET `/realtime/current`、`/rules`、`/alerts` | 查看最近窗口、离线对比、规则、告警。按窗口核对 `realtime`、`offline` 与 `delta`，等待和断流状态不补零 |
+| GET `/forecast/metrics`、`/forecast/series`、`/forecast/grids/{grid_id}` | 9 月 7 日的网格评估、全市同样本 96 点、单格滚动首步序列 |
+| GET `/forecast/grids/{grid_id}/outlook` | 传最后输入 slot。slot72 为 17:45–18:00，目标 73–76。slot0 指前一天最后一窗，超出回放日返回空。`points` 提供负荷、车数、风险和缺失原因 |
+| GET `/forecast/alerts` | 过载为预测负荷严格大于容量×90%，排队为预测充电车辆严格大于桩数×80%。`mode=trial&queue=0.95` 只试算，不保存。slot72 既有验收为 934→571 条 |
+| POST `/forecast/predict` | 调用 8014，消耗推理资源。输入 `data_date`、`slot`、`horizon=1`、`grid_ids`、`features`，可指定正式版本和 `dirty`。输入 time_idx 575–670，1–5,000 个唯一有桩格，每行严格 82 项。详见[请求结构](../preparation/model/dws_schema.py) |
+| PATCH `/rules/{rule_id}`、`/alerts/{alert_id}/ack` | 写入所选实时库，分别调整 P3 的 p1 规则和确认告警。P3 单格过载阈值 5% 固定，与 P4 预测阈值分开。健康检查不调用这些写接口 |
+| 8319 的 POST `/api/v1/chat/sessions` 和 `/api/v1/chat/sessions/{session_id}/ask` | 创建会话后提交 `question`。检查 `answer`、`rows`、`link`、`trace`，多源看 `source_results`。遇到 `clarify` 用问数页面的补充卡片回答 |
 
-### 5.3 实时和 HBase
+以下三个 GET 无需提交 82 维输入或重训。
 
-Kafka 主题接收课程 ODS 的 10 秒节拍回放。Flink 去重、窗口聚合并做阈值预警，结果落 MySQL 实时表和 Kafka 输出主题。单节点教学配置，没有高可用、生产采集器或跨系统原子事务。回放结束后 stale 是有限数据源的准确状态。
+~~~powershell
+$base = 'http://127.0.0.1:8320/api/v1'
+(Invoke-RestMethod "$base/kpi?dt=2026-09-07").data.energy_kwh
+(Invoke-RestMethod "$base/forecast/metrics?dt=2026-09-07").data.metrics
+$r = Invoke-RestMethod "$base/forecast/grids/100_119/outlook?dt=2026-09-07&slot=72"
+$r.data.points | Select-Object horizon,slot,pred_kw,pred_veh,level,status
+~~~
 
-HBase 用导出的稀疏历史数据按 RowKey Get 或有限前缀 Scan。当前 FastAPI 主历史路径读取 MySQL ADS。HBase 管理页可以看状态，业务读写需 Docker 网络内客户端。
+首步约 24.42 kW，等级 normal。`103_132`、`100_132` 可分别复核同一起点的首步过载、排队。上述接口已具备的字段仍需前端和问数分别接入。[接口样例与通道索引](API.md)保留历史响应，实时值以相应服务为准。
 
-## 6. 模型版本的用途
+## 7. 版本演进、交接和已知限制
 
-正式 v5 release 是 cpw-dws-v5-20260907-63dc369943ed，输入 82 通道，worker 8014，网关 8320。正式 ADS 和默认大屏使用 v5。冻结回放 480,000 个键中有 451,070 个可评分负荷样本，WAPE 39.9006%、MAE 8.3198 kW、RMSE 19.7602 kW；格时均值基线 WAPE 46.0838%。这是课程回放指标，不承诺生产泛化。
+- 12 月 28 日前端快照使用 DuckDB 预览。12 月 29 日数据与模型交付使用旧静态备份。12 月 30 日 Agent 基线增加 slot73。12 月 31 日本机已联通正式问数和隔离回放，形成开发副本。早期阶段报告的服务状态只对应当时环境。
+- 已有 [Python 回归](requirements-audit/python-tests.txt)、[前端测试](requirements-audit/frontend-tests.txt)、[浏览器](requirements-audit/browser-checks.json)及[补充检查](requirements-audit/browser-extra.json)。此前 208 项 Python 测试、292 个子测试、11 项前端测试和构建通过。[lint](requirements-audit/frontend-lint.txt)仍有 41 个文件格式问题。第 18.2 步仅核对文档，沿用上述运行证据。
 
-新 full82/course82 用于课程要求的三域完整输出、通道追溯、多任务实验、后续优化和四步递归演示。共同样本负荷 WAPE 只略好于 v5，车辆输出缺失与排队预警并未全面胜出。因此 default 仍为 v5。归档实验须显式 outlook 参数 model=full82，不写正式 ADS。升正式版需完整重评缺失、车数和预警表现并走独立发布审批。
+| 负责人 | 已交付 | 下次交接需要确认 |
+| --- | --- | --- |
+| #1 模型 | v5、full82、course82，正式 ADS、四步 outlook 与误差带 | 提供阈值、缺失和日末样例。正式 P4 规则持久化及操作记录仍待实现 |
+| #4 数据平台 | 分层数仓、Kafka/Flink、同窗对账、隔离演示 | 给 #2/#3 说明库、时间和 source_mode。演示生产者超时、整合版停流恢复和长期稳定性待复验 |
+| #2 Agent | 正式 8319、多源规划与真实读取、澄清和多轮问数 | 用现有 outlook 补预警原因及充电车数，修复文字定位追问。Hive 目前由应用限制读取，未完成生产级存储权限隔离 |
+| #3 前端 | 五路由、实时对比、预测页、问数交互 | 补 P1 摘要、网格四步详情、来源浮层和地图要求。与 #2/#4 统一模式提示并复测 |
 
-## 7. API 使用
-
-基础 URL 是 http://127.0.0.1:8320/api/v1。Swagger UI 是 http://127.0.0.1:8320/docs。用 GET 检查 HTTP 状态、meta.status 和 source，不能把不可用响应换成 0 或预览值。日期推荐 YYYY-MM-DD。
-
-Python 只读例子：
-
-    import requests
-    base = "http://127.0.0.1:8320/api/v1"
-    r = requests.get(base + "/kpi", params={"dt": "2026-09-07"}, timeout=10)
-    r.raise_for_status()
-    payload = r.json()
-    print(payload["data"], payload["meta"]["source"])
-
-绝大多数响应以 data/meta 封装。历史和预测 ADS 的 source 为 mysql；预测归档接口会标明 archive。实时页面还要检查窗口时刻和 source_mode/stale。逐端点用途、参数、字段解释和响应样例参见接口数据字典。
-
-两个 PATCH 分别调整有限 P1 实时规则和确认活动告警，会写 MySQL。必须由负责人确认，不是健康测试。POST /forecast/predict 会调用 GPU worker。先用 OpenAPI 和随包样例熟悉契约。输入包含日期、最后输入 slot、grid_ids 和逐格 82 个按固定顺序排列的 features，最多 5,000 个唯一有桩网格。JSON null 保留缺失，dirty=true 遮蔽整格。仅支持已验收的历史上下文，不能称为当前生产预测。
-
-## 8. 故障和验收
-
-API pytest、17.6/17.8/17.9/17.10 对账文件都在包内。只读接口检查脚本也随包提供。Hive/Spark 17.10 为隔离重跑，不能说成已更换正式分区。正式 Hive/Spark 跨版本切换仍未执行。重新回放、导入或切分区会写数据，按各目录 README 先看幂等界限与影响。不要在既有消费组上随手运行带 earliest 的命令。
-
-| 现象 | 检查 |
-|---|---|
-| Docker 不健康 | Desktop、容器日志、磁盘空间、依赖启动顺序 |
-| 8320 不通 | implementation/history-api/.runtime 日志、端口占用、MySQL 与 CA |
-| 8014 不可用 | GPU 环境、显卡驱动和固定 release SHA |
-| 预测日期 404 | 当前只支持验收日期 2026-09-07 |
-| Kafka/Flink stale | 回放结束超过约 8 秒是预期状态 |
-| null | 真实缺测或无预测区间时保留空值 |
-| heatmap 体积大 | 一次约 5,000 格，避免高频全量轮询 |
-
-## 9. 跨负责人交接
-
-- **数据/模型负责人**：本包说明数据加工、82 通道、正式 v5 与 full82、接口、隔离验收。正式数仓跨版本发布、Agent 四源接入和前端合并没有由此完成。
-- **#2 Agent**：接入 8320 正式只读 API，保留 source/meta/trace，完成历史、实时、预测四源和多轮会话、来源追溯。8318 仍是预览，不能宣称正式接入。
-- **#3 前端**：Forecast.vue 的适配补丁随包保留。由前端负责人审核和应用，完成四步详情、生产代理、构建和浏览器复测，再提交/推送/合并目标分支。8197 是联调 UI，原预览 8196/8318 仍存在。
-- **版本边界**：默认预测/正式 ADS 继续用 v5。full82 是实验/课件模型。Hive/Spark 正式跨版本发布、远端生产化均未完成。
-
-## 10. 本机阶段 5 增量
-
-本机当前 Agent 版本为 0.5.0，已完成真实 Hive/HBase 业务读取和多源问答验收。Hive 使用 `cpw_agent_ads` 隔离 ORC 快照，HBase 使用有界 REST 读取，二者均来自同一份 MySQL ADS 教学快照。阶段 5 代码、支持矩阵、资源边界和验收命令见 [preparation/agent/STAGE-05.md](../preparation/agent/STAGE-05.md)。这项增量不改变本指南中原机器的历史交付记录。
-
-本机 Docker Desktop 内存保持 10GB。Kafka/Flink 未在本机启动，实时问答读取保存的课程 ODS 回放末帧并在断流时标记 stale。没有完成生产级 Hive RBAC、ODS/DWD/DWS 全量重建或跨独立上游一致性证明。API Key 仅由本机服务端配置读取，没有进入代码、报告或交付文档。
-
-阶段 6 已完成问数页面的多源分别展示、计划和执行事件、来源表与分区追溯、真实状态徽章及独立大屏定位。实现和验收见 [preparation/agent/STAGE-06.md](../preparation/agent/STAGE-06.md)，浏览器脚本为 `preparation/dashboard/web/tests/chat-stage6.mjs`。该阶段保持 `stale`、空结果和不可用状态的真实表达，没有为了视觉效果修改业务状态。
-
-阶段 7 已启动 Kafka/Flink，并用真实课程 ODS 连续回放slot71和slot72。两个窗口全部消费和落表，5,000格逐行核心字段对账均在1e-6容差内零差异。完整结果、告警统计、资源和边界见 [preparation/agent/STAGE-07.md](../preparation/agent/STAGE-07.md)。Kafka/Flink为单节点教学配置，有限回放完成后实时状态按真实数据年龄显示 stale。
-
-## 11. 参考文件
-
-接口数据字典与调用示例.md；implementation/data-platform/README.md；implementation/data-platform/warehouse/17.10-离线数仓分层重跑与一致性验收.md；implementation/history-api/17.6、17.8、17.9；preparation/model/Swin-MoE-v5.md；preparation/model/Swin-MoE-82通道对齐与验收.md；preparation/model/feature_contract.json；任务书、扩展要求、P1-P4 PPT。
-
-
+开发计划中的统一入口尚未上线。正式数据库迁移、跨版本 Hive 发布、整合版停机验收、换机演练和 GitHub 发布均未在本步骤执行。详见[逐项核查与执行顺序](系统任务书逐项核查与执行顺序.md)。

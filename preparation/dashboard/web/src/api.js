@@ -43,7 +43,11 @@ export async function api(path, params = {}, body, method = "POST") {
         }
       : {}),
   });
-  if (!r.ok) throw Error("数据不可用");
+  if (!r.ok) {
+    const error = new Error("数据不可用");
+    error.status = r.status;
+    throw error;
+  }
   const res = await r.json(),
     d = res.data ?? res;
   if (
@@ -73,19 +77,47 @@ export function forecastLevel(a, over, queue) {
   )
     return "queue";
   if (a.pred_kw == null && a.pred_veh == null) return a.level || "missing";
+  if (a.pred_kw == null || a.pred_veh == null) return "missing";
   return "normal";
 }
 export const pointList = (d) => d.points || d.items || [];
-export async function model(dt) {
+export function checkForecast(meta, selected, release) {
+  const experiment = selected === "full82";
+  if (
+    meta?.model_version !==
+      (experiment ? "cpw-swin-full82-v1" : "cpw-swin-v5") ||
+    meta.source_mode !==
+      (experiment ? "experimental_replay" : "historical_replay") ||
+    meta.placeholder !== false ||
+    !meta.release_id ||
+    (release && meta.release_id !== release)
+  )
+    throw Error("预测模型或发布版本不一致");
+}
+export async function model(dt, selected = "v5") {
   const d = await api("forecast/series", {
     dt,
     date: dt,
     scope: "city",
+    model: selected,
     horizon: 1,
   });
+  if (
+    selected === "full82" ||
+    !(d.meta.placeholder || d.meta.source_mode === "fixture" || d.placeholder)
+  )
+    checkForecast(d.meta, selected);
   if (!pointList(d).length) throw Error("数据不可用");
-  if (!d.metrics?.wape && d.metrics?.wape !== 0)
-    d.metrics = await api("forecast/metrics", { dt, date: dt });
+  if (!d.metrics?.wape && d.metrics?.wape !== 0) {
+    const scores = await api("forecast/metrics", {
+      dt,
+      date: dt,
+      model: selected,
+    });
+    if (selected === "full82" || d.meta.release_id)
+      checkForecast(scores.meta, selected, d.meta.release_id);
+    d.metrics = scores.metrics || scores;
+  }
   return {
     ...d,
     points: pointList(d),
@@ -103,6 +135,11 @@ export function frameCache() {
         k,
         api("heatmap", p)
           .then((d) => {
+            if (
+              p.source === "forecast" &&
+              (p.model === "full82" || p.release_id)
+            )
+              checkForecast(d.meta, p.model, p.release_id);
             if (p.source === "realtime" && d.meta.source === "local_csv")
               throw Error("尚无实时点位");
             if (!d.points?.length) throw Error("地图数据不可用");

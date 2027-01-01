@@ -98,7 +98,10 @@ def source_questions(q, sources):
         collapsed.append((name, hit))
     hits = [hit for _, hit in collapsed]
     if len(sources) == 1:
-        return {sources[0]: SOURCE.sub("", q)}
+        text = SOURCE.sub("", q)
+        if sources[0] == "forecast" and re.search(r"(?<![A-Za-z])v5(?![A-Za-z])", q, re.I):
+            text = "v5 " + text
+        return {sources[0]: text}
     # Two adjacent names share the subsequent business question.
     shared = any(not re.sub(r"[和与、及以及\s]", "", q[a.end():b.start()]) for a, b in zip(hits, hits[1:]))
     if shared:
@@ -129,6 +132,8 @@ def source_questions(q, sources):
                 # Keep a punctuation boundary so a ranking count such as 前5
                 # cannot fuse with the next month into the invalid date 59月.
                 parts[name] = f"{text}，{day}"
+    if "forecast" in parts and re.search(r"(?<![A-Za-z])v5(?![A-Za-z])", q, re.I):
+        parts["forecast"] = "v5 " + parts["forecast"]
     return parts
 
 

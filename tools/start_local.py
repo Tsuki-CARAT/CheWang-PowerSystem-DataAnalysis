@@ -24,6 +24,16 @@ def serve(name, cwd, exe, args, port, probe, **env):
     with socket.socket() as sock:
         busy = sock.connect_ex(("127.0.0.1", port)) == 0
     process = None
+    if busy and name in {"api", "agent", "web"}:
+        try:
+            if name == "api":
+                runtime = get(f"http://127.0.0.1:{port}/api/v1/runtime")
+            else:
+                runtime = get(f"http://127.0.0.1:{port}/api/v1/agent/tools")
+            if Path(runtime.get("source_root", "")).resolve() != root:
+                raise ValueError("different worktree")
+        except Exception:
+            raise SystemExit(f"Port {port} is serving another version or is unverified. No process was stopped.")
     if not busy:
         with (logs / f"{name}.log").open("ab") as log:
             process = sp.Popen([str(exe), *args.split()], cwd=cwd, env={**os.environ, **env},
@@ -44,13 +54,37 @@ def serve(name, cwd, exe, args, port, probe, **env):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--no-model", action="store_true", help="skip local CPU worker")
+    parser.add_argument("--no-model", action="store_true", help="skip existing local model worker")
     parser.add_argument("--preview", action="store_true", help="also run legacy test UI on 8196")
     options = parser.parse_args()
     logs.mkdir(exist_ok=True)
-    os.environ.update(DOCKER_CONFIG=str(root / ".docker-config"),
-                      DOCKER_HOST="npipe:////./pipe/dockerDesktopLinuxEngine",
+    os.environ.update(DOCKER_HOST="npipe:////./pipe/dockerDesktopLinuxEngine",
                       PYTHONUTF8="1", NO_PROXY="localhost,127.0.0.1")
+    # Start only previously provisioned CPW containers, in dependency order.
+    # Never run compose up here, create missing storage, or touch other projects.
+    groups = [("cpw-mysql", "cpw-zk", "cpw-kafka", "cpw-namenode"),
+              ("cpw-datanode", "cpw-metastore", "cpw-resourcemanager"),
+              ("cpw-hiveserver2", "cpw-nodemanager", "cpw-hmaster"),
+              ("cpw-region", "cpw-flink-jm", "cpw-flink-tm", "cpw-spark"),
+              ("cpw-hbase-rest",)]
+    inventory = sp.run(["docker", "inspect", *(name for group in groups for name in group)], capture_output=True)
+    if inventory.returncode:
+        raise SystemExit("Some existing CPW containers are missing or Docker Desktop is unavailable. Nothing was initialized.")
+    initial = {item["Name"].lstrip("/"): item["State"] for item in json.loads(inventory.stdout)}
+    for group in groups:
+        for name in group:
+            if not initial[name]["Running"]:
+                sp.run(["docker", "start", name], check=True)
+        for name in group:
+            if initial[name]["Running"] and initial[name].get("Health", {}).get("Status", "healthy") == "healthy":
+                continue
+            for _ in range(120):
+                health = sp.check_output(["docker", "inspect", "-f", "{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Running}}{{end}}", name]).strip()
+                if health in {b"healthy", b"true"}:
+                    break
+                time.sleep(1)
+            else:
+                raise SystemExit(f"{name} is not healthy. Check its Docker logs.")
     # Reuse only the existing container. Never reinitialize a missing database.
     if sp.check_output(["docker", "inspect", "-f", "{{.State.Running}}", "cpw-mysql"]).strip() != b"true":
         sp.run(["docker", "start", "cpw-mysql"], check=True)
@@ -64,9 +98,10 @@ def main():
     base = "http://127.0.0.1:8320"
     chat = "http://127.0.0.1:8319"
     agent = root / "preparation/agent"
-    serve("api", api, api / ".venv/Scripts/python.exe",
+    serve("api", api, root / "preparation/agent/.venv/Scripts/python.exe",
           "-m uvicorn app:app --host 127.0.0.1 --port 8320", 8320,
-          lambda: get(base + "/api/v1/health").get("days") == 7)
+          lambda: get(base + "/api/v1/health").get("days") == 7
+          and get(base + "/api/v1/runtime").get("source_root") == str(root))
     serve("agent", agent, agent / ".venv/Scripts/python.exe",
           "-m uvicorn cpw_agent_api:app --host 127.0.0.1 --port 8319", 8319,
           lambda: get(chat + "/api/v1/agent/tools")["gateway"] == "cpw-readonly")
@@ -84,10 +119,15 @@ def main():
               lambda: get("http://127.0.0.1:8196/api/v1/forecast/series")["meta"]["placeholder"] is True,
               CPW_API=preview, CPW_MODEL=preview, CPW_STREAM=preview, CPW_AGENT=preview, CPW_PREVIEW="1")
     if not options.no_model:
-        serve("dws-worker", root, root / ".venv-cpw-model/Scripts/python.exe",
+        model_python = next((p for parent in (root, *root.parents) for p in
+                             (parent / ".venv-cpw-model/python.exe", parent / ".venv-cpw-model/Scripts/python.exe")
+                             if p.exists()), None)
+        if model_python is None:
+            raise SystemExit("No existing model environment found. GPU environment was not changed.")
+        serve("dws-worker", root, model_python,
               "-m uvicorn dws_api:app --app-dir preparation/model --host 127.0.0.1 --port 8014", 8014,
               lambda: get("http://127.0.0.1:8014/health", 120)["release_id"] == "cpw-dws-v5-20260907-63dc369943ed",
-              CPW_DWS_DEVICE="cpu", OMP_NUM_THREADS="3", MKL_NUM_THREADS="3")
+              OMP_NUM_THREADS="3", MKL_NUM_THREADS="3")
     print("CPW dashboard  http://127.0.0.1:8197/  |  Read-only Agent 8319")
 
 

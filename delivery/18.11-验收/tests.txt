@@ -1,0 +1,17 @@
+test_busy_writer_not_replaced (__main__.Defense.test_busy_writer_not_replaced) ... ok
+test_formal_source_refused (__main__.Defense.test_formal_source_refused) ... ok
+test_frozen_read_never_succeeds (__main__.Defense.test_frozen_read_never_succeeds) ... ok
+test_lock_reentry (__main__.Defense.test_lock_reentry) ... ok
+test_other_worktree_refused (__main__.Defense.test_other_worktree_refused) ... ok
+test_partial_port_not_taken_over (__main__.Defense.test_partial_port_not_taken_over) ... ok
+test_platform_does_not_control_other_projects (__main__.Defense.test_platform_does_not_control_other_projects) ... ok
+test_reuse_and_open_only_after_validation (__main__.Defense.test_reuse_and_open_only_after_validation) ... ok
+test_skip_crossing_wait_for_same_complete_window (__main__.Defense.test_skip_crossing_wait_for_same_complete_window) ... ok
+test_start_existing_stopped_mysql_by_name (__main__.Defense.test_start_existing_stopped_mysql_by_name) ... ok
+test_status_never_starts_containers (__main__.Defense.test_status_never_starts_containers) ... ok
+test_stop_identity_mismatch (__main__.Defense.test_stop_identity_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.007s
+
+OK

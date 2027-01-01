@@ -1,0 +1,28 @@
+{
+  "checks": [
+    "P1 same-window comparison and model baseline",
+    "P1 1366x768",
+    "P1 1920x1080",
+    "P1 2560x1440",
+    "six KPI lineage popovers",
+    "day snapshot, area selection, supply grid detail and timeline playback",
+    "H2 alert keeps slot72 origin when map targets slot74",
+    "forecast 1366x768",
+    "forecast 1920x1080",
+    "forecast 2560x1440",
+    "readonly queue trial and return to official 934/571/934",
+    "v5 and full82 with separate coverage, snapshot tab",
+    "slot95/96 outside replay and slot0 previous day",
+    "full82 missing and partial inputs",
+    "injected 503, retry and stale 409 after model switch",
+    "date without forecast keeps historical layer",
+    "history and stale official realtime pages",
+    "injected waiting and disconnected realtime",
+    "isolated demo 8322 read-only layout 实时监测\n实时运行中\n隔离循环演示 · ODS 派生数据 · 非当前真实采集"
+  ],
+  "apiCalls": 173,
+  "methods": [
+    "GET"
+  ],
+  "errors": []
+}

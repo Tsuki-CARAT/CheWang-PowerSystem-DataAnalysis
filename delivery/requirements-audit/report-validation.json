@@ -1,0 +1,14 @@
+{
+  "report": "delivery\\系统任务书逐项核查与执行顺序.md",
+  "characters": 25384,
+  "requirements": 146,
+  "status_counts": {
+    "完成": 108,
+    "部分": 27,
+    "待验证": 5,
+    "差异": 5,
+    "限制": 1
+  },
+  "steps": 16,
+  "missing_links": []
+}

@@ -1786,3 +1786,5 @@
 .chat .conclusion .metricNote { display: block; margin-top: 8px; line-height: 1.65; color: #b6d2f3; }
 .chat .dailyTabs button { min-width: 52px; padding: 6px 7px; font-size: 13px; }
 .chat .dailyTabs button[aria-pressed="true"] { box-shadow: inset 0 -2px #80bbff; }
+
+.answer-origin { display:block; font-size:12px; padding:8px 0; color:#6bd6d7; overflow-wrap:anywhere; }

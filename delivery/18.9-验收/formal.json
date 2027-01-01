@@ -1,0 +1,157 @@
+{
+  "source": "cpw_app",
+  "abs_tolerance": 1e-06,
+  "fields": [
+    "charge_load",
+    "station_load",
+    "pv_gen",
+    "veh",
+    "chg_veh",
+    "avg_soc",
+    "charge_ratio",
+    "pile_cnt",
+    "capacity_kw",
+    "load_ratio",
+    "online_piles",
+    "pile_occupied",
+    "pile_free",
+    "pile_power",
+    "missing_power",
+    "missing_vehicle",
+    "missing_pile"
+  ],
+  "windows": [
+    {
+      "slot": 69,
+      "grid_count": 5000,
+      "city": {
+        "charge_load": 174246.0,
+        "veh": 362296.0,
+        "chg_veh": 14495.0,
+        "capacity_kw": 7176144.0,
+        "online_piles": 45481.0,
+        "load_ratio": 0.024281285325378085,
+        "missing_power": 892
+      },
+      "negative": [],
+      "missing_vehicle": 32,
+      "missing_pile": 931,
+      "vehicle_all_grids": 748258.0,
+      "vehicle_piled_only": 362296.0,
+      "no_capacity_streets": 62,
+      "all_missing_streets": 2,
+      "rt_dirty": 0,
+      "ads_dirty": 3,
+      "differences": {
+        "dirty_flag_scope": 3
+      }
+    },
+    {
+      "slot": 70,
+      "grid_count": 5000,
+      "city": {
+        "charge_load": 194712.4,
+        "veh": 386919.0,
+        "chg_veh": 15792.0,
+        "capacity_kw": 7176144.0,
+        "online_piles": 45564.0,
+        "load_ratio": 0.027133290524827818,
+        "missing_power": 871
+      },
+      "negative": [],
+      "missing_vehicle": 33,
+      "missing_pile": 922,
+      "vehicle_all_grids": 794362.0,
+      "vehicle_piled_only": 386919.0,
+      "no_capacity_streets": 62,
+      "all_missing_streets": 2,
+      "rt_dirty": 0,
+      "ads_dirty": 8,
+      "differences": {
+        "dirty_flag_scope": 8
+      }
+    },
+    {
+      "slot": 71,
+      "grid_count": 5000,
+      "city": {
+        "charge_load": 196728.4,
+        "veh": 395467.0,
+        "chg_veh": 16221.0,
+        "capacity_kw": 7176144.0,
+        "online_piles": 45782.0,
+        "load_ratio": 0.027414221342269608,
+        "missing_power": 889
+      },
+      "negative": [],
+      "missing_vehicle": 28,
+      "missing_pile": 914,
+      "vehicle_all_grids": 815601.0,
+      "vehicle_piled_only": 395467.0,
+      "no_capacity_streets": 62,
+      "all_missing_streets": 2,
+      "rt_dirty": 0,
+      "ads_dirty": 6,
+      "differences": {
+        "dirty_flag_scope": 6
+      }
+    },
+    {
+      "slot": 72,
+      "grid_count": 5000,
+      "city": {
+        "charge_load": 204550.6,
+        "veh": 412834.0,
+        "chg_veh": 17030.0,
+        "capacity_kw": 7176144.0,
+        "online_piles": 45716.0,
+        "load_ratio": 0.028504249636016225,
+        "missing_power": 880
+      },
+      "negative": [
+        [
+          "140_160",
+          -2.6,
+          1,
+          1
+        ]
+      ],
+      "missing_vehicle": 31,
+      "missing_pile": 927,
+      "vehicle_all_grids": 842231.0,
+      "vehicle_piled_only": 412834.0,
+      "no_capacity_streets": 62,
+      "all_missing_streets": 2,
+      "rt_dirty": 1,
+      "ads_dirty": 7,
+      "differences": {
+        "dirty_flag_scope": 6
+      }
+    },
+    {
+      "slot": 73,
+      "grid_count": 5000,
+      "city": {
+        "charge_load": 170906.0,
+        "veh": 333959.0,
+        "chg_veh": 13862.0,
+        "capacity_kw": 7176144.0,
+        "online_piles": 45652.0,
+        "load_ratio": 0.02381585430838623,
+        "missing_power": 866
+      },
+      "negative": [],
+      "missing_vehicle": 239,
+      "missing_pile": 924,
+      "vehicle_all_grids": 662253.0,
+      "vehicle_piled_only": 333959.0,
+      "no_capacity_streets": 62,
+      "all_missing_streets": 2,
+      "rt_dirty": 0,
+      "ads_dirty": 2,
+      "differences": {
+        "dirty_flag_scope": 2
+      }
+    }
+  ]
+}

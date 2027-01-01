@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>上海车桩网｜项目答辩交付首页</title>
+  <style>
+    :root{--bg:#09111f;--panel:#111d30;--line:#263a56;--text:#e9f1fc;--muted:#9cb0c8;--accent:#ff8a45;--blue:#64c8ff;--green:#4ad5b0;--warn:#ffc66d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0,#162742 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;color:#b5e7ff}.wrap{max-width:1250px;margin:auto;padding:30px 24px 70px}.hero{padding:38px 0 24px;border-bottom:1px solid var(--line)}.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:10px 0 16px}.hero p{max-width:850px;color:var(--muted);font-size:17px;margin:0}.status{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin:22px 0}.stat,.card,.shot,.notice{background:linear-gradient(145deg,#14233a,#0f1a2b);border:1px solid var(--line);border-radius:14px}.stat{padding:14px 16px}.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--muted)}.pass{color:var(--green)}.partial{color:var(--warn)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:20px}.card h2,.section h2{margin:0 0 10px;font-size:22px}.card p{margin:.4em 0;color:var(--muted)}.card ul{margin:10px 0 0;padding-left:20px}.section{margin-top:38px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:15px}.section-head p{margin:0;color:var(--muted)}.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.shot{overflow:hidden}.shot a{display:block}.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1422}.caption{padding:12px 15px}.caption b{display:block}.caption span{color:var(--muted);font-size:13px}.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.linkcard{display:block;padding:15px;border-radius:12px;border:1px solid var(--line);background:#101b2c}.linkcard strong{display:block;color:var(--text)}.linkcard small{display:block;margin-top:5px;color:var(--muted)}.notice{padding:18px 20px;border-left:4px solid var(--warn);margin-top:18px}.notice strong{color:var(--warn)}.steps{counter-reset:n;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.step{padding:16px;border:1px solid var(--line);border-radius:12px;background:#101b2c}.step:before{counter-increment:n;content:counter(n);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#264160;color:#fff;margin-right:8px;font-weight:700}.step b{display:inline}.step p{margin:8px 0 0;color:var(--muted)}.search{width:min(440px,100%);background:#0b1422;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;font:inherit}.foot{margin-top:42px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted);margin-right:6px}
+    @media(max-width:800px){.status{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.shots{grid-template-columns:1fr}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}.wrap{padding:20px 14px 50px}}
+    @media(max-width:480px){.links{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:5px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">PROJECT DELIVERY · OFFLINE DEFENSE PACK</div>
+    <h1>上海车桩网<br>项目答辩交付首页</h1>
+    <p>从这里进入系统使用说明、五个业务模块截图、数据链路与模型报告、系统联调和测试证据。首页和截图可离线浏览，报告与证据保留在项目内原位置。</p>
+    <div style="margin-top:20px"><span class="pill">工作树 local/final-integration</span><span class="pill">基线 26521fe</span><span class="pill">本机资料，不代表 GitHub 已发布</span></div>
+  </header>
+
+  <section class="status" aria-label="验收概况">
+    <div class="stat"><b class="pass">发布哈希校验通过</b><span>DWS 43 项、V5、Full82、课程模型、回放与旧 SQL</span></div>
+    <div class="stat"><b class="pass">前端单测 16/16</b><span>本次本地 npm test 结果</span></div>
+    <div class="stat"><b class="partial">稳定性验收部分通过</b><span>隔离 503 模拟通过，真实 Kafka/Flink 注入未执行</span></div>
+    <div class="stat"><b class="partial">最终发布仍待整理</b><span>40 个修改文件、503 个展开后的未跟踪文件</span></div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2>先从这里开始</h2>
+      <p>面向系统使用者和答辩讲解者的入口文件。</p>
+      <ul>
+        <li><a href="使用说明.md">项目使用说明与环境配置</a></li>
+        <li><a href="答辩演示流程.md">答辩演示流程与讲解提纲</a></li>
+        <li><a href="验收结论与待办.md">验收结论、版本边界与待办</a></li>
+      <li><a href="README.md">交付目录说明</a></li>
+      <li><a href="全部证据索引.html">全部证据索引（385 项，可搜索）</a></li>
+      <li><a href="当前工作树文件清单.md">当前工作树文件清单（完整源码及证据路径）</a></li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>本机服务入口</h2>
+      <p>以下页面只有在本机服务运行时才可打开。离线时请使用下方存档截图。</p>
+      <ul>
+        <li><a href="http://127.0.0.1:8197/">8197 正式大屏</a></li>
+        <li><a href="http://127.0.0.1:8198/realtime">8198 隔离实时演示</a></li>
+        <li><a href="http://127.0.0.1:8319/docs">8319 Agent API 文档</a></li>
+        <li><a href="http://127.0.0.1:8320/docs">8320 业务 API 文档</a></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section" id="screenshots">
+    <div class="section-head"><div><h2>五个业务模块截图</h2><p>点击任一图片可打开原始截图。截图是验收留存证据，不是此刻实时画面。</p></div><span class="pill">本地 PNG</span></div>
+    <div class="shots">
+      <article class="shot"><a href="../requirements-audit/p1-1920.png"><img loading="lazy" src="../requirements-audit/p1-1920.png" alt="P1 运行总览截图"></a><div class="caption"><b>P1 运行总览</b><span>全市 KPI、充电地图、历史曲线、街道排行和数据质量</span></div></article>
+      <article class="shot"><a href="../18.15-验收/browser/history.png"><img loading="lazy" src="../18.15-验收/browser/history.png" alt="P2 历史分析截图"></a><div class="caption"><b>P2 历史分析</b><span>课程日期、历史地图和汇总统计的浏览器验收截图</span></div></article>
+      <article class="shot"><a href="../18.15-验收/start.png"><img loading="lazy" src="../18.15-验收/start.png" alt="P3 实时监测截图"></a><div class="caption"><b>P3 实时监测</b><span>隔离演示窗口、同窗对比和告警状态；标注为回放演示</span></div></article>
+      <article class="shot"><a href="../18.15-验收/browser/full82.png"><img loading="lazy" src="../18.15-验收/browser/full82.png" alt="P4 Full82 预测预警截图"></a><div class="caption"><b>P4 预测预警</b><span>显式选择 Full82 的预测曲线、指标及预警列表</span></div></article>
+      <article class="shot"><a href="../18.15-验收/browser/chat-full82.png"><img loading="lazy" src="../18.15-验收/browser/chat-full82.png" alt="智能问数 Full82 截图"></a><div class="caption"><b>智能问数与模型联动</b><span>记录模型标识、预测回答和数据结果的页面截图</span></div></article>
+      <article class="shot"><a href="../18.15-验收/browser/chat-live.png"><img loading="lazy" src="../18.15-验收/browser/chat-live.png" alt="智能问数实时数据截图"></a><div class="caption"><b>实时问数</b><span>隔离实时窗口问数结果与页面同窗对账的留存截图</span></div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>报告导航</h2><p>课程要求、数据链路、模型、Agent 和系统验收材料。</p></div></div>
+    <div class="links">
+      <a class="linkcard" href="../18.12-任务书最终逐项验收报告.md"><strong>任务书逐项验收</strong><small>课程要求、实现位置、验证和遗留项</small></a>
+      <a class="linkcard" href="../18.12-扩展要求逐项验收报告.md"><strong>扩展要求逐项验收</strong><small>可视化大屏实践扩展内容</small></a>
+      <a class="linkcard" href="../18.12-未完成任务及整改顺序.md"><strong>未完成任务与整改顺序</strong><small>结论和后续优先级</small></a>
+      <a class="linkcard" href="../18.12-各负责人交接清单.md"><strong>负责人交接清单</strong><small>模块职责、交接项与证据位置</small></a>
+      <a class="linkcard" href="../18.13-数据与数仓全链路补充核验.md"><strong>数据与数仓全链路</strong><small>ODS、分层、指标、实时链路和边界</small></a>
+      <a class="linkcard" href="../智能问数数据来源核验.md"><strong>智能问数数据来源</strong><small>MySQL、Hive、HBase、预测与实时查询来源</small></a>
+      <a class="linkcard" href="../18.14-Swin-MoE双模型最终验收.md"><strong>Swin-MoE 双模型报告</strong><small>V5、Full82、结构、划分、指标和模型联动</small></a>
+      <a class="linkcard" href="../v5-full82-comparison.md"><strong>V5 与 Full82 对比</strong><small>统一样本口径与指标解释</small></a>
+      <a class="linkcard" href="../18.15-完整系统联调与验收.md"><strong>五模块联合验收</strong><small>历史、实时、模型、问数与消息链路</small></a>
+      <a class="linkcard" href="../18.16-稳定性验收.md"><strong>异常处理与稳定性</strong><small>隔离故障模拟、离线测试和未执行项目</small></a>
+      <a class="linkcard" href="../FINAL-DELIVERY.md"><strong>正式交付指南</strong><small>环境、数据库快照、模型、接口和部署边界</small></a>
+      <a class="linkcard" href="../../本机联调.md"><strong>本机联调与排障</strong><small>运行入口、实时状态、端口与密钥配置</small></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>测试证据与原始记录</h2><p>保留证据原件，下面链接可在断网环境打开。</p></div></div>
+    <div class="links">
+      <a class="linkcard" href="../18.16-验收/summary.json"><strong>18.16 稳定性摘要 JSON</strong><small>隔离浏览器故障模拟和测试概要</small></a>
+      <a class="linkcard" href="../18.15-验收/windows.csv"><strong>实时窗口验收记录</strong><small>窗口序号、业务时间与处理结果</small></a>
+      <a class="linkcard" href="../18.15-验收/grids.json"><strong>逐网格对账记录</strong><small>五个窗口共 25,000 个网格的对账证据</small></a>
+      <a class="linkcard" href="../18.15-验收/wire.json"><strong>Kafka 消息读回</strong><small>消息内容与来源校验记录</small></a>
+      <a class="linkcard" href="../18.15-验收/jobs.jsonl"><strong>Flink 作业状态记录</strong><small>验收时段的作业状态快照</small></a>
+      <a class="linkcard" href="../18.15-验收/commits.jsonl"><strong>窗口提交与回执</strong><small>实时窗口处理回执记录</small></a>
+      <a class="linkcard" href="../requirements-audit/frontend-tests.txt"><strong>既有前端测试记录</strong><small>早期审计留存，区别于本次 16 项测试</small></a>
+      <a class="linkcard" href="../requirements-audit/python-tests.txt"><strong>既有 Python 测试记录</strong><small>历史测试日志，见交付报告注明阶段</small></a>
+      <a class="linkcard" href="../requirements-audit/browser-checks.json"><strong>浏览器验收记录</strong><small>模块和视口检查证据</small></a>
+      <a class="linkcard" href="../18.15-验收/browser-smoke/run5/history.png"><strong>浏览器复测截图</strong><small>第 5 轮 smoke 留存</small></a>
+      <a class="linkcard" href="../results-20261230.json"><strong>最新数据库快照清单</strong><small>slot69–73 与 SHA-256 等校验元信息</small></a>
+      <a class="linkcard" href="../API.md"><strong>接口文档</strong><small>页面、Agent 与业务 API 路径说明</small></a>
+    </div>
+    <div class="notice"><strong>证据解释：</strong>历史测试报告、截图与本轮复测属于不同时间点。不要把旧截图描述成当前在线状态，也不要把隔离回放证据描述成现场真实采集。所有未完成项见“验收结论与待办”。</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>建议答辩准备顺序</h2><p>完整讲稿在 <a href="答辩演示流程.md">答辩演示流程与讲解提纲</a>。</p></div></div>
+    <div class="steps">
+      <div class="step"><b>先确认版本和服务归属</b><p>当前端口运行来源为 agent30。不要并行启动另一个 worktree 的同端口服务。</p></div>
+      <div class="step"><b>讲清数据来源与边界</b><p>正式有限 ODS 回放与隔离循环演示分开说明，解释 stale 和窗口推进。</p></div>
+      <div class="step"><b>沿数据链路展示系统</b><p>总览 → 历史 → 实时 → V5/Full82 → 问数，核对日期、slot 和 release id。</p></div>
+      <div class="step"><b>准备离线截图</b><p>如运行环境不稳定，使用上方留存截图并说明截图时间和验收来源。</p></div>
+      <div class="step"><b>如实讲指标</b><p>V5 仍是正式默认。Full82 指标接近，不能概括成全面胜出。</p></div>
+      <div class="step"><b>说明未完成事项</b><p>干净工作树、独立新机复现、真实故障注入和 GitHub 最终发布仍待完成。</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">离线首页只依赖项目内的 HTML、Markdown、JSON、CSV 与 PNG 文件。请保持项目目录结构完整。当前页面为交付导航，不启动服务、不请求网络、不修改数据库。</footer>
+</main>
+</body>
+</html>

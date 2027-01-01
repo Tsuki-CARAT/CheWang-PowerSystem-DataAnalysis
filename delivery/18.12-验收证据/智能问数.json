@@ -1,0 +1,1552 @@
+{
+  "checked_at": "2027-01-01T14:24:27.514194+08:00",
+  "scope": "Isolated in-process Agent with LLM disabled, real read-only adapters, running Agent unchanged",
+  "results": [
+    {
+      "case": "task-example-1",
+      "question": "上海市总共有多少根充电桩",
+      "response": {
+        "status": "ok",
+        "answer": "上海市共有 56,708 根充电桩。",
+        "link": {
+          "dt": null,
+          "focus": "",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "rows": [
+          {
+            "桩数": 56708
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT pile_cnt FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "conclusion": "上海市共有 56,708 根充电桩。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "task-example-2",
+      "question": "有桩的网格有多少个",
+      "response": {
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要在什么范围内查询？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-2-clarify-1",
+      "question": "有桩的网格有多少个，补充条件：补充字段：location，全市",
+      "response": {
+        "status": "ok",
+        "answer": "上海市共有 5,000 个有充电桩的网格。",
+        "link": {
+          "dt": null,
+          "focus": "",
+          "slot": 0
+        },
+        "rows": [
+          {
+            "有桩网格": 5000
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT piled_grid_cnt FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "conclusion": "上海市共有 5,000 个有充电桩的网格。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "task-example-3",
+      "question": "充电桩数量最多的 5 个区",
+      "response": {
+        "status": "ok",
+        "answer": "上海市充电桩最多的 5 个区依次是浦东新区（17,754 根）、杨浦区（4,939 根）、徐汇区（4,257 根）、闵行区（4,220 根）、普陀区（3,491 根）。",
+        "link": {
+          "dt": null,
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "rows": [
+          {
+            "xzq_name": "浦东新区",
+            "桩数": 17754
+          },
+          {
+            "xzq_name": "杨浦区",
+            "桩数": 4939
+          },
+          {
+            "xzq_name": "徐汇区",
+            "桩数": 4257
+          },
+          {
+            "xzq_name": "闵行区",
+            "桩数": 4220
+          },
+          {
+            "xzq_name": "普陀区",
+            "桩数": 3491
+          }
+        ],
+        "chart_type": "bar_horizontal",
+        "sql": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT 5",
+        "conclusion": "上海市充电桩最多的 5 个区依次是浦东新区（17,754 根）、杨浦区（4,939 根）、徐汇区（4,257 根）、闵行区（4,220 根）、普陀区（3,491 根）。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "task-example-4",
+      "question": "日充电量最高的 10 个街道",
+      "response": {
+        "status": "clarify",
+        "answer": "要查哪一天的日充电量？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要查哪一天的日充电量？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-4-clarify-1",
+      "question": "日充电量最高的 10 个街道，补充条件：补充字段：date，2026-09-07",
+      "response": {
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要在什么范围内查询？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-4-clarify-2",
+      "question": "日充电量最高的 10 个街道，补充条件：补充字段：date，2026-09-07，补充条件：补充字段：location，全市",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 上海市日充电量最高的 10 个街镇依次是桃浦镇（70,192.025 kWh）、长海路街道（70,058.35 kWh）、新泾镇（62,874.40 kWh）、殷行街道（58,089.975 kWh）、定海路街道（55,026.60 kWh）、龙华街道（48,545.75 kWh）、大宁路街道（45,784.475 kWh）、程家桥街道（45,050.375 kWh）、长风新村街道（43,063.425 kWh）、五角场街道（41,887.375 kWh）。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "普陀区",
+          "slot": 0,
+          "metric": "energy_kwh",
+          "street": "桃浦镇"
+        },
+        "rows": [
+          {
+            "jd_name": "桃浦镇",
+            "kWh": 70192.02500000002
+          },
+          {
+            "jd_name": "长海路街道",
+            "kWh": 70058.34999999999
+          },
+          {
+            "jd_name": "新泾镇",
+            "kWh": 62874.400000000016
+          },
+          {
+            "jd_name": "殷行街道",
+            "kWh": 58089.97499999999
+          },
+          {
+            "jd_name": "定海路街道",
+            "kWh": 55026.60000000001
+          },
+          {
+            "jd_name": "龙华街道",
+            "kWh": 48545.75
+          },
+          {
+            "jd_name": "大宁路街道",
+            "kWh": 45784.47500000001
+          },
+          {
+            "jd_name": "程家桥街道",
+            "kWh": 45050.375
+          },
+          {
+            "jd_name": "长风新村街道",
+            "kWh": 43063.42500000001
+          },
+          {
+            "jd_name": "五角场街道",
+            "kWh": 41887.375
+          }
+        ],
+        "chart_type": "bar_horizontal",
+        "sql": "SELECT xzq_name, jd_name, energy_kwh FROM cpw_app.ads_street_daily WHERE dt = '20260907' AND NOT energy_kwh IS NULL ORDER BY energy_kwh DESC, xzq_name, jd_name LIMIT 10",
+        "conclusion": "2026-09-07 上海市日充电量最高的 10 个街镇依次是桃浦镇（70,192.025 kWh）、长海路街道（70,058.35 kWh）、新泾镇（62,874.40 kWh）、殷行街道（58,089.975 kWh）、定海路街道（55,026.60 kWh）、龙华街道（48,545.75 kWh）、大宁路街道（45,784.475 kWh）、程家桥街道（45,050.375 kWh）、长风新村街道（43,063.425 kWh）、五角场街道（41,887.375 kWh）。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "task-example-5",
+      "question": "杨浦区的平均负载率是多少",
+      "response": {
+        "status": "clarify",
+        "answer": "要查哪一天的平均负载率？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要查哪一天的平均负载率？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-5-clarify-1",
+      "question": "杨浦区的平均负载率是多少，补充条件：补充字段：date，2026-09-07",
+      "response": {
+        "status": "clarify",
+        "answer": "要查哪个时段，还是看全天统计？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要查哪个时段，还是看全天统计？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-5-clarify-2",
+      "question": "杨浦区的平均负载率是多少，补充条件：补充字段：date，2026-09-07，补充条件：补充字段：slot，全天",
+      "response": {
+        "status": "clarify",
+        "answer": "负载率要按哪种方式计算？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "负载率要按哪种方式计算？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-5-clarify-3",
+      "question": "杨浦区的平均负载率是多少，补充条件：补充字段：date，2026-09-07，补充条件：补充字段：slot，全天，补充条件：补充字段：aggregation，容量加权",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 杨浦区的负载率为 3.17%。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "load_ratio"
+        },
+        "rows": [
+          {
+            "负载率百分比": 3.1664510165612816
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT load_ratio FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '杨浦区' LIMIT 1",
+        "conclusion": "2026-09-07 杨浦区的负载率为 3.17%。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "task-example-6",
+      "question": "负载率超过 1% 的网格有几个",
+      "response": {
+        "status": "clarify",
+        "answer": "要查哪一天的平均负载率？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要查哪一天的平均负载率？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-6-clarify-1",
+      "question": "负载率超过 1% 的网格有几个，补充条件：补充字段：date，2026-09-07",
+      "response": {
+        "status": "clarify",
+        "answer": "要在什么范围内查询？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要在什么范围内查询？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-6-clarify-2",
+      "question": "负载率超过 1% 的网格有几个，补充条件：补充字段：date，2026-09-07，补充条件：补充字段：location，全市",
+      "response": {
+        "status": "clarify",
+        "answer": "要查哪个时段，还是看全天统计？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要查哪个时段，还是看全天统计？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-6-clarify-3",
+      "question": "负载率超过 1% 的网格有几个，补充条件：补充字段：date，2026-09-07，补充条件：补充字段：location，全市，补充条件：补充字段：slot，全天",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 上海市全天负载率超过 1% 的网格共有 2,345 个。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "",
+          "slot": 0,
+          "metric": "load_ratio"
+        },
+        "rows": [
+          {
+            "网格数": 2345
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT COUNT(load_ratio) AS valid_count, SUM(load_ratio > 0.01e0) AS matched FROM cpw_app.ads_grid_heatmap WHERE dt = '20260907' LIMIT 1",
+        "conclusion": "2026-09-07 上海市全天负载率超过 1% 的网格共有 2,345 个。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "task-example-7",
+      "question": "18 点的全市充电负荷是多少",
+      "response": {
+        "status": "clarify",
+        "answer": "要查哪一天的数据？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要查哪一天的数据？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-7-clarify-1",
+      "question": "18 点的全市充电负荷是多少，补充条件：补充字段：date，2026-09-07",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 上海市第72时段（17:45–18:00）的充电负荷为 204,550.6 kW。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "",
+          "slot": 72,
+          "metric": "charge_load"
+        },
+        "rows": [
+          {
+            "kW": 204550.60000000006
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT charge_load_kw FROM cpw_app.ads_region_series WHERE dt = '20260907' AND slot = 72 AND scope = 'city' AND region_key = '' LIMIT 1",
+        "conclusion": "2026-09-07 上海市第72时段（17:45–18:00）的充电负荷为 204,550.6 kW。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "task-example-8",
+      "question": "哪一天的电量最高",
+      "response": {
+        "status": "clarify",
+        "answer": "要比较哪几天的日数据？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要比较哪几天的日数据？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-8-clarify-1",
+      "question": "哪一天的电量最高，补充条件：补充字段：date_range，课程7天",
+      "response": {
+        "status": "clarify",
+        "answer": "要比较哪个地区的每日数据？",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "要比较哪个地区的每日数据？",
+        "source": null
+      }
+    },
+    {
+      "case": "task-example-8-clarify-2",
+      "question": "哪一天的电量最高，补充条件：补充字段：date_range，课程7天，补充条件：补充字段：location，全市",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-01 至 2026-09-07，上海市日充电量最高的是 2026-09-02，为 2,569,595.975 kWh。",
+        "link": {
+          "dt": "2026-09-02",
+          "focus": "",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "dt": "2026-09-01",
+            "kWh": 2566769.0749999993
+          },
+          {
+            "dt": "2026-09-02",
+            "kWh": 2569595.9749999996
+          },
+          {
+            "dt": "2026-09-03",
+            "kWh": 2545088.1250000005
+          },
+          {
+            "dt": "2026-09-04",
+            "kWh": 2565085.6
+          },
+          {
+            "dt": "2026-09-05",
+            "kWh": 2100236.150000001
+          },
+          {
+            "dt": "2026-09-06",
+            "kWh": 2089761.4500000002
+          },
+          {
+            "dt": "2026-09-07",
+            "kWh": 2465487.4500000007
+          }
+        ],
+        "chart_type": "line",
+        "sql": "SELECT dt, energy_kwh FROM cpw_app.ads_kpi WHERE dt BETWEEN '20260901' AND '20260907' ORDER BY dt LIMIT 7",
+        "conclusion": "2026-09-01 至 2026-09-07，上海市日充电量最高的是 2026-09-02，为 2,569,595.975 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "task-example-9",
+      "question": "浦东新区和杨浦区的桩数对比",
+      "response": {
+        "status": "ok",
+        "answer": "浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。",
+        "link": {
+          "dt": null,
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "pile_cnt"
+        },
+        "rows": [
+          {
+            "xzq_name": "浦东新区",
+            "桩数": 17754
+          },
+          {
+            "xzq_name": "杨浦区",
+            "桩数": 4939
+          }
+        ],
+        "chart_type": "table",
+        "sql": "SELECT xzq_name, pile_cnt FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name IN ('浦东新区', '杨浦区') AND NOT pile_cnt IS NULL ORDER BY pile_cnt DESC, xzq_name LIMIT 2",
+        "conclusion": "浦东新区的充电桩数量为 17,754 根，杨浦区为 4,939 根。浦东新区比杨浦区多 12,815 根。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-1",
+      "question": "2026-09-07 全市日充电量",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 2465487.4500000007
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "conclusion": "2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-2",
+      "question": "其中杨浦区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 392410.67500000016
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '杨浦区' LIMIT 1",
+        "conclusion": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-3",
+      "question": "其中长海路街道呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 长海路街道的日充电量为 70,058.35 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "energy_kwh",
+          "street": "长海路街道"
+        },
+        "rows": [
+          {
+            "kWh": 70058.34999999999
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_street_daily WHERE dt = '20260907' AND xzq_name = '杨浦区' AND jd_name = '长海路街道' LIMIT 1",
+        "conclusion": "2026-09-07 长海路街道的日充电量为 70,058.35 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-4",
+      "question": "换成浦东新区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 浦东新区的日充电量为 366,101.825 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "浦东新区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 366101.8249999997
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '浦东新区' LIMIT 1",
+        "conclusion": "2026-09-07 浦东新区的日充电量为 366,101.825 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-5",
+      "question": "换成杨浦区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "杨浦区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 392410.67500000016
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '杨浦区' LIMIT 1",
+        "conclusion": "2026-09-07 杨浦区的日充电量为 392,410.675 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-6",
+      "question": "换成徐汇区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 徐汇区的日充电量为 344,831.50 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "徐汇区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 344831.4999999999
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '徐汇区' LIMIT 1",
+        "conclusion": "2026-09-07 徐汇区的日充电量为 344,831.50 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-7",
+      "question": "换成闵行区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 闵行区的日充电量为 96,376.65 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "闵行区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 96376.65000000007
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '闵行区' LIMIT 1",
+        "conclusion": "2026-09-07 闵行区的日充电量为 96,376.65 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-8",
+      "question": "换成普陀区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 普陀区的日充电量为 307,903.80 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "普陀区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 307903.79999999976
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '普陀区' LIMIT 1",
+        "conclusion": "2026-09-07 普陀区的日充电量为 307,903.80 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-9",
+      "question": "换成宝山区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 宝山区的日充电量为 56,018.175 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "宝山区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 56018.17499999997
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '宝山区' LIMIT 1",
+        "conclusion": "2026-09-07 宝山区的日充电量为 56,018.175 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-10",
+      "question": "换成静安区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 静安区的日充电量为 243,160.225 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "静安区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 243160.22499999992
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '静安区' LIMIT 1",
+        "conclusion": "2026-09-07 静安区的日充电量为 243,160.225 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-11",
+      "question": "换成虹口区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 虹口区的日充电量为 173,950.875 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "虹口区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 173950.87500000003
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '虹口区' LIMIT 1",
+        "conclusion": "2026-09-07 虹口区的日充电量为 173,950.875 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-12",
+      "question": "换成长宁区呢",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 长宁区的日充电量为 236,047.40 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "长宁区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 236047.3999999999
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_app.ads_district_supply WHERE dt = '20260907' AND xzq_name = '长宁区' LIMIT 1",
+        "conclusion": "2026-09-07 长宁区的日充电量为 236,047.40 kWh。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "continuous-13",
+      "question": "定位到地图",
+      "response": {
+        "status": "ok",
+        "answer": "已保留最近一次成功查询的范围，点击定位按钮可在地图查看长宁区。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "长宁区",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "定位范围": "长宁区"
+          }
+        ],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "已保留最近一次成功查询的范围，点击定位按钮可在地图查看长宁区。",
+        "source": "session"
+      }
+    },
+    {
+      "case": "prediction-outlook",
+      "question": "2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测负荷",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 网格 100_119 的 v5 负荷预测，第73时段（18:00–18:15）为 24.42 kW、第74时段（18:15–18:30）为 18.69 kW、第75时段（18:30–18:45）为 18.05 kW、第76时段（18:45–19:00）为 23.56 kW。",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 73,
+          "grid": "100_119"
+        },
+        "rows": [
+          {
+            "slot": 73,
+            "kW": 24.424406051635742
+          },
+          {
+            "slot": 74,
+            "kW": 18.690288543701172
+          },
+          {
+            "slot": 75,
+            "kW": 18.049560546875
+          },
+          {
+            "slot": 76,
+            "kW": 23.556354522705078
+          }
+        ],
+        "chart_type": "line",
+        "sql": null,
+        "conclusion": "2026-09-07 网格 100_119 的 v5 负荷预测，第73时段（18:00–18:15）为 24.42 kW、第74时段（18:15–18:30）为 18.69 kW、第75时段（18:30–18:45）为 18.05 kW、第76时段（18:45–19:00）为 23.56 kW。",
+        "source": "forecast_archive"
+      }
+    },
+    {
+      "case": "prediction-warning",
+      "question": "2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测负荷的预警等级和原因",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 网格 100_119，正式 v5，以第72时段（17:45–18:00）为输入。过载阈值为额定容量的 90%，排队阈值为桩数的 80%。第73时段（18:00–18:15） 正常，负荷 24.42 ≤ 1,314.9 kW，充电车数 1.77 ≤ 7.2 辆。第74时段（18:15–18:30） 正常，负荷 18.69 ≤ 1,314.9 kW，充电车数 1.28 ≤ 7.2 辆。第75时段（18:30–18:45） 正常，负荷 18.05 ≤ 1,314.9 kW，充电车数 1.19 ≤ 7.2 辆。第76时段（18:45–19:00） 正常，负荷 23.56 ≤ 1,314.9 kW，充电车数 1.61 ≤ 7.2 辆。",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 73,
+          "grid": "100_119",
+          "metric": "charge_load"
+        },
+        "rows": [
+          {
+            "slot": 73,
+            "预测负荷(kW)": 24.424406051635742,
+            "预测充电车辆数(辆)": 1.77227783203125,
+            "预警": "正常",
+            "原因": "负荷 24.42 ≤ 1,314.9 kW，充电车数 1.77 ≤ 7.2 辆",
+            "状态": "ok"
+          },
+          {
+            "slot": 74,
+            "预测负荷(kW)": 18.690288543701172,
+            "预测充电车辆数(辆)": 1.2790194749832153,
+            "预警": "正常",
+            "原因": "负荷 18.69 ≤ 1,314.9 kW，充电车数 1.28 ≤ 7.2 辆",
+            "状态": "ok"
+          },
+          {
+            "slot": 75,
+            "预测负荷(kW)": 18.049560546875,
+            "预测充电车辆数(辆)": 1.187529444694519,
+            "预警": "正常",
+            "原因": "负荷 18.05 ≤ 1,314.9 kW，充电车数 1.19 ≤ 7.2 辆",
+            "状态": "ok"
+          },
+          {
+            "slot": 76,
+            "预测负荷(kW)": 23.556354522705078,
+            "预测充电车辆数(辆)": 1.6105287075042725,
+            "预警": "正常",
+            "原因": "负荷 23.56 ≤ 1,314.9 kW，充电车数 1.61 ≤ 7.2 辆",
+            "状态": "ok"
+          }
+        ],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "2026-09-07 网格 100_119，正式 v5，以第72时段（17:45–18:00）为输入。过载阈值为额定容量的 90%，排队阈值为桩数的 80%。第73时段（18:00–18:15） 正常，负荷 24.42 ≤ 1,314.9 kW，充电车数 1.77 ≤ 7.2 辆。第74时段（18:15–18:30） 正常，负荷 18.69 ≤ 1,314.9 kW，充电车数 1.28 ≤ 7.2 辆。第75时段（18:30–18:45） 正常，负荷 18.05 ≤ 1,314.9 kW，充电车数 1.19 ≤ 7.2 辆。第76时段（18:45–19:00） 正常，负荷 23.56 ≤ 1,314.9 kW，充电车数 1.61 ≤ 7.2 辆。",
+        "source": "forecast_archive"
+      }
+    },
+    {
+      "case": "prediction-cars",
+      "question": "2026-09-07 正式模型v5 网格100_119 slot72未来四个时段预测充电车辆数",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 网格 100_119，正式 v5，以第72时段（17:45–18:00）为输入。过载阈值为额定容量的 90%，排队阈值为桩数的 80%。第73时段（18:00–18:15） 正常，负荷 24.42 ≤ 1,314.9 kW，充电车数 1.77 ≤ 7.2 辆。第74时段（18:15–18:30） 正常，负荷 18.69 ≤ 1,314.9 kW，充电车数 1.28 ≤ 7.2 辆。第75时段（18:30–18:45） 正常，负荷 18.05 ≤ 1,314.9 kW，充电车数 1.19 ≤ 7.2 辆。第76时段（18:45–19:00） 正常，负荷 23.56 ≤ 1,314.9 kW，充电车数 1.61 ≤ 7.2 辆。",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 73,
+          "grid": "100_119",
+          "metric": "charge_load"
+        },
+        "rows": [
+          {
+            "slot": 73,
+            "预测负荷(kW)": 24.424406051635742,
+            "预测充电车辆数(辆)": 1.77227783203125,
+            "预警": "正常",
+            "原因": "负荷 24.42 ≤ 1,314.9 kW，充电车数 1.77 ≤ 7.2 辆",
+            "状态": "ok"
+          },
+          {
+            "slot": 74,
+            "预测负荷(kW)": 18.690288543701172,
+            "预测充电车辆数(辆)": 1.2790194749832153,
+            "预警": "正常",
+            "原因": "负荷 18.69 ≤ 1,314.9 kW，充电车数 1.28 ≤ 7.2 辆",
+            "状态": "ok"
+          },
+          {
+            "slot": 75,
+            "预测负荷(kW)": 18.049560546875,
+            "预测充电车辆数(辆)": 1.187529444694519,
+            "预警": "正常",
+            "原因": "负荷 18.05 ≤ 1,314.9 kW，充电车数 1.19 ≤ 7.2 辆",
+            "状态": "ok"
+          },
+          {
+            "slot": 76,
+            "预测负荷(kW)": 23.556354522705078,
+            "预测充电车辆数(辆)": 1.6105287075042725,
+            "预警": "正常",
+            "原因": "负荷 23.56 ≤ 1,314.9 kW，充电车数 1.61 ≤ 7.2 辆",
+            "状态": "ok"
+          }
+        ],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "2026-09-07 网格 100_119，正式 v5，以第72时段（17:45–18:00）为输入。过载阈值为额定容量的 90%，排队阈值为桩数的 80%。第73时段（18:00–18:15） 正常，负荷 24.42 ≤ 1,314.9 kW，充电车数 1.77 ≤ 7.2 辆。第74时段（18:15–18:30） 正常，负荷 18.69 ≤ 1,314.9 kW，充电车数 1.28 ≤ 7.2 辆。第75时段（18:30–18:45） 正常，负荷 18.05 ≤ 1,314.9 kW，充电车数 1.19 ≤ 7.2 辆。第76时段（18:45–19:00） 正常，负荷 23.56 ≤ 1,314.9 kW，充电车数 1.61 ≤ 7.2 辆。",
+        "source": "forecast_archive"
+      }
+    },
+    {
+      "case": "realtime-alerts",
+      "question": "全市最新实时告警前5条",
+      "response": {
+        "status": "ok",
+        "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:30–17:45，上海全市共有 1096 条告警，本次列出 5 条。",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 71
+        },
+        "rows": [
+          {
+            "rule_id": "R-MISSING",
+            "grid_id": null,
+            "level": "p1",
+            "metric_value": 0.1778,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "119_127",
+            "level": "p0",
+            "metric_value": 4.321808510638298,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "117_169",
+            "level": "p0",
+            "metric_value": 3.9857142857142853,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "67_124",
+            "level": "p0",
+            "metric_value": 3.65,
+            "threshold": 0.05
+          },
+          {
+            "rule_id": "R-OVERLOAD",
+            "grid_id": "107_120",
+            "level": "p0",
+            "metric_value": 2.83955223880597,
+            "threshold": 0.05
+          }
+        ],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "隔离演示 · 课程回放窗口为 2026-09-07 17:30–17:45，上海全市共有 1096 条告警，本次列出 5 条。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "empty",
+      "question": "2026-10-01 全市日充电量",
+      "response": {
+        "status": "empty",
+        "answer": "没有找到相关数据，历史数据只覆盖 2026-09-01 至 2026-09-07。",
+        "link": null,
+        "rows": [],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "没有找到相关数据，历史数据只覆盖 2026-09-01 至 2026-09-07。",
+        "source": null
+      }
+    },
+    {
+      "case": "explicit-grid-total",
+      "question": "2026-09-07 全市有桩的网格有多少个",
+      "response": {
+        "status": "ok",
+        "answer": "上海市共有 5,000 个有充电桩的网格。",
+        "link": {
+          "dt": null,
+          "focus": "",
+          "slot": 0
+        },
+        "rows": [
+          {
+            "有桩网格": 5000
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT piled_grid_cnt FROM cpw_app.ads_kpi WHERE dt = '20260907' LIMIT 1",
+        "conclusion": "上海市共有 5,000 个有充电桩的网格。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "explicit-street-top10",
+      "question": "2026-09-07 全市日充电量最高的10个街道",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 上海市日充电量最高的 10 个街镇依次是桃浦镇（70,192.025 kWh）、长海路街道（70,058.35 kWh）、新泾镇（62,874.40 kWh）、殷行街道（58,089.975 kWh）、定海路街道（55,026.60 kWh）、龙华街道（48,545.75 kWh）、大宁路街道（45,784.475 kWh）、程家桥街道（45,050.375 kWh）、长风新村街道（43,063.425 kWh）、五角场街道（41,887.375 kWh）。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "普陀区",
+          "slot": 0,
+          "metric": "energy_kwh",
+          "street": "桃浦镇"
+        },
+        "rows": [
+          {
+            "jd_name": "桃浦镇",
+            "kWh": 70192.02500000002
+          },
+          {
+            "jd_name": "长海路街道",
+            "kWh": 70058.34999999999
+          },
+          {
+            "jd_name": "新泾镇",
+            "kWh": 62874.400000000016
+          },
+          {
+            "jd_name": "殷行街道",
+            "kWh": 58089.97499999999
+          },
+          {
+            "jd_name": "定海路街道",
+            "kWh": 55026.60000000001
+          },
+          {
+            "jd_name": "龙华街道",
+            "kWh": 48545.75
+          },
+          {
+            "jd_name": "大宁路街道",
+            "kWh": 45784.47500000001
+          },
+          {
+            "jd_name": "程家桥街道",
+            "kWh": 45050.375
+          },
+          {
+            "jd_name": "长风新村街道",
+            "kWh": 43063.42500000001
+          },
+          {
+            "jd_name": "五角场街道",
+            "kWh": 41887.375
+          }
+        ],
+        "chart_type": "bar_horizontal",
+        "sql": "SELECT xzq_name, jd_name, energy_kwh FROM cpw_app.ads_street_daily WHERE dt = '20260907' AND NOT energy_kwh IS NULL ORDER BY energy_kwh DESC, xzq_name, jd_name LIMIT 10",
+        "conclusion": "2026-09-07 上海市日充电量最高的 10 个街镇依次是桃浦镇（70,192.025 kWh）、长海路街道（70,058.35 kWh）、新泾镇（62,874.40 kWh）、殷行街道（58,089.975 kWh）、定海路街道（55,026.60 kWh）、龙华街道（48,545.75 kWh）、大宁路街道（45,784.475 kWh）、程家桥街道（45,050.375 kWh）、长风新村街道（43,063.425 kWh）、五角场街道（41,887.375 kWh）。",
+        "source": "mysql"
+      }
+    },
+    {
+      "case": "v5-switch",
+      "question": "2026-09-07 网格100_119 slot72下一时段预测负荷",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 网格 100_119 的 v5 负荷预测，第73时段（18:00–18:15）为 24.42 kW。",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 73,
+          "grid": "100_119"
+        },
+        "rows": [
+          {
+            "slot": 73,
+            "kW": 24.424406051635742
+          }
+        ],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "2026-09-07 网格 100_119 的 v5 负荷预测，第73时段（18:00–18:15）为 24.42 kW。",
+        "source": "forecast_archive"
+      }
+    },
+    {
+      "case": "full82-switch",
+      "question": "2026-09-07 网格100_119 slot72下一时段预测负荷",
+      "response": {
+        "status": "ok",
+        "answer": "2026-09-07 网格 100_119 的 实验 full82 负荷预测，第73时段（18:00–18:15）为 22.64 kW。",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 73,
+          "grid": "100_119"
+        },
+        "rows": [
+          {
+            "slot": 73,
+            "kW": 22.642240524291992
+          }
+        ],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "2026-09-07 网格 100_119 的 实验 full82 负荷预测，第73时段（18:00–18:15）为 22.64 kW。",
+        "source": "forecast_archive"
+      }
+    },
+    {
+      "case": "source-hive",
+      "question": "查询Hive全市2026-09-07日充电量",
+      "response": {
+        "status": "ok",
+        "answer": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "",
+          "slot": 0,
+          "metric": "energy_kwh"
+        },
+        "rows": [
+          {
+            "kWh": 2465487.4500000007
+          }
+        ],
+        "chart_type": "single",
+        "sql": "SELECT energy_kwh FROM cpw_agent_ads.ads_kpi WHERE dt = '20260907' LIMIT 500",
+        "conclusion": "Hive 2026-09-07 上海市的日充电量为 2,465,487.45 kWh。",
+        "source": "hive"
+      }
+    },
+    {
+      "case": "source-hbase",
+      "question": "查询HBase桃浦镇2026-09-07全天充电负荷曲线",
+      "response": {
+        "status": "ok",
+        "answer": "HBase 2026-09-07 桃浦镇全天 96 个有效时段中，充电负荷峰值为 5,987.2 kW，出现在第33时段（08:00–08:15）。",
+        "link": {
+          "dt": "2026-09-07",
+          "focus": "普陀区",
+          "slot": 33,
+          "metric": "charge_load",
+          "street": "桃浦镇",
+          "street_id": "06004"
+        },
+        "rows": [
+          {
+            "slot": 1,
+            "kW": 788.3
+          },
+          {
+            "slot": 2,
+            "kW": 896
+          },
+          {
+            "slot": 3,
+            "kW": 823.4
+          },
+          {
+            "slot": 4,
+            "kW": 692.4
+          },
+          {
+            "slot": 5,
+            "kW": 750.6
+          },
+          {
+            "slot": 6,
+            "kW": 757.2
+          },
+          {
+            "slot": 7,
+            "kW": 754.2
+          },
+          {
+            "slot": 8,
+            "kW": 677.2
+          },
+          {
+            "slot": 9,
+            "kW": 777.7
+          },
+          {
+            "slot": 10,
+            "kW": 824.8
+          },
+          {
+            "slot": 11,
+            "kW": 802.1000000000001
+          },
+          {
+            "slot": 12,
+            "kW": 791.3000000000001
+          },
+          {
+            "slot": 13,
+            "kW": 896.8000000000001
+          },
+          {
+            "slot": 14,
+            "kW": 834.1999999999998
+          },
+          {
+            "slot": 15,
+            "kW": 759.8000000000002
+          },
+          {
+            "slot": 16,
+            "kW": 749
+          },
+          {
+            "slot": 17,
+            "kW": 762.7
+          },
+          {
+            "slot": 18,
+            "kW": 920.3999999999999
+          },
+          {
+            "slot": 19,
+            "kW": 703.8
+          },
+          {
+            "slot": 20,
+            "kW": 824.3
+          },
+          {
+            "slot": 21,
+            "kW": 921.4000000000002
+          },
+          {
+            "slot": 22,
+            "kW": 790.3
+          },
+          {
+            "slot": 23,
+            "kW": 1117.8
+          },
+          {
+            "slot": 24,
+            "kW": 1102
+          },
+          {
+            "slot": 25,
+            "kW": 3208.1000000000004
+          },
+          {
+            "slot": 26,
+            "kW": 3116.8
+          },
+          {
+            "slot": 27,
+            "kW": 3507.8
+          },
+          {
+            "slot": 28,
+            "kW": 3497.4999999999995
+          },
+          {
+            "slot": 29,
+            "kW": 5004.200000000001
+          },
+          {
+            "slot": 30,
+            "kW": 4920.799999999999
+          },
+          {
+            "slot": 31,
+            "kW": 4774.5
+          },
+          {
+            "slot": 32,
+            "kW": 5259.6
+          },
+          {
+            "slot": 33,
+            "kW": 5987.2
+          },
+          {
+            "slot": 34,
+            "kW": 5351.099999999999
+          },
+          {
+            "slot": 35,
+            "kW": 4871.1
+          },
+          {
+            "slot": 36,
+            "kW": 4892.2
+          },
+          {
+            "slot": 37,
+            "kW": 5238.1
+          },
+          {
+            "slot": 38,
+            "kW": 4795.599999999999
+          },
+          {
+            "slot": 39,
+            "kW": 4201.200000000001
+          },
+          {
+            "slot": 40,
+            "kW": 4351.5
+          },
+          {
+            "slot": 41,
+            "kW": 4356.7
+          },
+          {
+            "slot": 42,
+            "kW": 3275.7999999999993
+          },
+          {
+            "slot": 43,
+            "kW": 3420.3000000000006
+          },
+          {
+            "slot": 44,
+            "kW": 3072.2999999999997
+          },
+          {
+            "slot": 45,
+            "kW": 3131.8999999999996
+          },
+          {
+            "slot": 46,
+            "kW": 2414.7000000000003
+          },
+          {
+            "slot": 47,
+            "kW": 2246.1
+          },
+          {
+            "slot": 48,
+            "kW": 2351.4
+          },
+          {
+            "slot": 49,
+            "kW": 2541.6000000000004
+          },
+          {
+            "slot": 50,
+            "kW": 2297.7
+          },
+          {
+            "slot": 51,
+            "kW": 2095.4
+          },
+          {
+            "slot": 52,
+            "kW": 2310.9
+          },
+          {
+            "slot": 53,
+            "kW": 1833.9
+          },
+          {
+            "slot": 54,
+            "kW": 2433.1
+          },
+          {
+            "slot": 55,
+            "kW": 2265.2
+          },
+          {
+            "slot": 56,
+            "kW": 2503.5000000000005
+          },
+          {
+            "slot": 57,
+            "kW": 2568.3999999999996
+          },
+          {
+            "slot": 58,
+            "kW": 2295.5
+          },
+          {
+            "slot": 59,
+            "kW": 2995.9
+          },
+          {
+            "slot": 60,
+            "kW": 2361.3
+          },
+          {
+            "slot": 61,
+            "kW": 2967
+          },
+          {
+            "slot": 62,
+            "kW": 3260.2
+          },
+          {
+            "slot": 63,
+            "kW": 3351.1
+          },
+          {
+            "slot": 64,
+            "kW": 4043.5
+          },
+          {
+            "slot": 65,
+            "kW": 4084.7
+          },
+          {
+            "slot": 66,
+            "kW": 4905.4
+          },
+          {
+            "slot": 67,
+            "kW": 4978.700000000001
+          },
+          {
+            "slot": 68,
+            "kW": 5588.5
+          },
+          {
+            "slot": 69,
+            "kW": 5204.000000000001
+          },
+          {
+            "slot": 70,
+            "kW": 4691.599999999999
+          },
+          {
+            "slot": 71,
+            "kW": 5311.5
+          },
+          {
+            "slot": 72,
+            "kW": 4866.1
+          },
+          {
+            "slot": 73,
+            "kW": 4383.299999999999
+          },
+          {
+            "slot": 74,
+            "kW": 5427.299999999999
+          },
+          {
+            "slot": 75,
+            "kW": 4702.799999999999
+          },
+          {
+            "slot": 76,
+            "kW": 5003.5
+          },
+          {
+            "slot": 77,
+            "kW": 4742
+          },
+          {
+            "slot": 78,
+            "kW": 4119.8
+          },
+          {
+            "slot": 79,
+            "kW": 3926.2
+          },
+          {
+            "slot": 80,
+            "kW": 3380.3
+          },
+          {
+            "slot": 81,
+            "kW": 5017.599999999999
+          },
+          {
+            "slot": 82,
+            "kW": 4037.5
+          },
+          {
+            "slot": 83,
+            "kW": 3694.3999999999996
+          },
+          {
+            "slot": 84,
+            "kW": 3548.4999999999995
+          },
+          {
+            "slot": 85,
+            "kW": 4043.2000000000003
+          },
+          {
+            "slot": 86,
+            "kW": 3341.8999999999996
+          },
+          {
+            "slot": 87,
+            "kW": 3654.7
+          },
+          {
+            "slot": 88,
+            "kW": 3631.7000000000003
+          },
+          {
+            "slot": 89,
+            "kW": 3360.0999999999995
+          },
+          {
+            "slot": 90,
+            "kW": 3114.1000000000004
+          },
+          {
+            "slot": 91,
+            "kW": 2749.8
+          },
+          {
+            "slot": 92,
+            "kW": 2733.2
+          },
+          {
+            "slot": 93,
+            "kW": 1000.2
+          },
+          {
+            "slot": 94,
+            "kW": 806.5
+          },
+          {
+            "slot": 95,
+            "kW": 775.3
+          },
+          {
+            "slot": 96,
+            "kW": 855.3
+          }
+        ],
+        "chart_type": "line",
+        "sql": null,
+        "conclusion": "HBase 2026-09-07 桃浦镇全天 96 个有效时段中，充电负荷峰值为 5,987.2 kW，出现在第33时段（08:00–08:15）。",
+        "source": "hbase"
+      }
+    },
+    {
+      "case": "source-live",
+      "question": "全市最新完整窗口实时充电负荷是多少？",
+      "response": {
+        "status": "ok",
+        "answer": "隔离演示 · 课程回放窗口为 2026-09-07 17:30–17:45，上海全市充电负荷为 196,728.4 kW。",
+        "link": {
+          "dt": "2026-09-07",
+          "slot": 71
+        },
+        "rows": [
+          {
+            "窗口负荷(kW)": 196728.4,
+            "离线负荷(kW)": 196728.4,
+            "差值(kW)": 0.0
+          }
+        ],
+        "chart_type": "table",
+        "sql": null,
+        "conclusion": "隔离演示 · 课程回放窗口为 2026-09-07 17:30–17:45，上海全市充电负荷为 196,728.4 kW。",
+        "source": "mysql"
+      }
+    }
+  ]
+}

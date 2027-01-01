@@ -1,0 +1,62 @@
+[
+  {
+    "slot": 69,
+    "source_missing_both": 3,
+    "unaligned_kw": 174246.00000000035,
+    "aligned_kw": 168402.80000000016,
+    "dirty": 3,
+    "dirty_diff": 3,
+    "over_rating": 3,
+    "mismatch": 0,
+    "vehicle_dirty": 0,
+    "power_dirty": 0
+  },
+  {
+    "slot": 70,
+    "source_missing_both": 4,
+    "unaligned_kw": 194712.39999999976,
+    "aligned_kw": 188103.29999999964,
+    "dirty": 8,
+    "dirty_diff": 8,
+    "over_rating": 8,
+    "mismatch": 0,
+    "vehicle_dirty": 0,
+    "power_dirty": 0
+  },
+  {
+    "slot": 71,
+    "source_missing_both": 5,
+    "unaligned_kw": 196728.3999999997,
+    "aligned_kw": 191303.99999999974,
+    "dirty": 6,
+    "dirty_diff": 6,
+    "over_rating": 6,
+    "mismatch": 0,
+    "vehicle_dirty": 0,
+    "power_dirty": 0
+  },
+  {
+    "slot": 72,
+    "source_missing_both": 9,
+    "unaligned_kw": 204550.59999999957,
+    "aligned_kw": 198795.39999999967,
+    "dirty": 7,
+    "dirty_diff": 6,
+    "over_rating": 6,
+    "mismatch": 0,
+    "vehicle_dirty": 0,
+    "power_dirty": 1
+  },
+  {
+    "slot": 73,
+    "source_missing_both": 44,
+    "unaligned_kw": 170906.00000000006,
+    "aligned_kw": 163867.9000000002,
+    "dirty": 2,
+    "dirty_diff": 2,
+    "over_rating": 2,
+    "mismatch": 0,
+    "vehicle_dirty": 0,
+    "power_dirty": 0
+  }
+]

@@ -1,6 +1,8 @@
 """Local CPW chat API."""
 import json
+import os
 import uuid
+from pathlib import Path
 from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException
@@ -27,7 +29,7 @@ class TurnRequest(SessionCreate):
 
 
 app = FastAPI(title="车桩网问数 API", version="0.5.0")
-supervisor = SupervisorAgent()
+supervisor = SupervisorAgent(allow_model=os.getenv("CPW_LOCAL_VERIFY")!="1" and os.getenv("CPW_P4_PROFILE")!="test")
 
 
 def new_id():
@@ -86,11 +88,12 @@ async def tools():
                         ("hbase", cluster["hbase"]["ready"])):
         (available if ready else unavailable).append(name)
     return dict(agents=[name for name in supervisor.agents if name not in unavailable], unavailable=unavailable,
+                source_root=str(Path(__file__).resolve().parents[2]),
                 deepseek_configured=bool(key), model=model, gateway="cpw-readonly",
                 history="mysql-select", sql_ready=SECRET.is_file() and CA.is_file(),
                 planner="deepseek-validated", plan_steps=6, event_stream="sse",
                 cluster=cluster,
                 sources={"hive": "HiveServer2 / HDFS ORC ADS快照", "hbase": "REST RowKey / 有界街道曲线",
-                         "realtime": "8320 课程ODS回放 / 保留stale", "forecast": "8320 正式v5预测归档"},
+                         "realtime": os.getenv("CPW_AGENT_STREAM", "ods_replay"), "forecast": "v5 / full82 跟随预测页"},
                 limits={"top": 20, "timeout_seconds": 9, "sql_seconds": SQL_SECONDS,
                         "sql_rows": MAX_ROWS, "sql_concurrency": CONCURRENCY})
